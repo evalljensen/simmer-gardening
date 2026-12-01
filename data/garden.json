@@ -1,1 +1,76 @@
-{"location":"Seattle, Washington","zone":{"value":"8b","status":"working assumption"},"sections":[{"name":"Flowering lawn","status":"unverified"},{"name":"Cherry tree border","status":"unverified"},{"name":"Opposite curved border","status":"unverified"},{"name":"Full-shade side yard","status":"unverified"},{"name":"Full-sun garden","status":"unverified"},{"name":"Hillside","status":"unverified"},{"name":"Lower rose garden","status":"unverified"},{"name":"Patio","status":"unverified"},{"name":"Vegetable garden","status":"unverified"}],"navigation":["Dashboard","Garden Sections","Calendar","Analysis","Shopping List","Plant Encyclopedia","Inspiration","Journal"],"source":"User verification in conversation, 2026-11-30; section names provisional"}
+{
+  "location": "Seattle, Washington",
+  "zone": {
+    "value": "8b",
+    "status": "working assumption"
+  },
+  "sections": [
+    {
+      "name": "Flowering lawn",
+      "status": "partially_verified",
+      "sunlight": "Full sun",
+      "dimensions": null,
+      "dimensions_note": "Larger than previous 15 × 30 ft estimate; measure later",
+      "irrigation": "Summer sprinklers",
+      "grass_health": "Poor year-round",
+      "soil": null,
+      "usage": [
+        "Primarily ornamental",
+        "Occasional cat access"
+      ],
+      "summer_design": "Mown grass with English daisies",
+      "bulb_distribution": null,
+      "research_candidates": [
+        "True autumn-flowering crocuses",
+        "Saffron crocus",
+        "Autumn-flowering snowdrops",
+        "Winter-flowering snowdrops"
+      ],
+      "research_constraint": "Assess cat toxicity before purchase; exclude Colchicum",
+      "project": "Restore lawn without damaging bulbs"
+    },
+    {
+      "name": "Cherry tree border",
+      "status": "unverified"
+    },
+    {
+      "name": "Opposite curved border",
+      "status": "unverified"
+    },
+    {
+      "name": "Full-shade side yard",
+      "status": "unverified"
+    },
+    {
+      "name": "Full-sun garden",
+      "status": "unverified"
+    },
+    {
+      "name": "Hillside",
+      "status": "unverified"
+    },
+    {
+      "name": "Lower rose garden",
+      "status": "unverified"
+    },
+    {
+      "name": "Patio",
+      "status": "unverified"
+    },
+    {
+      "name": "Vegetable garden",
+      "status": "unverified"
+    }
+  ],
+  "navigation": [
+    "Dashboard",
+    "Garden Sections",
+    "Calendar",
+    "Analysis",
+    "Shopping List",
+    "Plant Encyclopedia",
+    "Inspiration",
+    "Journal"
+  ],
+  "source": "User verification in conversation, 2026-11-30; section names provisional"
+}

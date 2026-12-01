@@ -47,6 +47,35 @@
       ],
       "priority": "recommended",
       "note": "Late winter, after severe frost risk eases; remove dead or crossing wood and shorten according to cultivar and vigor, not uniformly hard."
+    },
+    {
+      "title": "Measure flowering lawn",
+      "months": [
+        12
+      ],
+      "year": 2026,
+      "priority": "recommended",
+      "note": "Record approximate dimensions."
+    },
+    {
+      "title": "Investigate flowering lawn soil and drainage",
+      "months": [
+        12,
+        1,
+        2
+      ],
+      "priority": "recommended",
+      "note": "Consider soil testing and sprinkler coverage; avoid disturbing planted bulbs."
+    },
+    {
+      "title": "Sow English daisies",
+      "months": [
+        3,
+        4,
+        5
+      ],
+      "priority": "recommended",
+      "note": "Two packets already purchased; follow packet directions and avoid disturbing bulb foliage."
     }
   ],
   "shopping": [
