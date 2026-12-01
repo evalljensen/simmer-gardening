@@ -1,0 +1,120 @@
+[
+  {
+    "plant": "Apple",
+    "quantity": 3,
+    "details": "One crabapple, two columnar",
+    "status": "existing",
+    "location": null,
+    "plant_id": "apple"
+  },
+  {
+    "plant": "Pear",
+    "quantity": 1,
+    "details": "Mixed-variety tree",
+    "status": "existing",
+    "location": null,
+    "plant_id": "pear"
+  },
+  {
+    "plant": "Sweet cherry",
+    "quantity": 2,
+    "details": "",
+    "status": "existing",
+    "location": null,
+    "plant_id": "sweet-cherry"
+  },
+  {
+    "plant": "Sour cherry",
+    "quantity": 2,
+    "details": "One tree, one bush",
+    "status": "existing",
+    "location": null,
+    "plant_id": "sour-cherry"
+  },
+  {
+    "plant": "Plum",
+    "quantity": 1,
+    "details": "Mixed-fruit tree, plum base",
+    "status": "existing",
+    "location": null,
+    "plant_id": "plum"
+  },
+  {
+    "plant": "Blueberry",
+    "quantity": 5,
+    "details": "",
+    "status": "existing",
+    "location": null,
+    "plant_id": "blueberry"
+  },
+  {
+    "plant": "Raspberry",
+    "quantity": 1,
+    "details": "",
+    "status": "existing",
+    "location": null,
+    "plant_id": "raspberry"
+  },
+  {
+    "plant": "Blackberry",
+    "quantity": 1,
+    "details": "",
+    "status": "existing",
+    "location": null,
+    "plant_id": "blackberry"
+  },
+  {
+    "plant": "Strawberry",
+    "quantity": null,
+    "details": "At least four planting areas: two boxes, wild strawberries along roses, one planter box",
+    "status": "existing",
+    "location": null,
+    "plant_id": "strawberry"
+  },
+  {
+    "plant": "Grape",
+    "quantity": 3,
+    "details": "",
+    "status": "existing",
+    "location": null,
+    "plant_id": "grape"
+  },
+  {
+    "plant": "Kiwi",
+    "quantity": 1,
+    "details": "",
+    "status": "existing",
+    "location": null,
+    "plant_id": "kiwi"
+  },
+  {
+    "plant": "Rosemary",
+    "quantity": null,
+    "details": "",
+    "status": "existing",
+    "location": null,
+    "plant_id": "rosemary"
+  },
+  {
+    "plant": "Mint",
+    "quantity": null,
+    "details": "",
+    "status": "existing",
+    "location": null,
+    "plant_id": "mint"
+  },
+  {
+    "plant": "English shrub roses",
+    "quantity": 13,
+    "status": "existing",
+    "location": null,
+    "plant_id": "english-shrub-roses"
+  },
+  {
+    "plant": "Hostas",
+    "quantity": null,
+    "status": "existing",
+    "location": null,
+    "plant_id": "hostas"
+  }
+]

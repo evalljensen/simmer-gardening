@@ -1,0 +1,134 @@
+[
+  {
+    "plant": "Peonies",
+    "status": "definitely_want",
+    "quantity": null,
+    "plant_id": "peonies"
+  },
+  {
+    "plant": "Autumn-flowering crocuses",
+    "status": "definitely_want",
+    "quantity": null,
+    "plant_id": "autumn-flowering-crocuses"
+  },
+  {
+    "plant": "Saffron crocus",
+    "status": "definitely_want",
+    "quantity": null,
+    "plant_id": "saffron-crocus"
+  },
+  {
+    "plant": "Artichokes",
+    "status": "definitely_want",
+    "quantity": null,
+    "plant_id": "artichokes"
+  },
+  {
+    "plant": "Edible flowering onions",
+    "status": "definitely_want",
+    "quantity": null,
+    "plant_id": "edible-flowering-onions"
+  },
+  {
+    "plant": "Garlic",
+    "status": "definitely_want",
+    "quantity": null,
+    "plant_id": "garlic"
+  },
+  {
+    "plant": "Thyme",
+    "status": "definitely_want",
+    "quantity": null,
+    "plant_id": "thyme"
+  },
+  {
+    "plant": "Sage",
+    "status": "definitely_want",
+    "quantity": null,
+    "plant_id": "sage"
+  },
+  {
+    "plant": "Peas",
+    "status": "definitely_want",
+    "quantity": null,
+    "plant_id": "peas"
+  },
+  {
+    "plant": "Climbing beans",
+    "status": "definitely_want",
+    "quantity": null,
+    "plant_id": "climbing-beans"
+  },
+  {
+    "plant": "Cucumbers",
+    "status": "definitely_want",
+    "quantity": null,
+    "plant_id": "cucumbers"
+  },
+  {
+    "plant": "Tomatoes",
+    "status": "definitely_want",
+    "quantity": null,
+    "plant_id": "tomatoes"
+  },
+  {
+    "plant": "Basil",
+    "status": "definitely_want",
+    "quantity": null,
+    "plant_id": "basil"
+  },
+  {
+    "plant": "More hostas",
+    "status": "definitely_want",
+    "quantity": null,
+    "plant_id": "hostas"
+  },
+  {
+    "plant": "Hardy fuchsias",
+    "status": "interested",
+    "quantity": null,
+    "plant_id": "hardy-fuchsias"
+  },
+  {
+    "plant": "Japanese anemones",
+    "status": "interested",
+    "quantity": null,
+    "plant_id": "japanese-anemones"
+  },
+  {
+    "plant": "Silver foliage plants",
+    "status": "interested",
+    "quantity": null,
+    "plant_id": "silver-foliage-plants"
+  },
+  {
+    "plant": "Asparagus",
+    "status": "interested",
+    "quantity": null,
+    "plant_id": "asparagus"
+  },
+  {
+    "plant": "Tree peonies",
+    "status": "not_interested",
+    "quantity": null,
+    "plant_id": "tree-peonies"
+  },
+  {
+    "plant": "Dahlias",
+    "status": "not_interested",
+    "quantity": null,
+    "plant_id": "dahlias"
+  },
+  {
+    "plant": "More Ipheion Jessie",
+    "status": "not_interested",
+    "quantity": null,
+    "plant_id": "ipheion-jessie"
+  },
+  {
+    "plant": "More white daffodils",
+    "status": "not_interested",
+    "quantity": null,
+    "plant_id": "narcissus-pueblo"
+  }
+]
