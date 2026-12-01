@@ -1,0 +1,263 @@
+{
+  "source": "User-provided November 2026 Seattle edible garden chart",
+  "ideas": [
+    {
+      "name": "Common chives",
+      "category": "Edible alliums",
+      "months": [
+        11
+      ],
+      "method": "Starts / divisions",
+      "caution": "Toxic to cats and dogs",
+      "status": "idea"
+    },
+    {
+      "name": "Garlic chives",
+      "category": "Edible alliums",
+      "months": [
+        11
+      ],
+      "method": "Starts / divisions",
+      "caution": "Toxic to cats and dogs",
+      "status": "idea"
+    },
+    {
+      "name": "Nodding onion",
+      "category": "Edible alliums",
+      "months": [
+        11
+      ],
+      "method": "Starts / divisions",
+      "caution": "Toxic to cats and dogs",
+      "status": "idea"
+    },
+    {
+      "name": "German garlic",
+      "category": "Edible alliums",
+      "months": [
+        11
+      ],
+      "method": "Starts / divisions",
+      "caution": "Toxic to cats and dogs",
+      "status": "idea"
+    },
+    {
+      "name": "Welsh bunching onion",
+      "category": "Edible alliums",
+      "months": [
+        11
+      ],
+      "method": "Starts / divisions",
+      "caution": "Toxic to cats and dogs",
+      "status": "idea"
+    },
+    {
+      "name": "Hardneck garlic",
+      "category": "Edible alliums",
+      "months": [
+        10,
+        11
+      ],
+      "method": "Cloves",
+      "caution": "Toxic to cats and dogs",
+      "status": "idea"
+    },
+    {
+      "name": "Shallot",
+      "category": "Edible alliums",
+      "months": [
+        10,
+        11
+      ],
+      "method": "Sets",
+      "caution": "Toxic to cats and dogs",
+      "status": "idea"
+    },
+    {
+      "name": "Red currant",
+      "category": "Berries & fruit shrubs",
+      "months": [
+        11
+      ],
+      "method": "Dormant or potted stock",
+      "caution": null,
+      "status": "idea"
+    },
+    {
+      "name": "Blueberry",
+      "category": "Berries & fruit shrubs",
+      "months": [
+        11
+      ],
+      "method": "Dormant or potted stock",
+      "caution": null,
+      "status": "idea"
+    },
+    {
+      "name": "Alpine strawberry",
+      "category": "Berries & fruit shrubs",
+      "months": [
+        11
+      ],
+      "method": "Dormant or potted stock",
+      "caution": null,
+      "status": "idea"
+    },
+    {
+      "name": "Raspberry",
+      "category": "Berries & fruit shrubs",
+      "months": [
+        11
+      ],
+      "method": "Dormant or potted stock",
+      "caution": null,
+      "status": "idea"
+    },
+    {
+      "name": "Blackberry",
+      "category": "Berries & fruit shrubs",
+      "months": [
+        11
+      ],
+      "method": "Dormant or potted stock",
+      "caution": null,
+      "status": "idea"
+    },
+    {
+      "name": "Thyme",
+      "category": "Herbs",
+      "months": [
+        11
+      ],
+      "method": "Starts",
+      "caution": null,
+      "status": "idea"
+    },
+    {
+      "name": "Oregano",
+      "category": "Herbs",
+      "months": [
+        11
+      ],
+      "method": "Starts",
+      "caution": null,
+      "status": "idea"
+    },
+    {
+      "name": "Sage",
+      "category": "Herbs",
+      "months": [
+        11
+      ],
+      "method": "Starts",
+      "caution": null,
+      "status": "idea"
+    },
+    {
+      "name": "Rosemary",
+      "category": "Herbs",
+      "months": [
+        3,
+        4,
+        5
+      ],
+      "method": "Starts",
+      "caution": "Spring preferred; well-drained soil",
+      "status": "idea"
+    },
+    {
+      "name": "Parsley",
+      "category": "Herbs",
+      "months": [
+        11
+      ],
+      "method": "Starts",
+      "caution": null,
+      "status": "idea"
+    },
+    {
+      "name": "Lettuce",
+      "category": "Cool-season greens",
+      "months": [
+        11
+      ],
+      "method": "Starts",
+      "caution": "November starts need cold protection; establishment uncertain",
+      "status": "idea"
+    },
+    {
+      "name": "Kale",
+      "category": "Cool-season greens",
+      "months": [
+        11
+      ],
+      "method": "Starts",
+      "caution": "November starts need cold protection; establishment uncertain",
+      "status": "idea"
+    },
+    {
+      "name": "Spinach",
+      "category": "Cool-season greens",
+      "months": [
+        11
+      ],
+      "method": "Starts",
+      "caution": "November starts need cold protection; establishment uncertain",
+      "status": "idea"
+    },
+    {
+      "name": "Mâche / corn salad",
+      "category": "Cool-season greens",
+      "months": [
+        11
+      ],
+      "method": "Starts",
+      "caution": "November starts need cold protection; establishment uncertain",
+      "status": "idea"
+    },
+    {
+      "name": "Tomato",
+      "category": "Warm-season vegetables",
+      "months": [
+        5,
+        6
+      ],
+      "method": "Starter plants / transplants",
+      "caution": null,
+      "status": "idea"
+    },
+    {
+      "name": "Cucumber",
+      "category": "Warm-season vegetables",
+      "months": [
+        5,
+        6
+      ],
+      "method": "Starter plants / transplants",
+      "caution": null,
+      "status": "idea"
+    },
+    {
+      "name": "Green bean",
+      "category": "Warm-season vegetables",
+      "months": [
+        5,
+        6
+      ],
+      "method": "Starter plants / transplants",
+      "caution": null,
+      "status": "idea"
+    },
+    {
+      "name": "Zucchini",
+      "category": "Warm-season vegetables",
+      "months": [
+        5,
+        6
+      ],
+      "method": "Starter plants / transplants",
+      "caution": null,
+      "status": "idea"
+    }
+  ]
+}
