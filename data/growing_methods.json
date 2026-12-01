@@ -1,0 +1,197 @@
+{
+  "pathways": {
+    "tomatoes": [
+      [
+        "Buy seeds",
+        [
+          1,
+          2,
+          3
+        ],
+        "shopping"
+      ],
+      [
+        "Start indoors",
+        [
+          3,
+          4
+        ],
+        "seed_starting"
+      ],
+      [
+        "Buy starter plants",
+        [
+          4,
+          5,
+          6
+        ],
+        "starts"
+      ],
+      [
+        "Transplant outdoors",
+        [
+          5,
+          6
+        ],
+        "planting"
+      ]
+    ],
+    "cucumbers": [
+      [
+        "Buy seeds",
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        "shopping"
+      ],
+      [
+        "Start indoors",
+        [
+          4,
+          5
+        ],
+        "seed_starting"
+      ],
+      [
+        "Direct sow",
+        [
+          5,
+          6
+        ],
+        "direct"
+      ],
+      [
+        "Buy starter plants",
+        [
+          5,
+          6
+        ],
+        "starts"
+      ],
+      [
+        "Transplant outdoors",
+        [
+          5,
+          6
+        ],
+        "planting"
+      ]
+    ],
+    "peas": [
+      [
+        "Buy seeds",
+        [
+          1,
+          2,
+          3
+        ],
+        "shopping"
+      ],
+      [
+        "Direct sow",
+        [
+          2,
+          3,
+          4
+        ],
+        "direct"
+      ]
+    ],
+    "basil": [
+      [
+        "Buy seeds",
+        [
+          2,
+          3,
+          4
+        ],
+        "shopping"
+      ],
+      [
+        "Start indoors",
+        [
+          3,
+          4
+        ],
+        "seed_starting"
+      ],
+      [
+        "Buy starter plants",
+        [
+          5,
+          6
+        ],
+        "starts"
+      ],
+      [
+        "Transplant outdoors",
+        [
+          5,
+          6
+        ],
+        "planting"
+      ]
+    ],
+    "climbing-beans": [
+      [
+        "Buy seeds",
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        "shopping"
+      ],
+      [
+        "Direct sow",
+        [
+          5,
+          6
+        ],
+        "direct"
+      ]
+    ],
+    "artichokes": [
+      [
+        "Buy seeds",
+        [
+          1,
+          2
+        ],
+        "shopping"
+      ],
+      [
+        "Start indoors",
+        [
+          1,
+          2,
+          3
+        ],
+        "seed_starting"
+      ],
+      [
+        "Buy starter plants",
+        [
+          3,
+          4,
+          5
+        ],
+        "starts"
+      ],
+      [
+        "Transplant outdoors",
+        [
+          4,
+          5
+        ],
+        "planting"
+      ]
+    ]
+  },
+  "selected": {},
+  "note": "Approximate Seattle windows; selected maps plant IDs to chosen activity labels. No growing methods assumed."
+}
