@@ -1,0 +1,599 @@
+{
+  "source": "User-provided November 2026 edible and decorative Seattle garden charts",
+  "ideas": [
+    {
+      "name": "Common chives",
+      "category": "Edible alliums",
+      "months": [
+        11
+      ],
+      "method": "Starts / divisions",
+      "caution": "Toxic to cats and dogs",
+      "status": "idea"
+    },
+    {
+      "name": "Garlic chives",
+      "category": "Edible alliums",
+      "months": [
+        11
+      ],
+      "method": "Starts / divisions",
+      "caution": "Toxic to cats and dogs",
+      "status": "idea"
+    },
+    {
+      "name": "Nodding onion",
+      "category": "Edible alliums",
+      "months": [
+        11
+      ],
+      "method": "Starts / divisions",
+      "caution": "Toxic to cats and dogs",
+      "status": "idea"
+    },
+    {
+      "name": "German garlic",
+      "category": "Edible alliums",
+      "months": [
+        11
+      ],
+      "method": "Starts / divisions",
+      "caution": "Toxic to cats and dogs",
+      "status": "idea"
+    },
+    {
+      "name": "Welsh bunching onion",
+      "category": "Edible alliums",
+      "months": [
+        11
+      ],
+      "method": "Starts / divisions",
+      "caution": "Toxic to cats and dogs",
+      "status": "idea"
+    },
+    {
+      "name": "Hardneck garlic",
+      "category": "Edible alliums",
+      "months": [
+        10,
+        11
+      ],
+      "method": "Cloves",
+      "caution": "Toxic to cats and dogs",
+      "status": "idea"
+    },
+    {
+      "name": "Shallot",
+      "category": "Edible alliums",
+      "months": [
+        10,
+        11
+      ],
+      "method": "Sets",
+      "caution": "Toxic to cats and dogs",
+      "status": "idea"
+    },
+    {
+      "name": "Red currant",
+      "category": "Berries & fruit shrubs",
+      "months": [
+        11
+      ],
+      "method": "Dormant or potted stock",
+      "caution": null,
+      "status": "idea"
+    },
+    {
+      "name": "Blueberry",
+      "category": "Berries & fruit shrubs",
+      "months": [
+        11
+      ],
+      "method": "Dormant or potted stock",
+      "caution": null,
+      "status": "idea"
+    },
+    {
+      "name": "Alpine strawberry",
+      "category": "Berries & fruit shrubs",
+      "months": [
+        11
+      ],
+      "method": "Dormant or potted stock",
+      "caution": null,
+      "status": "idea"
+    },
+    {
+      "name": "Raspberry",
+      "category": "Berries & fruit shrubs",
+      "months": [
+        11
+      ],
+      "method": "Dormant or potted stock",
+      "caution": null,
+      "status": "idea"
+    },
+    {
+      "name": "Blackberry",
+      "category": "Berries & fruit shrubs",
+      "months": [
+        11
+      ],
+      "method": "Dormant or potted stock",
+      "caution": null,
+      "status": "idea"
+    },
+    {
+      "name": "Thyme",
+      "category": "Herbs",
+      "months": [
+        11
+      ],
+      "method": "Starts",
+      "caution": null,
+      "status": "idea"
+    },
+    {
+      "name": "Oregano",
+      "category": "Herbs",
+      "months": [
+        11
+      ],
+      "method": "Starts",
+      "caution": null,
+      "status": "idea"
+    },
+    {
+      "name": "Sage",
+      "category": "Herbs",
+      "months": [
+        11
+      ],
+      "method": "Starts",
+      "caution": null,
+      "status": "idea"
+    },
+    {
+      "name": "Rosemary",
+      "category": "Herbs",
+      "months": [
+        3,
+        4,
+        5
+      ],
+      "method": "Starts",
+      "caution": "Spring preferred; well-drained soil",
+      "status": "idea"
+    },
+    {
+      "name": "Parsley",
+      "category": "Herbs",
+      "months": [
+        11
+      ],
+      "method": "Starts",
+      "caution": null,
+      "status": "idea"
+    },
+    {
+      "name": "Lettuce",
+      "category": "Cool-season greens",
+      "months": [
+        11
+      ],
+      "method": "Starts",
+      "caution": "November starts need cold protection; establishment uncertain",
+      "status": "idea"
+    },
+    {
+      "name": "Kale",
+      "category": "Cool-season greens",
+      "months": [
+        11
+      ],
+      "method": "Starts",
+      "caution": "November starts need cold protection; establishment uncertain",
+      "status": "idea"
+    },
+    {
+      "name": "Spinach",
+      "category": "Cool-season greens",
+      "months": [
+        11
+      ],
+      "method": "Starts",
+      "caution": "November starts need cold protection; establishment uncertain",
+      "status": "idea"
+    },
+    {
+      "name": "Mâche / corn salad",
+      "category": "Cool-season greens",
+      "months": [
+        11
+      ],
+      "method": "Starts",
+      "caution": "November starts need cold protection; establishment uncertain",
+      "status": "idea"
+    },
+    {
+      "name": "Tomato",
+      "category": "Warm-season vegetables",
+      "months": [
+        5,
+        6
+      ],
+      "method": "Starter plants / transplants",
+      "caution": null,
+      "status": "idea"
+    },
+    {
+      "name": "Cucumber",
+      "category": "Warm-season vegetables",
+      "months": [
+        5,
+        6
+      ],
+      "method": "Starter plants / transplants",
+      "caution": null,
+      "status": "idea"
+    },
+    {
+      "name": "Green bean",
+      "category": "Warm-season vegetables",
+      "months": [
+        5,
+        6
+      ],
+      "method": "Starter plants / transplants",
+      "caution": null,
+      "status": "idea"
+    },
+    {
+      "name": "Zucchini",
+      "category": "Warm-season vegetables",
+      "months": [
+        5,
+        6
+      ],
+      "method": "Starter plants / transplants",
+      "caution": null,
+      "status": "idea"
+    },
+    {
+      "name": "Sarah Bernhardt",
+      "category": "Peonies",
+      "months": [
+        11
+      ],
+      "method": "Bare-root or container plants",
+      "status": "idea",
+      "caution": "Toxic if ingested by pets",
+      "source": "Decorative garden chart; November window only",
+      "already_owned": false
+    },
+    {
+      "name": "Festiva Maxima",
+      "category": "Peonies",
+      "months": [
+        11
+      ],
+      "method": "Bare-root or container plants",
+      "status": "idea",
+      "caution": "Toxic if ingested by pets",
+      "source": "Decorative garden chart; November window only",
+      "already_owned": false
+    },
+    {
+      "name": "Coral Charm",
+      "category": "Peonies",
+      "months": [
+        11
+      ],
+      "method": "Bare-root or container plants",
+      "status": "idea",
+      "caution": "Toxic if ingested by pets",
+      "source": "Decorative garden chart; November window only",
+      "already_owned": false
+    },
+    {
+      "name": "Bowl of Beauty",
+      "category": "Peonies",
+      "months": [
+        11
+      ],
+      "method": "Bare-root or container plants",
+      "status": "idea",
+      "caution": "Toxic if ingested by pets",
+      "source": "Decorative garden chart; November window only",
+      "already_owned": false
+    },
+    {
+      "name": "Karl Rosenfield",
+      "category": "Peonies",
+      "months": [
+        11
+      ],
+      "method": "Bare-root or container plants",
+      "status": "idea",
+      "caution": "Toxic if ingested by pets",
+      "source": "Decorative garden chart; November window only",
+      "already_owned": false
+    },
+    {
+      "name": "Shirley Temple",
+      "category": "Peonies",
+      "months": [
+        11
+      ],
+      "method": "Bare-root or container plants",
+      "status": "idea",
+      "caution": "Toxic if ingested by pets",
+      "source": "Decorative garden chart; November window only",
+      "already_owned": false
+    },
+    {
+      "name": "Gardenia",
+      "category": "Peonies",
+      "months": [
+        11
+      ],
+      "method": "Bare-root or container plants",
+      "status": "idea",
+      "caution": "Toxic if ingested by pets",
+      "source": "Decorative garden chart; November window only",
+      "already_owned": false
+    },
+    {
+      "name": "Buckeye Belle",
+      "category": "Peonies",
+      "months": [
+        11
+      ],
+      "method": "Bare-root or container plants",
+      "status": "idea",
+      "caution": "Toxic if ingested by pets",
+      "source": "Decorative garden chart; November window only",
+      "already_owned": false
+    },
+    {
+      "name": "Crocus",
+      "category": "Spring bulbs",
+      "months": [
+        11
+      ],
+      "method": "Bulbs / corms",
+      "status": "idea",
+      "caution": "True Crocus only; exclude Colchicum",
+      "source": "Decorative garden chart; November window only",
+      "already_owned": false
+    },
+    {
+      "name": "Ipheion Jessie",
+      "category": "Spring bulbs",
+      "months": [
+        11
+      ],
+      "method": "Bulbs / corms",
+      "status": "idea",
+      "caution": "Toxicity concern; verify before planting",
+      "source": "Decorative garden chart; November window only",
+      "already_owned": true
+    },
+    {
+      "name": "Narcissus Pueblo",
+      "category": "Spring bulbs",
+      "months": [
+        11
+      ],
+      "method": "Bulbs / corms",
+      "status": "idea",
+      "caution": "Toxicity concern; verify before planting",
+      "source": "Decorative garden chart; November window only",
+      "already_owned": true
+    },
+    {
+      "name": "Narcissus Thalia",
+      "category": "Spring bulbs",
+      "months": [
+        11
+      ],
+      "method": "Bulbs / corms",
+      "status": "idea",
+      "caution": "Toxicity concern; verify before planting",
+      "source": "Decorative garden chart; November window only",
+      "already_owned": false
+    },
+    {
+      "name": "Glory of the Snow",
+      "category": "Spring bulbs",
+      "months": [
+        11
+      ],
+      "method": "Bulbs / corms",
+      "status": "idea",
+      "caution": null,
+      "source": "Decorative garden chart; November window only",
+      "already_owned": false
+    },
+    {
+      "name": "Ornamental allium",
+      "category": "Spring bulbs",
+      "months": [
+        11
+      ],
+      "method": "Bulbs / corms",
+      "status": "idea",
+      "caution": "Toxicity concern; verify before planting",
+      "source": "Decorative garden chart; November window only",
+      "already_owned": false
+    },
+    {
+      "name": "Japanese anemone",
+      "category": "Late spring & summer perennials",
+      "months": [
+        11
+      ],
+      "method": "Container plants / divisions",
+      "status": "idea",
+      "caution": null,
+      "source": "Decorative garden chart; November window only",
+      "already_owned": false
+    },
+    {
+      "name": "Trillium",
+      "category": "Late spring & summer perennials",
+      "months": [
+        11
+      ],
+      "method": "Container plants / divisions",
+      "status": "idea",
+      "caution": null,
+      "source": "Decorative garden chart; November window only",
+      "already_owned": false
+    },
+    {
+      "name": "Heuchera Palace Purple",
+      "category": "Late spring & summer perennials",
+      "months": [
+        11
+      ],
+      "method": "Container plants / divisions",
+      "status": "idea",
+      "caution": null,
+      "source": "Decorative garden chart; November window only",
+      "already_owned": false
+    },
+    {
+      "name": "Brunnera Jack Frost",
+      "category": "Late spring & summer perennials",
+      "months": [
+        11
+      ],
+      "method": "Container plants / divisions",
+      "status": "idea",
+      "caution": null,
+      "source": "Decorative garden chart; November window only",
+      "already_owned": false
+    },
+    {
+      "name": "Geranium Rozanne",
+      "category": "Late spring & summer perennials",
+      "months": [
+        11
+      ],
+      "method": "Container plants / divisions",
+      "status": "idea",
+      "caution": null,
+      "source": "Decorative garden chart; November window only",
+      "already_owned": false
+    },
+    {
+      "name": "Salvia",
+      "category": "Late spring & summer perennials",
+      "months": [
+        11
+      ],
+      "method": "Container plants / divisions",
+      "status": "idea",
+      "caution": null,
+      "source": "Decorative garden chart; November window only",
+      "already_owned": false
+    },
+    {
+      "name": "Echinacea",
+      "category": "Late spring & summer perennials",
+      "months": [
+        11
+      ],
+      "method": "Container plants / divisions",
+      "status": "idea",
+      "caution": null,
+      "source": "Decorative garden chart; November window only",
+      "already_owned": false
+    },
+    {
+      "name": "Hydrangea",
+      "category": "Shrubs & structure",
+      "months": [
+        11
+      ],
+      "method": "Container plants / divisions",
+      "status": "idea",
+      "caution": "Toxicity concern; verify before planting",
+      "source": "Decorative garden chart; November window only",
+      "already_owned": false
+    },
+    {
+      "name": "Rhododendron",
+      "category": "Shrubs & structure",
+      "months": [
+        11
+      ],
+      "method": "Container plants / divisions",
+      "status": "idea",
+      "caution": "Toxicity concern; verify before planting",
+      "source": "Decorative garden chart; November window only",
+      "already_owned": false
+    },
+    {
+      "name": "Camellia",
+      "category": "Shrubs & structure",
+      "months": [
+        11
+      ],
+      "method": "Container plants / divisions",
+      "status": "idea",
+      "caution": null,
+      "source": "Decorative garden chart; November window only",
+      "already_owned": false
+    },
+    {
+      "name": "Fatsia japonica",
+      "category": "Shrubs & structure",
+      "months": [
+        11
+      ],
+      "method": "Container plants / divisions",
+      "status": "idea",
+      "caution": null,
+      "source": "Decorative garden chart; November window only",
+      "already_owned": false
+    },
+    {
+      "name": "White globe thistle",
+      "category": "Groundcovers & lawn plants",
+      "months": [
+        11
+      ],
+      "method": "Container plants / divisions",
+      "status": "idea",
+      "caution": null,
+      "source": "Decorative garden chart; November window only",
+      "already_owned": false
+    },
+    {
+      "name": "Lawn mix (daisy & daffodil)",
+      "category": "Groundcovers & lawn plants",
+      "months": [
+        11
+      ],
+      "method": "Container plants / divisions",
+      "status": "idea",
+      "caution": "Toxicity concern; verify before planting",
+      "source": "Decorative garden chart; November window only",
+      "already_owned": false
+    },
+    {
+      "name": "Crocus Blue Marlin",
+      "category": "Groundcovers & lawn plants",
+      "months": [
+        11
+      ],
+      "method": "Bulbs / corms",
+      "status": "idea",
+      "caution": null,
+      "source": "Decorative garden chart; November window only",
+      "already_owned": true
+    }
+  ]
+}
