@@ -4,77 +4,115 @@
     "plant_id": "crocus-blue-pearl",
     "quantity": 300,
     "costUSD": 153.6,
-    "status": "purchased"
+    "status": "purchased",
+    "candidate_locations": [
+      "Flowering lawn",
+      "Cherry tree border"
+    ]
   },
   {
     "plant": "Crocus Jeanne d’Arc",
     "plant_id": "crocus-jeanne-d-arc",
     "quantity": 200,
     "costUSD": 110,
-    "status": "purchased"
+    "status": "purchased",
+    "candidate_locations": [
+      "Flowering lawn",
+      "Cherry tree border"
+    ]
   },
   {
     "plant": "Crocus Barr’s Purple",
     "plant_id": "crocus-barr-s-purple",
     "quantity": 200,
     "costUSD": null,
-    "status": "purchased"
+    "status": "purchased",
+    "candidate_locations": [
+      "Flowering lawn",
+      "Cherry tree border"
+    ]
   },
   {
     "plant": "Crocus Blue Marlin",
     "plant_id": "crocus-blue-marlin",
     "quantity": 100,
     "costUSD": 71.25,
-    "status": "purchased"
+    "status": "purchased",
+    "candidate_locations": [
+      "Flowering lawn",
+      "Cherry tree border"
+    ]
   },
   {
     "plant": "Crocus Tricolor",
     "plant_id": "crocus-tricolor",
     "quantity": 90,
     "costUSD": 32.58,
-    "status": "purchased"
+    "status": "purchased",
+    "candidate_locations": [
+      "Flowering lawn",
+      "Cherry tree border"
+    ]
   },
   {
     "plant": "Crocus Prins Claus",
     "plant_id": "crocus-prins-claus",
     "quantity": 80,
     "costUSD": 36.48,
-    "status": "purchased"
+    "status": "purchased",
+    "candidate_locations": [
+      "Flowering lawn",
+      "Cherry tree border"
+    ]
   },
   {
     "plant": "Crocus Firefly",
     "plant_id": "crocus-firefly",
     "quantity": null,
     "costUSD": null,
-    "status": "purchased"
+    "status": "purchased",
+    "candidate_locations": [
+      "Flowering lawn",
+      "Cherry tree border"
+    ]
   },
   {
     "plant": "Striped squill",
     "plant_id": "striped-squill",
     "quantity": 60,
     "costUSD": 15.75,
-    "status": "purchased"
+    "status": "purchased",
+    "candidate_locations": [
+      "Flowering lawn",
+      "Cherry tree border"
+    ]
   },
   {
     "plant": "Muscari Plumosum",
     "plant_id": "muscari-plumosum",
     "quantity": 60,
     "costUSD": 28.44,
-    "status": "purchased"
+    "status": "purchased",
+    "candidate_locations": [
+      "Flowering lawn",
+      "Cherry tree border"
+    ]
   },
   {
     "plant": "Ipheion Jessie",
     "plant_id": "ipheion-jessie",
-    "quantity": null,
+    "quantity": 400,
     "costUSD": null,
-    "status": "planted"
+    "status": "planted",
+    "location": "Flowering lawn"
   },
   {
     "plant": "Narcissus Pueblo",
     "plant_id": "narcissus-pueblo",
-    "quantity": null,
+    "quantity": 100,
     "costUSD": null,
-    "status": "planted"
+    "status": "planted",
+    "location": "Flowering lawn"
   },
   {
     "plant": "Narcissus Thalia",
@@ -110,6 +148,7 @@
     "quantity": 2,
     "costUSD": null,
     "status": "purchased",
-    "unit": "seed packets"
+    "unit": "seed packets",
+    "intended_location": "Flowering lawn"
   }
 ]
