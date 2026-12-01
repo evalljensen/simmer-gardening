@@ -1,157 +1,526 @@
 {
-  "source": "User-provided November 2026 edible and decorative Seattle garden charts",
+  "source": "Original user charts plus regional seasonal planning estimates informed by Tilth Alliance and WSU. Decorative entries retain original preliminary windows.",
   "ideas": [
     {
       "name": "Common chives",
       "category": "Edible alliums",
       "months": [
-        11
+        3,
+        4,
+        5,
+        8
       ],
-      "method": "Starts / divisions",
+      "method": "Transplant starts",
       "caution": "Toxic to cats and dogs",
-      "status": "idea"
+      "status": "idea",
+      "phases": [
+        {
+          "method": "Transplant starts",
+          "months": [
+            3,
+            4,
+            5,
+            8
+          ]
+        }
+      ],
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null
     },
     {
       "name": "Garlic chives",
       "category": "Edible alliums",
       "months": [
-        11
+        3,
+        4,
+        5,
+        8
       ],
-      "method": "Starts / divisions",
+      "method": "Transplant starts",
       "caution": "Toxic to cats and dogs",
-      "status": "idea"
+      "status": "idea",
+      "phases": [
+        {
+          "method": "Transplant starts",
+          "months": [
+            3,
+            4,
+            5,
+            8
+          ]
+        }
+      ],
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null
     },
     {
       "name": "Nodding onion",
       "category": "Edible alliums",
       "months": [
-        11
+        3,
+        4,
+        5,
+        8
       ],
-      "method": "Starts / divisions",
+      "method": "Transplant starts",
       "caution": "Toxic to cats and dogs",
-      "status": "idea"
+      "status": "idea",
+      "phases": [
+        {
+          "method": "Transplant starts",
+          "months": [
+            3,
+            4,
+            5,
+            8
+          ]
+        }
+      ],
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null
     },
     {
       "name": "German garlic",
       "category": "Edible alliums",
       "months": [
-        11
+        3,
+        4,
+        5,
+        8
       ],
-      "method": "Starts / divisions",
+      "method": "Transplant starts",
       "caution": "Toxic to cats and dogs",
-      "status": "idea"
+      "status": "idea",
+      "phases": [
+        {
+          "method": "Transplant starts",
+          "months": [
+            3,
+            4,
+            5,
+            8
+          ]
+        }
+      ],
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null
     },
     {
       "name": "Welsh bunching onion",
       "category": "Edible alliums",
       "months": [
-        11
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        12
       ],
-      "method": "Starts / divisions",
+      "method": "Start indoors / Direct sow / Transplant starts",
       "caution": "Toxic to cats and dogs",
-      "status": "idea"
+      "status": "idea",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            12,
+            1,
+            2
+          ]
+        },
+        {
+          "method": "Direct sow",
+          "months": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            4,
+            8
+          ]
+        }
+      ],
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null
     },
     {
       "name": "Hardneck garlic",
       "category": "Edible alliums",
       "months": [
+        9,
         10,
         11
       ],
-      "method": "Cloves",
+      "method": "Plant stock / bulbs / crowns",
       "caution": "Toxic to cats and dogs",
-      "status": "idea"
+      "status": "idea",
+      "phases": [
+        {
+          "method": "Plant stock / bulbs / crowns",
+          "months": [
+            9,
+            10,
+            11
+          ]
+        }
+      ],
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null
     },
     {
       "name": "Shallot",
       "category": "Edible alliums",
       "months": [
+        9,
         10,
         11
       ],
-      "method": "Sets",
+      "method": "Plant stock / bulbs / crowns",
       "caution": "Toxic to cats and dogs",
-      "status": "idea"
+      "status": "idea",
+      "phases": [
+        {
+          "method": "Plant stock / bulbs / crowns",
+          "months": [
+            9,
+            10,
+            11
+          ]
+        }
+      ],
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null
     },
     {
       "name": "Red currant",
       "category": "Berries & fruit shrubs",
       "months": [
+        2,
+        3,
+        4,
+        10,
         11
       ],
-      "method": "Dormant or potted stock",
+      "method": "Plant stock / bulbs / crowns",
       "caution": null,
-      "status": "idea"
+      "status": "idea",
+      "phases": [
+        {
+          "method": "Plant stock / bulbs / crowns",
+          "months": [
+            2,
+            3,
+            4,
+            10,
+            11
+          ]
+        }
+      ],
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null
     },
     {
       "name": "Blueberry",
       "category": "Berries & fruit shrubs",
       "months": [
+        2,
+        3,
+        4,
+        10,
         11
       ],
-      "method": "Dormant or potted stock",
+      "method": "Plant stock / bulbs / crowns",
       "caution": null,
-      "status": "idea"
+      "status": "idea",
+      "phases": [
+        {
+          "method": "Plant stock / bulbs / crowns",
+          "months": [
+            2,
+            3,
+            4,
+            10,
+            11
+          ]
+        }
+      ],
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null
     },
     {
       "name": "Alpine strawberry",
       "category": "Berries & fruit shrubs",
       "months": [
-        11
+        1,
+        2,
+        4,
+        5
       ],
-      "method": "Dormant or potted stock",
+      "method": "Start indoors / Transplant starts",
       "caution": null,
-      "status": "idea"
+      "status": "idea",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            1,
+            2
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            4,
+            5
+          ]
+        }
+      ],
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null
     },
     {
       "name": "Raspberry",
       "category": "Berries & fruit shrubs",
       "months": [
+        2,
+        3,
+        4,
+        10,
         11
       ],
-      "method": "Dormant or potted stock",
+      "method": "Plant stock / bulbs / crowns",
       "caution": null,
-      "status": "idea"
+      "status": "idea",
+      "phases": [
+        {
+          "method": "Plant stock / bulbs / crowns",
+          "months": [
+            2,
+            3,
+            4,
+            10,
+            11
+          ]
+        }
+      ],
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null
     },
     {
       "name": "Blackberry",
       "category": "Berries & fruit shrubs",
       "months": [
+        2,
+        3,
+        4,
+        10,
         11
       ],
-      "method": "Dormant or potted stock",
+      "method": "Plant stock / bulbs / crowns",
       "caution": null,
-      "status": "idea"
+      "status": "idea",
+      "phases": [
+        {
+          "method": "Plant stock / bulbs / crowns",
+          "months": [
+            2,
+            3,
+            4,
+            10,
+            11
+          ]
+        }
+      ],
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null
     },
     {
       "name": "Thyme",
       "category": "Herbs",
       "months": [
-        11
+        3,
+        4,
+        5,
+        8
       ],
-      "method": "Starts",
+      "method": "Transplant starts",
       "caution": null,
-      "status": "idea"
+      "status": "idea",
+      "phases": [
+        {
+          "method": "Transplant starts",
+          "months": [
+            3,
+            4,
+            5,
+            8
+          ]
+        }
+      ],
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null
     },
     {
       "name": "Oregano",
       "category": "Herbs",
       "months": [
-        11
+        3,
+        4,
+        5,
+        8
       ],
-      "method": "Starts",
+      "method": "Transplant starts",
       "caution": null,
-      "status": "idea"
+      "status": "idea",
+      "phases": [
+        {
+          "method": "Transplant starts",
+          "months": [
+            3,
+            4,
+            5,
+            8
+          ]
+        }
+      ],
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null
     },
     {
       "name": "Sage",
       "category": "Herbs",
       "months": [
-        11
+        3,
+        4,
+        5,
+        8
       ],
-      "method": "Starts",
+      "method": "Transplant starts",
       "caution": null,
-      "status": "idea"
+      "status": "idea",
+      "phases": [
+        {
+          "method": "Transplant starts",
+          "months": [
+            3,
+            4,
+            5,
+            8
+          ]
+        }
+      ],
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null
     },
     {
       "name": "Rosemary",
@@ -159,105 +528,387 @@
       "months": [
         3,
         4,
-        5
+        5,
+        8
       ],
-      "method": "Starts",
+      "method": "Transplant starts",
       "caution": "Spring preferred; well-drained soil",
-      "status": "idea"
+      "status": "idea",
+      "phases": [
+        {
+          "method": "Transplant starts",
+          "months": [
+            3,
+            4,
+            5,
+            8
+          ]
+        }
+      ],
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null
     },
     {
       "name": "Parsley",
       "category": "Herbs",
       "months": [
-        11
+        2,
+        3,
+        4,
+        5,
+        8
       ],
-      "method": "Starts",
+      "method": "Start indoors / Transplant starts",
       "caution": null,
-      "status": "idea"
+      "status": "idea",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            2,
+            3
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            4,
+            5,
+            8
+          ]
+        }
+      ],
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null
     },
     {
       "name": "Lettuce",
       "category": "Cool-season greens",
       "months": [
-        11
+        3,
+        4,
+        5,
+        8,
+        9
       ],
-      "method": "Starts",
+      "method": "Direct sow / Transplant starts",
       "caution": "November starts need cold protection; establishment uncertain",
-      "status": "idea"
+      "status": "idea",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            3,
+            4,
+            5,
+            8,
+            9
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            4,
+            8,
+            9
+          ]
+        }
+      ],
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": "Repeat every 2–3 weeks"
     },
     {
       "name": "Kale",
       "category": "Cool-season greens",
       "months": [
-        11
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
       ],
-      "method": "Starts",
+      "method": "Start indoors / Transplant starts",
       "caution": "November starts need cold protection; establishment uncertain",
-      "status": "idea"
+      "status": "idea",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            3,
+            4,
+            6,
+            7
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            4,
+            5,
+            8
+          ]
+        }
+      ],
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null
     },
     {
       "name": "Spinach",
       "category": "Cool-season greens",
       "months": [
-        11
+        3,
+        4,
+        5,
+        8,
+        9
       ],
-      "method": "Starts",
+      "method": "Direct sow / Transplant starts",
       "caution": "November starts need cold protection; establishment uncertain",
-      "status": "idea"
+      "status": "idea",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            3,
+            4,
+            5,
+            8,
+            9
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            4,
+            8,
+            9
+          ]
+        }
+      ],
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null
     },
     {
       "name": "Mâche / corn salad",
       "category": "Cool-season greens",
       "months": [
-        11
+        8,
+        9
       ],
-      "method": "Starts",
+      "method": "Direct sow",
       "caution": "November starts need cold protection; establishment uncertain",
-      "status": "idea"
+      "status": "idea",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            8,
+            9
+          ]
+        }
+      ],
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null
     },
     {
       "name": "Tomato",
-      "category": "Warm-season vegetables",
+      "category": "Fruiting vegetables",
       "months": [
+        2,
+        3,
         5,
         6
       ],
-      "method": "Starter plants / transplants",
+      "method": "Start indoors / Transplant starts",
       "caution": null,
-      "status": "idea"
+      "status": "idea",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            2,
+            3
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            5,
+            6
+          ]
+        }
+      ],
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null
     },
     {
       "name": "Cucumber",
-      "category": "Warm-season vegetables",
+      "category": "Squash & cucumbers",
       "months": [
+        4,
         5,
         6
       ],
-      "method": "Starter plants / transplants",
+      "method": "Start indoors / Transplant starts / Direct sow",
       "caution": null,
-      "status": "idea"
+      "status": "idea",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            4,
+            5
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            5,
+            6
+          ]
+        },
+        {
+          "method": "Direct sow",
+          "months": [
+            5,
+            6
+          ]
+        }
+      ],
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null
     },
     {
       "name": "Green bean",
-      "category": "Warm-season vegetables",
+      "category": "Peas & beans",
       "months": [
         5,
-        6
+        6,
+        7
       ],
-      "method": "Starter plants / transplants",
+      "method": "Direct sow",
       "caution": null,
-      "status": "idea"
+      "status": "idea",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null
     },
     {
       "name": "Zucchini",
-      "category": "Warm-season vegetables",
+      "category": "Squash & cucumbers",
       "months": [
+        4,
         5,
         6
       ],
-      "method": "Starter plants / transplants",
+      "method": "Start indoors / Transplant starts / Direct sow",
       "caution": null,
-      "status": "idea"
+      "status": "idea",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            4,
+            5
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            5,
+            6
+          ]
+        },
+        {
+          "method": "Direct sow",
+          "months": [
+            5,
+            6
+          ]
+        }
+      ],
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null
     },
     {
       "name": "Sarah Bernhardt",
@@ -594,6 +1245,2936 @@
       "caution": null,
       "source": "Decorative garden chart; November window only",
       "already_owned": true
+    },
+    {
+      "name": "Green onions",
+      "category": "Edible alliums",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        12
+      ],
+      "method": "Start indoors / Direct sow / Transplant starts",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            12,
+            1,
+            2
+          ]
+        },
+        {
+          "method": "Direct sow",
+          "months": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            4,
+            8
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": "Toxic to cats and dogs"
+    },
+    {
+      "name": "Onion, bulb",
+      "category": "Edible alliums",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        12
+      ],
+      "method": "Start indoors / Direct sow / Transplant starts",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            12,
+            1,
+            2
+          ]
+        },
+        {
+          "method": "Direct sow",
+          "months": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            4,
+            8
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": "Toxic to cats and dogs"
+    },
+    {
+      "name": "Red onion",
+      "category": "Edible alliums",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        12
+      ],
+      "method": "Start indoors / Direct sow / Transplant starts",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            12,
+            1,
+            2
+          ]
+        },
+        {
+          "method": "Direct sow",
+          "months": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            4,
+            8
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": "Toxic to cats and dogs"
+    },
+    {
+      "name": "Sweet onion",
+      "category": "Edible alliums",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        12
+      ],
+      "method": "Start indoors / Direct sow / Transplant starts",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            12,
+            1,
+            2
+          ]
+        },
+        {
+          "method": "Direct sow",
+          "months": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            4,
+            8
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": "Toxic to cats and dogs"
+    },
+    {
+      "name": "Leeks",
+      "category": "Edible alliums",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        12
+      ],
+      "method": "Start indoors / Direct sow / Transplant starts",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            12,
+            1,
+            2
+          ]
+        },
+        {
+          "method": "Direct sow",
+          "months": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            4,
+            8
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": "Toxic to cats and dogs"
+    },
+    {
+      "name": "Softneck garlic",
+      "category": "Edible alliums",
+      "months": [
+        9,
+        10,
+        11
+      ],
+      "method": "Plant stock / bulbs / crowns",
+      "phases": [
+        {
+          "method": "Plant stock / bulbs / crowns",
+          "months": [
+            9,
+            10,
+            11
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": "Toxic to cats and dogs"
+    },
+    {
+      "name": "Elephant garlic",
+      "category": "Edible alliums",
+      "months": [
+        9,
+        10,
+        11
+      ],
+      "method": "Plant stock / bulbs / crowns",
+      "phases": [
+        {
+          "method": "Plant stock / bulbs / crowns",
+          "months": [
+            9,
+            10,
+            11
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": "Toxic to cats and dogs"
+    },
+    {
+      "name": "Carrots",
+      "category": "Root vegetables",
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "method": "Direct sow",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": "Repeat about monthly in spring",
+      "caution": null
+    },
+    {
+      "name": "Beets",
+      "category": "Root vegetables",
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "method": "Direct sow",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": "Repeat about monthly in spring",
+      "caution": null
+    },
+    {
+      "name": "Radishes",
+      "category": "Root vegetables",
+      "months": [
+        3,
+        4,
+        5,
+        8,
+        9
+      ],
+      "method": "Direct sow",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            3,
+            4,
+            5,
+            8,
+            9
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": "Repeat every 2–3 weeks",
+      "caution": null
+    },
+    {
+      "name": "Turnips",
+      "category": "Root vegetables",
+      "months": [
+        3,
+        4,
+        5,
+        8,
+        9
+      ],
+      "method": "Direct sow",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            3,
+            4,
+            5,
+            8,
+            9
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": "Repeat every 2–3 weeks",
+      "caution": null
+    },
+    {
+      "name": "Parsnips",
+      "category": "Root vegetables",
+      "months": [
+        3,
+        4,
+        5
+      ],
+      "method": "Direct sow",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Rutabagas",
+      "category": "Root vegetables",
+      "months": [
+        6,
+        7,
+        8
+      ],
+      "method": "Direct sow",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Daikon",
+      "category": "Root vegetables",
+      "months": [
+        6,
+        7,
+        8
+      ],
+      "method": "Direct sow",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Celeriac",
+      "category": "Root vegetables",
+      "months": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "method": "Start indoors / Transplant starts",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            2,
+            3
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            4,
+            5
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Globe artichokes",
+      "category": "Perennial vegetables",
+      "months": [
+        1,
+        2,
+        5,
+        6
+      ],
+      "method": "Start indoors / Transplant starts",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            1,
+            2
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            5,
+            6
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Cardoon",
+      "category": "Perennial vegetables",
+      "months": [
+        1,
+        2,
+        5,
+        6
+      ],
+      "method": "Start indoors / Transplant starts",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            1,
+            2
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            5,
+            6
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Asparagus",
+      "category": "Perennial vegetables",
+      "months": [
+        2,
+        3,
+        4
+      ],
+      "method": "Start indoors / Plant stock / bulbs / crowns",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            2,
+            3
+          ]
+        },
+        {
+          "method": "Plant stock / bulbs / crowns",
+          "months": [
+            3,
+            4
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Rhubarb",
+      "category": "Perennial vegetables",
+      "months": [
+        2,
+        3,
+        4
+      ],
+      "method": "Plant stock / bulbs / crowns",
+      "phases": [
+        {
+          "method": "Plant stock / bulbs / crowns",
+          "months": [
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Jerusalem artichokes",
+      "category": "Perennial vegetables",
+      "months": [
+        2,
+        3,
+        4
+      ],
+      "method": "Plant stock / bulbs / crowns",
+      "phases": [
+        {
+          "method": "Plant stock / bulbs / crowns",
+          "months": [
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Sorrel",
+      "category": "Perennial vegetables",
+      "months": [
+        2,
+        3,
+        4
+      ],
+      "method": "Plant stock / bulbs / crowns",
+      "phases": [
+        {
+          "method": "Plant stock / bulbs / crowns",
+          "months": [
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Arugula",
+      "category": "Cool-season greens",
+      "months": [
+        3,
+        4,
+        5,
+        8,
+        9
+      ],
+      "method": "Direct sow / Transplant starts",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            3,
+            4,
+            5,
+            8,
+            9
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            4,
+            8,
+            9
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Collards",
+      "category": "Cool-season greens",
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "method": "Start indoors / Transplant starts",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            3,
+            4,
+            6,
+            7
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            4,
+            5,
+            8
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Swiss chard",
+      "category": "Cool-season greens",
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "method": "Start indoors / Transplant starts",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            3,
+            4,
+            6,
+            7
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            4,
+            5,
+            8
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Endive",
+      "category": "Cool-season greens",
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "method": "Start indoors / Transplant starts",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            3,
+            4,
+            6,
+            7
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            4,
+            5,
+            8
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Radicchio",
+      "category": "Cool-season greens",
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "method": "Start indoors / Transplant starts",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            3,
+            4,
+            6,
+            7
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            4,
+            5,
+            8
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Bok choy",
+      "category": "Asian greens",
+      "months": [
+        3,
+        4,
+        5,
+        8,
+        9
+      ],
+      "method": "Direct sow",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            3,
+            4,
+            5,
+            8,
+            9
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Tatsoi",
+      "category": "Asian greens",
+      "months": [
+        3,
+        4,
+        5,
+        8,
+        9
+      ],
+      "method": "Direct sow",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            3,
+            4,
+            5,
+            8,
+            9
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Mizuna",
+      "category": "Asian greens",
+      "months": [
+        3,
+        4,
+        5,
+        8,
+        9
+      ],
+      "method": "Direct sow",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            3,
+            4,
+            5,
+            8,
+            9
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Komatsuna",
+      "category": "Asian greens",
+      "months": [
+        3,
+        4,
+        5,
+        8,
+        9
+      ],
+      "method": "Direct sow",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            3,
+            4,
+            5,
+            8,
+            9
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Mustard greens",
+      "category": "Asian greens",
+      "months": [
+        3,
+        4,
+        5,
+        8,
+        9
+      ],
+      "method": "Direct sow",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            3,
+            4,
+            5,
+            8,
+            9
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Napa cabbage",
+      "category": "Asian greens",
+      "months": [
+        3,
+        4,
+        5,
+        8,
+        9
+      ],
+      "method": "Direct sow",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            3,
+            4,
+            5,
+            8,
+            9
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Broccoli",
+      "category": "Brassicas",
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "method": "Start indoors / Transplant starts",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            3,
+            4,
+            6,
+            7
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            4,
+            5,
+            8
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Sprouting broccoli",
+      "category": "Brassicas",
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "method": "Start indoors / Transplant starts",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            3,
+            4,
+            6,
+            7
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            4,
+            5,
+            8
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Cauliflower",
+      "category": "Brassicas",
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "method": "Start indoors / Transplant starts",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            3,
+            4,
+            6,
+            7
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            4,
+            5,
+            8
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Cabbage",
+      "category": "Brassicas",
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "method": "Start indoors / Transplant starts",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            3,
+            4,
+            6,
+            7
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            4,
+            5,
+            8
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Brussels sprouts",
+      "category": "Brassicas",
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "method": "Start indoors / Transplant starts",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            3,
+            4,
+            6,
+            7
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            4,
+            5,
+            8
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Kohlrabi",
+      "category": "Brassicas",
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "method": "Start indoors / Transplant starts",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            3,
+            4,
+            6,
+            7
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            4,
+            5,
+            8
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Snow peas",
+      "category": "Peas & beans",
+      "months": [
+        2,
+        3,
+        4,
+        5,
+        8
+      ],
+      "method": "Direct sow",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            2,
+            3,
+            4,
+            5,
+            8
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": "Repeat every 3–4 weeks in suitable season",
+      "caution": null
+    },
+    {
+      "name": "Snap peas",
+      "category": "Peas & beans",
+      "months": [
+        2,
+        3,
+        4,
+        5,
+        8
+      ],
+      "method": "Direct sow",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            2,
+            3,
+            4,
+            5,
+            8
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": "Repeat every 3–4 weeks in suitable season",
+      "caution": null
+    },
+    {
+      "name": "Shelling peas",
+      "category": "Peas & beans",
+      "months": [
+        2,
+        3,
+        4,
+        5,
+        8
+      ],
+      "method": "Direct sow",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            2,
+            3,
+            4,
+            5,
+            8
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": "Repeat every 3–4 weeks in suitable season",
+      "caution": null
+    },
+    {
+      "name": "Pole beans",
+      "category": "Peas & beans",
+      "months": [
+        5,
+        6,
+        7
+      ],
+      "method": "Direct sow",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": "Repeat every 3–4 weeks in suitable season",
+      "caution": null
+    },
+    {
+      "name": "Bush beans",
+      "category": "Peas & beans",
+      "months": [
+        5,
+        6,
+        7
+      ],
+      "method": "Direct sow",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": "Repeat every 3–4 weeks in suitable season",
+      "caution": null
+    },
+    {
+      "name": "Runner beans",
+      "category": "Peas & beans",
+      "months": [
+        5,
+        6,
+        7
+      ],
+      "method": "Direct sow",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": "Repeat every 3–4 weeks in suitable season",
+      "caution": null
+    },
+    {
+      "name": "Edamame",
+      "category": "Peas & beans",
+      "months": [
+        5,
+        6,
+        7
+      ],
+      "method": "Direct sow",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Fava beans",
+      "category": "Peas & beans",
+      "months": [
+        2,
+        3,
+        9,
+        10
+      ],
+      "method": "Direct sow",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            2,
+            3,
+            9,
+            10
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": "Repeat every 3–4 weeks in suitable season",
+      "caution": null
+    },
+    {
+      "name": "Cherry tomatoes",
+      "category": "Fruiting vegetables",
+      "months": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "method": "Start indoors / Transplant starts",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            2,
+            3
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            5,
+            6
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Peppers",
+      "category": "Fruiting vegetables",
+      "months": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "method": "Start indoors / Transplant starts",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            2,
+            3
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            5,
+            6
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Eggplant",
+      "category": "Fruiting vegetables",
+      "months": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "method": "Start indoors / Transplant starts",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            2,
+            3
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            5,
+            6
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Tomatillos",
+      "category": "Fruiting vegetables",
+      "months": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "method": "Start indoors / Transplant starts",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            2,
+            3
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            5,
+            6
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Ground cherries",
+      "category": "Fruiting vegetables",
+      "months": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "method": "Start indoors / Transplant starts",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            2,
+            3
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            5,
+            6
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Pattypan",
+      "category": "Squash & cucumbers",
+      "months": [
+        4,
+        5,
+        6
+      ],
+      "method": "Start indoors / Transplant starts / Direct sow",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            4,
+            5
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            5,
+            6
+          ]
+        },
+        {
+          "method": "Direct sow",
+          "months": [
+            5,
+            6
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Pumpkins",
+      "category": "Squash & cucumbers",
+      "months": [
+        4,
+        5,
+        6
+      ],
+      "method": "Start indoors / Transplant starts / Direct sow",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            4,
+            5
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            5,
+            6
+          ]
+        },
+        {
+          "method": "Direct sow",
+          "months": [
+            5,
+            6
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Delicata squash",
+      "category": "Squash & cucumbers",
+      "months": [
+        4,
+        5,
+        6
+      ],
+      "method": "Start indoors / Transplant starts / Direct sow",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            4,
+            5
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            5,
+            6
+          ]
+        },
+        {
+          "method": "Direct sow",
+          "months": [
+            5,
+            6
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Acorn squash",
+      "category": "Squash & cucumbers",
+      "months": [
+        4,
+        5,
+        6
+      ],
+      "method": "Start indoors / Transplant starts / Direct sow",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            4,
+            5
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            5,
+            6
+          ]
+        },
+        {
+          "method": "Direct sow",
+          "months": [
+            5,
+            6
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Butternut squash",
+      "category": "Squash & cucumbers",
+      "months": [
+        4,
+        5,
+        6
+      ],
+      "method": "Start indoors / Transplant starts / Direct sow",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            4,
+            5
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            5,
+            6
+          ]
+        },
+        {
+          "method": "Direct sow",
+          "months": [
+            5,
+            6
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Potatoes",
+      "category": "Other vegetables",
+      "months": [
+        3,
+        4,
+        5
+      ],
+      "method": "Plant stock / bulbs / crowns",
+      "phases": [
+        {
+          "method": "Plant stock / bulbs / crowns",
+          "months": [
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Celery",
+      "category": "Other vegetables",
+      "months": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "method": "Start indoors / Transplant starts",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            2,
+            3
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            4,
+            5
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Fennel",
+      "category": "Other vegetables",
+      "months": [
+        4,
+        5,
+        7
+      ],
+      "method": "Direct sow",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            4,
+            5,
+            7
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Sweet corn",
+      "category": "Other vegetables",
+      "months": [
+        5,
+        6
+      ],
+      "method": "Direct sow",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            5,
+            6
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Mint",
+      "category": "Herbs",
+      "months": [
+        3,
+        4,
+        5,
+        8
+      ],
+      "method": "Transplant starts",
+      "phases": [
+        {
+          "method": "Transplant starts",
+          "months": [
+            3,
+            4,
+            5,
+            8
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Marjoram",
+      "category": "Herbs",
+      "months": [
+        3,
+        4,
+        5,
+        8
+      ],
+      "method": "Transplant starts",
+      "phases": [
+        {
+          "method": "Transplant starts",
+          "months": [
+            3,
+            4,
+            5,
+            8
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Lemon balm",
+      "category": "Herbs",
+      "months": [
+        3,
+        4,
+        5,
+        8
+      ],
+      "method": "Transplant starts",
+      "phases": [
+        {
+          "method": "Transplant starts",
+          "months": [
+            3,
+            4,
+            5,
+            8
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Lovage",
+      "category": "Herbs",
+      "months": [
+        3,
+        4,
+        5,
+        8
+      ],
+      "method": "Transplant starts",
+      "phases": [
+        {
+          "method": "Transplant starts",
+          "months": [
+            3,
+            4,
+            5,
+            8
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Tarragon",
+      "category": "Herbs",
+      "months": [
+        3,
+        4,
+        5,
+        8
+      ],
+      "method": "Transplant starts",
+      "phases": [
+        {
+          "method": "Transplant starts",
+          "months": [
+            3,
+            4,
+            5,
+            8
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Basil",
+      "category": "Herbs",
+      "months": [
+        4,
+        5,
+        6
+      ],
+      "method": "Start indoors / Transplant starts",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            4,
+            5
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            5,
+            6
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Shiso",
+      "category": "Herbs",
+      "months": [
+        4,
+        5,
+        6
+      ],
+      "method": "Start indoors / Transplant starts",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            4,
+            5
+          ]
+        },
+        {
+          "method": "Transplant starts",
+          "months": [
+            5,
+            6
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Cilantro",
+      "category": "Herbs",
+      "months": [
+        3,
+        4,
+        5,
+        8,
+        9
+      ],
+      "method": "Direct sow",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            3,
+            4,
+            5,
+            8,
+            9
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": "Repeat every 2 weeks in spring",
+      "caution": null
+    },
+    {
+      "name": "Dill",
+      "category": "Herbs",
+      "months": [
+        3,
+        4,
+        5,
+        8,
+        9
+      ],
+      "method": "Direct sow",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            3,
+            4,
+            5,
+            8,
+            9
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Chervil",
+      "category": "Herbs",
+      "months": [
+        3,
+        4,
+        5,
+        8,
+        9
+      ],
+      "method": "Direct sow",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            3,
+            4,
+            5,
+            8,
+            9
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Gooseberry",
+      "category": "Berries & fruit shrubs",
+      "months": [
+        2,
+        3,
+        4,
+        10,
+        11
+      ],
+      "method": "Plant stock / bulbs / crowns",
+      "phases": [
+        {
+          "method": "Plant stock / bulbs / crowns",
+          "months": [
+            2,
+            3,
+            4,
+            10,
+            11
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Garden strawberry",
+      "category": "Berries & fruit shrubs",
+      "months": [
+        2,
+        3,
+        4,
+        10,
+        11
+      ],
+      "method": "Plant stock / bulbs / crowns",
+      "phases": [
+        {
+          "method": "Plant stock / bulbs / crowns",
+          "months": [
+            2,
+            3,
+            4,
+            10,
+            11
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Nasturtiums",
+      "category": "Edible flowers",
+      "months": [
+        4,
+        5,
+        6
+      ],
+      "method": "Direct sow",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Calendula",
+      "category": "Edible flowers",
+      "months": [
+        4,
+        5,
+        6
+      ],
+      "method": "Direct sow",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Violas",
+      "category": "Edible flowers",
+      "months": [
+        4,
+        5,
+        6
+      ],
+      "method": "Direct sow",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Borage",
+      "category": "Edible flowers",
+      "months": [
+        4,
+        5,
+        6
+      ],
+      "method": "Direct sow",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Chamomile",
+      "category": "Edible flowers",
+      "months": [
+        4,
+        5,
+        6
+      ],
+      "method": "Direct sow",
+      "phases": [
+        {
+          "method": "Direct sow",
+          "months": [
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Saffron crocus",
+      "category": "Edible flowers",
+      "months": [
+        8,
+        9
+      ],
+      "method": "Plant stock / bulbs / crowns",
+      "phases": [
+        {
+          "method": "Plant stock / bulbs / crowns",
+          "months": [
+            8,
+            9
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
+    },
+    {
+      "name": "Microgreens",
+      "category": "Indoor crops",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "method": "Start indoors",
+      "phases": [
+        {
+          "method": "Start indoors",
+          "months": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        }
+      ],
+      "status": "idea",
+      "kind": "edible",
+      "timing_status": "Approximate regional planning estimate; not a verbatim Tilth calendar entry",
+      "sources": [
+        "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+        "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+        "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+        "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
+      ],
+      "succession": null,
+      "caution": null
     }
+  ],
+  "sources": [
+    "https://tilthalliance.org/resources/planning-for-a-bountiful-harvest-succession-planting-choosing-generous-crops/",
+    "https://tilthalliance.org/resources/late-summer-planting-for-future-bounty/",
+    "https://tilthalliance.org/resources/cool-season-warm-season-crops/",
+    "https://extension.wsu.edu/pnw-gardeners-handbook/chapter-7-vegetable-gardening/"
   ]
 }
