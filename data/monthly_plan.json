@@ -1,0 +1,254 @@
+{
+  "tasks": [
+    {
+      "title": "Repair sprinklers",
+      "months": [
+        11,
+        12
+      ],
+      "year": 2026,
+      "priority": "required",
+      "note": "Repair and test when temperatures permit; winterize afterward."
+    },
+    {
+      "title": "Repair drip irrigation",
+      "months": [
+        11,
+        12
+      ],
+      "year": 2026,
+      "priority": "required",
+      "note": "Check leaks and blocked emitters; drain before freezing."
+    },
+    {
+      "title": "Mulch garden beds",
+      "months": [
+        11,
+        12
+      ],
+      "year": 2026,
+      "priority": "required",
+      "note": "Keep mulch away from stems and trunks."
+    },
+    {
+      "title": "Plant remaining purchased bulbs",
+      "months": [
+        11,
+        12
+      ],
+      "year": 2026,
+      "priority": "required",
+      "note": "Plant as soon as soil is workable and not waterlogged."
+    },
+    {
+      "title": "Prune English shrub roses",
+      "months": [
+        2
+      ],
+      "priority": "recommended",
+      "note": "Late winter, after severe frost risk eases; remove dead or crossing wood and shorten according to cultivar and vigor, not uniformly hard."
+    }
+  ],
+  "shopping": [
+    {
+      "plant_id": "peonies",
+      "months": [
+        9,
+        10,
+        11,
+        12,
+        1,
+        2
+      ],
+      "note": "Order bare-root plants for fall planting or spring delivery.",
+      "status": "estimated_ordering_window"
+    },
+    {
+      "plant_id": "autumn-flowering-crocuses",
+      "months": [
+        6,
+        7,
+        8
+      ],
+      "note": "Order before late-summer planting.",
+      "status": "estimated_ordering_window"
+    },
+    {
+      "plant_id": "saffron-crocus",
+      "months": [
+        6,
+        7,
+        8
+      ],
+      "note": "Reserve corms before late-summer planting.",
+      "status": "estimated_ordering_window"
+    },
+    {
+      "plant_id": "artichokes",
+      "months": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "note": "Order seed or reserve starts.",
+      "status": "estimated_ordering_window"
+    },
+    {
+      "plant_id": "edible-flowering-onions",
+      "months": [
+        1,
+        2,
+        3,
+        8,
+        9
+      ],
+      "note": "Choose edible species and suitable planting stock.",
+      "status": "estimated_ordering_window"
+    },
+    {
+      "plant_id": "garlic",
+      "months": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "note": "Reserve seed garlic for fall planting; late stock may be available.",
+      "status": "estimated_ordering_window"
+    },
+    {
+      "plant_id": "thyme",
+      "months": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "note": "Order seeds or buy starts.",
+      "status": "estimated_ordering_window"
+    },
+    {
+      "plant_id": "sage",
+      "months": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "note": "Order seeds or buy starts.",
+      "status": "estimated_ordering_window"
+    },
+    {
+      "plant_id": "peas",
+      "months": [
+        1,
+        2,
+        3
+      ],
+      "note": "Buy seeds before early spring sowing.",
+      "status": "estimated_ordering_window"
+    },
+    {
+      "plant_id": "climbing-beans",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "note": "Buy seeds before warm-season sowing.",
+      "status": "estimated_ordering_window"
+    },
+    {
+      "plant_id": "cucumbers",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "note": "Buy seeds or reserve starts.",
+      "status": "estimated_ordering_window"
+    },
+    {
+      "plant_id": "tomatoes",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "note": "Order seeds or reserve starts.",
+      "status": "estimated_ordering_window"
+    },
+    {
+      "plant_id": "basil",
+      "months": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "note": "Buy seeds or starts.",
+      "status": "estimated_ordering_window"
+    },
+    {
+      "plant_id": "hostas",
+      "months": [
+        2,
+        3,
+        4,
+        5,
+        9
+      ],
+      "note": "Shop for divisions or nursery plants.",
+      "status": "estimated_ordering_window"
+    },
+    {
+      "plant_id": "hardy-fuchsias",
+      "months": [
+        3,
+        4,
+        5
+      ],
+      "note": "Look for hardy cultivars.",
+      "status": "estimated_ordering_window"
+    },
+    {
+      "plant_id": "japanese-anemones",
+      "months": [
+        3,
+        4,
+        5,
+        9
+      ],
+      "note": "Shop for nursery plants.",
+      "status": "estimated_ordering_window"
+    },
+    {
+      "plant_id": "asparagus",
+      "months": [
+        1,
+        2,
+        3
+      ],
+      "note": "Reserve crowns before spring planting.",
+      "status": "estimated_ordering_window"
+    },
+    {
+      "plant_id": "silver-foliage-plants",
+      "months": [
+        3,
+        4,
+        5
+      ],
+      "note": "Explore suitable species before purchasing.",
+      "status": "estimated_ordering_window"
+    }
+  ]
+}
