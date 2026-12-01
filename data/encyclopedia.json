@@ -1,0 +1,1489 @@
+[
+  {
+    "id": "apple",
+    "name": "Apple",
+    "botanical_name": "Malus spp.",
+    "sunlight": "sun",
+    "calendar": {
+      "flowering": [
+        4,
+        5
+      ],
+      "planting": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "harvest": [
+        8,
+        9,
+        10
+      ]
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "pear",
+    "name": "Pear",
+    "botanical_name": "Pyrus communis",
+    "sunlight": "sun",
+    "calendar": {
+      "flowering": [
+        3,
+        4
+      ],
+      "planting": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "harvest": [
+        8,
+        9,
+        10
+      ]
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "sweet-cherry",
+    "name": "Sweet cherry",
+    "botanical_name": "Prunus avium",
+    "sunlight": "sun",
+    "calendar": {
+      "flowering": [
+        3,
+        4
+      ],
+      "planting": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "harvest": [
+        6,
+        7
+      ]
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "sour-cherry",
+    "name": "Sour cherry",
+    "botanical_name": "Prunus cerasus",
+    "sunlight": "sun",
+    "calendar": {
+      "flowering": [
+        4,
+        5
+      ],
+      "planting": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "harvest": [
+        6,
+        7,
+        8
+      ]
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "plum",
+    "name": "Plum",
+    "botanical_name": "Prunus spp.",
+    "sunlight": "sun",
+    "calendar": {
+      "flowering": [
+        3,
+        4
+      ],
+      "planting": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "harvest": [
+        7,
+        8,
+        9
+      ]
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "blueberry",
+    "name": "Blueberry",
+    "botanical_name": "Vaccinium spp.",
+    "sunlight": "sun",
+    "calendar": {
+      "flowering": [
+        4,
+        5
+      ],
+      "planting": [
+        10,
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "harvest": [
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "raspberry",
+    "name": "Raspberry",
+    "botanical_name": "Rubus idaeus",
+    "sunlight": "sun",
+    "calendar": {
+      "flowering": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "planting": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "harvest": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "blackberry",
+    "name": "Blackberry",
+    "botanical_name": "Rubus spp.",
+    "sunlight": "sun",
+    "calendar": {
+      "flowering": [
+        5,
+        6,
+        7
+      ],
+      "planting": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "harvest": [
+        7,
+        8,
+        9
+      ]
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "strawberry",
+    "name": "Strawberry",
+    "botanical_name": "Fragaria spp.",
+    "sunlight": "sun",
+    "calendar": {
+      "flowering": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "planting": [
+        3,
+        4,
+        5
+      ],
+      "harvest": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "grape",
+    "name": "Grape",
+    "botanical_name": "Vitis spp.",
+    "sunlight": "sun",
+    "calendar": {
+      "flowering": [
+        5,
+        6
+      ],
+      "planting": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "harvest": [
+        8,
+        9,
+        10
+      ]
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "kiwi",
+    "name": "Kiwi",
+    "botanical_name": "Actinidia spp.",
+    "sunlight": "sun",
+    "calendar": {
+      "flowering": [
+        5,
+        6
+      ],
+      "planting": [
+        3,
+        4
+      ],
+      "harvest": [
+        9,
+        10,
+        11
+      ]
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "rosemary",
+    "name": "Rosemary",
+    "botanical_name": "Salvia rosmarinus",
+    "sunlight": "sun",
+    "calendar": {
+      "flowering": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "planting": [
+        4,
+        5
+      ],
+      "harvest": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "mint",
+    "name": "Mint",
+    "botanical_name": "Mentha spp.",
+    "sunlight": "sun/part shade",
+    "calendar": {
+      "flowering": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "planting": [
+        3,
+        4,
+        5
+      ],
+      "harvest": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "english-shrub-roses",
+    "name": "English shrub roses",
+    "botanical_name": "Rosa cultivars",
+    "sunlight": "sun",
+    "calendar": {
+      "flowering": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "planting": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "harvest": null
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "hostas",
+    "name": "Hostas",
+    "botanical_name": "Hosta spp.",
+    "sunlight": "part shade/shade",
+    "calendar": {
+      "flowering": [
+        6,
+        7,
+        8
+      ],
+      "planting": [
+        3,
+        4,
+        5
+      ],
+      "harvest": null
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "peonies",
+    "name": "Peonies",
+    "botanical_name": "Paeonia herbaceous hybrids",
+    "sunlight": "sun",
+    "calendar": {
+      "flowering": [
+        5,
+        6
+      ],
+      "planting": [
+        9,
+        10,
+        11
+      ],
+      "harvest": null
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "autumn-flowering-crocuses",
+    "name": "Autumn-flowering crocuses",
+    "botanical_name": "Crocus spp.",
+    "sunlight": "sun/part shade",
+    "calendar": {
+      "flowering": [
+        9,
+        10,
+        11
+      ],
+      "planting": [
+        8,
+        9
+      ],
+      "harvest": null
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "saffron-crocus",
+    "name": "Saffron crocus",
+    "botanical_name": "Crocus sativus",
+    "sunlight": "sun",
+    "calendar": {
+      "flowering": [
+        10,
+        11
+      ],
+      "planting": [
+        8,
+        9
+      ],
+      "harvest": [
+        10,
+        11
+      ]
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "artichokes",
+    "name": "Artichokes",
+    "botanical_name": "Cynara cardunculus var. scolymus",
+    "sunlight": "sun",
+    "calendar": {
+      "flowering": [
+        6,
+        7,
+        8
+      ],
+      "planting": [
+        3,
+        4,
+        5
+      ],
+      "harvest": [
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "edible-flowering-onions",
+    "name": "Edible flowering onions",
+    "botanical_name": "Allium spp.",
+    "sunlight": "sun",
+    "calendar": {
+      "flowering": [
+        5,
+        6,
+        7
+      ],
+      "planting": [
+        3,
+        4,
+        5
+      ],
+      "harvest": null
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "garlic",
+    "name": "Garlic",
+    "botanical_name": "Allium sativum",
+    "sunlight": "sun",
+    "calendar": {
+      "flowering": [
+        6,
+        7
+      ],
+      "planting": [
+        10,
+        11
+      ],
+      "harvest": [
+        6,
+        7,
+        8
+      ]
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "thyme",
+    "name": "Thyme",
+    "botanical_name": "Thymus vulgaris",
+    "sunlight": "sun",
+    "calendar": {
+      "flowering": [
+        5,
+        6,
+        7
+      ],
+      "planting": [
+        4,
+        5
+      ],
+      "harvest": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "sage",
+    "name": "Sage",
+    "botanical_name": "Salvia officinalis",
+    "sunlight": "sun",
+    "calendar": {
+      "flowering": [
+        5,
+        6,
+        7
+      ],
+      "planting": [
+        4,
+        5
+      ],
+      "harvest": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "peas",
+    "name": "Peas",
+    "botanical_name": "Pisum sativum",
+    "sunlight": "sun",
+    "calendar": {
+      "flowering": [
+        4,
+        5,
+        6
+      ],
+      "planting": [
+        2,
+        3,
+        4
+      ],
+      "harvest": [
+        5,
+        6,
+        7
+      ]
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "climbing-beans",
+    "name": "Climbing beans",
+    "botanical_name": "Phaseolus vulgaris",
+    "sunlight": "sun",
+    "calendar": {
+      "flowering": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "planting": [
+        5,
+        6
+      ],
+      "harvest": [
+        7,
+        8,
+        9
+      ]
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "cucumbers",
+    "name": "Cucumbers",
+    "botanical_name": "Cucumis sativus",
+    "sunlight": "sun",
+    "calendar": {
+      "flowering": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "planting": [
+        5,
+        6
+      ],
+      "harvest": [
+        7,
+        8,
+        9
+      ]
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "tomatoes",
+    "name": "Tomatoes",
+    "botanical_name": "Solanum lycopersicum",
+    "sunlight": "sun",
+    "calendar": {
+      "flowering": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "planting": [
+        5,
+        6
+      ],
+      "harvest": [
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "basil",
+    "name": "Basil",
+    "botanical_name": "Ocimum basilicum",
+    "sunlight": "sun",
+    "calendar": {
+      "flowering": [
+        7,
+        8,
+        9
+      ],
+      "planting": [
+        5,
+        6
+      ],
+      "harvest": [
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "hardy-fuchsias",
+    "name": "Hardy fuchsias",
+    "botanical_name": "Fuchsia magellanica and hybrids",
+    "sunlight": "part shade",
+    "calendar": {
+      "flowering": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "planting": [
+        4,
+        5
+      ],
+      "harvest": null
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "japanese-anemones",
+    "name": "Japanese anemones",
+    "botanical_name": "Anemone hupehensis and hybrids",
+    "sunlight": "part shade",
+    "calendar": {
+      "flowering": [
+        8,
+        9,
+        10
+      ],
+      "planting": [
+        3,
+        4,
+        5
+      ],
+      "harvest": null
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "silver-foliage-plants",
+    "name": "Silver foliage plants",
+    "botanical_name": null,
+    "sunlight": "varies",
+    "calendar": {
+      "flowering": null,
+      "planting": null,
+      "harvest": null
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "asparagus",
+    "name": "Asparagus",
+    "botanical_name": "Asparagus officinalis",
+    "sunlight": "sun",
+    "calendar": {
+      "flowering": [
+        5,
+        6,
+        7
+      ],
+      "planting": [
+        3,
+        4
+      ],
+      "harvest": [
+        4,
+        5,
+        6
+      ]
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "tree-peonies",
+    "name": "Tree peonies",
+    "botanical_name": "Paeonia woody hybrids",
+    "sunlight": "sun/part shade",
+    "calendar": {
+      "flowering": [
+        4,
+        5
+      ],
+      "planting": [
+        9,
+        10,
+        11
+      ],
+      "harvest": null
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "dahlias",
+    "name": "Dahlias",
+    "botanical_name": "Dahlia hybrids",
+    "sunlight": "sun",
+    "calendar": {
+      "flowering": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "planting": [
+        4,
+        5
+      ],
+      "harvest": null
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "crocus-blue-pearl",
+    "name": "Crocus Blue Pearl",
+    "botanical_name": "Crocus chrysanthus 'Blue Pearl'",
+    "sunlight": "sun/part shade",
+    "calendar": {
+      "flowering": [
+        2,
+        3
+      ],
+      "planting": [
+        9,
+        10,
+        11
+      ],
+      "harvest": null
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "crocus-jeanne-d-arc",
+    "name": "Crocus Jeanne d’Arc",
+    "botanical_name": "Crocus vernus 'Jeanne d’Arc'",
+    "sunlight": "sun/part shade",
+    "calendar": {
+      "flowering": [
+        3,
+        4
+      ],
+      "planting": [
+        9,
+        10,
+        11
+      ],
+      "harvest": null
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "crocus-barr-s-purple",
+    "name": "Crocus Barr’s Purple",
+    "botanical_name": "Crocus tommasinianus 'Barr’s Purple'",
+    "sunlight": "sun/part shade",
+    "calendar": {
+      "flowering": [
+        2,
+        3
+      ],
+      "planting": [
+        9,
+        10,
+        11
+      ],
+      "harvest": null
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "crocus-blue-marlin",
+    "name": "Crocus Blue Marlin",
+    "botanical_name": "Crocus chrysanthus 'Blue Marlin'",
+    "sunlight": "sun/part shade",
+    "calendar": {
+      "flowering": [
+        2,
+        3
+      ],
+      "planting": [
+        9,
+        10,
+        11
+      ],
+      "harvest": null
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "crocus-tricolor",
+    "name": "Crocus Tricolor",
+    "botanical_name": "Crocus sieberi 'Tricolor'",
+    "sunlight": "sun/part shade",
+    "calendar": {
+      "flowering": [
+        2,
+        3
+      ],
+      "planting": [
+        9,
+        10,
+        11
+      ],
+      "harvest": null
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "crocus-prins-claus",
+    "name": "Crocus Prins Claus",
+    "botanical_name": "Crocus chrysanthus 'Prins Claus'",
+    "sunlight": "sun/part shade",
+    "calendar": {
+      "flowering": [
+        2,
+        3
+      ],
+      "planting": [
+        9,
+        10,
+        11
+      ],
+      "harvest": null
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "crocus-firefly",
+    "name": "Crocus Firefly",
+    "botanical_name": "Crocus sieberi 'Firefly'",
+    "sunlight": "sun/part shade",
+    "calendar": {
+      "flowering": [
+        2,
+        3
+      ],
+      "planting": [
+        9,
+        10,
+        11
+      ],
+      "harvest": null
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "striped-squill",
+    "name": "Striped squill",
+    "botanical_name": "Puschkinia scilloides",
+    "sunlight": "sun/part shade",
+    "calendar": {
+      "flowering": [
+        3,
+        4
+      ],
+      "planting": [
+        9,
+        10,
+        11
+      ],
+      "harvest": null
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "muscari-plumosum",
+    "name": "Muscari Plumosum",
+    "botanical_name": "Leopoldia comosa 'Plumosum'",
+    "sunlight": "sun",
+    "calendar": {
+      "flowering": [
+        4,
+        5
+      ],
+      "planting": [
+        9,
+        10,
+        11
+      ],
+      "harvest": null
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "ipheion-jessie",
+    "name": "Ipheion Jessie",
+    "botanical_name": "Ipheion uniflorum 'Jessie'",
+    "sunlight": "sun/part shade",
+    "calendar": {
+      "flowering": [
+        3,
+        4,
+        5
+      ],
+      "planting": [
+        9,
+        10,
+        11
+      ],
+      "harvest": null
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "narcissus-pueblo",
+    "name": "Narcissus Pueblo",
+    "botanical_name": "Narcissus 'Pueblo'",
+    "sunlight": "sun/part shade",
+    "calendar": {
+      "flowering": [
+        3,
+        4
+      ],
+      "planting": [
+        9,
+        10,
+        11
+      ],
+      "harvest": null
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "narcissus-thalia",
+    "name": "Narcissus Thalia",
+    "botanical_name": "Narcissus 'Thalia'",
+    "sunlight": "sun/part shade",
+    "calendar": {
+      "flowering": [
+        4,
+        5
+      ],
+      "planting": [
+        9,
+        10,
+        11
+      ],
+      "harvest": null
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "ipheion-alberto-castillo",
+    "name": "Ipheion Alberto Castillo",
+    "botanical_name": "Ipheion uniflorum 'Alberto Castillo'",
+    "sunlight": "sun/part shade",
+    "calendar": {
+      "flowering": [
+        3,
+        4,
+        5
+      ],
+      "planting": [
+        9,
+        10,
+        11
+      ],
+      "harvest": null
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "white-camassia",
+    "name": "White camassia",
+    "botanical_name": "Camassia spp.",
+    "sunlight": "sun/part shade",
+    "calendar": {
+      "flowering": [
+        4,
+        5,
+        6
+      ],
+      "planting": [
+        9,
+        10,
+        11
+      ],
+      "harvest": null
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "english-daisy",
+    "name": "English daisy",
+    "botanical_name": "Bellis perennis",
+    "sunlight": "sun/part shade",
+    "calendar": {
+      "flowering": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "planting": [
+        3,
+        4,
+        5
+      ],
+      "harvest": null
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  }
+]
