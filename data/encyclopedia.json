@@ -1865,5 +1865,35 @@
     "research_status": "draft_unverified",
     "sources": [],
     "timing_note": "Working Seattle seasonal estimate; cultivar and actual bloom dates may differ. Conifer pollen and inconspicuous non-ornamental blooms excluded."
+  },
+  {
+    "id": "acanthus",
+    "name": "Bear's breeches (Acanthus)",
+    "botanical_name": "Acanthus spp.",
+    "calendar": {
+      "flowering": [
+        6,
+        7,
+        8
+      ],
+      "planting": [
+        3,
+        4,
+        9,
+        10
+      ],
+      "harvest": []
+    },
+    "height_cm": 120,
+    "spread_cm": 90,
+    "flower_colors": [
+      "white",
+      "purple"
+    ],
+    "foliage_type": "semi-evergreen",
+    "sunlight": "sun / partial shade",
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Typical summer flowering estimate; species and mature size not confirmed."
   }
 ]
