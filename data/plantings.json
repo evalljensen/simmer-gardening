@@ -132,16 +132,6 @@
     "location_basis": "Working assignment from garden discussions and survey; revise if needed"
   },
   {
-    "plant": "Rhododendrons",
-    "plant_id": "rhododendron",
-    "location": "Cherry tree border",
-    "quantity": null,
-    "details": "Part of approximately 40 shrubs garden-wide; mature backdrop.",
-    "status": "existing",
-    "location_basis": "Working survey or discussion assignment",
-    "inventory_subset": false
-  },
-  {
     "plant": "Azalea",
     "plant_id": "azalea",
     "location": "Cherry tree border",
@@ -150,16 +140,6 @@
     "status": "existing",
     "location_basis": "Working survey or discussion assignment",
     "inventory_subset": false
-  },
-  {
-    "plant": "Rhododendrons",
-    "plant_id": "rhododendron",
-    "location": "Opposite curved border",
-    "quantity": null,
-    "details": "Working visual identification of mature broadleaf shrubs.",
-    "status": "existing",
-    "location_basis": "Working survey or discussion assignment",
-    "inventory_subset": true
   },
   {
     "plant": "Japanese maple",
@@ -357,5 +337,80 @@
     "location": "Hillside",
     "plant_id": "apple",
     "location_basis": "User confirmed 2026-12-03"
+  },
+  {
+    "plant": "Rhododendrons",
+    "plant_id": "rhododendron",
+    "quantity": 40,
+    "location": null,
+    "status": "existing",
+    "details": "Approximately 40 garden-wide, distributed across cherry border, shaded side yard, paths and backyard; individual counts unknown.",
+    "location_basis": "User confirmed 2026-12-03"
+  },
+  {
+    "plant": "Rhododendrons",
+    "plant_id": "rhododendron",
+    "quantity": null,
+    "location": "Cherry tree border",
+    "status": "existing",
+    "inventory_subset": true,
+    "details": "Part of garden-wide approximately 40 shrubs.",
+    "location_basis": "User confirmed broad area"
+  },
+  {
+    "plant": "Rhododendrons",
+    "plant_id": "rhododendron",
+    "quantity": null,
+    "location": "Full-shade side yard",
+    "status": "existing",
+    "inventory_subset": true,
+    "details": "Part of garden-wide approximately 40 shrubs.",
+    "location_basis": "User confirmed broad area"
+  },
+  {
+    "plant": "Rhododendrons",
+    "plant_id": "rhododendron",
+    "quantity": null,
+    "location": "Opposite curved border",
+    "status": "existing",
+    "inventory_subset": true,
+    "details": "Part of garden-wide approximately 40 shrubs.",
+    "location_basis": "Working assignment within widespread planting"
+  },
+  {
+    "plant": "Rhododendrons",
+    "plant_id": "rhododendron",
+    "quantity": null,
+    "location": "Backyard upper garden",
+    "status": "existing",
+    "inventory_subset": true,
+    "details": "Part of garden-wide approximately 40 shrubs.",
+    "location_basis": "User confirmed broad area"
+  },
+  {
+    "plant": "Rhododendrons",
+    "plant_id": "rhododendron",
+    "quantity": null,
+    "location": "Backyard foundation beds",
+    "status": "existing",
+    "inventory_subset": true,
+    "details": "Part of garden-wide approximately 40 shrubs.",
+    "location_basis": "Working assignment within widespread planting"
+  },
+  {
+    "plant": "Camellia",
+    "plant_id": "camellia",
+    "quantity": 1,
+    "location": "Cherry tree border",
+    "status": "existing",
+    "details": "Large tree by crabapple; user confirmed"
+  },
+  {
+    "plant": "Camellia",
+    "plant_id": "camellia",
+    "quantity": 2,
+    "location": "Full-shade side yard",
+    "status": "existing",
+    "details": "A couple of large camellias along path; approximate count and path section assignment."
   }
 ]
