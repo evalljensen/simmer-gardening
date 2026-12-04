@@ -1,11 +1,12 @@
 [
   {
     "plant": "Apple",
-    "quantity": 3,
-    "details": "One crabapple, two columnar",
+    "quantity": 1,
+    "details": "Crabapple",
     "status": "existing",
-    "location": null,
-    "plant_id": "apple"
+    "location": "Cherry tree border",
+    "plant_id": "apple",
+    "location_basis": "User confirmed 2026-12-03"
   },
   {
     "plant": "Pear",
@@ -27,43 +28,48 @@
   },
   {
     "plant": "Sour cherry",
-    "quantity": 2,
-    "details": "One tree, one bush; Montmorency label previously recorded.",
+    "quantity": 1,
+    "details": "Sour cherry bush",
     "status": "existing",
-    "location": null,
-    "plant_id": "sour-cherry"
+    "location": "Hillside",
+    "plant_id": "sour-cherry",
+    "location_basis": "User confirmed 2026-12-03"
   },
   {
     "plant": "Plum",
     "quantity": 1,
     "details": "Mixed-fruit tree, plum base",
     "status": "existing",
-    "location": null,
-    "plant_id": "plum"
+    "location": "Hillside",
+    "plant_id": "plum",
+    "location_basis": "User confirmed 2026-12-03"
   },
   {
     "plant": "Blueberry",
     "quantity": 5,
-    "details": "Silver Dollar label previously recorded; other cultivar assignments pending.",
+    "details": "Five blueberries across multiple areas; Silver Dollar label recorded; exact distribution pending.",
     "status": "existing",
     "location": null,
-    "plant_id": "blueberry"
+    "plant_id": "blueberry",
+    "location_basis": "User confirmed 2026-12-03"
   },
   {
     "plant": "Raspberry",
     "quantity": 1,
     "details": "",
     "status": "existing",
-    "location": null,
-    "plant_id": "raspberry"
+    "location": "Vegetable garden",
+    "plant_id": "raspberry",
+    "location_basis": "User confirmed 2026-12-03"
   },
   {
     "plant": "Blackberry",
     "quantity": 1,
     "details": "",
     "status": "existing",
-    "location": null,
-    "plant_id": "blackberry"
+    "location": "Hillside",
+    "plant_id": "blackberry",
+    "location_basis": "User confirmed 2026-12-03"
   },
   {
     "plant": "Strawberry",
@@ -78,16 +84,18 @@
     "quantity": 3,
     "details": "",
     "status": "existing",
-    "location": null,
-    "plant_id": "grape"
+    "location": "Hillside",
+    "plant_id": "grape",
+    "location_basis": "User confirmed 2026-12-03"
   },
   {
     "plant": "Kiwi",
     "quantity": 1,
     "details": "",
     "status": "existing",
-    "location": null,
-    "plant_id": "kiwi"
+    "location": "Hillside",
+    "plant_id": "kiwi",
+    "location_basis": "User confirmed 2026-12-03"
   },
   {
     "plant": "Rosemary",
@@ -103,8 +111,9 @@
     "quantity": null,
     "details": "",
     "status": "existing",
-    "location": null,
-    "plant_id": "mint"
+    "location": "Backyard foundation beds",
+    "plant_id": "mint",
+    "location_basis": "User confirmed 2026-12-03"
   },
   {
     "plant": "English shrub roses",
@@ -123,16 +132,6 @@
     "location_basis": "Working assignment from garden discussions and survey; revise if needed"
   },
   {
-    "plant": "Rhododendrons",
-    "plant_id": "rhododendron",
-    "location": "Cherry tree border",
-    "quantity": null,
-    "details": "Part of approximately 40 shrubs garden-wide; mature backdrop.",
-    "status": "existing",
-    "location_basis": "Working survey or discussion assignment",
-    "inventory_subset": false
-  },
-  {
     "plant": "Azalea",
     "plant_id": "azalea",
     "location": "Cherry tree border",
@@ -141,16 +140,6 @@
     "status": "existing",
     "location_basis": "Working survey or discussion assignment",
     "inventory_subset": false
-  },
-  {
-    "plant": "Rhododendrons",
-    "plant_id": "rhododendron",
-    "location": "Opposite curved border",
-    "quantity": null,
-    "details": "Working visual identification of mature broadleaf shrubs.",
-    "status": "existing",
-    "location_basis": "Working survey or discussion assignment",
-    "inventory_subset": true
   },
   {
     "plant": "Japanese maple",
@@ -316,19 +305,19 @@
     "plant": "Sour cherry",
     "plant_id": "sour-cherry",
     "location": "Patio",
-    "quantity": null,
-    "details": "Montmorency tree; subset of existing garden-wide count.",
+    "quantity": 1,
+    "details": "Montmorency sour cherry tree",
     "status": "existing",
     "location_basis": "Working survey or discussion assignment",
-    "inventory_subset": true
+    "inventory_subset": false
   },
   {
     "plant": "Bear's breeches (Acanthus)",
     "plant_id": "acanthus",
     "quantity": null,
     "status": "existing",
-    "location": "Cherry tree border",
-    "location_basis": "User confirms presence; provisional flowering-border assignment",
+    "location": "Full-shade side yard",
+    "location_basis": "User confirmed 2026-12-03",
     "details": "Established perennial; exact species and location to refine."
   },
   {
@@ -339,5 +328,89 @@
     "location": "Lower rose garden",
     "inventory_subset": true,
     "details": "Existing strawberries along roses; subset of garden-wide inventory."
+  },
+  {
+    "plant": "Apple",
+    "quantity": 2,
+    "details": "Two columnar apples",
+    "status": "existing",
+    "location": "Hillside",
+    "plant_id": "apple",
+    "location_basis": "User confirmed 2026-12-03"
+  },
+  {
+    "plant": "Rhododendrons",
+    "plant_id": "rhododendron",
+    "quantity": 40,
+    "location": null,
+    "status": "existing",
+    "details": "Approximately 40 garden-wide, distributed across cherry border, shaded side yard, paths and backyard; individual counts unknown.",
+    "location_basis": "User confirmed 2026-12-03"
+  },
+  {
+    "plant": "Rhododendrons",
+    "plant_id": "rhododendron",
+    "quantity": null,
+    "location": "Cherry tree border",
+    "status": "existing",
+    "inventory_subset": true,
+    "details": "Part of garden-wide approximately 40 shrubs.",
+    "location_basis": "User confirmed broad area"
+  },
+  {
+    "plant": "Rhododendrons",
+    "plant_id": "rhododendron",
+    "quantity": null,
+    "location": "Full-shade side yard",
+    "status": "existing",
+    "inventory_subset": true,
+    "details": "Part of garden-wide approximately 40 shrubs.",
+    "location_basis": "User confirmed broad area"
+  },
+  {
+    "plant": "Rhododendrons",
+    "plant_id": "rhododendron",
+    "quantity": null,
+    "location": "Opposite curved border",
+    "status": "existing",
+    "inventory_subset": true,
+    "details": "Part of garden-wide approximately 40 shrubs.",
+    "location_basis": "Working assignment within widespread planting"
+  },
+  {
+    "plant": "Rhododendrons",
+    "plant_id": "rhododendron",
+    "quantity": null,
+    "location": "Backyard upper garden",
+    "status": "existing",
+    "inventory_subset": true,
+    "details": "Part of garden-wide approximately 40 shrubs.",
+    "location_basis": "User confirmed broad area"
+  },
+  {
+    "plant": "Rhododendrons",
+    "plant_id": "rhododendron",
+    "quantity": null,
+    "location": "Backyard foundation beds",
+    "status": "existing",
+    "inventory_subset": true,
+    "details": "Part of garden-wide approximately 40 shrubs.",
+    "location_basis": "Working assignment within widespread planting"
+  },
+  {
+    "plant": "Camellia",
+    "plant_id": "camellia",
+    "quantity": 1,
+    "location": "Cherry tree border",
+    "status": "existing",
+    "details": "Large tree by crabapple; user confirmed"
+  },
+  {
+    "plant": "Camellia",
+    "plant_id": "camellia",
+    "quantity": 2,
+    "location": "Full-shade side yard",
+    "status": "existing",
+    "details": "A couple of large camellias along path; approximate count and path section assignment."
   }
 ]

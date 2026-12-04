@@ -2065,5 +2065,39 @@
     ],
     "design_interest": "Tall summer flower spikes; architectural leaves",
     "size_note": "Broad horticultural estimate, not measured garden size; cultivar and pruning affect dimensions."
+  },
+  {
+    "id": "camellia",
+    "name": "Camellia",
+    "botanical_name": "Camellia spp.",
+    "calendar": {
+      "flowering": [
+        2,
+        3,
+        4
+      ],
+      "planting": [
+        3,
+        4,
+        9,
+        10
+      ],
+      "harvest": []
+    },
+    "flower_colors": null,
+    "foliage_type": "evergreen",
+    "sunlight": "partial shade",
+    "mature_height_range_cm": [
+      180,
+      600
+    ],
+    "mature_spread_range_cm": [
+      150,
+      450
+    ],
+    "design_interest": "Large evergreen shrubs or small trees; winter to spring flowers for typical japonica types.",
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Provisional japonica-type flowering window; autumn-flowering sasanqua and other cultivars differ."
   }
 ]
