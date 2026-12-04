@@ -68,7 +68,7 @@
   {
     "plant": "Strawberry",
     "quantity": null,
-    "details": "At least four planting areas: two boxes, wild strawberries along roses, one planter box",
+    "details": "At least four planting areas: two boxes, wild strawberries along roses, one planter box; alpine strawberries and rose-border underplanting reported.",
     "status": "existing",
     "location": null,
     "plant_id": "strawberry"
@@ -197,7 +197,7 @@
     "plant_id": "evergreen-huckleberry",
     "location": "Hillside",
     "quantity": null,
-    "details": "Thunderbird label; area provisional.",
+    "details": "Thunderbird cultivar label previously recorded; area provisional.",
     "status": "existing",
     "location_basis": "Working survey or discussion assignment",
     "inventory_subset": false
@@ -321,5 +321,23 @@
     "status": "existing",
     "location_basis": "Working survey or discussion assignment",
     "inventory_subset": true
+  },
+  {
+    "plant": "Bear's breeches (Acanthus)",
+    "plant_id": "acanthus",
+    "quantity": null,
+    "status": "existing",
+    "location": "Cherry tree border",
+    "location_basis": "User confirms presence; provisional flowering-border assignment",
+    "details": "Established perennial; exact species and location to refine."
+  },
+  {
+    "plant": "Strawberry",
+    "plant_id": "strawberry",
+    "quantity": null,
+    "status": "existing",
+    "location": "Lower rose garden",
+    "inventory_subset": true,
+    "details": "Existing strawberries along roses; subset of garden-wide inventory."
   }
 ]
