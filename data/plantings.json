@@ -12,16 +12,18 @@
     "quantity": 1,
     "details": "Mixed-variety tree; Red Bartlett and Bosc graft labels previously recorded; other grafts unverified.",
     "status": "existing",
-    "location": null,
-    "plant_id": "pear"
+    "location": "Patio",
+    "plant_id": "pear",
+    "location_basis": "Working assignment from garden discussions and survey; revise if needed"
   },
   {
     "plant": "Sweet cherry",
     "quantity": 2,
     "details": "",
     "status": "existing",
-    "location": null,
-    "plant_id": "sweet-cherry"
+    "location": "Cherry tree border",
+    "plant_id": "sweet-cherry",
+    "location_basis": "Working assignment from garden discussions and survey; revise if needed"
   },
   {
     "plant": "Sour cherry",
@@ -92,8 +94,9 @@
     "quantity": null,
     "details": "",
     "status": "existing",
-    "location": null,
-    "plant_id": "rosemary"
+    "location": "Patio",
+    "plant_id": "rosemary",
+    "location_basis": "Working assignment from garden discussions and survey; revise if needed"
   },
   {
     "plant": "Mint",
@@ -107,14 +110,216 @@
     "plant": "English shrub roses",
     "quantity": 13,
     "status": "existing",
-    "location": null,
-    "plant_id": "english-shrub-roses"
+    "location": "Lower rose garden",
+    "plant_id": "english-shrub-roses",
+    "location_basis": "Working assignment from garden discussions and survey; revise if needed"
   },
   {
     "plant": "Hostas",
     "quantity": null,
     "status": "existing",
+    "location": "Cherry tree border",
+    "plant_id": "hostas",
+    "location_basis": "Working assignment from garden discussions and survey; revise if needed"
+  },
+  {
+    "plant": "Rhododendrons",
+    "plant_id": "rhododendron",
+    "location": "Cherry tree border",
+    "quantity": null,
+    "details": "Part of approximately 40 shrubs garden-wide; mature backdrop.",
+    "status": "existing",
+    "location_basis": "Working survey or discussion assignment",
+    "inventory_subset": false
+  },
+  {
+    "plant": "Azalea",
+    "plant_id": "azalea",
+    "location": "Cherry tree border",
+    "quantity": null,
+    "details": "Hot pink; working area assignment.",
+    "status": "existing",
+    "location_basis": "Working survey or discussion assignment",
+    "inventory_subset": false
+  },
+  {
+    "plant": "Rhododendrons",
+    "plant_id": "rhododendron",
+    "location": "Opposite curved border",
+    "quantity": null,
+    "details": "Working visual identification of mature broadleaf shrubs.",
+    "status": "existing",
+    "location_basis": "Working survey or discussion assignment",
+    "inventory_subset": true
+  },
+  {
+    "plant": "Japanese maple",
+    "plant_id": "japanese-maple",
+    "location": "Full-shade side yard",
+    "quantity": null,
+    "details": "Working assignment of shaded woodland path and maple.",
+    "status": "existing",
+    "location_basis": "Working survey or discussion assignment",
+    "inventory_subset": false
+  },
+  {
+    "plant": "Western sword fern",
+    "plant_id": "sword-fern",
+    "location": "Full-shade side yard",
+    "quantity": null,
+    "details": "Visible woodland understory.",
+    "status": "existing",
+    "location_basis": "Working survey or discussion assignment",
+    "inventory_subset": false
+  },
+  {
+    "plant": "Moss",
+    "plant_id": "moss",
+    "location": "Full-shade side yard",
+    "quantity": null,
+    "details": "Visible groundcover.",
+    "status": "existing",
+    "location_basis": "Working survey or discussion assignment",
+    "inventory_subset": false
+  },
+  {
+    "plant": "Sweet box",
+    "plant_id": "sweet-box",
+    "location": "Full-shade side yard",
+    "quantity": null,
+    "details": "Label identification; area provisional.",
+    "status": "existing",
+    "location_basis": "Working survey or discussion assignment",
+    "inventory_subset": false
+  },
+  {
+    "plant": "Evergreen huckleberry",
+    "plant_id": "evergreen-huckleberry",
+    "location": "Hillside",
+    "quantity": null,
+    "details": "Thunderbird label; area provisional.",
+    "status": "existing",
+    "location_basis": "Working survey or discussion assignment",
+    "inventory_subset": false
+  },
+  {
+    "plant": "Ceanothus",
+    "plant_id": "ceanothus",
+    "location": "Hillside",
+    "quantity": null,
+    "details": "Label identification; cultivar and area provisional.",
+    "status": "existing",
+    "location_basis": "Working survey or discussion assignment",
+    "inventory_subset": false
+  },
+  {
+    "plant": "Juniper",
+    "plant_id": "juniper",
+    "location": "Backyard upper garden",
+    "quantity": null,
+    "details": "Visible low evergreen shrub.",
+    "status": "existing",
+    "location_basis": "Working survey or discussion assignment",
+    "inventory_subset": false
+  },
+  {
+    "plant": "Blue spruce",
+    "plant_id": "blue-spruce",
+    "location": "Backyard upper garden",
+    "quantity": null,
+    "details": "Working visual identification.",
+    "status": "existing",
+    "location_basis": "Working survey or discussion assignment",
+    "inventory_subset": false
+  },
+  {
+    "plant": "Evergreen screening conifers",
+    "plant_id": "privacy-conifer",
+    "location": "Patio",
+    "quantity": null,
+    "details": "Tall evergreen screen; exact species unknown.",
+    "status": "existing",
+    "location_basis": "Working survey or discussion assignment",
+    "inventory_subset": false
+  },
+  {
+    "plant": "Doublefile viburnum",
+    "plant_id": "doublefile-viburnum",
+    "location": "Backyard upper garden",
+    "quantity": null,
+    "details": "Label identification; cultivar uncertain.",
+    "status": "existing",
+    "location_basis": "Working survey or discussion assignment",
+    "inventory_subset": false
+  },
+  {
+    "plant": "Dappled willow",
+    "plant_id": "dappled-willow",
+    "location": "Backyard upper garden",
+    "quantity": null,
+    "details": "Hakuro Nishiki label.",
+    "status": "existing",
+    "location_basis": "Working survey or discussion assignment",
+    "inventory_subset": false
+  },
+  {
+    "plant": "Japanese pieris",
+    "plant_id": "pieris",
+    "location": "Backyard foundation beds",
+    "quantity": null,
+    "details": "Working visual identification.",
+    "status": "existing",
+    "location_basis": "Working survey or discussion assignment",
+    "inventory_subset": false
+  },
+  {
+    "plant": "Rosemary",
+    "plant_id": "rosemary",
+    "location": "Backyard foundation beds",
+    "quantity": null,
+    "details": "Visible established herb; may overlap patio record.",
+    "status": "existing",
+    "location_basis": "Working survey or discussion assignment",
+    "inventory_subset": true
+  },
+  {
+    "plant": "Flowering dogwood",
+    "plant_id": "dogwood",
+    "location": "Opposite curved border",
+    "quantity": null,
+    "details": "Pink dogwood from discussion; location provisional.",
+    "status": "existing",
+    "location_basis": "Working survey or discussion assignment",
+    "inventory_subset": false
+  },
+  {
+    "plant": "Currants",
+    "plant_id": "currant",
     "location": null,
-    "plant_id": "hostas"
+    "quantity": null,
+    "details": "Existing per user discussion; location unknown.",
+    "status": "existing",
+    "location_basis": "Working survey or discussion assignment",
+    "inventory_subset": false
+  },
+  {
+    "plant": "Strawberry",
+    "plant_id": "strawberry",
+    "location": "Patio",
+    "quantity": null,
+    "details": "Underplanting visible; subset of existing garden-wide inventory.",
+    "status": "existing",
+    "location_basis": "Working survey or discussion assignment",
+    "inventory_subset": true
+  },
+  {
+    "plant": "Sour cherry",
+    "plant_id": "sour-cherry",
+    "location": "Patio",
+    "quantity": null,
+    "details": "Montmorency tree; subset of existing garden-wide count.",
+    "status": "existing",
+    "location_basis": "Working survey or discussion assignment",
+    "inventory_subset": true
   }
 ]
