@@ -24,13 +24,16 @@
     },
     "height_cm": null,
     "spread_cm": null,
-    "flower_colors": null,
+    "flower_colors": [
+      "white"
+    ],
     "toxicity": null,
     "propagation": null,
     "maintenance": null,
     "research_status": "draft_unverified",
     "sources": [],
-    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable.",
+    "foliage_type": "deciduous"
   },
   {
     "id": "pear",
@@ -57,13 +60,16 @@
     },
     "height_cm": null,
     "spread_cm": null,
-    "flower_colors": null,
+    "flower_colors": [
+      "white"
+    ],
     "toxicity": null,
     "propagation": null,
     "maintenance": null,
     "research_status": "draft_unverified",
     "sources": [],
-    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable.",
+    "foliage_type": "deciduous"
   },
   {
     "id": "sweet-cherry",
@@ -89,13 +95,16 @@
     },
     "height_cm": null,
     "spread_cm": null,
-    "flower_colors": null,
+    "flower_colors": [
+      "white"
+    ],
     "toxicity": null,
     "propagation": null,
     "maintenance": null,
     "research_status": "draft_unverified",
     "sources": [],
-    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable.",
+    "foliage_type": "deciduous"
   },
   {
     "id": "sour-cherry",
@@ -122,13 +131,16 @@
     },
     "height_cm": null,
     "spread_cm": null,
-    "flower_colors": null,
+    "flower_colors": [
+      "white"
+    ],
     "toxicity": null,
     "propagation": null,
     "maintenance": null,
     "research_status": "draft_unverified",
     "sources": [],
-    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable.",
+    "foliage_type": "deciduous"
   },
   {
     "id": "plum",
@@ -155,13 +167,16 @@
     },
     "height_cm": null,
     "spread_cm": null,
-    "flower_colors": null,
+    "flower_colors": [
+      "white"
+    ],
     "toxicity": null,
     "propagation": null,
     "maintenance": null,
     "research_status": "draft_unverified",
     "sources": [],
-    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable.",
+    "foliage_type": "deciduous"
   },
   {
     "id": "blueberry",
@@ -190,13 +205,16 @@
     },
     "height_cm": null,
     "spread_cm": null,
-    "flower_colors": null,
+    "flower_colors": [
+      "white"
+    ],
     "toxicity": null,
     "propagation": null,
     "maintenance": null,
     "research_status": "draft_unverified",
     "sources": [],
-    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable.",
+    "foliage_type": "deciduous"
   },
   {
     "id": "raspberry",
@@ -297,13 +315,16 @@
     },
     "height_cm": null,
     "spread_cm": null,
-    "flower_colors": null,
+    "flower_colors": [
+      "white"
+    ],
     "toxicity": null,
     "propagation": null,
     "maintenance": null,
     "research_status": "draft_unverified",
     "sources": [],
-    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable.",
+    "foliage_type": "semi-evergreen"
   },
   {
     "id": "grape",
@@ -407,7 +428,8 @@
     "maintenance": null,
     "research_status": "draft_unverified",
     "sources": [],
-    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable.",
+    "foliage_type": "evergreen"
   },
   {
     "id": "mint",
@@ -477,7 +499,8 @@
     "maintenance": null,
     "research_status": "draft_unverified",
     "sources": [],
-    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable.",
+    "foliage_type": "deciduous"
   },
   {
     "id": "hostas",
@@ -505,7 +528,8 @@
     "maintenance": null,
     "research_status": "draft_unverified",
     "sources": [],
-    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+    "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable.",
+    "foliage_type": "deciduous"
   },
   {
     "id": "peonies",
@@ -1510,7 +1534,8 @@
     "maintenance": null,
     "research_status": "draft_unverified",
     "sources": [],
-    "timing_note": "Preliminary typical seasonal estimate, not an observed bloom record."
+    "timing_note": "Preliminary typical seasonal estimate, not an observed bloom record.",
+    "foliage_type": "evergreen"
   },
   {
     "id": "evergreen-huckleberry",
@@ -1536,7 +1561,8 @@
     "maintenance": null,
     "research_status": "draft_unverified",
     "sources": [],
-    "timing_note": "Preliminary typical seasonal estimate, not an observed bloom record."
+    "timing_note": "Preliminary typical seasonal estimate, not an observed bloom record.",
+    "foliage_type": "evergreen"
   },
   {
     "id": "dappled-willow",
@@ -1544,7 +1570,10 @@
     "botanical_name": "Salix integra 'Hakuro Nishiki'",
     "sunlight": "sun / partial shade",
     "calendar": {
-      "flowering": [],
+      "flowering": [
+        3,
+        4
+      ],
       "planting": [],
       "harvest": []
     },
@@ -1556,6 +1585,285 @@
     "maintenance": null,
     "research_status": "draft_unverified",
     "sources": [],
-    "timing_note": "Preliminary typical seasonal estimate, not an observed bloom record."
+    "timing_note": "Preliminary typical seasonal estimate, not an observed bloom record.",
+    "foliage_type": "deciduous"
+  },
+  {
+    "id": "rhododendron",
+    "name": "Rhododendrons",
+    "botanical_name": "Rhododendron spp.",
+    "calendar": {
+      "flowering": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "planting": [],
+      "harvest": []
+    },
+    "flower_colors": null,
+    "foliage_type": "evergreen",
+    "height_cm": 180,
+    "spread_cm": null,
+    "sunlight": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Working Seattle seasonal estimate; cultivar and actual bloom dates may differ. Conifer pollen and inconspicuous non-ornamental blooms excluded."
+  },
+  {
+    "id": "azalea",
+    "name": "Azalea",
+    "botanical_name": "Rhododendron spp.",
+    "calendar": {
+      "flowering": [
+        4,
+        5
+      ],
+      "planting": [],
+      "harvest": []
+    },
+    "flower_colors": [
+      "pink"
+    ],
+    "foliage_type": "evergreen or deciduous",
+    "height_cm": null,
+    "spread_cm": null,
+    "sunlight": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Working Seattle seasonal estimate; cultivar and actual bloom dates may differ. Conifer pollen and inconspicuous non-ornamental blooms excluded."
+  },
+  {
+    "id": "japanese-maple",
+    "name": "Japanese maple",
+    "botanical_name": "Acer palmatum",
+    "calendar": {
+      "flowering": [
+        4,
+        5
+      ],
+      "planting": [],
+      "harvest": []
+    },
+    "flower_colors": null,
+    "foliage_type": "deciduous",
+    "height_cm": null,
+    "spread_cm": null,
+    "sunlight": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Working Seattle seasonal estimate; cultivar and actual bloom dates may differ. Conifer pollen and inconspicuous non-ornamental blooms excluded."
+  },
+  {
+    "id": "sword-fern",
+    "name": "Western sword fern",
+    "botanical_name": "Polystichum munitum",
+    "calendar": {
+      "flowering": [],
+      "planting": [],
+      "harvest": []
+    },
+    "flower_colors": null,
+    "foliage_type": "evergreen",
+    "height_cm": 90,
+    "spread_cm": null,
+    "sunlight": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Working Seattle seasonal estimate; cultivar and actual bloom dates may differ. Conifer pollen and inconspicuous non-ornamental blooms excluded."
+  },
+  {
+    "id": "moss",
+    "name": "Moss",
+    "botanical_name": "Bryophyta",
+    "calendar": {
+      "flowering": [],
+      "planting": [],
+      "harvest": []
+    },
+    "flower_colors": null,
+    "foliage_type": "persistent groundcover",
+    "height_cm": null,
+    "spread_cm": null,
+    "sunlight": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Working Seattle seasonal estimate; cultivar and actual bloom dates may differ. Conifer pollen and inconspicuous non-ornamental blooms excluded."
+  },
+  {
+    "id": "juniper",
+    "name": "Juniper",
+    "botanical_name": "Juniperus spp.",
+    "calendar": {
+      "flowering": [],
+      "planting": [],
+      "harvest": []
+    },
+    "flower_colors": null,
+    "foliage_type": "evergreen",
+    "height_cm": null,
+    "spread_cm": null,
+    "sunlight": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Working Seattle seasonal estimate; cultivar and actual bloom dates may differ. Conifer pollen and inconspicuous non-ornamental blooms excluded."
+  },
+  {
+    "id": "privacy-conifer",
+    "name": "Evergreen screening conifers",
+    "botanical_name": "Cupressaceae",
+    "calendar": {
+      "flowering": [],
+      "planting": [],
+      "harvest": []
+    },
+    "flower_colors": null,
+    "foliage_type": "evergreen",
+    "height_cm": null,
+    "spread_cm": null,
+    "sunlight": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Working Seattle seasonal estimate; cultivar and actual bloom dates may differ. Conifer pollen and inconspicuous non-ornamental blooms excluded."
+  },
+  {
+    "id": "blue-spruce",
+    "name": "Blue spruce",
+    "botanical_name": "Picea pungens",
+    "calendar": {
+      "flowering": [],
+      "planting": [],
+      "harvest": []
+    },
+    "flower_colors": null,
+    "foliage_type": "evergreen",
+    "height_cm": null,
+    "spread_cm": null,
+    "sunlight": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Working Seattle seasonal estimate; cultivar and actual bloom dates may differ. Conifer pollen and inconspicuous non-ornamental blooms excluded."
+  },
+  {
+    "id": "pieris",
+    "name": "Japanese pieris",
+    "botanical_name": "Pieris japonica",
+    "calendar": {
+      "flowering": [
+        3,
+        4
+      ],
+      "planting": [],
+      "harvest": []
+    },
+    "flower_colors": [
+      "white"
+    ],
+    "foliage_type": "evergreen",
+    "height_cm": null,
+    "spread_cm": null,
+    "sunlight": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Working Seattle seasonal estimate; cultivar and actual bloom dates may differ. Conifer pollen and inconspicuous non-ornamental blooms excluded."
+  },
+  {
+    "id": "doublefile-viburnum",
+    "name": "Doublefile viburnum",
+    "botanical_name": "Viburnum plicatum",
+    "calendar": {
+      "flowering": [
+        4,
+        5,
+        6
+      ],
+      "planting": [],
+      "harvest": []
+    },
+    "flower_colors": [
+      "white"
+    ],
+    "foliage_type": "deciduous",
+    "height_cm": null,
+    "spread_cm": null,
+    "sunlight": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Working Seattle seasonal estimate; cultivar and actual bloom dates may differ. Conifer pollen and inconspicuous non-ornamental blooms excluded."
+  },
+  {
+    "id": "ceanothus",
+    "name": "Ceanothus",
+    "botanical_name": "Ceanothus spp.",
+    "calendar": {
+      "flowering": [
+        4,
+        5,
+        6
+      ],
+      "planting": [],
+      "harvest": []
+    },
+    "flower_colors": [
+      "blue"
+    ],
+    "foliage_type": "likely evergreen",
+    "height_cm": null,
+    "spread_cm": null,
+    "sunlight": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Working Seattle seasonal estimate; cultivar and actual bloom dates may differ. Conifer pollen and inconspicuous non-ornamental blooms excluded."
+  },
+  {
+    "id": "currant",
+    "name": "Currants",
+    "botanical_name": "Ribes spp.",
+    "calendar": {
+      "flowering": [
+        3,
+        4,
+        5
+      ],
+      "planting": [],
+      "harvest": [
+        6,
+        7,
+        8
+      ]
+    },
+    "flower_colors": null,
+    "foliage_type": "deciduous",
+    "height_cm": null,
+    "spread_cm": null,
+    "sunlight": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Working Seattle seasonal estimate; cultivar and actual bloom dates may differ. Conifer pollen and inconspicuous non-ornamental blooms excluded."
+  },
+  {
+    "id": "dogwood",
+    "name": "Flowering dogwood",
+    "botanical_name": "Cornus spp.",
+    "calendar": {
+      "flowering": [
+        4,
+        5,
+        6
+      ],
+      "planting": [],
+      "harvest": []
+    },
+    "flower_colors": [
+      "pink"
+    ],
+    "foliage_type": "deciduous",
+    "height_cm": null,
+    "spread_cm": null,
+    "sunlight": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Working Seattle seasonal estimate; cultivar and actual bloom dates may differ. Conifer pollen and inconspicuous non-ornamental blooms excluded."
   }
 ]
