@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "date": "2026-06",
+    "date_precision": "month",
+    "note": "Late June summer survey (approximate date). Seasonal foliage reference; individual flowering states not systematically recorded.",
+    "kind": "survey",
+    "month": 6,
+    "year": 2026
+  },
+  {
+    "date": "2026-12-01",
+    "date_precision": "day",
+    "note": "Winter survey. Plant label inventory reviewed; flowering states not systematically recorded.",
+    "kind": "survey",
+    "month": 12,
+    "year": 2026
+  }
+]
