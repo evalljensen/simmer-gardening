@@ -1485,5 +1485,77 @@
     "research_status": "draft_unverified",
     "sources": [],
     "timing_note": "Approximate Seattle planning estimate; planting method and cultivar may change timing. Null means not researched or not applicable."
+  },
+  {
+    "id": "sweet-box",
+    "name": "Sweet box",
+    "botanical_name": "Sarcococca confusa",
+    "sunlight": "shade / partial shade",
+    "calendar": {
+      "flowering": [
+        1,
+        2,
+        3
+      ],
+      "planting": [],
+      "harvest": []
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": [
+      "white"
+    ],
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Preliminary typical seasonal estimate, not an observed bloom record."
+  },
+  {
+    "id": "evergreen-huckleberry",
+    "name": "Evergreen huckleberry",
+    "botanical_name": "Vaccinium ovatum",
+    "sunlight": "partial shade / sun",
+    "calendar": {
+      "flowering": [
+        4,
+        5
+      ],
+      "planting": [],
+      "harvest": []
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": [
+      "white",
+      "pink"
+    ],
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Preliminary typical seasonal estimate, not an observed bloom record."
+  },
+  {
+    "id": "dappled-willow",
+    "name": "Dappled willow",
+    "botanical_name": "Salix integra 'Hakuro Nishiki'",
+    "sunlight": "sun / partial shade",
+    "calendar": {
+      "flowering": [],
+      "planting": [],
+      "harvest": []
+    },
+    "height_cm": null,
+    "spread_cm": null,
+    "flower_colors": null,
+    "toxicity": null,
+    "propagation": null,
+    "maintenance": null,
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Preliminary typical seasonal estimate, not an observed bloom record."
   }
 ]

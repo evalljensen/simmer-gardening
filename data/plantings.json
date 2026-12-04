@@ -10,7 +10,7 @@
   {
     "plant": "Pear",
     "quantity": 1,
-    "details": "Mixed-variety tree",
+    "details": "Mixed-variety tree; Red Bartlett and Bosc graft labels previously recorded; other grafts unverified.",
     "status": "existing",
     "location": null,
     "plant_id": "pear"
@@ -26,7 +26,7 @@
   {
     "plant": "Sour cherry",
     "quantity": 2,
-    "details": "One tree, one bush",
+    "details": "One tree, one bush; Montmorency label previously recorded.",
     "status": "existing",
     "location": null,
     "plant_id": "sour-cherry"
@@ -42,7 +42,7 @@
   {
     "plant": "Blueberry",
     "quantity": 5,
-    "details": "",
+    "details": "Silver Dollar label previously recorded; other cultivar assignments pending.",
     "status": "existing",
     "location": null,
     "plant_id": "blueberry"
