@@ -2099,5 +2099,39 @@
     "research_status": "draft_unverified",
     "sources": [],
     "timing_note": "Provisional japonica-type flowering window; autumn-flowering sasanqua and other cultivars differ."
+  },
+  {
+    "id": "wild-sarsaparilla",
+    "name": "Wild sarsaparilla",
+    "botanical_name": "Aralia nudicaulis",
+    "calendar": {
+      "flowering": [
+        5,
+        6,
+        7
+      ],
+      "planting": [
+        3,
+        4,
+        9,
+        10
+      ],
+      "harvest": []
+    },
+    "height_cm": 45,
+    "flower_colors": [
+      "white",
+      "green"
+    ],
+    "foliage_type": "deciduous",
+    "sunlight": "partial shade / shade",
+    "mature_height_range_cm": [
+      30,
+      60
+    ],
+    "design_interest": "Rhizomatous woodland groundcover with rounded flower clusters; traditionally used aromatic roots.",
+    "research_status": "draft_unverified",
+    "sources": [],
+    "timing_note": "Estimated Seattle windows; verify local suitability and child/pet safety before purchase or consumption."
   }
 ]
