@@ -130,5 +130,13 @@
     "status": "not_interested",
     "quantity": null,
     "plant_id": "narcissus-pueblo"
+  },
+  {
+    "plant": "Wild sarsaparilla",
+    "plant_id": "wild-sarsaparilla",
+    "status": "definitely_want",
+    "quantity": null,
+    "location": null,
+    "note": "Candidate for shaded side yard or cherry tree border; verify pet safety before purchase."
   }
 ]
