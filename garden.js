@@ -1,0 +1,282 @@
+// The source inventory is read-only. Trial placements can create reminders but never change planted stock.
+export const files = [
+  'garden',
+  'encyclopedia',
+  'plantings',
+  'bulb_inventory',
+  'intentions',
+  'preferences',
+  'maintenance_rules',
+  'absent_plants',
+  'media',
+  'observations',
+  'monthly_plan',
+  'growing_methods',
+  'planting_ideas',
+  'suppliers',
+  'design',
+  'credits',
+];
+export const months = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+];
+export const monthName = (m) => new Date(2026, m - 1, 1).toLocaleDateString('en-US', { month: 'long' });
+export const research = (id) => ['autumn-flowering-crocuses', 'saffron-crocus'].includes(id);
+export const matches = (area, location) =>
+  area === 'all' || (area === 'unassigned' ? !location : area === location);
+export const established = (d) => [
+  ...d.plantings,
+  ...d.bulb_inventory.filter((x) => x.status === 'planted'),
+];
+export const purchased = (d) => d.bulb_inventory.filter((x) => x.status === 'purchased');
+export const wishlist = (d) =>
+  d.intentions.filter(
+    (x) => x.status !== 'not_interested' && !purchased(d).some((b) => b.plant_id === x.plant_id),
+  );
+export const needsReview = (x) => research(x.plant_id) || x.status === 'interested';
+export const located = (x) => x.location || x.intended_location;
+export const byId = (d, id) => d.encyclopedia.find((p) => p.id === id);
+export const range = (ms) => {
+  const set = new Set(ms);
+  if (!set.size) return 'No window recorded';
+  if (set.size === 12) return 'Year-round';
+  return months
+    .flatMap((label, i) => {
+      if (!set.has(i + 1) || set.has(i || 12)) return [];
+      let end = i + 1;
+      while (set.has((end % 12) + 1)) end = (end % 12) + 1;
+      return [label + (end === i + 1 ? '' : '–' + months[end - 1])];
+    })
+    .join(', ');
+};
+export const trialOptions = (d) =>
+  [...purchased(d), ...wishlist(d)]
+    .concat(d.design.candidates.map((p) => ({ plant_id: p.id, plant: p.name, status: 'interested' })))
+    .filter(
+      (e) => !located(e) && !research(e.plant_id) && byId(d, e.plant_id)?.calendar?.flowering?.length,
+    );
+export function inventory(d, area = 'all', mode = 'planted', trials = {}) {
+  const existing = established(d);
+  const extras = mode === 'planted' ? [] : purchased(d);
+  if (mode === 'planned')
+    extras.push(
+      ...wishlist(d)
+        .concat(d.design.candidates.map((p) => ({ plant_id: p.id, status: 'interested' })))
+        .filter((e) => !needsReview(e) || (!research(e.plant_id) && trials[e.plant_id])),
+    );
+  const base = new Set(existing.filter((e) => matches(area, e.location)).map((e) => e.plant_id));
+  for (const id of d.design.areas[area]?.shared || [])
+    if (existing.some((e) => e.plant_id === id)) base.add(id);
+  const assigned = (e) => located(e) || trials[e.plant_id];
+  const additions = extras.filter((e) => matches(area, assigned(e)));
+  const added = new Set(additions.map((e) => e.plant_id));
+  const plants = d.encyclopedia.filter((p) => base.has(p.id) || added.has(p.id));
+  const series = (key) => months.map((_, i) => plants.filter((p) => p.calendar?.[key]?.includes(i + 1)));
+  const blooms = series('flowering'),
+    harvest = series('harvest');
+  return {
+    plants,
+    base,
+    blooms,
+    harvest,
+    unplaced: extras.filter((e) => !assigned(e)),
+    added: plants.filter((p) => !base.has(p.id)),
+    unknown: plants.filter((p) => !p.calendar?.flowering?.length),
+  };
+}
+export function tasks(d, year, methods = {}) {
+  const entries = [];
+  function add(title, group, ms, note = '', plant_id, section, phase = group) {
+    if (ms?.length) entries.push({ title, group, months: ms, note, plant_id, section, phase });
+  }
+  const owned = purchased(d);
+  for (const t of d.monthly_plan.tasks) {
+    if (t.completed || (t.year && t.year !== year)) continue;
+    const sow = /sow English daisies/i.test(t.title),
+      bulbs = /remaining purchased bulbs/i.test(t.title);
+    if (sow && !owned.some((x) => x.plant_id === 'english-daisy')) continue;
+    if (bulbs && !owned.some((x) => !x.unit)) continue;
+    const group =
+      t.phase ||
+      (/prune/i.test(t.title) ? 'pruning' : /plant|sow/i.test(t.title) ? 'planting' : 'maintenance');
+    add(
+      t.title,
+      group,
+      t.months,
+      t.note,
+      sow ? 'english-daisy' : undefined,
+      t.section || (/lawn|daisies/i.test(t.title) ? 'Flowering lawn' : undefined),
+    );
+  }
+  if (
+    !d.monthly_plan.tasks.some(
+      (t) => /remaining purchased bulbs/i.test(t.title) && (!t.year || t.year === year),
+    )
+  ) {
+    for (const x of owned.filter((x) => !x.unit))
+      add(
+        'Plant ' + x.plant,
+        'planting',
+        byId(d, x.plant_id)?.calendar.planting,
+        'Check the remaining stock first.',
+        x.plant_id,
+        located(x),
+      );
+  }
+  if (d.plantings.some((e) => e.plant_id === 'apple'))
+    add('Prune apple trees', 'pruning', [1, 2], 'Adjust for tree form and vigor.', 'apple');
+  add(
+    'Mow the flowering lawn',
+    'maintenance',
+    [6, 7, 8, 9],
+    'Wait for bulb foliage to yellow naturally. Stop before autumn bulbs emerge.',
+    null,
+    'Flowering lawn',
+  );
+  add('Winterize sprinklers', 'maintenance', [10], 'Aim for October 15, ahead of freezing weather.');
+  for (const e of wishlist(d).filter((e) => !needsReview(e))) {
+    const id = e.plant_id,
+      path = d.growing_methods.pathways[id],
+      selected = methods[id] ?? d.growing_methods.selected[id] ?? [];
+    const order = d.monthly_plan.shopping.find((x) => x.plant_id === id);
+    if (path && selected.length) {
+      for (const [label, ms, phase] of path)
+        if (selected.includes(label))
+          add(
+            label + ' · ' + e.plant,
+            ['shopping', 'starts'].includes(phase) ? 'shopping' : 'planting',
+            ms,
+            '',
+            id,
+            e.location,
+            phase,
+          );
+    } else {
+      add('Buy ' + e.plant, 'shopping', order?.months, order?.note, id, e.location);
+      if (!path)
+        add(
+          'Plant ' + e.plant,
+          'planting',
+          byId(d, id)?.calendar.planting,
+          'From your wish list',
+          id,
+          e.location,
+        );
+    }
+  }
+  for (const [section, guide] of Object.entries(d.design.areas)) {
+    for (const [ms, title, note] of guide.jobs || [])
+      add(title, 'maintenance', ms, note, undefined, section);
+  }
+  return entries;
+}
+export function ideaWindows(p) {
+  const plant = [...new Set(p.months || [])];
+  const purchase = p.already_owned
+    ? []
+    : [
+        ...new Set(
+          (p.phases?.length ? p.phases : [{ method: p.method, months: plant }]).flatMap((x) =>
+            (x.months || []).map((m) =>
+              /sow|start indoors/i.test(x.method) ? (m === 1 ? 12 : m - 1) : m,
+            ),
+          ),
+        ),
+      ];
+  return { plant, purchase };
+}
+
+// Compare against planted stock only. A preview must not reassign a trial
+// already placed elsewhere, or assume a wishlist plant is in the ground.
+export function comparison(d, area, trials) {
+  const candidates = Object.keys(d.design.areas[area].ideas);
+  const base = inventory(d, area);
+  const ids = candidates
+    .filter((id) => !base.base.has(id) && (!trials[id] || trials[id] === area))
+    .slice(0, 3);
+  const selection = { ...trials, ...Object.fromEntries(ids.map((id) => [id, area])) };
+  const included = (p) => ids.includes(p.id);
+  const after = inventory(
+    {
+      ...d,
+      bulb_inventory: d.bulb_inventory.filter((e) => e.status === 'planted' || ids.includes(e.plant_id)),
+      intentions: d.intentions.filter((e) => ids.includes(e.plant_id)),
+      design: { ...d.design, candidates: d.design.candidates.filter(included) },
+    },
+    area,
+    'planned',
+    selection,
+  );
+  const phase =
+    area === 'Vegetable garden' || d.design.areas[area].focus === 'harvest' ? 'harvest' : 'blooms';
+  const changes = months
+    .map((m, i) => ({ m, before: base[phase][i].length, after: after[phase][i].length }))
+    .filter((x) => x.after > x.before);
+  return { ids, changes, phase };
+}
+
+// Keep imports portable without trusting HTML, arbitrary keys or stale area names.
+export function notebook(d, raw) {
+  const object = (x) => x && typeof x === 'object' && !Array.isArray(x);
+  if (!object(raw) || ![raw.trials, raw.methods, raw.checks].every(object) || !Array.isArray(raw.notes))
+    throw Error('Notebook');
+  const known = new Set(Object.keys(d.design.areas));
+  const choices = trialOptions(d);
+  const trials = Object.fromEntries(
+    Object.entries(raw.trials).filter(([id, area]) => {
+      const row = choices.find((q) => q.plant_id === id);
+      return (
+        row && known.has(area) && (!row.candidate_locations || row.candidate_locations.includes(area))
+      );
+    }),
+  );
+  const checks = Object.fromEntries(
+    Object.entries(raw.checks).filter(([key, done]) => typeof done === 'boolean' && key !== '__proto__'),
+  );
+  const methods = Object.fromEntries(
+    Object.entries(d.growing_methods.pathways).flatMap(([id, rows]) =>
+      Array.isArray(raw.methods[id])
+        ? [[id, rows.map((r) => r[0]).filter((label) => raw.methods[id].includes(label))]]
+        : [],
+    ),
+  );
+  const notes = raw.notes.map(({ area, kind, date, plant, note }) => {
+    if (
+      (area !== 'all' && !known.has(area)) ||
+      !['Harvest', 'Flowering', 'Site note', 'Survey'].includes(kind) ||
+      typeof note !== 'string' ||
+      typeof date !== 'string' ||
+      !/^\d{4}-\d\d-\d\d$/.test(date) ||
+      typeof plant !== 'string' ||
+      (plant && !byId(d, plant))
+    )
+      throw Error('Observation');
+    return { area, kind, date, plant, note };
+  });
+  return { checks, trials, methods, notes };
+}
+
+// Compare equal grades using equivalent totals, including delivery.
+export function comparePrice(quantity, usual, offer) {
+  if (
+    !Number.isInteger(quantity) ||
+    quantity < 1 ||
+    !(usual > 0) ||
+    !(offer >= 0) ||
+    ![usual, offer].every(Number.isFinite)
+  )
+    return null;
+  const discount = (100 * (usual - offer)) / usual;
+  return { price: offer / quantity, discount, meetsTarget: offer * 100 < usual * 70 };
+}

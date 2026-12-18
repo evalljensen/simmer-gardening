@@ -1,0 +1,53 @@
+// Run from the directory to package, including a private copy for local use.
+import fs from 'node:fs';
+const read = (f) => fs.readFileSync(f, 'utf8');
+const encode = (buf) => Buffer.from(buf).toString('base64');
+const inline = (file) => encode(fs.readFileSync(file));
+const data = Object.fromEntries(
+  fs
+    .readdirSync('data')
+    .filter((f) => f.endsWith('.json'))
+    .map((f) => [f.slice(0, -5), JSON.parse(read('data/' + f))]),
+);
+const paths = [
+  ...Object.keys(data.credits).map((k) => 'images/' + k + '.jpg'),
+  ...data.media.map((x) => x.path),
+];
+const images = Object.fromEntries(
+  paths.map((f) => {
+    if (!/^(images|walks)\/[\w-]+\.jpg$/.test(f)) throw Error('Unexpected image path');
+    return [f, 'data:image/jpeg;base64,' + inline(f)];
+  }),
+);
+const imports = Object.fromEntries(
+  fs
+    .readdirSync('.')
+    .filter((f) => f.endsWith('.js') && f !== 'sw.js')
+    .map((f) => {
+      const src = read(f)
+        .replace(/from (['"])\.\//g, 'from $1')
+        .replaceAll('icons.svg#', '#');
+      return [f, 'data:text/javascript;base64,' + encode(src)];
+    }),
+);
+const json = (x) => JSON.stringify(x).replaceAll('<', '\\u003c');
+const scripts = [
+  '<script id="simmer-bundle" type="application/json">' + json({ data, images }) + '</script>',
+  '<script type="importmap">' + json({ imports }) + '</script>',
+  '<script type="module">import "app.js"</script>',
+].join('\n');
+const page = read('index.html')
+  .replace(/<link[^>]*rel="manifest"[^>]*>/, '')
+  .replaceAll('icon.svg', 'data:image/svg+xml;base64,' + inline('icon.svg'))
+  .replace(/<link[^>]*rel="stylesheet"[^>]*>/, () => '<style>' + read('style.css') + '</style>')
+  .replace(
+    '<body>',
+    () =>
+      '<body><div hidden>' +
+      read('icons.svg') +
+      '</div><!-- ' +
+      read('LICENSE-lucide.txt').replaceAll('--', '–') +
+      ' -->',
+  )
+  .replace(/<script type="module" src="app.js"><\/script>/, () => scripts);
+fs.writeFileSync(process.argv[2] || 'Simmer-Gardens.html', page);

@@ -1,0 +1,601 @@
+{
+  "areas": {
+    "Flowering lawn": {
+      "image": "lawn",
+      "aim": "A low blue-and-white meadow that returns to grass in summer.",
+      "check": "Map the 400 Jessie and 100 Pueblo bulbs before any lawn repair. Measure the grass and test drainage where the summer sprinklers reach. Keep pets clear of bulbs.",
+      "steps": "Compare sprinkler catch cups across the open centre and the shrub edge. Check soil moisture, wear and drainage before buying grass seed. Flag bulb drifts at emergence. Trial daisies on one bare patch and mow only once bulb leaves yellow naturally.",
+      "ideas": {
+        "crocus-blue-pearl": "Try a pale blue drift before Jessie opens. Mark existing clumps first and check that the soil drains freely.",
+        "crocus-jeanne-d-arc": "Repeat white between blue drifts. Hold a few open patches for daisies.",
+        "english-daisy": "Use the two seed packets on a small bare patch first. Watch how it handles mowing before expanding."
+      },
+      "review": "Summer grass is intentional here. Do not chase a four-variety target with tall perennials. For autumn, verify true Crocus identity and cat safety first. Exclude Colchicum.",
+      "zone": "Front yard",
+      "field": "The lawn connects the carport, entry walk and cherry border. The open middle looks thin in the summer walkthrough and patchy in the front-yard photos. The shaded edge and the open centre may need different treatment."
+    },
+    "Cherry tree border": {
+      "image": "cherry",
+      "aim": "Carry the spring blossom into autumn with a light, layered understory.",
+      "check": "Walk the edge after the cherries leaf out. Mark pockets with morning sun and soil that stays moist. Leave trunks and major roots clear.",
+      "steps": "Start with one bright, moist gap on the lawn side. Put one compact fuchsia just outside the shrub canopy. Test one Rozanne at the front with 2–3 ft of clear spread. Reserve the white anemone for a separate, contained pocket with reliable summer moisture. Hand plant between roots, avoiding root flares. Water through the first dry season.",
+      "ideas": {
+        "hardy-fuchsias": "Echo the hot-pink azalea after spring with pendants at the brighter edge. Choose a hardy, compact cultivar for sheltered partial shade.",
+        "japanese-anemones": "Try a white cultivar such as Honorine Jobert behind the hostas. Use a contained pocket with summer moisture. It spreads, and the sap can irritate skin.",
+        "geranium": "Let blue-violet flowers spill along the brighter path edge. Give them room to weave under taller stems without covering small bulbs.",
+        "crocus-blue-pearl": "Use some of the early light before leaf-out. Test one drift outside the root flare in well-drained soil."
+      },
+      "zone": "Front yard",
+      "field": "Under the cherries, the existing evergreen shrubs already form a dark middle layer. The best view is across the lawn. Keep a low, broken edge so the trunks and the openings between shrubs stay visible."
+    },
+    "Opposite curved border": {
+      "image": "dogwood",
+      "aim": "Connect the two borders with repeated blues and a second wave of white.",
+      "check": "Record direct sun at breakfast, midday and late afternoon under the dogwood. Confirm the rhododendron positions before digging.",
+      "steps": "Follow the curve with repeating groups, leaving sightlines to the dogwood. Keep the low edge continuous and use taller flowers only on the outside bend.",
+      "ideas": {
+        "geranium": "Repeat the blue edge across the path if the curve gets several hours of sun.",
+        "japanese-anemones": "On a moist, partly shaded bend, repeat a white form in a spot where its spread can be contained.",
+        "brunnera": "Use a silvery-leaved clump to brighten cool shade. Keep it out of dry afternoon sun."
+      },
+      "zone": "Front yard",
+      "field": "The front-yard photo shows a deep, curved bed near the house, with a low rounded shrub, exposed stones and taller branches behind. This match to the opposite border is provisional. Check the outline on site before planting."
+    },
+    "Full-shade side yard": {
+      "image": "shade",
+      "aim": "Make the woodland path feel full even between flowers.",
+      "check": "Check for dry root competition under the maples. Find any patches of bright indirect light and preserve existing moss.",
+      "steps": "Use the sword ferns as the middle layer. Repeat broad leaves in small groups between stones, staying back from path edges. Watch moisture through August.",
+      "ideas": {
+        "hostas": "Set bold leaves beside fine fern fronds. Use only where pets cannot chew the leaves and protect new growth from slugs.",
+        "brunnera": "Try one blue-flowered clump by a light gap with humus-rich moist soil. Expect less bloom in deep shade."
+      },
+      "review": "Treat persistent foliage as the main winter display. Verify light before trying to increase flower counts.",
+      "field": "The summer walk shows ferns reaching across rocks and a passage under dense shrubs. Confirm the boundary with the back path before placing anything on this route."
+    },
+    "Full-sun garden": {
+      "image": "summer",
+      "aim": "Build a generous perennial border with blue spires and edible accents.",
+      "check": "The inventory is still open. Measure the bed, mark existing plants and check for six hours of sun and free drainage before buying.",
+      "steps": "Give one large focal plant its mature footprint. Repeat the upright blue flowers through the middle and knit the sunny edge together with low herbs.",
+      "ideas": {
+        "peonies": "Choose a white herbaceous peony with a light, open flower. Keep the crown shallow, away from pet access.",
+        "salvia": "Repeat blue spires after peony season. Shear spent stems for a possible later flush.",
+        "artichokes": "Reserve a generous back corner for sculptural leaves. Harvest some buds young and leave one to flower.",
+        "thyme": "Use as a low, edible edge in dry, sunny soil around stones."
+      }
+    },
+    "Hillside": {
+      "image": "slope",
+      "aim": "Keep access to the fruit and extend interest below the canopy.",
+      "check": "Map summer shade, dry upper pockets and wet spots below. Check that fruit can still be reached without stepping on the slope planting.",
+      "steps": "Work in small pockets along the contour, away from structural roots. Keep vine supports and berry access clear. Watch for runoff after watering.",
+      "ideas": {
+        "thyme": "Test the driest sunny lip with a small patch of aromatic groundcover.",
+        "sage": "Repeat soft upright foliage where drainage is sharp and vines will not shade it.",
+        "geranium": "Soften a brighter lower edge where summer moisture lasts."
+      }
+    },
+    "Lower rose garden": {
+      "image": "english-shrub-roses",
+      "aim": "Frame the roses with low blue flowers without crowding the strawberries.",
+      "check": "Mark the strawberry runners and check where rose canes need airflow and pruning access.",
+      "steps": "Keep a clear ring around each rose. Repeat narrow groups outside the canes and deadhead in stages to stagger repeat bloom.",
+      "ideas": {
+        "salvia": "Pair upright blue flowers with the rounded roses in open sun.",
+        "thyme": "Fill a dry path edge outside the strawberry patch with edible foliage.",
+        "geranium": "Try one loose blue mound at the end of the border, keeping runners visible."
+      },
+      "field": "Roses bloom along the lower face of the rock wall in the summer walk. The stones and low plants are visible between canes. Keep the lower strip accessible for tying in and deadheading."
+    },
+    "Patio": {
+      "image": "patio",
+      "aim": "Bring flowers and herbs close enough to enjoy from the table.",
+      "check": "Separate pots by hours of direct sun and water need. Keep the fruit trees accessible and check drainage holes.",
+      "steps": "Use separate pots for dry herbs and moisture-loving flowers. Group the pots by height and leave space for winter shelter.",
+      "ideas": {
+        "hardy-fuchsias": "Hang bright flowers over the edge of a large pot in sheltered partial shade.",
+        "basil": "Keep a warm, sunny pot in easy reach for picking after nights warm.",
+        "thyme": "Edge a sunny container with low herbs that prefer to dry between waterings."
+      },
+      "zone": "Back garden",
+      "field": "The July walk shows containers between lawn and paving. Keep the central route to the table clear and the fruit planters within reach of water."
+    },
+    "Vegetable garden": {
+      "image": "veg",
+      "aim": "Follow cool-season harvests with summer crops on the same supports.",
+      "check": "Confirm bed lengths, crop history and the position of raspberry canes. Find the warmest wall and measure sun before placing tomatoes.",
+      "steps": "Put a trellis on the north side. Sow peas first, reserving a separate warm strip for beans if peas run late. Keep an autumn strip open for garlic.",
+      "ideas": {
+        "peas": "Start the trellis in cool, workable soil. Pick frequently while pods are tender.",
+        "climbing-beans": "Use the trellis once soil warms. Keep a separate section free if peas are still cropping.",
+        "tomatoes": "Give the warmest sheltered spot to a short-season cultivar. Support it at transplanting.",
+        "garlic": "Use an open strip after summer crops. Keep alliums away from pets."
+      },
+      "review": "Judge this space by harvest continuity. A flower on a leafy crop can mean it is time to resow."
+    },
+    "Backyard upper garden": {
+      "image": "blue-spruce",
+      "aim": "Lift the evergreen backdrop with light-catching flowers.",
+      "check": "Confirm tree identities and mature spread. Mark where the conifers create dry shade or cast long afternoon shadows.",
+      "steps": "Keep the conifer silhouettes visible. Repeat light foliage along the path and taller flowers just beyond it where the soil stays moist.",
+      "ideas": {
+        "brunnera": "Lighten a cool, moist woodland pocket with silver-patterned leaves and blue flowers.",
+        "japanese-anemones": "Float white flowers in front of dark conifers only in a brighter, contained pocket with summer moisture."
+      },
+      "zone": "Back garden"
+    },
+    "Backyard foundation beds": {
+      "image": "rhododendron",
+      "aim": "Keep year-round structure and soften gaps along the foundation.",
+      "check": "Check the rain shadow under the eaves, mark access to siding and vents, and find where the mint is spreading.",
+      "steps": "Contain mint first. Keep woody plants away from the wall. Repeat low groups toward the outer edge and water at soil level.",
+      "ideas": {
+        "hardy-fuchsias": "Use a compact cultivar in a sheltered, partly shaded gap outside the rain shadow.",
+        "geranium": "Repeat the blue border planting at a brighter corner with space for trailing stems.",
+        "thyme": "Use a sunny, dry edge near the rosemary for a low aromatic layer."
+      },
+      "zone": "Back garden",
+      "field": "The long raised herb bed has its own plan. Rosemary there may be the same plant as the foundation and patio records. Do not add the records together to count shrubs."
+    },
+    "Back herb garden": {
+      "zone": "Back garden",
+      "image": "rosemary",
+      "focus": "harvest",
+      "shared": [
+        "rosemary"
+      ],
+      "aim": "Keep the rosemary as an anchor and make the low edge easy to harvest.",
+      "field": "The long raised masonry bed sits under the back windows. A tall rosemary-like mass spills over the left half. The right side has lower growth in July and sparse stems in the photo. Check for dormant plants before filling the space. The square wooden planter is separate.",
+      "check": "Label existing herbs when shoots emerge. Confirm rosemary and trace any mint runners. Compare drainage and sun at both ends, especially under the overhang.",
+      "steps": "After frost, trim rosemary lightly in green growth. If the right side has six hours of sun and drains well, try three thyme starts about 12–18 inches apart. Add one sage only if there is 2–3 ft of spare width. Use a separate warm pot for basil.",
+      "ideas": {
+        "thyme": "Repeat along a sunny stretch of the lip. Clip alternate plants so some of the flowers remain for bees.",
+        "sage": "Keep one upright clump at the far end, below the sill and clear of the rosemary.",
+        "basil": "Start in a movable pot once nights stay above 50°F. Water separately from the woody herbs."
+      },
+      "review": "The rosemary is a provisional link to your existing foundation record. Its long harvest window assumes light picking in winter. Check every herb’s identity before eating.",
+      "jobs": [
+        [
+          [
+            3,
+            4
+          ],
+          "Map returning herbs before buying starts",
+          "Label new shoots and check the open end for runners."
+        ],
+        [
+          [
+            5,
+            6
+          ],
+          "Check the herb bed after flowering",
+          "Trim only green rosemary tips. Keep the sill and path clear."
+        ]
+      ]
+    },
+    "Back path": {
+      "zone": "Back garden",
+      "image": "shade",
+      "focus": "structure",
+      "aim": "Keep the green arch, open the walking line and frame the rocks.",
+      "field": "The winter walk passes beneath dense broadleaf shrubs. A mossy strip narrows beside boulders and the slope drops away in places. Preserve off-path moss. Keep plantings away from the tread and exposed edges.",
+      "check": "From secure ground, check footing and runoff after rain. Flag low branches and unstable edges. Address slippery paving, drainage and any drop-off before using the route for planting access.",
+      "steps": "Clear loose leaves and restore safe access first. Keep the shrub arch overhead. After identifying the shrubs, selectively shorten obstructing shoots at the right time for each plant. Leave the narrow parts unplanted. Test one clump on a level inside shoulder only.",
+      "ideas": {
+        "brunnera": "One silver-leaved accent in a moist gap can reflect the light. Allow 18–24 inches off the path and skip it if the soil dries under roots."
+      },
+      "review": "This route earns its winter interest from foliage, bark and stone. A clear passage is the goal. No additional planting is needed if the banks are full.",
+      "jobs": [
+        [
+          [
+            10,
+            11,
+            12,
+            1,
+            2
+          ],
+          "Inspect back-path footing after rain",
+          "Keep wet leaves off the tread and check for slippery patches from safe ground."
+        ],
+        [
+          [
+            5,
+            6
+          ],
+          "Review overhead clearance",
+          "Identify flowering shrubs before light, selective pruning."
+        ]
+      ]
+    },
+    "Carport trough": {
+      "zone": "Front yard",
+      "image": "viola",
+      "focus": "container",
+      "aim": "A low ribbon of blue and white with space for the existing red flowers.",
+      "field": "The long masonry trough runs along the carport wall. Red blooms are visible in your photo, but the species and date are unconfirmed. Four baskets hang above it and need their own water checks.",
+      "check": "Measure clear planting depth and inside width between existing crowns. Check outlets and how far rain reaches beneath the roof. Mark where direct sun falls, especially at the ends.",
+      "steps": "Try a 2 ft stretch first. In cool bright weather place three small violas about 8 inches apart if their labels allow. Leave established plants and drainage holes clear. Replace tired violas in autumn or test thyme at one dry sunny end.",
+      "ideas": {
+        "viola": "Repeat white and blue faces between red accents in spring and autumn. Expect a pause in summer heat.",
+        "thyme": "Only at a sunny, sharply drained end. Keep it separate from thirsty plants and leave the carport side clear."
+      },
+      "review": "Keep growth low near vehicles. Check that no water drains onto the walking surface. The trough and hanging baskets can dry at different rates.",
+      "jobs": [
+        [
+          [
+            3,
+            9
+          ],
+          "Check trough depth and drainage",
+          "Map existing plants before ordering cool-season colour."
+        ]
+      ]
+    },
+    "Carport baskets": {
+      "zone": "Front yard",
+      "image": "hardy-fuchsias",
+      "focus": "container",
+      "aim": "Repeat a soft cascade of pink and white above the trough.",
+      "field": "Four hanging baskets appear in the carport photo and summer walk. Compare the middle pair with the brighter ends. The roof may keep rain out even when the lawn is wet.",
+      "check": "Check hanging hardware and clearance with fully watered pots. Record direct sun and how quickly each basket dries. Identify returning plants before replacing anything.",
+      "steps": "After frost risk passes, trial one compact trailing fuchsia in the most sheltered bright basket. Leave the other three until the trial succeeds. Check moisture daily in warm weather. Shelter tender plants before frost.",
+      "ideas": {
+        "trailing-fuchsia": "Use a trailing basket hybrid in bright, filtered light for summer colour. Confirm the mature drop clears traffic.",
+        "viola": "Try a cool-season blue and white mix in bright baskets before summer planting or again after heat passes."
+      },
+      "review": "Compare flower duration and watering demands across the four baskets. One healthy repeating display is enough.",
+      "jobs": [
+        [
+          [
+            5
+          ],
+          "Test a single summer basket",
+          "Check the mounting and clearance before watering."
+        ],
+        [
+          [
+            6,
+            7,
+            8,
+            9
+          ],
+          "Check baskets daily in heat",
+          "Water as needed at the root ball. Check the trough separately."
+        ]
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "id": "geranium",
+      "name": "Geranium ‘Rozanne’",
+      "botanical_name": "Geranium ‘Rozanne’",
+      "sunlight": "Sun to part shade",
+      "mature_height_range_cm": [
+        30,
+        50
+      ],
+      "mature_spread_range_cm": [
+        60,
+        90
+      ],
+      "flower_colors": [
+        "blue",
+        "violet"
+      ],
+      "foliage_type": "deciduous",
+      "calendar": {
+        "flowering": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "planting": [
+          4,
+          5,
+          9
+        ]
+      },
+      "buy": [
+        3,
+        4,
+        5,
+        9
+      ],
+      "design_interest": "Long-flowering, spreading mound for the front of a border."
+    },
+    {
+      "id": "brunnera",
+      "name": "Brunnera ‘Jack Frost’",
+      "botanical_name": "Brunnera macrophylla ‘Jack Frost’",
+      "sunlight": "Part shade to shade",
+      "mature_height_range_cm": [
+        30,
+        45
+      ],
+      "mature_spread_range_cm": [
+        45,
+        60
+      ],
+      "flower_colors": [
+        "blue"
+      ],
+      "foliage_type": "deciduous",
+      "calendar": {
+        "flowering": [
+          4,
+          5
+        ],
+        "planting": [
+          3,
+          4,
+          5,
+          9
+        ]
+      },
+      "buy": [
+        3,
+        4,
+        5,
+        9
+      ],
+      "design_interest": "Silver-veined foliage beneath small sprays of blue."
+    },
+    {
+      "id": "salvia",
+      "name": "Woodland sage",
+      "botanical_name": "Salvia nemorosa",
+      "sunlight": "Sun",
+      "mature_height_range_cm": [
+        30,
+        60
+      ],
+      "mature_spread_range_cm": [
+        30,
+        60
+      ],
+      "flower_colors": [
+        "blue",
+        "violet"
+      ],
+      "foliage_type": "deciduous",
+      "calendar": {
+        "flowering": [
+          6,
+          7,
+          8
+        ],
+        "planting": [
+          4,
+          5,
+          9
+        ]
+      },
+      "buy": [
+        3,
+        4,
+        5,
+        9
+      ],
+      "design_interest": "Narrow, upright blue-violet flower spikes."
+    },
+    {
+      "id": "viola",
+      "name": "Garden violas",
+      "botanical_name": "Viola hybrids",
+      "sunlight": "Sun to bright part shade",
+      "mature_height_range_cm": [
+        12,
+        22
+      ],
+      "mature_spread_range_cm": [
+        15,
+        25
+      ],
+      "flower_colors": [
+        "blue",
+        "white"
+      ],
+      "foliage_type": "semi-evergreen",
+      "calendar": {
+        "flowering": [
+          3,
+          4,
+          5,
+          6,
+          9,
+          10,
+          11
+        ],
+        "planting": [
+          3,
+          4,
+          9,
+          10
+        ]
+      },
+      "buy": [
+        3,
+        4,
+        9,
+        10
+      ],
+      "design_interest": "Compact seasonal flowers. Replanting may be needed for autumn."
+    },
+    {
+      "id": "trailing-fuchsia",
+      "name": "Trailing fuchsia",
+      "botanical_name": "Fuchsia × hybrida",
+      "sunlight": "Bright filtered light",
+      "mature_height_range_cm": [
+        15,
+        30
+      ],
+      "mature_spread_range_cm": [
+        30,
+        60
+      ],
+      "flower_colors": [
+        "pink",
+        "white"
+      ],
+      "foliage_type": "tender perennial",
+      "calendar": {
+        "flowering": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "planting": [
+          5,
+          6
+        ]
+      },
+      "buy": [
+        4,
+        5,
+        6
+      ],
+      "design_interest": "Tender basket hybrid. Height is above the rim. Allow for an additional hanging trail according to cultivar."
+    }
+  ],
+  "estimates": {
+    "hardy-fuchsias": [
+      [
+        60,
+        150
+      ],
+      [
+        60,
+        120
+      ]
+    ],
+    "japanese-anemones": [
+      [
+        60,
+        120
+      ],
+      [
+        45,
+        90
+      ]
+    ],
+    "peonies": [
+      [
+        60,
+        90
+      ],
+      [
+        60,
+        90
+      ]
+    ],
+    "thyme": [
+      [
+        15,
+        30
+      ],
+      [
+        30,
+        45
+      ]
+    ],
+    "sage": [
+      [
+        45,
+        75
+      ],
+      [
+        45,
+        75
+      ]
+    ],
+    "artichokes": [
+      [
+        90,
+        150
+      ],
+      [
+        90,
+        150
+      ]
+    ],
+    "garlic": [
+      [
+        30,
+        60
+      ],
+      [
+        10,
+        20
+      ]
+    ],
+    "peas": [
+      [
+        45,
+        180
+      ],
+      null
+    ],
+    "climbing-beans": [
+      [
+        180,
+        300
+      ],
+      null
+    ],
+    "tomatoes": [
+      [
+        60,
+        200
+      ],
+      null
+    ],
+    "cucumbers": [
+      [
+        30,
+        180
+      ],
+      null
+    ],
+    "basil": [
+      [
+        30,
+        60
+      ],
+      [
+        25,
+        45
+      ]
+    ],
+    "strawberry": [
+      [
+        10,
+        25
+      ],
+      [
+        25,
+        45
+      ]
+    ],
+    "raspberry": [
+      [
+        120,
+        180
+      ],
+      null
+    ],
+    "mint": [
+      [
+        30,
+        60
+      ],
+      null
+    ]
+  }
+}

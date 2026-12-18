@@ -1,84 +1,358 @@
-const files=['garden','encyclopedia','plantings','bulb_inventory','intentions','preferences','maintenance_rules','absent_plants','media','observations','monthly_plan','growing_methods','planting_ideas'];let D={},page='Dashboard',mode='all',calendarView='acquire',calendarSection='all',calendarMonth=new Date().getMonth()+1,analysisSection='Flowering lawn',includeResearch=false,includeCompleted=false,calendarYear=new Date().getFullYear(),shop='needed',scope='all',search='';const main=document.querySelector('#main'),nav=document.querySelector('#nav');const esc=x=>String(x??'Unknown').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const nice=x=>esc(x).replaceAll('_',' ');const money=x=>x==null?'Unknown':`$${x.toFixed(2)}`;const month=new Date().getMonth()+1;const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];const card=(h,b)=>`<section class="card"><h3>${h}</h3>${b}</section>`;const metric=(n,v)=>`<section class="card"><div class="muted">${n}</div><div class="metric">${v}</div></section>`;const list=a=>a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="muted">No records yet.</p>';const ids=(s)=>new Set([...D.plantings.filter(()=>s==='existing'||s==='committed'||s==='planned').map(x=>x.plant_id),...D.bulb_inventory.filter(x=>x.status==='planted'||(['committed','planned'].includes(s)&&x.status==='purchased')).map(x=>x.plant_id),...D.intentions.filter(x=>s==='planned'&&x.status==='definitely_want').map(x=>x.plant_id)]);const plants=()=>D.encyclopedia.filter(p=>(scope==='all'||ids(scope).has(p.id))&&p.name.toLowerCase().includes(search.toLowerCase()));const link=p=>`<button class="plant" data-plant="${esc(p.id)}">${esc(p.name)}</button>`;const table=(heads,rows)=>`<div class="scroll"><table><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;const filter=()=>`<select id="scope" aria-label="Plant scope">${['all','existing','committed','planned'].map(s=>`<option ${s===scope?'selected':''}>${s}</option>`).join('')}</select>`;const note='<p class="muted">Seasonal estimates are preliminary and not source-verified. Unknown data is not treated as zero.</p>';const phases={flowering:'#a34f86',planting:'#8296aa',harvest:'#a0ada6',maintenance:'#64748b',shopping:'#4f6375',propagation:'#8c693f',foliage:'#648b39',seed_starting:'#9a91b1',pruning:'#a54d42'};const phaseMonths=(p,k)=>k==='shopping'?D.monthly_plan.shopping.find(t=>t.plant_id===p.id)?.months:k==='pruning'&&p.id==='english-shrub-roses'?[2]:p.calendar[k];const sectionPlants=s=>D.plantings.filter(p=>p.location===s.name).concat(D.bulb_inventory.filter(p=>p.status==='planted'&&p.location===s.name));function countBars(items){const max=Math.max(1,...items.map(x=>x[1]));return '<div class="analysis-bars">'+items.map(([label,n])=>'<div class="analysis-bar"><span>'+esc(label)+'</span><div><i style="width:'+(n/max*100)+'%"></i></div><span>'+n+'</span></div>').join('')+'</div>';}
-const lawnPalette={'ipheion-jessie':['Blue','#527bc0'],'narcissus-pueblo':['White / cream','#eee9d8'],'crocus-blue-pearl':['Pale blue','#a8b9e0'],'crocus-jeanne-d-arc':['White','#fffdf5'],'crocus-barr-s-purple':['Purple','#9270b5'],'crocus-blue-marlin':['Blue / violet','#7796c9'],'crocus-tricolor':['Violet / white / yellow','#9b83bb'],'crocus-prins-claus':['White / purple','#d9cce8'],'crocus-firefly':['Lilac / yellow','#b8a3ce'],'striped-squill':['White / blue','#b4c6e5'],'muscari-plumosum':['Purple','#9874ac'],'english-daisy':['White / pink','#e8cbd2']};
-function lawnFlowerIcon(e){const id=e.plant_id,c=lawnPalette[id]?.[1]||'#aaa';const shape=id.startsWith('narcissus')?'<g fill="'+c+'" stroke="#a8a39a" stroke-width=".6">'+[0,60,120,180,240,300].map(a=>'<ellipse cx="12" cy="6" rx="3" ry="5" transform="rotate('+a+' 12 12)"/>').join('')+'<circle cx="12" cy="12" r="3" fill="#e6c66b"/></g>':id.startsWith('crocus')?'<path d="M12 20C2 15 2 6 5 3Q10 3 12 10Q14 3 19 3C22 6 22 15 12 20Z" fill="'+c+'" stroke="#999" stroke-width=".6"/><path d="M12 20V9" stroke="#e3b650"/>':id.includes('muscari')?'<g fill="'+c+'">'+[5,9,13,17].map((y,i)=>'<ellipse cx="12" cy="'+y+'" rx="'+(3+i)+'" ry="3"/>').join('')+'</g>':'<g fill="'+c+'" stroke="#aaa" stroke-width=".5">'+[0,60,120,180,240,300].map(a=>'<ellipse cx="12" cy="6" rx="2.5" ry="5" transform="rotate('+a+' 12 12)"/>').join('')+'<circle cx="12" cy="12" r="2" fill="#e4c56b"/></g>';return '<svg class="lawn-flower-icon" viewBox="0 0 24 24" aria-hidden="true">'+shape+'</svg>';}
-function lawnInventoryAnalysis(s){const records=D.bulb_inventory.filter(e=>e.location===s.name||e.intended_location===s.name||e.candidate_locations?.includes(s.name)).map(e=>({...e,p:D.encyclopedia.find(p=>p.id===e.plant_id),confirmed:e.status==='planted'&&e.location===s.name}));const active=(e,m)=>e.p?.calendar?.flowering?.includes(m);const head='<div class="annualrow annualhead"><span>Variety</span><div class="annualmonths">'+months.map(m=>'<span title="'+m+'">'+m[0]+'</span>').join('')+'</div></div>';const timeline=records.slice().sort((a,b)=>(a.p?.calendar?.flowering?.[0]||99)-(b.p?.calendar?.flowering?.[0]||99)).map(e=>'<div class="annualrow lawn-variety"><span class="lawn-name">'+lawnFlowerIcon(e)+'<span>'+esc(e.plant)+'</span></span><div class="annualmonths">'+months.map((m,i)=>'<div class="annualcell">'+(active(e,i+1)?'<i class="'+(e.confirmed?'lawn-confirmed':'lawn-candidate')+'" style="--flower:'+ (lawnPalette[e.plant_id]?.[1]||'#aaa')+'" title="'+esc(e.plant+' · '+m)+'"></i>':'')+'</div>').join('')+'</div></div>').join('');const descriptions=months.map((m,i)=>{const rs=records.filter(e=>active(e,i+1));return rs.length?'<div class="lawn-month"><strong>'+m+'</strong><span>'+rs.map(e=>esc(e.plant)+' ('+esc(lawnPalette[e.plant_id]?.[0]||'color unknown')+(e.confirmed?'':', prospective')+')').join(' · ')+'</span></div>':'';}).join('');return card('Flowering succession','<div class="phaselegend"><span><i class="lawn-confirmed" style="--flower:#8296aa"></i>Planted</span><span><i class="lawn-candidate" style="--flower:#8296aa"></i>Prospective</span></div><p class="muted">One row per variety. Bar colors approximate flower colors; outlined bars indicate unconfirmed lawn allocation or unplanted seeds.</p>'+head+timeline+'<h4>What flowers when</h4>'+descriptions+'<h4>Design interpretation</h4><p>Early crocuses could introduce blue, violet and white in February. March and April combine these with confirmed blue Jessie and white Pueblo. Jessie extends into May, with prospective purple Muscari. English daisies could extend the display into summer. No confirmed autumn or winter flowering varieties are recorded.</p><p class="muted">Thalia, Alberto Castillo, saffron and white camassia are excluded because their inventory and lawn allocation are uncertain. Flower icons are stylized, not cultivar photographs.</p>');}
-function sectionAnalysis(s){if(s.name==='Flowering lawn')return lawnInventoryAnalysis(s);const entries=sectionPlants(s),ps=entries.map(e=>D.encyclopedia.find(p=>p.id===e.plant_id)).filter(Boolean);const known=entries.map(e=>({name:e.plant,height:e.height_cm??D.encyclopedia.find(p=>p.id===e.plant_id)?.height_cm})).filter(e=>Number.isFinite(e.height)&&e.height>0);const max=Math.max(100,...known.map(e=>e.height));const heights=known.length?'<div class="heightplot">'+known.sort((a,b)=>a.height-b.height).map(e=>`<div class="heightitem"><small>${esc(e.height)} cm</small><div class="heightbar" style="height:${Math.max(4,e.height/max*150)}px"></div><small>${esc(e.name)}</small></div>`).join('')+'</div>':'<p class="muted">No measured heights yet.</p>';const counts=months.map((m,i)=>ps.filter(p=>p.calendar.flowering?.includes(i+1)).length);const colors=ps.flatMap(p=>Array.isArray(p.flower_colors)?p.flower_colors:[]);const gaps=months.filter((m,i)=>counts[i]<4);const colorCounts=[...new Set(colors)].map(c=>[c,colors.filter(x=>x===c).length]);const events=gardenEvents().filter(e=>e.section===s.name&&!e.completed&&!e.research&&e.phase!=='foliage');const activity=months.map((m,i)=>[m,new Set(events.filter(e=>e.months.includes(i+1)).map(e=>e.title+'|'+e.phase)).size]);return card(esc(s.name),'<p class="muted">'+esc(s.sunlight??'Sunlight not confirmed')+'</p><h4>Height layers</h4>'+heights+'<p>Design target: low foreground, middle layer and taller backdrop, where space permits.</p><h4>Seasonal flowering</h4>'+(ps.some(p=>p.calendar.flowering?.length)?'<div class="seasonplot">'+months.map((m,i)=>`<div><small>${m}</small><div class="seasonbar" style="height:${counts[i]*12+2}px"></div><small>${counts[i]}</small></div>`).join('')+'</div>':'<p>No flowering windows recorded.</p>')+'<h4>Color balance</h4>'+ (colors.length?countBars(colorCounts):'<p>Flower colors not recorded.</p>')+'<h4>Seasonal activity</h4>'+(events.length?countBars(activity):'<p class="muted">No assigned seasonal activity recorded.</p>')+'<h4>What to look for</h4>'+list(!entries.length?['Confirm plants, heights, sunlight and available space before choosing additions.']: [...(known.length<entries.length?['Record missing plant heights before assessing layers.']:[]),...(gaps.length?['Investigate flowering gaps: '+gaps.join(', ')+'; incomplete records may hide existing blooms.']:[]),...(!colors.length?['Record existing flower colors before selecting complementary plants.']:[]),'Check winter structure and mature spread before buying.']));} 
-const annualCrops=new Set(['peas','climbing-beans','cucumbers','tomatoes','basil','garlic']);
-const researchIds=new Set(['autumn-flowering-crocuses','saffron-crocus']);
-const currentYear=()=>new Date().getFullYear();
-function gardenEvents(year=currentYear()){
- const out=[],add=(title,phase,months,recurrence,section=null,extra={})=>{if(Array.isArray(months)&&months.length)out.push({title,phase,months,recurrence,section,...extra})};
- const existing=[...D.plantings,...D.bulb_inventory.filter(x=>x.status==='planted')];
- const purchased=D.bulb_inventory.filter(x=>x.status==='purchased');
- const profile=id=>D.encyclopedia.find(p=>p.id===id);
- for(const e of existing){const p=profile(e.plant_id);if(!p)continue;for(const k of ['flowering','harvest','foliage','pruning','maintenance'])add(p.name,k,p.calendar[k],'annual',e.location,{plant_id:p.id});}
- for(const t of D.monthly_plan.tasks){if(t.year&&t.year!==year)continue;if(!t.year&&/sow English daisies/i.test(t.title)&&year!==currentYear()+(new Date().getMonth()+1>5?1:0))continue;const k=t.phase||(/prune/i.test(t.title)?'pruning':/plant|sow/i.test(t.title)?'planting':'maintenance');const section=t.section||(/lawn|daisies/i.test(t.title)?'Flowering lawn':null);if(/plant remaining purchased bulbs/i.test(t.title)&&!purchased.some(x=>x.unit!=='seed packets'))continue;if(/sow English daisies/i.test(t.title)&&!purchased.some(x=>x.plant_id==='english-daisy'))continue;add(t.title,k,t.months,t.recurrence||(t.year||/repair|measure|investigate|sow English daisies/i.test(t.title)?'one-time':'annual'),section,{note:t.note,completed:t.completed===true});}
- if(existing.some(e=>e.plant_id==='apple'))add('Apple trees — winter pruning','pruning',[1,2],'annual',existing.find(e=>e.plant_id==='apple').location,{note:'Estimated; adapt to tree form and vigor.'});
- for(const e of purchased){const p=profile(e.plant_id);if(!p)continue;const section=e.intended_location||e.location||null;const m=e.plant_id==='english-daisy'?[3,4,5]:p.calendar.planting; if(year===currentYear()&&!D.monthly_plan.tasks.some(t=>/plant remaining purchased bulbs/i.test(t.title)&&(!t.year||t.year===year))&&e.unit!=='seed packets')add('Plant '+p.name,'planting',m,'one-time',section,{plant_id:p.id});if(e.unit==='seed packets'&&year===currentYear()+(new Date().getMonth()+1>5?1:0)&&!D.monthly_plan.tasks.some(t=>/sow English daisies/i.test(t.title)))add('Sow '+p.name,'seed_starting',m,'one-time',section,{plant_id:p.id});add(p.name,'flowering',p.calendar.flowering,'projected',section,{plant_id:p.id,projected:true});}
- for(const w of D.intentions){const p=profile(w.plant_id);if(!p||w.status==='not_interested')continue;const research=w.status!=='definitely_want'||researchIds.has(w.plant_id);const annual=annualCrops.has(w.plant_id);if(!annual&&purchased.some(e=>e.plant_id===w.plant_id))continue;if(!annual&&(year<currentYear()||year>currentYear()+1))continue;const extra={plant_id:p.id,research,projected:true};const section=w.location||null;const nextWindow=ms=>{if(annual||!ms?.length)return ms;const now=new Date().getMonth()+1;const remaining=ms.filter(m=>m>=now);return year===currentYear()?remaining:remaining.length?[]:ms;};add('Buy '+w.plant,'shopping',nextWindow(D.monthly_plan.shopping.find(t=>t.plant_id===p.id)?.months),annual?'annual':'one-time',section,extra);add((annual?'Sow / plant ':'Plant ')+w.plant,'planting',nextWindow(p.calendar.planting),annual?'annual':'one-time',section,extra);if(annual)add('Harvest '+w.plant,'harvest',p.calendar.harvest,'annual',section,extra);}
- if(D.garden.sections.some(s=>s.name==='Flowering lawn'&&s.summer_design))add('Mow flowering lawn after foliage yellows','maintenance',[6,7,8,9],'annual','Flowering lawn',{note:'Stop before autumn bulbs emerge.'});
- return out;
+import { lightbox } from './survey.js';
+import { comparePrice, files, months, comparison, located, notebook } from './garden.js';
+import { D, local, state as S, storageKey, icon, now, plant, view } from './ui.js';
+import { analysis, previewPlan } from './analysis.js';
+import { dashboard, calendar, shopping } from './planner.js';
+import { library, sections, inspiration, journal, profile, credit, noteForm } from './library.js';
+import { loadEncyclopediaPhotos, loadIdeaImages, loadCultivarPhotos } from './photos.js';
+const packed = document.getElementById('simmer-bundle');
+const bundle = packed ? JSON.parse(packed.textContent) : null;
+const assets = (html) =>
+  bundle ? html.replace(/(?:images|walks)\/[\w-]+\.jpg/g, (path) => bundle.images[path] || path) : html;
+const $ = (s) => document.querySelector(s),
+  main = $('main'),
+  dialog = $('dialog');
+const routes = {
+  Analysis: ['ChartNoAxesColumn', 'Analysis', analysis],
+  Dashboard: ['House', 'This month', dashboard],
+  Calendar: ['CalendarDays', 'Calendar', calendar],
+  'Shopping List': ['ShoppingBasket', 'Shopping', shopping],
+  'Garden Sections': ['Map', 'Sections', sections],
+  'Plant Encyclopedia': ['Leaf', 'Encyclopedia', library],
+  Inspiration: ['Images', 'Planting ideas', inspiration],
+  Journal: ['BookOpen', 'Journal', journal],
+};
+let timer;
+function toast(message) {
+  $('#toast').textContent = message;
+  clearTimeout(timer);
+  timer = setTimeout(() => ($('#toast').textContent = ''), 4000);
 }
-let inspirationMonth=new Date().getMonth()+1;
-const ideaWindows=p=>{const plant=[...new Set(p.months||[])];const purchase=p.already_owned?[]:[...new Set((p.phases?.length?p.phases:[{method:p.method,months:plant}]).flatMap(x=>(x.months||[]).map(m=>/sow|start indoors/i.test(x.method)?(m===1?12:m-1):m)))];return {plant,purchase};};
-const ideaThumb=p=>'<span class="idea-thumb" data-idea-image="'+esc(p.name)+'" aria-hidden="true"></span>';
-const ideaImageCache=new Map();
-function loadIdeaImages(){for(const el of document.querySelectorAll('[data-idea-image]')){const name=el.dataset.ideaImage;if(!ideaImageCache.has(name)){const q=new URLSearchParams({action:'query',generator:'search',gsrsearch:name+' plant',gsrlimit:'1',prop:'pageimages',pithumbsize:'96',format:'json',origin:'*'});ideaImageCache.set(name,fetch('https://en.wikipedia.org/w/api.php?'+q).then(r=>r.json()).then(d=>Object.values(d.query?.pages||{})[0]?.thumbnail?.source||null).catch(()=>null));}ideaImageCache.get(name).then(url=>{if(!url||!el.isConnected)return;const img=document.createElement('img');img.alt='';img.loading='lazy';img.src=url;img.onerror=()=>img.remove();el.append(img);});}}
-function plantingIdeasMarkup(shopping=false,calendar=false){const now=shopping?inspirationMonth:calendarMonth;let h='';const ideas=D.planting_ideas.ideas.filter(p=>{const w=ideaWindows(p);return (!shopping||(!p.already_owned&&w.purchase.includes(now)))&&(!calendar||((!now||w.plant.includes(now)||w.purchase.includes(now))&&(calendarSection==='all'||(calendarSection==='unassigned'?!p.location:p.location===calendarSection))));});if(shopping)h='<div class="toolbar"><label for="inspirationMonth">Month <select id="inspirationMonth">'+Array.from({length:12},(_,i)=>'<option value="'+(i+1)+'" '+(now===i+1?'selected':'')+'>'+new Date(2026,i,1).toLocaleDateString('en-US',{month:'long'})+'</option>').join('')+'</select></label></div>';h+='<div class="phaselegend"><span><i style="background:#4f6375"></i>Purchase</span><span><i style="background:#8296aa"></i>Plant</span></div><p class="muted">Purchase windows are estimates: seeds one month before sowing, other stock in planting months. Images are illustrative Wikipedia matches, not verified cultivars.</p>';if(calendar&&calendarSection!=='all')h+='<p class="muted">Ideas without a recorded area appear under Unassigned.</p>';const groups=new Map();for(const p of ideas){if(!groups.has(p.category))groups.set(p.category,[]);groups.get(p.category).push(p);}if(!shopping)h+='<div class="annualrow annualhead"><span></span><div class="annualmonths">'+months.map((m,i)=>'<span class="'+(now===i+1?'idea-current':'')+'" title="'+m+'">'+m[0]+'</span>').join('')+'</div></div>';for(const [category,ps] of groups){h+=card(esc(category),ps.map(p=>{const w=ideaWindows(p);return shopping?'<div class="shopping-item idea-shopping">'+ideaThumb(p)+'<div><strong>'+esc(p.name)+'</strong><div class="shopping-sub">'+esc(p.method)+(p.caution?' · '+esc(p.caution):'')+'</div></div></div>':'<div class="annualrow idea-row"><span class="idea-name">'+ideaThumb(p)+'<span>'+esc(p.name)+'</span></span><div class="annualmonths annualtrack">'+months.map((m,i)=>'<div class="annualcell '+(now===i+1?'idea-current':'')+'">'+(w.purchase.includes(i+1)?'<i title="Purchase" style="background:#4f6375"></i>':'')+(w.plant.includes(i+1)?'<i title="Plant" style="background:#8296aa"></i>':'')+'</div>').join('')+'</div></div>'+(p.caution?'<div class="shopping-sub">'+esc(p.caution)+'</div>':'');}).join(''));}return h+(ideas.length?'':'<p>No ideas recorded for this selection.</p>');}
-const areaOptions=(selected,unassigned=false)=>[['all','All areas'],...(unassigned?[['unassigned','Unassigned']]:[]),...D.garden.sections.map(s=>[s.name,s.name])].map(([k,n])=>'<option value="'+esc(k)+'" '+(selected===k?'selected':'')+'>'+esc(n)+'</option>').join('');
-const monthOptions=()=>'<option value="0" '+(!calendarMonth?'selected':'')+'>All year</option>'+months.map((m,i)=>'<option value="'+(i+1)+'" '+(calendarMonth===i+1?'selected':'')+'>'+new Date(2026,i,1).toLocaleDateString('en-US',{month:'long'})+'</option>').join('');
-function calendarMarkup(){
-const tabs=[['acquire','Shopping & planting'],['harvest','Harvesting'],['beauty','Flowering'],['ideas','Shopping ideas']];let h='<div class="toolbar calendar-tabs">'+tabs.map(([k,n])=>'<button data-calendar="'+k+'" aria-pressed="'+(calendarView===k)+'" class="'+(calendarView===k?'selected':'')+'">'+n+'</button>').join('')+'</div><div class="toolbar"><select id="calendarMonth" aria-label="Month">'+monthOptions()+'</select><select id="calendarSection" aria-label="Garden section">'+[['all','All sections'],['unassigned','Unassigned'],...D.garden.sections.map(s=>[s.name,s.name])].map(([k,n])=>'<option value="'+esc(k)+'" '+(calendarSection===k?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select></div>';
-if(calendarView==='ideas')return h+plantingIdeasMarkup(false,true);
-const colors={...phases,starts:'#b49c82',direct:'#779e99'};const flowerColors={'ipheion-jessie':'#819bd2','narcissus-pueblo':'#eeeae0','english-daisy':'#eeeae0','crocus-blue-pearl':'#a8b9e0','crocus-jeanne-d-arc':'#fffdf5','crocus-barr-s-purple':'#9270b5','crocus-blue-marlin':'#7796c9','striped-squill':'#a4b9df','muscari-plumosum':'#9874ac'};
-const matches=e=>!e.completed&&!e.research&&(calendarSection==='all'||(calendarSection==='unassigned'?!e.section:e.section===calendarSection));const groups=new Map();const add=(name,label,ms,phase,id,projected=false)=>{if(!ms?.length||(calendarMonth&&!ms.includes(calendarMonth)))return;if(!groups.has(name))groups.set(name,new Map());const g=groups.get(name),key=label;const old=g.get(key);g.set(key,{label,months:[...new Set([...(old?.months||[]),...ms])],phase,id,projected:old?old.projected&&projected:projected});};
-const events=[...gardenEvents(currentYear()),...gardenEvents(currentYear()+1)].filter(matches);
-for(const e of events){const p=D.encyclopedia.find(p=>p.id===e.plant_id),name=p?.name||e.title;if(calendarView==='beauty'&&e.phase==='flowering')add(name,'Flowering',e.months,e.phase,e.plant_id,e.projected);if(calendarView==='harvest'&&e.phase==='harvest')add(name,'Harvest',e.months,e.phase,e.plant_id,e.projected);if(calendarView==='acquire'&&['shopping','planting','seed_starting'].includes(e.phase)&&!D.growing_methods.pathways[e.plant_id])add(name,e.phase==='shopping'?'Purchase stock':e.phase==='seed_starting'?'Sow':'Plant',e.months,e.phase,e.plant_id);}
-if(calendarView==='acquire')for(const w of D.intentions.filter(w=>w.status==='definitely_want'&&matches({section:w.location}))){const p=D.encyclopedia.find(p=>p.id===w.plant_id);for(const [label,ms,phase] of D.growing_methods.pathways[w.plant_id]||[])add(p?.name||w.plant,label,ms,phase,w.plant_id);}
-if(calendarView==='beauty')h+='<p class="muted">Solid: established. Faded: projected. Unknown flower colors use the generic flowering color.</p>';if(calendarView==='acquire')h+='<p class="muted">Seed and starter pathways are alternatives, not duplicate obligations. Choose either or both in garden data. Windows are preliminary Seattle estimates.</p><div class="phaselegend">'+[['shopping','Buy seeds / stock'],['starts','Buy starts'],['seed_starting','Start indoors'],['direct','Direct sow'],['planting','Plant / transplant']].map(([k,n])=>'<span><i style="background:'+colors[k]+'"></i>'+n+'</span>').join('')+'</div>';
-let body='<div class="annualrow annualhead"><span></span><div class="annualmonths">'+months.map(m=>'<span title="'+m+'">'+m[0]+'</span>').join('')+'</div></div>';for(const [name,rs] of groups){if(calendarView==='acquire')body+='<div class="annualgroup">'+esc(name)+'</div>';for(const e of rs.values())body+='<div class="annualrow"><span class="'+(calendarView==='acquire'?'annualindent':'')+'">'+esc(calendarView==='acquire'?e.label:name)+'</span><div class="annualmonths annualtrack">'+months.map((m,i)=>'<div class="annualcell">'+(e.months.includes(i+1)?'<i title="'+esc(e.label)+'" style="background:'+(calendarView==='beauty'?(flowerColors[e.id]||colors.flowering):colors[e.phase])+';opacity:'+(e.projected?.5:1)+'"></i>':'')+'</div>').join('')+'</div></div>';}return h+'<div class="annualcalendar">'+body+'</div>'+(groups.size?'':'<p>No matching plants.</p>')+note;
+function save(message) {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(local));
+    if (message) toast(message);
+  } catch {
+    toast('Storage unavailable. Export your changes before leaving.');
+  }
 }
+function render(top = false) {
+  const saved = document.activeElement;
+  const pos = saved?.type === 'search' ? saved.selectionStart : null;
+  const active = $('nav [aria-current]');
+  if (!active || active.dataset.page !== S.page) {
+    $('nav').innerHTML = Object.entries(routes)
+      .map(
+        ([key, [i, title]]) =>
+          `<button data-page="${key}" ${S.page === key ? 'aria-current="page"' : ''}>${icon(i)}${title}</button>`,
+      )
+      .join('');
 
-let analysisPlan='planted';
-const bulbHeights={'ipheion-jessie':[10,20],'narcissus-pueblo':[20,35],'crocus-blue-pearl':[8,12],'crocus-jeanne-d-arc':[10,15],'crocus-barr-s-purple':[8,12],'crocus-blue-marlin':[8,12],'crocus-tricolor':[8,12],'crocus-prins-claus':[8,12],'crocus-firefly':[8,12],'striped-squill':[10,20],'muscari-plumosum':[25,45],'english-daisy':[5,15]};
-function designAnalysis(s){
- const baseEntries=s.wholeGarden?D.plantings.concat(D.bulb_inventory.filter(e=>e.status==='planted')):sectionPlants(s);
- const entries=baseEntries.concat(analysisPlan==='planned'?D.bulb_inventory.filter(e=>e.status==='purchased'&&(s.wholeGarden||e.location===s.name||e.intended_location===s.name||e.candidate_locations?.includes(s.name))).concat(D.intentions.filter(e=>e.status==='definitely_want'&&(s.wholeGarden||e.location===s.name||e.intended_location===s.name))):[]);
- const ps=[...new Map(entries.map(e=>[e.plant_id,D.encyclopedia.find(p=>p.id===e.plant_id)])).values()].filter(Boolean);
- const flowering=ps.filter(p=>p.calendar?.flowering?.length), monthly=months.map((m,i)=>flowering.filter(p=>p.calendar.flowering.includes(i+1)));
- const color=p=>lawnPalette[p.id]?.[1]||'#b8b8b8', max=Math.max(1,...monthly.map(x=>x.length));
- const gaps=months.filter((m,i)=>!monthly[i].length);
- const chart='<div class="design-stack">'+monthly.map((rs,i)=>'<div><small>'+rs.length+'</small><div class="design-stack-column" style="height:120px">'+rs.map(p=>'<i style="height:'+120/max+'px;background:'+color(p)+'" title="'+esc(p.name)+'"></i>').join('')+'</div><small>'+months[i]+'</small></div>').join('')+'</div>';
- const composition=monthly.map((rs,i)=>'<div class="design-month"><strong>'+months[i]+'</strong><div class="design-photos">'+(rs.length?rs.map(p=>'<figure><div class="design-photo" data-cultivar-photo="'+esc(p.botanical_name||p.name)+'"><a href="https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&amp;search='+encodeURIComponent(p.botanical_name||p.name)+'" target="_blank" rel="noopener">Find photo</a></div><figcaption>'+esc(p.name)+'</figcaption></figure>').join(''):'<small>No recorded blooms</small>')+'</div></div>').join('');
- const hs=ps.map(p=>({p,range:bulbHeights[p.id]||p.mature_height_range_cm||(Number.isFinite(p.height_cm)?[p.height_cm,p.height_cm]:null)})).filter(x=>x.range);
- const top=Math.max(15,...hs.map(x=>x.range[1])),step=top<=60?15:top<=180?30:60, ceiling=Math.ceil(top/step)*step;
- const width=Math.max(320,55+hs.length*70), y=h=>180-h/ceiling*150;
- const groups=[...new Map(hs.map(x=>{const key=x.p.id.startsWith('crocus-')?'Crocuses':x.p.name;return [key,{key,p:x.p,range:[Math.min(...hs.filter(z=>(z.p.id.startsWith('crocus-')?'Crocuses':z.p.name)===key).map(z=>z.range[0])),Math.max(...hs.filter(z=>(z.p.id.startsWith('crocus-')?'Crocuses':z.p.name)===key).map(z=>z.range[1]))]}]})).values()].sort((a,b)=>a.range[1]-b.range[1]);
- const elevation=groups.length?'<div class="compact-elevation">'+Array.from({length:Math.ceil(groups.length/4)},(_,row)=>{const items=groups.slice(row*4,row*4+4),w=320;return '<svg role="img" aria-label="Approximate mature flowering heights" viewBox="0 0 320 215" style="display:block;width:100%;height:auto;max-width:480px;margin:auto">'+Array.from({length:Math.min(12,Math.floor(ceiling/step)+1)},(_,i)=>{const h=i*step;return '<line x1="29" x2="316" y1="'+y(h)+'" y2="'+y(h)+'" stroke="#ddd" stroke-dasharray="3 3"/><text x="25" y="'+(y(h)+3)+'" text-anchor="end" font-size="10">'+Math.round(h/2.54)+'″</text>'}).join('')+items.map(({key,p,range},i)=>{const x=65+i*70,yy=y((range[0]+range[1])/2);return '<path d="M'+x+' 180 Q'+(x-5)+' '+((180+yy)/2)+' '+x+' '+yy+'" stroke="#78936e" stroke-width="2" fill="none"/><path d="M'+x+' 178 Q'+(x-18)+' '+(yy+12)+' '+(x-10)+' '+(yy+15)+' Q'+x+' '+(yy+25)+' '+x+' 178" fill="#8fa784"/><g transform="translate('+(x-12)+' '+(yy-12)+')">'+lawnFlowerIcon({plant_id:p.id}).replace('<svg class="lawn-flower-icon"','<svg width="24" height="24"')+'</g><text x="'+x+'" y="194" text-anchor="middle" font-size="10">'+Math.round(range[0]/2.54)+'–'+Math.round(range[1]/2.54)+'″</text><text x="'+x+'" y="207" text-anchor="middle" font-size="9">'+esc(key.replace(/^Ipheion |^Narcissus |^Muscari /,'').slice(0,14))+'</text>'}).join('')+'</svg>'}).join('')+'<p class="muted">Similar crocuses grouped; all panels share the same height scale.</p></div>':'<p class="muted">No recorded heights yet.</p>';
- const structure=ps.filter(p=>p.foliage_type), harvest=ps.filter(p=>p.calendar?.harvest?.length);
- let h='<h3>'+esc(s.name)+'</h3>'+(s.wholeGarden?'<p>Combined inventory across all areas, including plants awaiting location assignments. Each plant profile is counted once.</p>':'')+'<p class="muted">Estimated seasonal windows; incomplete inventory is not evidence of absence.'+(analysisPlan==='planned'?' Purchased bulbs with candidate locations are included provisionally, not confirmed allocations.':'')+'</p>';
- h+=card('Flowering coverage',chart+'<p>'+ (flowering.length?'Recorded flowering gaps: '+(gaps.join(', ')||'none')+'.':'No flowering windows recorded.')+'</p><p>'+ (s.name==='Flowering lawn'?'Prioritize autumn and winter flowering candidates compatible with mowing and pet safety; exclude Colchicum.':'Confirm existing flowering plants before selecting additions for gaps.')+'</p>');
- h+=card('Monthly flowering composition',composition+'<p class="muted">Only flowering photographs are requested; dormant stock and packaging are excluded by metadata filters. Source links are provided when no suitable photo is found. Images are external and may be unavailable offline.</p>');
- h+=card('Vertical layering',elevation+'<p>'+ (s.name==='Flowering lawn'?'Low flowering layers are intentional; taller bulbs may require delayed mowing.':'Assess low, middle and tall layers once mature heights are recorded.')+'</p><p class="muted">Illustrated heights are preliminary estimates; '+(ps.length-hs.length)+' varieties lack height data.</p>');
- h+=card('Plant roles & mature spread',table(['Plant','Spread (in)','Design interest'],ps.map(p=>[esc(p.name),p.mature_spread_range_cm?esc(p.mature_spread_range_cm.map(n=>Math.round(n/2.54)).join('–')):'Unknown',esc(p.design_interest||'Not recorded')]))+'<p class="muted">Broad mature-size estimates, not measured dimensions or planting density.</p>');
- h+=card('Evergreen & seasonal structure',structure.length?list(structure.map(p=>p.name+' — '+p.foliage_type)):'<p class="muted">Foliage persistence and seasonal photographs not yet recorded for this section.</p><p>Record evergreen shrubs, deciduous plants and persistent stems over time.</p>');
- if(harvest.length)h+=card('Harvest coverage','<div class="annualrow annualhead"><span>Crop</span><div class="annualmonths">'+months.map(m=>'<span>'+m[0]+'</span>').join('')+'</div></div>'+harvest.map(p=>'<div class="annualrow"><span>'+esc(p.name)+'</span><div class="annualmonths">'+months.map((m,i)=>'<div class="annualcell">'+(p.calendar.harvest.includes(i+1)?'<i style="background:#8296aa"></i>':'')+'</div>').join('')+'</div></div>').join('')+'<p>Consider crops extending harvest into months with no recorded harvest.</p>');
- return h;
+    $('nav [aria-current]').scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+  document.title = routes[S.page][1] + ' · Simmer Gardens';
+  main.innerHTML = assets(routes[S.page][2]());
+  if (!bundle) loadIdeaImages();
+  if (top) {
+    window.scrollTo(0, 0);
+    main.focus({ preventScroll: true });
+  } else if (saved?.id && document.getElementById(saved.id)) {
+    const el = document.getElementById(saved.id);
+    el.focus({ preventScroll: true });
+    if (pos != null) el.setSelectionRange(pos, pos);
+  }
 }
-const cultivarPhotoCache=new Map();
-const bloomReferences={'blue marlin':'https://brentandbeckysbulbs.com/product/crocus-chrys-blue-marlin/','barr':'https://brentandbeckysbulbs.com/product/tommasinianus-barrs-purple/','blue pearl':'https://www.chicagobotanic.org/plant-information/plant-finder/crocus-chrysanthus-blue-pearl-blue-pearl-spring-crocus'};
-function bloomMatch(name,title,description,categories=''){const clean=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();const t=clean(title+' '+description+' '+categories),words=clean(name).split(' ').filter(w=>!['ssp','subsp','var'].includes(w));return words.every(w=>t.includes(w))&&/\b(flower|flowers|flowering|bloom|blooms|blossom|petals|inflorescence)\b/.test(t)&&!/\b(bulb|bulbs|corm|corms|rhizome|tuber|tubers|dormant|packaging|packet|seeds|illustration|diagram)\b/.test(clean(title+' '+description));}
-function loadCultivarPhotos(){for(const el of document.querySelectorAll('[data-cultivar-photo]')){const name=el.dataset.cultivarPhoto,link=el.querySelector('a');const ref=Object.entries(bloomReferences).find(([k])=>name.toLowerCase().includes(k));if(ref){link.href=ref[1];link.textContent='View cultivar flowers'}else{link.href='https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search='+encodeURIComponent(name+' flowers in bloom');link.textContent='Find bloom photo'}if(!cultivarPhotoCache.has(name)){const q=new URLSearchParams({action:'query',generator:'search',gsrsearch:name.replaceAll("'",'')+' flower OR flowering filetype:bitmap',gsrnamespace:'6',gsrlimit:'25',prop:'imageinfo|categories',cllimit:'50',iiprop:'url|extmetadata',iiextmetadatafilter:'Artist|LicenseShortName|ImageDescription',iiurlwidth:'320',format:'json',origin:'*'});cultivarPhotoCache.set(name,fetch('https://commons.wikimedia.org/w/api.php?'+q).then(r=>r.json()).then(d=>{const strip=s=>(s||'').replace(/<[^>]*>/g,' ');const match=Object.values(d.query?.pages||{}).find(p=>{const i=p.imageinfo?.[0];return i?.thumburl&&i.extmetadata?.LicenseShortName?.value&&bloomMatch(name,p.title,strip(i.extmetadata?.ImageDescription?.value),p.categories?.map(c=>c.title).join(' '))});return match?.imageinfo?.[0]||null}).catch(()=>null));}cultivarPhotoCache.get(name).then(info=>{if(!info?.thumburl||!el.isConnected)return;const img=document.createElement('img');img.alt=name+' in bloom';img.loading='lazy';img.src=info.thumburl;const fallback=link.href;link.href=info.descriptionurl||fallback;link.textContent='Photo source';link.title=[(info.extmetadata?.Artist?.value||'').replace(/<[^>]*>/g,' '),info.extmetadata?.LicenseShortName?.value].filter(Boolean).join(' · ');link.prepend(img);img.onerror=()=>{img.remove();link.href=fallback;link.textContent='View bloom photos'}});}}
-
-function render(){nav.innerHTML=D.garden.navigation.map(n=>`<button class="${n===page?'active':''}" data-page="${n}">${n==='Dashboard'?'Home':n==='Shopping List'?'Shopping':n==='Garden Sections'?'Sections':n}</button>`).join('');let h='';let b=D.bulb_inventory.filter(x=>x.status==='purchased');let existing=D.encyclopedia.filter(p=>ids('existing').has(p.id));switch(page){case 'Dashboard':{const now=new Date();const events=gardenEvents(now.getFullYear()).filter(e=>!e.research&&!e.completed&&e.months.includes(now.getMonth()+1)&&!/sprinkler|drip/i.test(e.title)&&!(D.growing_methods.pathways[e.plant_id]&&['planting','seed_starting'].includes(e.phase)));for(const [id,selected] of Object.entries(D.growing_methods.selected)){const p=D.encyclopedia.find(p=>p.id===id);for(const [label,ms,phase] of D.growing_methods.pathways[id]||[]){if(!ms.includes(now.getMonth()+1)||!selected.includes(label)||['shopping','starts'].includes(phase))continue;events.push({title:label+' — '+p?.name,phase:phase==='direct'?'planting':phase});}}if(now.getMonth()===9)events.push({title:'Winterize sprinklers around October 15',phase:'maintenance'});h+='<p class="month-heading">'+esc(now.toLocaleDateString('en-US',{month:'long',year:'numeric'}))+'</p>';for(const [label,keys] of [['Shopping',['shopping']],['Plant & sow',['planting','seed_starting']],['Prune',['pruning']],['Propagate & divide',['propagation']],['Seasonal care',['maintenance']],['Harvest',['harvest']],['Flowering',['flowering']]]){const items=events.filter(e=>keys.includes(e.phase));if(items.length)h+=card(label,[...new Map(items.map(e=>[e.title,e])).values()].map(e=>'<p class="task-row'+(e.phase==='flowering'?'':' actionable')+'">'+esc(e.title)+(e.note?' <span class="task-note">· '+esc(e.note)+'</span>':'')+'</p>').join(''));}h+='<p class="muted">Growing methods not yet selected are shown in Calendar, not as Home obligations.</p>';break;}case 'Garden Sections':h+='<p>Work through each area with ChatGPT to confirm its plants, quantities, heights, sunlight and dimensions.</p><div class="grid">'+D.garden.sections.map(s=>card(esc(s.name),`<span class="tag">${nice(s.status)}</span><p>${sectionPlants(s).length} assigned plant records</p><button data-section="${esc(s.name)}">Copy section interview prompt</button>`)).join('')+'</div>'+card('Unassigned existing plants',table(['Plant','Quantity','Details'],D.plantings.filter(p=>!p.location).map(p=>[esc(p.plant),esc(p.quantity),esc(p.details)])));break;case 'Calendar':h+=calendarMarkup();break;case 'Analysis':h+='<div class="toolbar"><select id="analysisSection" aria-label="Analysis area">'+areaOptions(analysisSection)+'</select><select id="analysisPlan" aria-label="Planting status"><option value="planted" '+(analysisPlan==='planted'?'selected':'')+'>Planted</option><option value="planned" '+(analysisPlan==='planned'?'selected':'')+'>Purchased & planned</option></select></div>'+(analysisSection==='all'?designAnalysis({name:'Whole garden',wholeGarden:true}):D.garden.sections.filter(s=>s.name===analysisSection).map(designAnalysis).join(''));break;case 'Shopping List':{h+='<div class="toolbar shopping-tabs">'+['needed','purchased','all','inspiration'].map(k=>'<button data-shop="'+k+'" aria-pressed="'+(shop===k)+'" class="'+(shop===k?'selected':'')+'">'+k[0].toUpperCase()+k.slice(1)+'</button>').join('')+'</div>';if(shop==='inspiration'){h+=plantingIdeasMarkup(true);break;}const owned=D.bulb_inventory.filter(p=>['purchased','planted'].includes(p.status));const now=new Date().getMonth()+1;const range=ms=>{if(!ms?.length)return 'Ordering window not recorded';const set=new Set(ms);if(set.size===12)return 'Year-round';return [...set].filter(m=>!set.has(m===1?12:m-1)).sort((a,b)=>a-b).map(m=>{let end=m;while(set.has(end===12?1:end+1))end=end===12?1:end+1;return months[m-1]+(end===m?'':'–'+months[end-1]);}).join(', ')};const groups=new Map();const needed=D.intentions.filter(p=>['definitely_want','interested'].includes(p.status)&&!owned.some(o=>o.plant_id===p.plant_id));for(const p of needed){const t=D.monthly_plan.shopping.find(t=>t.plant_id===p.plant_id),ms=t?.months||[];const research=p.status==='interested'||['autumn-flowering-crocuses','saffron-crocus'].includes(p.plant_id);const offset=ms.length?Math.min(...ms.map(m=>(m-now+12)%12)):99;const key=research?100:offset;if(!groups.has(key))groups.set(key,[]);groups.get(key).push({p,t,ms,research});}const item=(p,sub)=>'<div class="shopping-item"><div><button class="shopping-name" data-plant="'+esc(p.plant_id)+'">'+esc(p.plant)+'</button><div class="shopping-sub">'+esc(sub)+'</div></div><span aria-hidden="true">›</span></div>';if(shop!=='purchased'){for(const [key,items] of [...groups].sort((a,b)=>a[0]-b[0])){const title=key===100?'Research before buying':key===99?'Timing not recorded':key===0?'Buy now · '+months[now-1]:months[(now-1+key)%12]+(now+key>12?' · next year':'');h+=card(title,items.map(({p,t,ms})=>item(p,[range(ms),p.quantity!=null?'Qty '+p.quantity:null,t?.note].filter(Boolean).join(' · '))).join(''));}if(!needed.length)h+='<p>No outstanding purchases.</p>';}if(shop!=='needed'){for(const status of ['purchased','planted']){const items=owned.filter(p=>p.status===status);if(items.length)h+=card(status==='purchased'?'Purchased · awaiting planting':'Already planted',items.map(p=>item(p,[p.quantity!=null?p.quantity+' '+(p.unit||'plants / bulbs'):null,p.costUSD!=null?money(p.costUSD):null].filter(Boolean).join(' · ')||'Quantity not recorded')).join(''));}}h+='<p class="muted">Ordering windows are estimates, not live stock availability.</p>';break;}case 'Plant Encyclopedia':h+=`<div class="toolbar"><input id="search" placeholder="Search plants" value="${esc(search)}">${filter()}</div><div class="grid">${plants().map(p=>card(link(p),`${encyclopediaPhotos(p)}<i>${esc(p.botanical_name)}</i><p>${esc(p.sunlight)}</p><span class="tag">${nice(p.research_status)}</span>`)).join('')}</div>`;break;case 'Inspiration':h+=card('Inspiration collection',D.media.filter(x=>x.kind==='inspiration').map(x=>`<figure><img style="max-width:100%" src="${esc(x.path)}" alt="${esc(x.title)}"><figcaption>${esc(x.title)}</figcaption></figure>`).join('')||'No images imported yet. Add media records and files to the repository.');break;case 'Journal':{const years=[...new Set([new Date().getFullYear(),...D.observations.filter(x=>x.kind==='survey').map(x=>x.year)])].sort((a,b)=>b-a);h+=card('Monthly survey coverage',years.map(y=>'<h4>'+esc(y)+'</h4>'+table(['Month','Survey status'],months.map((m,i)=>{const records=D.observations.filter(x=>x.kind==='survey'&&x.year===y&&x.month===i+1);return [m,records.length?records.map(x=>esc(x.date)+(x.date_precision==='month'?' (approximate)':'')).join(', '):'Not recorded']}))).join('')+'<p class="muted">Survey coverage is not flowering coverage. Missing observations do not mean no flowers.</p>');}h+=card('Garden observations',list(D.observations.map(x=>`${x.date}: ${x.note}`)))+card('Recordings and garden photographs','Media files can be referenced in JSON. Direct recording and editing are not enabled in this read-only version.');break;}main.innerHTML=h;loadEncyclopediaPhotos();loadIdeaImages();loadCultivarPhotos();}
-
-const encyclopediaPhotoCache=new Map();
-const photoPlain=v=>{const x=document.createElement('div');x.innerHTML=v||'';return x.textContent||''};
-function encyclopediaPhotos(p,full=false){return '<div class="encyclopedia-photos '+(full?'full':'preview')+'" data-encyclopedia-photo="'+esc(p.id)+'" data-full="'+full+'"><small>Loading botanical photographs…</small></div>'}
-async function findEncyclopediaPhotos(p){const name=p.botanical_name||p.name;const terms=name.toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/ +/).filter(Boolean);const q=new URLSearchParams({action:'query',generator:'search',gsrsearch:name+' filetype:bitmap',gsrnamespace:'6',gsrlimit:'12',prop:'imageinfo',iiprop:'url|extmetadata',iiextmetadatafilter:'Artist|LicenseShortName|LicenseUrl|ImageDescription',iiurlwidth:'480',format:'json',origin:'*'});const d=await fetch('https://commons.wikimedia.org/w/api.php?'+q).then(r=>r.json());return Object.values(d.query?.pages||{}).filter(x=>{const i=x.imageinfo?.[0];const t=(x.title+' '+photoPlain(i?.extmetadata?.ImageDescription?.value)).toLowerCase();return i?.thumburl&&i.descriptionurl&&i.extmetadata?.LicenseShortName?.value&&terms.every(w=>t.includes(w))}).sort((a,b)=>(a.index||0)-(b.index||0)).slice(0,8)}
-let photoQueue=[],photoRunning=0;
-function pumpEncyclopediaPhotos(){while(photoRunning<3&&photoQueue.length){const {p,resolve}=photoQueue.shift();photoRunning++;findEncyclopediaPhotos(p).then(resolve).catch(()=>resolve([])).finally(()=>{photoRunning--;pumpEncyclopediaPhotos()})}}
-function loadEncyclopediaPhotos(){const boxes=document.querySelectorAll('[data-encyclopedia-photo]');const run=el=>{const p=D.encyclopedia.find(x=>x.id===el.dataset.encyclopediaPhoto);if(!p)return;if(!encyclopediaPhotoCache.has(p.id)){encyclopediaPhotoCache.set(p.id,new Promise(resolve=>{photoQueue.push({p,resolve});pumpEncyclopediaPhotos()}))}encyclopediaPhotoCache.get(p.id).then(rows=>{if(!el.isConnected)return;el.replaceChildren();if(!rows.length){const a=document.createElement('a');a.href='https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search='+encodeURIComponent(p.botanical_name||p.name);a.target='_blank';a.rel='noopener';a.textContent='Find botanical photographs';el.append(a);return}for(const row of rows.slice(0,el.dataset.full==='true'?8:1)){const info=row.imageinfo[0],meta=info.extmetadata,fig=document.createElement('figure'),link=document.createElement('a'),img=document.createElement('img'),cap=document.createElement('figcaption');link.href=info.descriptionurl;link.target='_blank';link.rel='noopener';img.src=info.thumburl;img.alt=photoPlain(meta.ImageDescription?.value).slice(0,160)||row.title;img.loading='lazy';img.onerror=()=>fig.remove();link.append(img);cap.textContent=[photoPlain(meta.Artist?.value),meta.LicenseShortName?.value].filter(Boolean).join(' · ');const license=meta.LicenseUrl?.value;if(license&&/^https?:\/\//i.test(license)){const l=document.createElement('a');l.href=license;l.textContent=' License';l.target='_blank';l.rel='noopener';cap.append(l)}fig.append(link,cap);el.append(fig)}})};if('IntersectionObserver'in window){const observer=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){observer.unobserve(e.target);run(e.target)}},{rootMargin:'300px'});boxes.forEach(el=>observer.observe(el))}else boxes.forEach(run)}
-
-function profile(id){let p=D.encyclopedia.find(x=>x.id===id);if(!p)return;main.innerHTML=`<button id="back">← Back</button><h2>${esc(p.name)}</h2><p><i>${esc(p.botanical_name)}</i></p>`+card('Botanical photographs',encyclopediaPhotos(p,true)+'<p class="muted">Reference photographs; cultivar identity requires review. Select a photo for its source.</p>')+card('In your garden',list(D.plantings.filter(x=>x.plant_id===id).map(x=>esc(x.location||'Location not assigned')+' · '+esc(x.details||'Existing planting'))))+card('Plant profile',table(['Field','Value'],Object.entries(p).filter(([k])=>!['id','name','botanical_name','calendar','sources'].includes(k)).map(([k,v])=>[nice(k),esc(typeof v==='object'&&v!==null?JSON.stringify(v):v)])))+card('Seasonal windows',table(['Activity','Months'],Object.entries(p.calendar).map(([k,v])=>[nice(k),esc(Array.isArray(v)?v.map(m=>months[m-1]).join(', ')||'No window recorded':v)])))+note;loadEncyclopediaPhotos();}
-document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.page){page=b.dataset.page;search='';scope='all';render()}else if(b.dataset.calendar){calendarView=b.dataset.calendar;search='';render()}else if(b.dataset.shop){shop=b.dataset.shop;render()}else if(b.dataset.section){const prompt='Help me inventory the '+b.dataset.section+' in Simmer Gardens. Ask me about dimensions, sunlight, existing plants, quantities, heights, colors and desired changes, then update GitHub.';if(navigator.clipboard)navigator.clipboard.writeText(prompt).then(()=>b.textContent='Copied — paste into ChatGPT').catch(()=>window.prompt('Copy this prompt',prompt));else window.prompt('Copy this prompt',prompt)}else if(b.dataset.plant)profile(b.dataset.plant);else if(b.id==='back')render()});document.addEventListener('change',e=>{if(e.target.id==='analysisPlan')analysisPlan=e.target.value;else if(e.target.id==='inspirationMonth')inspirationMonth=Number(e.target.value);else if(e.target.id==='calendarMonth')calendarMonth=Number(e.target.value);else if(e.target.id==='analysisSection')analysisSection=e.target.value;else if(e.target.id==='calendarYear')calendarYear=Number(e.target.value);else if(e.target.id==='calendarSection')calendarSection=e.target.value;else if(e.target.id==='includeResearch')includeResearch=e.target.checked;else if(e.target.id==='includeCompleted')includeCompleted=e.target.checked;else if(e.target.id==='scope')scope=e.target.value;else if(e.target.id==='mode')mode=e.target.value;else if(e.target.id==='shop')shop=e.target.value;else if(e.target.id==='search')search=e.target.value;else return;render()});Promise.all(files.map(async f=>{let r=await fetch(`data/${f}.json`,{cache:'no-store'});if(!r.ok)throw Error(f);D[f]=await r.json()})).then(render).catch(e=>main.textContent='Unable to load garden data. Serve this folder through HTTP. '+e.message);const footer=document.createElement('footer');footer.style.cssText='padding:16px;color:#62676c;font-size:13px';footer.innerHTML='<span>App v0.20 · </span><span id="freshness">Checking data…</span>';document.querySelector('aside').append(footer);const refresh=document.createElement('button');refresh.id='refresh-app';refresh.className='refresh-corner';refresh.setAttribute('aria-label','Refresh app');refresh.title='Refresh app';refresh.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg>';document.body.append(refresh);let registration,checking=false,reloading=false;async function refreshData(){if(checking)return;checking=true;try{if(registration)await registration.update();const next={};await Promise.all(files.map(async f=>{const r=await fetch('data/'+f+'.json',{cache:'no-store'});if(!r.ok)throw Error(f);next[f]=await r.json()}));const changed=JSON.stringify(next)!==JSON.stringify(Object.fromEntries(files.map(f=>[f,D[f]])));D=next;if(changed)render();document.querySelector('#freshness').textContent='Last loaded '+new Date().toLocaleString();}catch(e){document.querySelector('#freshness').textContent='Update unavailable; cached data may be shown';}finally{checking=false}}document.querySelector('#refresh-app').addEventListener('click',()=>{location.reload()});if('serviceWorker'in navigator){let controlled=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(controlled&&!reloading){reloading=true;location.reload()}controlled=true});navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>{registration=r;refreshData()}).catch(()=>refreshData())}else refreshData();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshData()});window.addEventListener('online',refreshData);
+function modal(html) {
+  $('#modal').innerHTML = assets(html);
+  if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
+}
+function go(page) {
+  S.page = page;
+  if (page === 'Inspiration') {
+    S.ideaMonth = 0;
+    S.kind = 'all';
+    S.ideaSearch = '';
+  }
+  if (page === 'Shopping List') {
+    S.ideaMonth = now().month;
+    S.kind = 'all';
+    S.ideaSearch = '';
+  }
+  render(true);
+}
+function area(name, m) {
+  S.area = name;
+  S.page = 'Analysis';
+  S.tab = 'overview';
+  const counts = view().blooms.map((a) => a.length);
+  S.focus = m || (Math.max(...counts) ? counts.indexOf(Math.max(...counts)) + 1 : now().month);
+  render(true);
+}
+function trial(id, remove) {
+  const old = local.trials[id];
+  if (remove) {
+    delete local.trials[id];
+  } else local.trials[id] = S.area;
+  S.mode = 'planned';
+  const msg = remove
+    ? 'Removed from plan'
+    : old && old !== S.area
+      ? 'Moved from ' + old
+      : 'Added to ' + S.area;
+  save(msg + ' · ' + plant(id).name);
+  render();
+}
+async function importNotebook(input) {
+  const file = input.files?.[0];
+  if (!file) return;
+  input.value = '';
+  try {
+    const restored = notebook(D, JSON.parse(await file.text()));
+    if (
+      !confirm(
+        'Replace the saved journal, checkmarks, growing methods and trials in this browser with the chosen file?',
+      )
+    )
+      return;
+    Object.assign(local, restored);
+    save('Notebook restored');
+    render();
+  } catch {
+    toast('Could not read this notebook. Select an exported Simmer JSON file.');
+  }
+}
+function exportData() {
+  const a = document.createElement('a');
+  a.download = 'simmer-garden-notebook.json';
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(local, null, 2)], { type: 'application/json' }));
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const d = b.dataset;
+  if (b.id === 'close') {
+    dialog.close();
+    return;
+  }
+  if (b.id === 'refresh-app') {
+    location.reload();
+    return;
+  }
+  if (d.page) return go(d.page);
+  if (d.frame !== undefined) return modal(lightbox(Number(d.frame)));
+  if (d.visit) {
+    dialog.close();
+    return area(d.visit);
+  }
+  if (d.area) return area(d.area, Number(d.cell));
+  if (d.move) {
+    const list = ['all', ...Object.keys(D.design.areas)];
+    return area(list[(list.indexOf(S.area) + Number(d.move) + list.length) % list.length]);
+  }
+  if (d.plant) {
+    modal(profile(d.plant));
+    if (!bundle) {
+      loadEncyclopediaPhotos();
+      loadCultivarPhotos();
+    }
+    return;
+  }
+  if (d.credit)
+    return modal(
+      '<h2>Reference photo</h2><img class="detail" src="images/' +
+        d.credit +
+        '.jpg" alt="">' +
+        credit(d.credit) +
+        '<p>Illustrative example from Wikimedia Commons. Your survey photos stay separate.</p>',
+    );
+  if (d.preview !== undefined) return modal(previewPlan());
+  if (d.combo !== undefined) {
+    const { ids, changes } = comparison(D, S.area, local.trials);
+    for (const id of ids)
+      if (!located(D.bulb_inventory.find((e) => e.plant_id === id) || {})) local.trials[id] = S.area;
+    S.mode = 'planned';
+    const best = changes.sort((a, b) => b.after - b.before - (a.after - a.before))[0];
+    S.focus = months.indexOf(best.m) + 1;
+    dialog.close();
+    save('Full plan updated. Remove individual trials below.');
+    render(true);
+    return;
+  }
+  if (d.observe) return modal(noteForm(d.observe));
+  if (d.copy) {
+    const s = d.copy,
+      prompt =
+        'Help me inventory the ' +
+        s +
+        ' at Simmer Gardens. Review ' +
+        view(s, 'planted')
+          .plants.map((p) => p.name)
+          .join(', ') +
+        '. Ask about dimensions, sun, soil, quantities, heights, colours and desired changes, then propose updates to the inventory.';
+    try {
+      await navigator.clipboard.writeText(prompt);
+      toast('Copied interview prompt');
+    } catch {
+      window.prompt('Copy this prompt', prompt);
+    }
+    return;
+  }
+  if (d.trial) return trial(d.trial, local.trials[d.trial] === S.area);
+  if (d.export !== undefined) return exportData();
+  if (d.import !== undefined) return $('#notebook').click();
+  if (d.delete !== undefined) {
+    if (!confirm('Delete this local observation?')) return;
+    local.notes.splice(Number(d.delete), 1);
+    save();
+    return render();
+  }
+  if (d.offset) {
+    const date = new Date(S.year, S.month - 1 + Number(d.offset), 1);
+    S.month = date.getMonth() + 1;
+    S.year = date.getFullYear();
+    return render();
+  }
+  if (d.today !== undefined) {
+    S.month = now().month;
+    S.year = now().year;
+    return render();
+  }
+  if (d.focus) {
+    const old = S.tab;
+    S.focus = Number(d.focus);
+    S.tab = 'overview';
+    render(old !== 'overview');
+    document.querySelector('[data-focus="' + S.focus + '"]')?.focus({ preventScroll: true });
+    return;
+  }
+  for (const k of ['mode', 'tab', 'calendar', 'shop'])
+    if (d[k]) {
+      S[k] = d[k];
+      render(k === 'tab');
+      const btn = document.querySelector('button[data-' + k + '][aria-pressed=true]');
+      btn?.focus({ preventScroll: true });
+      if (btn) btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      return;
+    }
+});
+document.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(e.target));
+  if (e.target.id === 'prices') {
+    const result = comparePrice(+data.count, +data.usual, +data.offer);
+    e.target.querySelector('output').textContent = result
+      ? '$' +
+        result.price.toFixed(3) +
+        ' each · ' +
+        Math.abs(result.discount).toFixed(1) +
+        '% ' +
+        (result.discount < 0 ? 'more' : 'saved') +
+        ' · ' +
+        (result.meetsTarget ? 'Above your 30% target' : 'Does not exceed 30%')
+      : 'Check the numbers entered.';
+  }
+  if (e.target.id === 'placement') trial(data.id, false);
+  if (e.target.id === 'note') {
+    if (!data.note.trim()) return toast('Add a note before saving.');
+    local.notes.unshift(data);
+    save('Observation saved in Journal');
+    dialog.close();
+    render();
+  }
+});
+document.addEventListener('input', (e) => {
+  if (e.target.type === 'search') {
+    S[e.target.id] = e.target.value;
+    render();
+  }
+});
+document.addEventListener('change', (e) => {
+  const { id, value, dataset, checked } = e.target;
+  if (id === 'notebook') return importNotebook(e.target);
+  if (dataset.check) {
+    local.checks[dataset.check] = checked;
+    save();
+    return;
+  }
+  if (dataset.method) {
+    const k = dataset.method;
+    local.methods[k] = [...document.querySelectorAll('[data-method="' + k + '"]:checked')].map(
+      (el) => el.value,
+    );
+    save('This month updated');
+    return;
+  }
+  if (id === 'area') return area(value);
+  if (!['focus', 'calendarArea', 'calendarMonth', 'year', 'scope', 'ideaMonth', 'kind'].includes(id))
+    return;
+  S[id] = typeof S[id] === 'number' ? Number(value) : value;
+  render();
+});
+let refreshing = false,
+  fingerprint = '',
+  registration;
+async function load() {
+  if (refreshing) return;
+  refreshing = true;
+  try {
+    const entries = await Promise.all(
+      files.map(async (f) => {
+        if (bundle) return [f, structuredClone(bundle.data[f])];
+        const r = await fetch('data/' + f + '.json', { cache: 'no-store' });
+        if (!r.ok) throw Error(f);
+        return [f, await r.json()];
+      }),
+    );
+    const fresh = JSON.stringify(entries);
+    if (fingerprint !== fresh) {
+      Object.assign(D, Object.fromEntries(entries));
+      D.encyclopedia.push(...D.design.candidates);
+      if (!fingerprint) {
+        try {
+          const saved = JSON.parse(localStorage.getItem(storageKey));
+          if (saved) Object.assign(local, notebook(D, saved));
+        } catch {
+          toast('Local notes unavailable');
+        }
+      }
+      render();
+      fingerprint = fresh;
+    }
+    $('#freshness').textContent = bundle
+      ? 'Personal copy'
+      : navigator.onLine
+        ? 'Loaded ' + new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })
+        : 'Offline copy';
+  } catch (err) {
+    console.error(err);
+    if (!fingerprint)
+      main.textContent = 'Unable to load garden. Check your connection and refresh. ' + err.message;
+    $('#freshness').textContent = 'Update unavailable';
+  } finally {
+    refreshing = false;
+  }
+}
+$('footer').innerHTML =
+  `<div>${icon('MapPin', 16)} Seattle, WA</div><small>Zone 8b · estimated</small><small id="freshness">Loading…</small><button id="refresh-app" aria-label="Refresh garden" title="Refresh garden">${icon('RefreshCw', 16)}</button>`;
+load();
+if (!bundle && 'serviceWorker' in navigator) {
+  const controlled = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (controlled) location.reload();
+  });
+  navigator.serviceWorker
+    .register('./sw.js', { updateViaCache: 'none' })
+    .then((r) => (registration = r))
+    .catch(() => toast('Offline installation unavailable'));
+}
+window.addEventListener('online', load);
+window.addEventListener('offline', () => ($('#freshness').textContent = 'Offline copy'));
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && !bundle) {
+    load();
+    registration?.update().catch(() => {});
+  }
+});

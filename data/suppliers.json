@@ -1,0 +1,138 @@
+{
+  "nurseries": [
+    {
+      "name": "Nichols Garden Nursery",
+      "url": "https://nicholsgardennursery.com/",
+      "relationship": "Previous supplier (saffron)",
+      "focus": "Edible planting stock",
+      "plant_ids": [
+        "saffron-crocus",
+        "garlic",
+        "peas",
+        "climbing-beans",
+        "cucumbers",
+        "tomatoes",
+        "basil",
+        "thyme",
+        "sage",
+        "edible-flowering-onions",
+        "artichokes"
+      ]
+    },
+    {
+      "name": "Brent & Becky's Bulbs",
+      "url": "https://brentandbeckysbulbs.com/",
+      "relationship": "Previous garden supplier",
+      "focus": "Specialty bulbs",
+      "plant_ids": [
+        "crocus-blue-pearl",
+        "crocus-jeanne-d-arc",
+        "crocus-barr-s-purple",
+        "crocus-blue-marlin",
+        "crocus-tricolor",
+        "crocus-prins-claus",
+        "crocus-firefly",
+        "striped-squill",
+        "muscari-plumosum",
+        "autumn-flowering-crocuses",
+        "saffron-crocus",
+        "peonies"
+      ]
+    },
+    {
+      "name": "BloomingBulb",
+      "url": "https://www.bloomingbulb.com/",
+      "relationship": "Previous garden supplier",
+      "focus": "Bulk bulbs",
+      "plant_ids": [
+        "crocus-blue-pearl",
+        "crocus-jeanne-d-arc",
+        "crocus-barr-s-purple",
+        "crocus-blue-marlin",
+        "crocus-tricolor",
+        "crocus-prins-claus",
+        "crocus-firefly",
+        "striped-squill",
+        "muscari-plumosum",
+        "autumn-flowering-crocuses",
+        "saffron-crocus",
+        "peonies"
+      ]
+    },
+    {
+      "name": "Sky Nursery",
+      "url": "https://www.skynursery.com/",
+      "relationship": "Purchase history unverified",
+      "focus": "Local nursery",
+      "plant_ids": [
+        "peonies",
+        "hostas",
+        "hardy-fuchsias",
+        "japanese-anemones",
+        "silver-foliage-plants",
+        "artichokes",
+        "asparagus"
+      ]
+    },
+    {
+      "name": "Christianson's Nursery",
+      "url": "https://www.christiansonsnursery.com/",
+      "relationship": "Purchase history unverified",
+      "focus": "Local nursery",
+      "plant_ids": [
+        "peonies",
+        "hostas",
+        "hardy-fuchsias",
+        "japanese-anemones",
+        "silver-foliage-plants",
+        "artichokes",
+        "asparagus"
+      ]
+    },
+    {
+      "name": "Swansons Nursery",
+      "url": "https://www.swansonsnursery.com/",
+      "relationship": "Purchase history unverified",
+      "focus": "Local nursery",
+      "plant_ids": [
+        "peonies",
+        "hostas",
+        "hardy-fuchsias",
+        "japanese-anemones",
+        "silver-foliage-plants",
+        "artichokes",
+        "asparagus",
+        "crocus-blue-pearl",
+        "crocus-jeanne-d-arc",
+        "crocus-barr-s-purple",
+        "crocus-blue-marlin",
+        "crocus-tricolor",
+        "crocus-prins-claus",
+        "crocus-firefly",
+        "striped-squill",
+        "muscari-plumosum",
+        "autumn-flowering-crocuses",
+        "saffron-crocus"
+      ]
+    },
+    {
+      "name": "Peony's Envy",
+      "url": "https://peonysenvy.com/",
+      "relationship": "Prospective supplier; no previous purchases",
+      "focus": "Specialty peonies",
+      "plant_ids": [
+        "peonies"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "plant_id": "saffron-crocus",
+      "supplier": "Nichols Garden Nursery",
+      "quantity": null,
+      "costUSD": null
+    }
+  ],
+  "offers": [],
+  "note": "Candidate suppliers are not verified product listings. Stock and prices require dated checks. Prefer genuine discounts greater than 30%; distinguish shipping from pickup."
+}

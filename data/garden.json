@@ -78,6 +78,26 @@
       "name": "Backyard foundation beds",
       "status": "working_inventory",
       "sunlight": "Mixed light"
+    },
+    {
+      "name": "Back herb garden",
+      "sunlight": "Check sun along the wall",
+      "status": "working_inventory"
+    },
+    {
+      "name": "Back path",
+      "sunlight": "Dappled to deep shade",
+      "status": "working_inventory"
+    },
+    {
+      "name": "Carport trough",
+      "sunlight": "Check light at the outer lip",
+      "status": "working_inventory"
+    },
+    {
+      "name": "Carport baskets",
+      "sunlight": "Sheltered light under the roof",
+      "status": "working_inventory"
     }
   ],
   "navigation": [
