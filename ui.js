@@ -83,7 +83,7 @@ export const now = () => {
 };
 const today = now();
 export const state = {
-  page: 'Analysis',
+  page: 'Atlas',
   area: 'Cherry tree border',
   mode: 'planted',
   tab: 'overview',

@@ -1,3 +1,4 @@
+import { atlas, selectPlace, loadGuide, mountGuide } from './atlas.js';
 import { lightbox } from './survey.js';
 import { comparePrice, files, months, comparison, located, notebook } from './garden.js';
 import { D, local, state as S, storageKey, icon, now, plant, view } from './ui.js';
@@ -8,11 +9,14 @@ import { loadEncyclopediaPhotos, loadIdeaImages, loadCultivarPhotos } from './ph
 const packed = document.getElementById('simmer-bundle');
 const bundle = packed ? JSON.parse(packed.textContent) : null;
 const assets = (html) =>
-  bundle ? html.replace(/(?:images|walks)\/[\w-]+\.jpg/g, (path) => bundle.images[path] || path) : html;
+  bundle
+    ? html.replace(/(?:images|walks)\/[\w-]+\.jpg/g, (path) => bundle.images[path] || path)
+    : html;
 const $ = (s) => document.querySelector(s),
   main = $('main'),
   dialog = $('dialog');
 const routes = {
+  Atlas: ['Trees', 'Garden atlas', atlas],
   Analysis: ['ChartNoAxesColumn', 'Analysis', analysis],
   Dashboard: ['House', 'This month', dashboard],
   Calendar: ['CalendarDays', 'Calendar', calendar],
@@ -52,6 +56,7 @@ function render(top = false) {
   }
   document.title = routes[S.page][1] + ' · Simmer Gardens';
   main.innerHTML = assets(routes[S.page][2]());
+  if (S.page === 'Atlas') mountGuide();
   if (!bundle) loadIdeaImages();
   if (top) {
     window.scrollTo(0, 0);
@@ -125,7 +130,9 @@ async function importNotebook(input) {
 function exportData() {
   const a = document.createElement('a');
   a.download = 'simmer-garden-notebook.json';
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(local, null, 2)], { type: 'application/json' }));
+  a.href = URL.createObjectURL(
+    new Blob([JSON.stringify(local, null, 2)], { type: 'application/json' }),
+  );
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
@@ -139,6 +146,18 @@ document.addEventListener('click', async (e) => {
   }
   if (b.id === 'refresh-app') {
     location.reload();
+    return;
+  }
+  if (b.id === 'atlas-open') return $('#atlas-file').click();
+  if (b.id === 'atlas-close') {
+    await loadGuide(null);
+    return render();
+  }
+  if (d.place !== undefined) {
+    selectPlace(d.place);
+    render();
+    main.querySelector('[data-place][aria-pressed=true]').focus({ preventScroll: true });
+    if (innerWidth <= 720) main.querySelector('.atlas-photo').scrollIntoView({ block: 'start' });
     return;
   }
   if (d.page) return go(d.page);
@@ -172,7 +191,8 @@ document.addEventListener('click', async (e) => {
   if (d.combo !== undefined) {
     const { ids, changes } = comparison(D, S.area, local.trials);
     for (const id of ids)
-      if (!located(D.bulb_inventory.find((e) => e.plant_id === id) || {})) local.trials[id] = S.area;
+      if (!located(D.bulb_inventory.find((e) => e.plant_id === id) || {}))
+        local.trials[id] = S.area;
     S.mode = 'planned';
     const best = changes.sort((a, b) => b.after - b.before - (a.after - a.before))[0];
     S.focus = months.indexOf(best.m) + 1;
@@ -286,7 +306,9 @@ document.addEventListener('change', (e) => {
     return;
   }
   if (id === 'area') return area(value);
-  if (!['focus', 'calendarArea', 'calendarMonth', 'year', 'scope', 'ideaMonth', 'kind'].includes(id))
+  if (
+    !['focus', 'calendarArea', 'calendarMonth', 'year', 'scope', 'ideaMonth', 'kind'].includes(id)
+  )
     return;
   S[id] = typeof S[id] === 'number' ? Number(value) : value;
   render();
@@ -354,5 +376,25 @@ document.addEventListener('visibilitychange', () => {
   if (!document.hidden && !bundle) {
     load();
     registration?.update().catch(() => {});
+  }
+});
+
+window.addEventListener('message', (e) => {
+  const frame = $('#atlas-frame');
+  if (
+    frame &&
+    e.source === frame.contentWindow &&
+    D.garden.sections.some((s) => s.name === e.data?.simmerArea)
+  )
+    area(e.data.simmerArea);
+});
+main.addEventListener('change', async (e) => {
+  if (e.target.id !== 'atlas-file' || !e.target.files.length) return;
+  try {
+    await loadGuide(e.target.files[0]);
+    if (S.page === 'Atlas') render();
+  } catch {
+    toast('Choose the original Simmer-Garden-Atlas.html file.');
+    e.target.value = '';
   }
 });
