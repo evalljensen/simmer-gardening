@@ -7,7 +7,7 @@ const places = [
   [10, 48, 'Vegetable garden', 'Full-sun garden'],
   [35, 62, 'Back herb garden', 'Backyard foundation beds'],
   [69, 66, 'Patio', 'Backyard upper garden'],
-  [84, 48, 'Full-shade side yard'],
+  [10, 18, 'Full-shade side yard'],
   [43, 80, 'Back path', 'Hillside'],
   [54, 94, 'Lower rose garden'],
 ];
