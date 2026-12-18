@@ -9,8 +9,6 @@ function silhouette(p, idx) {
   const green = () => paint[Math.floor(rand() * 5)];
   const flower =
     {
-      camellia: '#e994a5',
-      rhododendron: '#eeacbd',
       'hardy-fuchsias': '#df4781',
       'japanese-anemones': '#fffef1',
       hostas: '#c1afe0',

@@ -39,7 +39,12 @@
     "note": "Pink and orange roses open along the foot of the rock wall. Downhill 2:52 and uphill 0:00.",
     "kind": "Flowering",
     "month": 7,
-    "year": 2026
+    "year": 2026,
+    "colors": [
+      "pink",
+      "orange"
+    ],
+    "frame": "full-0"
   },
   {
     "date": "2026-07-01",
@@ -49,6 +54,24 @@
     "note": "Purple heads open beside the chair on the back lawn. Uphill 1:10. Cultivar unconfirmed.",
     "kind": "Flowering",
     "month": 7,
-    "year": 2026
+    "year": 2026,
+    "colors": [
+      "violet"
+    ],
+    "frame": "full-70"
+  },
+  {
+    "date": "2026-07-01",
+    "date_precision": "day",
+    "area": "Backyard",
+    "plant": "",
+    "kind": "Flowering",
+    "month": 7,
+    "year": 2026,
+    "note": "Pink clusters over the fence by the hillside. The plant is unidentified. Trace the stems before assigning them to the wild rose.",
+    "colors": [
+      "pink"
+    ],
+    "frame": "front-94"
   }
 ]

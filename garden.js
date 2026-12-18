@@ -50,6 +50,7 @@ export const located = (x) => x.location || x.locations?.join(' & ') || x.intend
 export const areaLabel = (x) =>
   (x.location_status === 'tentative' ? 'Likely · ' : '') +
   (located(x) || x.candidate_locations?.join(' or ') || 'Garden-wide');
+export const petals = ['pink', 'white', 'blue', 'violet', 'red', 'orange', 'yellow', 'green'];
 export const currentArea = (name) => (name === 'Backyard upper garden' ? 'Backyard' : name);
 export const plantedHere = (e, area) => {
   // A local mix can describe part of a garden-wide inventory without adding a variety.
@@ -287,7 +288,11 @@ export function notebook(d, raw) {
         : [],
     ),
   );
-  const notes = raw.notes.map(({ area, kind, date, plant, note }) => {
+  const notes = raw.notes.map(({ area, kind, date, plant, note, colors, peak }) => {
+    if (area === 'Full-sun garden' && typeof note === 'string') {
+      note = '[Archived area] ' + note;
+      area = 'all';
+    }
     area = currentArea(area);
     if (
       (area !== 'all' && !known.has(area)) ||
@@ -299,7 +304,13 @@ export function notebook(d, raw) {
       (plant && !byId(d, plant))
     )
       throw Error('Observation');
-    return { area, kind, date, plant, note };
+    const record = { area, kind, date, plant, note };
+    if (kind === 'Flowering') {
+      const valid = Array.isArray(colors) ? colors.filter((c) => petals.includes(c)) : [];
+      if (valid.length) record.colors = [...new Set(valid)];
+      if (peak === true && plant) record.peak = true;
+    }
+    return record;
   });
   return { checks, trials, methods, notes };
 }

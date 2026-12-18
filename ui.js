@@ -87,7 +87,12 @@ export const state = {
   walkMonth: today.month,
   walkYear: today.year,
   spot: '',
-  area: 'Cherry tree border',
+  area: 'Backyard',
+  flowerFilter: 'all',
+  trees: 4,
+  ideasView: 'album',
+  albumChapter: 'Back patio',
+  calendarMode: 'planted',
   mode: 'planted',
   tab: 'overview',
   focus: 4,
@@ -107,14 +112,21 @@ export const local = { trials: {}, checks: {}, methods: {}, notes: [] };
 export const storageKey = 'simmer-gardens-v1';
 export const view = (area = state.area, mode = state.mode) =>
   inventory(D, area, mode, local.trials);
+export const flowerPaint = {
+  pink: '#ee99b6',
+  white: '#fffdf3',
+  blue: '#6896dc',
+  violet: '#8772bc',
+  purple: '#8772bc',
+  red: '#c8453e',
+  orange: '#ed9455',
+  yellow: '#f2cf56',
+  green: '#92b577',
+};
 export const colorInfo = (p) =>
   lawnPalette[p.id] || [
-    p.id === 'azalea' ? 'Hot pink' : p.flower_colors?.join(' / ') || 'Colour unknown',
-    p.id === 'azalea'
-      ? '#ea2876'
-      : { white: '#fffdf3', pink: '#eda4bb', blue: '#6896dc', violet: '#8273bc' }[
-          p.flower_colors?.[0]
-        ] || '#c2c9c5',
+    p.id === 'azalea' ? 'Neon pink' : p.flower_colors?.join(' / ') || 'Colour unknown',
+    p.id === 'azalea' ? '#ea2876' : flowerPaint[p.flower_colors?.[0]] || '#c2c9c5',
   ];
 export const picture = (id, alt = '', cls = '') =>
   D.credits[id]

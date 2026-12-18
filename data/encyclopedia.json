@@ -513,7 +513,10 @@
     },
     "height_cm": null,
     "spread_cm": null,
-    "flower_colors": null,
+    "flower_colors": [
+      "pink",
+      "orange"
+    ],
     "toxicity": null,
     "propagation": null,
     "maintenance": null,

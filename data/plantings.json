@@ -15,7 +15,8 @@
     "status": "existing",
     "location": "Patio",
     "plant_id": "pear",
-    "location_basis": "Working assignment from garden discussions and survey; revise if needed"
+    "location_basis": "Working assignment from garden discussions and survey; revise if needed",
+    "location_status": "tentative"
   },
   {
     "plant": "Sweet cherry",
@@ -24,7 +25,7 @@
     "status": "existing",
     "location": "Cherry tree border",
     "plant_id": "sweet-cherry",
-    "location_basis": "Working assignment from garden discussions and survey; revise if needed"
+    "location_basis": "Cherry border located by the gardener. Verify individual tree labels."
   },
   {
     "plant": "Sour cherry",
@@ -121,7 +122,7 @@
     "status": "existing",
     "location": "Lower rose garden",
     "plant_id": "english-shrub-roses",
-    "location_basis": "Working assignment from garden discussions and survey; revise if needed",
+    "location_basis": "Rose border visible on both July walks. Cultivars still need checking.",
     "details": "Open pink and orange flowers on the lower wall in July. Count and rose class come from the original record."
   },
   {
@@ -130,17 +131,22 @@
     "status": "existing",
     "location": "Cherry tree border",
     "plant_id": "hostas",
-    "location_basis": "Working assignment from garden discussions and survey; revise if needed"
+    "location_basis": "Working assignment from garden discussions and survey; revise if needed",
+    "location_status": "tentative"
   },
   {
     "plant": "Azalea",
     "plant_id": "azalea",
     "location": "Backyard",
     "quantity": null,
-    "details": "Hot pink azalea in the backyard.",
+    "details": "Neon pink. At the peak described by the gardener, this was the only visible pink in the backyard.",
     "status": "existing",
-    "location_basis": "Backyard placement confirmed by owner.",
-    "inventory_subset": false
+    "location_basis": "Backyard location, color and measurements reported by the gardener.",
+    "inventory_subset": false,
+    "measured_ft": {
+      "height": 4,
+      "spread": 6
+    }
   },
   {
     "plant": "Japanese maple",
@@ -180,7 +186,8 @@
     "details": "Label identification; area provisional.",
     "status": "existing",
     "location_basis": "Working survey or discussion assignment",
-    "inventory_subset": false
+    "inventory_subset": false,
+    "location_status": "tentative"
   },
   {
     "plant": "Evergreen huckleberry",
@@ -190,7 +197,8 @@
     "details": "Thunderbird cultivar label previously recorded; area provisional.",
     "status": "existing",
     "location_basis": "Working survey or discussion assignment",
-    "inventory_subset": false
+    "inventory_subset": false,
+    "location_status": "tentative"
   },
   {
     "plant": "Ceanothus",
@@ -200,7 +208,8 @@
     "details": "Label identification; cultivar and area provisional.",
     "status": "existing",
     "location_basis": "Working survey or discussion assignment",
-    "inventory_subset": false
+    "inventory_subset": false,
+    "location_status": "tentative"
   },
   {
     "plant": "Juniper",
@@ -210,7 +219,8 @@
     "details": "Visible low evergreen shrub.",
     "status": "existing",
     "location_basis": "Working survey or discussion assignment",
-    "inventory_subset": false
+    "inventory_subset": false,
+    "location_status": "tentative"
   },
   {
     "plant": "Blue spruce",
@@ -220,7 +230,8 @@
     "details": "Working visual identification.",
     "status": "existing",
     "location_basis": "Working survey or discussion assignment",
-    "inventory_subset": false
+    "inventory_subset": false,
+    "location_status": "tentative"
   },
   {
     "plant": "Evergreen screening conifers",
@@ -230,7 +241,8 @@
     "details": "Tall evergreen screen; exact species unknown.",
     "status": "existing",
     "location_basis": "Working survey or discussion assignment",
-    "inventory_subset": false
+    "inventory_subset": false,
+    "location_status": "tentative"
   },
   {
     "plant": "Doublefile viburnum",
@@ -240,7 +252,8 @@
     "details": "Label identification; cultivar uncertain.",
     "status": "existing",
     "location_basis": "Working survey or discussion assignment",
-    "inventory_subset": false
+    "inventory_subset": false,
+    "location_status": "tentative"
   },
   {
     "plant": "Dappled willow",
@@ -250,7 +263,8 @@
     "details": "Hakuro Nishiki label.",
     "status": "existing",
     "location_basis": "Working survey or discussion assignment",
-    "inventory_subset": false
+    "inventory_subset": false,
+    "location_status": "tentative"
   },
   {
     "plant": "Japanese pieris",
@@ -260,7 +274,8 @@
     "details": "Working visual identification.",
     "status": "existing",
     "location_basis": "Working survey or discussion assignment",
-    "inventory_subset": false
+    "inventory_subset": false,
+    "location_status": "tentative"
   },
   {
     "plant": "Rosemary",
@@ -300,7 +315,8 @@
     "details": "Underplanting visible; subset of existing garden-wide inventory.",
     "status": "existing",
     "location_basis": "Working survey or discussion assignment",
-    "inventory_subset": true
+    "inventory_subset": true,
+    "location_status": "tentative"
   },
   {
     "plant": "Sour cherry",
@@ -310,7 +326,8 @@
     "details": "Montmorency sour cherry tree",
     "status": "existing",
     "location_basis": "Working survey or discussion assignment",
-    "inventory_subset": false
+    "inventory_subset": false,
+    "location_status": "tentative"
   },
   {
     "plant": "Bear's breeches (Acanthus)",
@@ -376,7 +393,8 @@
     "status": "existing",
     "inventory_subset": true,
     "details": "Part of garden-wide approximately 40 shrubs.",
-    "location_basis": "Working assignment within widespread planting"
+    "location_basis": "Working assignment within widespread planting",
+    "location_status": "tentative"
   },
   {
     "plant": "Rhododendrons",
@@ -396,7 +414,8 @@
     "status": "existing",
     "inventory_subset": true,
     "details": "Part of garden-wide approximately 40 shrubs.",
-    "location_basis": "Working assignment within widespread planting"
+    "location_basis": "Working assignment within widespread planting",
+    "location_status": "tentative"
   },
   {
     "plant": "Camellia",
@@ -412,7 +431,8 @@
     "quantity": 2,
     "location": "Full-shade side yard",
     "status": "existing",
-    "details": "A couple of large camellias along path; approximate count and path section assignment."
+    "details": "A couple of large camellias along path; approximate count and path section assignment.",
+    "location_status": "tentative"
   },
   {
     "plant": "Blueberry",
@@ -471,7 +491,8 @@
     "location": "Roadside border",
     "status": "existing",
     "details": "Part of the existing garden-wide estimate of about 40 shrubs.",
-    "location_basis": "Working match to the roadside foliage at the start of the downhill walk. Check the exact hedge boundary."
+    "location_basis": "Working match to the roadside foliage at the start of the downhill walk. Check the exact hedge boundary.",
+    "location_status": "tentative"
   },
   {
     "plant": "Wild rose",

@@ -1,4 +1,5 @@
 import { atlas, selectPlace, loadGuide, mountGuide } from './atlas.js';
+import { referenceView, openAlbum } from './vision.js';
 import { lightbox } from './survey.js';
 import {
   comparePrice,
@@ -31,7 +32,7 @@ const routes = {
   'Shopping List': ['ShoppingBasket', 'Shopping', shopping],
   'Garden Sections': ['Map', 'Sections', sections],
   'Plant Encyclopedia': ['Leaf', 'Encyclopedia', library],
-  Inspiration: ['Images', 'Planting ideas', inspiration],
+  Inspiration: ['Images', 'Inspiration', inspiration],
   Journal: ['BookOpen', 'Journal', journal],
 };
 let timer;
@@ -83,6 +84,7 @@ function modal(html) {
 function go(page) {
   S.page = page;
   if (page === 'Inspiration') {
+    S.ideasView = 'album';
     S.ideaMonth = 0;
     S.kind = 'all';
     S.ideaSearch = '';
@@ -94,11 +96,13 @@ function go(page) {
   }
   render(true);
 }
-function area(name, m) {
+function area(name, m, tab = 'overview') {
   S.area = name;
   S.page = 'Analysis';
-  S.tab = 'overview';
-  const counts = view().blooms.map((a) => a.length);
+  S.tab = tab;
+  S.spot = '';
+  S.mode = tab === 'plan' ? 'planned' : 'planted';
+  const counts = view(name, 'planted').blooms.map((a) => a.length);
   S.focus = m || (Math.max(...counts) ? counts.indexOf(Math.max(...counts)) + 1 : now().month);
   render(true);
 }
@@ -112,7 +116,7 @@ function trial(id, remove) {
     ? 'Removed from plan'
     : old && old !== S.area
       ? 'Moved from ' + old
-      : 'Added to ' + S.area;
+      : 'Added to plan · ' + S.area;
   save(msg + ' · ' + plant(id).name);
   render();
 }
@@ -156,6 +160,11 @@ document.addEventListener('click', async (e) => {
     location.reload();
     return;
   }
+  if (b.id === 'import-album') return $('#album-file').click();
+  if (b.id === 'close-album') {
+    openAlbum(null);
+    return render();
+  }
   if (b.id === 'atlas-open') {
     const embedded = $('#atlas-data');
     if (!embedded) return $('#atlas-file').click();
@@ -173,7 +182,15 @@ document.addEventListener('click', async (e) => {
     if (innerWidth <= 720) main.querySelector('.atlas-photo').scrollIntoView({ block: 'start' });
     return;
   }
-  if (d.page) return go(d.page);
+  if (d.page) {
+    if (d.page === 'Analysis') {
+      S.mode = 'planted';
+      S.tab = 'overview';
+    }
+    return go(d.page);
+  }
+  if (d.vision) return area(d.vision, 0, 'vision');
+  if (d.reference !== undefined) return modal(referenceView(Number(d.reference)));
   if (d.frame !== undefined) return modal(lightbox(Number(d.frame)));
   if (d.visit) {
     dialog.close();
@@ -195,7 +212,11 @@ document.addEventListener('click', async (e) => {
   if (d.area) return area(d.area, Number(d.cell));
   if (d.move) {
     const list = ['all', ...Object.keys(D.design.areas)];
-    return area(list[(list.indexOf(S.area) + Number(d.move) + list.length) % list.length]);
+    return area(
+      list[(list.indexOf(S.area) + Number(d.move) + list.length) % list.length],
+      0,
+      S.tab,
+    );
   }
   if (d.plant) {
     modal(profile(d.plant));
@@ -220,6 +241,7 @@ document.addEventListener('click', async (e) => {
       if (!located(D.bulb_inventory.find((e) => e.plant_id === id) || {}))
         local.trials[id] = S.area;
     S.mode = 'planned';
+    S.tab = 'plan';
     const best = changes.sort((a, b) => b.after - b.before - (a.after - a.before))[0];
     S.focus = months.indexOf(best.m) + 1;
     dialog.close();
@@ -227,7 +249,7 @@ document.addEventListener('click', async (e) => {
     render(true);
     return;
   }
-  if (d.observe) return modal(noteForm(d.observe));
+  if (d.observe) return modal(noteForm(d.observe, d.forPlant));
   if (d.copy) {
     const s = d.copy,
       prompt =
@@ -244,6 +266,12 @@ document.addEventListener('click', async (e) => {
     } catch {
       window.prompt('Copy this prompt', prompt);
     }
+    return;
+  }
+  if (d.trees) {
+    S.trees = Number(d.trees);
+    render();
+    document.querySelector('[data-trees][aria-pressed=true]').focus({ preventScroll: true });
     return;
   }
   if (d.trial) return trial(d.trial, local.trials[d.trial] === S.area);
@@ -269,16 +297,19 @@ document.addEventListener('click', async (e) => {
   if (d.focus) {
     const old = S.tab;
     S.focus = Number(d.focus);
-    S.tab = 'overview';
-    render(old !== 'overview');
+    S.tab = old === 'plan' ? 'plan' : 'overview';
+    render(old !== S.tab);
     document.querySelector('[data-focus="' + S.focus + '"]')?.focus({ preventScroll: true });
     return;
   }
-  for (const k of ['mode', 'tab', 'calendar', 'shop'])
+  for (const k of ['mode', 'tab', 'calendar', 'shop', 'ideasView', 'calendarMode'])
     if (d[k]) {
       S[k] = d[k];
+      if (k === 'tab') S.mode = d[k] === 'plan' ? 'planned' : 'planted';
       render(k === 'tab');
-      const btn = document.querySelector('button[data-' + k + '][aria-pressed=true]');
+      const btn = document.querySelector(
+        'button[data-' + k.replace(/[A-Z]/g, (x) => '-' + x.toLowerCase()) + '][aria-pressed=true]',
+      );
       btn?.focus({ preventScroll: true });
       if (btn) btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       return;
@@ -303,6 +334,14 @@ document.addEventListener('submit', (e) => {
   if (e.target.id === 'placement') trial(data.id, false);
   if (e.target.id === 'note') {
     if (!data.note.trim()) return toast('Add a note before saving.');
+    if (data.kind === 'Flowering') {
+      if (data.flowerColor) data.colors = [data.flowerColor];
+      if (data.peak && data.plant) data.peak = true;
+      else delete data.peak;
+      if (S.page === 'Analysis' && (S.area === 'all' || S.area === data.area))
+        S.focus = Number(data.date.slice(5, 7));
+    } else delete data.peak;
+    delete data.flowerColor;
     local.notes.unshift(data);
     save('Observation saved in Journal');
     dialog.close();
@@ -319,8 +358,25 @@ document.addEventListener('input', (e) => {
     render();
   }
 });
-document.addEventListener('change', (e) => {
+document.addEventListener('change', async (e) => {
   const { id, value, dataset, checked } = e.target;
+  if (e.target.name === 'kind' && e.target.form?.id === 'note') {
+    $('#flower-fields').hidden = value !== 'Flowering';
+    return;
+  }
+  if (id === 'album-file') {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      if (file.size > 50_000_000) throw Error('Album too large');
+      openAlbum(JSON.parse(await file.text()));
+      render();
+    } catch {
+      e.target.value = '';
+      toast('Choose the Simmer-Inspiration.json file.');
+    }
+    return;
+  }
   if (id === 'notebook') return importNotebook(e.target);
   if (dataset.check) {
     local.checks[dataset.check] = checked;
@@ -335,16 +391,13 @@ document.addEventListener('change', (e) => {
     save('This month updated');
     return;
   }
-  if (id === 'area' && S.tab === 'walk') {
-    S.area = value;
-    S.spot = '';
-    return render(true);
-  }
-  if (id === 'area') return area(value);
+  if (id === 'area') return area(value, 0, S.tab === 'areaMap' ? 'overview' : S.tab);
   if (
     ![
       'focus',
       'calendarArea',
+      'albumChapter',
+      'flowerFilter',
       'calendarMonth',
       'year',
       'scope',

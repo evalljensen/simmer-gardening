@@ -7,7 +7,7 @@ export function areaPhoto(area) {
   return list.find((f) => f.cover?.includes(area)) || list[0];
 }
 export const plantFrame = (id, bloom = false) =>
-  D.media.find((f) => f.path && (bloom ? f.blooms : f.plants)?.includes(id));
+  D.media.find((f) => f.kind === 'survey' && f.path && (bloom ? f.blooms : f.plants)?.includes(id));
 export const stamp = (f) =>
   f.date +
   (Number.isFinite(f.seconds)

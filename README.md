@@ -1,6 +1,6 @@
 # Simmer Gardens
 
-A Seattle garden planner for a working plant inventory. Open **Analysis** and choose an area. Select any month for the flowering list, or **All areas** to compare a month across the garden. **Compare a combination** shows only the proposed changes to the planted baseline. Use **Try in full plan** to save those placements in this browser.
+A Seattle garden planner for a working plant inventory. Open **Analysis** and choose an area. Select any month for the flowering list, or **All areas** to compare a month across the garden. Under **Planting plan**, **Compare a combination** shows only the proposed changes to the planted baseline. Use **Try in full plan** to save those placements in this browser.
 
 ## Run locally
 
@@ -23,8 +23,10 @@ Open the resulting HTML in a current browser that supports import maps. The file
 
 ## Use the plan
 
-- **Planted** counts distinct plant profiles from the existing inventory plus bulbs recorded as planted. A grouping can cover many individual plants or cultivars. A profile counts once garden-wide and can appear in multiple areas. The herb bed provisionally shares the existing rosemary profile.
-- **+ Purchased** adds unplanted purchases. **Full plan** also includes definite intentions and local trials. Unassigned plants count only in the whole garden. An area's planting plan can move a purchased group between eligible locations. Research holds and uncertain stock are excluded.
+- **What’s here** counts distinct plant profiles from the existing inventory plus bulbs recorded as planted. A grouping can cover many individual plants or cultivars. A profile counts once garden-wide and can appear in multiple areas. The herb bed provisionally shares the existing rosemary profile.
+- **Balance** shows estimated flower colors by month and height. A dot marks a month with a dated observation. Select a month to see the evidence and any available garden frames. The height breakdown uses measured height first, then the midpoint of the mature range. Missing heights stay separate. **All areas** lets you filter the entire garden by flower color.
+- **My vision** holds goals, suggested directions and album studies. In the patio concept, compare four and six trees. The drawing shows relationships only. Actual tree counts, walnut species and safe setbacks need a site check.
+- **Planting plan** is the place to test changes. **+ Purchased** adds unplanted purchases. **Full plan** also includes definite intentions and local trials. Unassigned plants count only in the whole garden. An area's planting plan can move a purchased group between eligible locations. Research holds and uncertain stock are excluded.
 - **Height & layers** uses mature ranges. Silhouette height represents the range midpoint. Width is illustrative. Look up the listed spread before choosing spacing.
 - **Seasons** shows estimated bloom, colour, harvest and foliage. Two profiles with the same month may flower at different times within it. Empty cells indicate missing windows. Validate overlap, light, moisture, safety, mature dimensions and exact varieties on site.
 - **Calendar** includes seeds, starts, planting and care. Choose growing methods for monthly reminders. **Shopping** orders reminders by the next purchase window. A nursery listing is a lead. Stock and discounts are unverified. The bulk calculator uses entered totals.
@@ -42,12 +44,20 @@ Bundled plant and landscape examples are Wikimedia Commons references. See the i
 
 Open **Through time** in the atlas or analysis to compare the same viewpoint on different dates. The four switchback pairs come from handheld walks. Use the slider to compare foliage and structure. The viewpoints are approximate.
 
-Use **Log a bloom** for flowers you see. Use **No blooms seen** with **General note** after checking the whole bed. Two distinct days without flowers prompt a gap review if that month has no recorded blooms. A missing photo or a general survey never implies a gap. The proposed six core and four optional views in `data/garden.json` are a plan for future cameras. The app does not connect to cameras.
+Use **Log a bloom** for flowers you see. Enter the area, plant, visit date and flower color for each plant separately. A same-day repeat requires two distinct profiles of the same color in the same area on the same date. The backyard azalea entry has a shortcut for recording peak pink. April and May are estimates until the gardener logs a dated peak.
+
+Use regular survey notes to track the rest of a visit. Use **No blooms seen** with **General note** after checking the whole bed. Two distinct days without flowers prompt a gap review if that month has no recorded blooms. A missing photo or a general survey never implies a gap. The proposed six core and four optional views in `data/garden.json` are a plan for future cameras. The app does not connect to cameras.
 
 The spring order is complete. The quantities bought are retained in `purchased_quantity`. Unknown planted counts remain null. Split locations share one profile. The roadside mix is an area-only description of the existing spring order.
 
 ## Garden atlas
 
-Select a numbered area to see reference photography, planting guidance and projected flowering counts. Choose a month to open the analysis. The public diagram is schematic.
+Select a numbered area to see garden photography where available, site notes and estimated flowering counts for the existing plants. Choose a month to open the analysis. The public diagram is schematic.
 
 Use **Open private atlas** with the original or updated standalone Simmer Garden Atlas HTML export on HTTPS or localhost. The app checks the export's SHA-256 fingerprint before loading it in a sandboxed frame. The file stays in memory until you close the private atlas or refresh. Keep private exports outside the repository. A revised export needs a new reviewed fingerprint in atlas.js.
+
+## Inspiration
+
+The eight chapters in **Inspiration** include the patio sequences, seasonal studies and separately labeled AI examples. Switch to **Planting ideas** there for the edible almanac. The personal edition can embed local images. In a hosted copy, **Open private photos** loads a local Simmer-Inspiration.json file for the current tab. Closing private photos or reloading clears that selection. The app never adds these references to the garden surveys or notebook.
+
+The optional file is a JSON array of groups. Each group has a title matching a design study and an images array of base64 JPEG strings. Keep this file outside the site root.
