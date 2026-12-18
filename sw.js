@@ -1,1 +1,82 @@
-const CACHE="garden-compact-layering-v1";const FILES=["./", "index.html", "style.css", "app.js", "manifest.json", "icon.svg", "data/planting_ideas.json", "data/growing_methods.json", "data/monthly_plan.json", "data/observations.json", "data/garden.json", "data/maintenance_rules.json", "data/media.json", "data/encyclopedia.json", "data/absent_plants.json", "data/preferences.json", "data/intentions.json", "data/plantings.json", "data/bulb_inventory.json"];self.addEventListener("install",e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(FILES.map(f=>new Request(new URL(f,self.registration.scope),{cache:"reload"})));await self.skipWaiting()})()));self.addEventListener("activate",e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith("garden-")&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));self.addEventListener("fetch",e=>{if(e.request.method!=="GET"||!e.request.url.startsWith(self.registration.scope))return;e.respondWith((async()=>{const c=await caches.open(CACHE);try{const r=await fetch(e.request,{cache:"no-store"});if(r.ok)await c.put(e.request,r.clone());return r}catch(err){const cached=await c.match(e.request);if(cached)return cached;throw err}})())});
+const CACHE = 'simmer-gardens-v3';
+const files = [
+  './',
+  'index.html',
+  'manifest.json',
+  'style.css',
+  'icon.svg',
+  'icons.svg',
+  'app.js',
+  'ui.js',
+  'analysis.js',
+  'garden.js',
+  'planner.js',
+  'photos.js',
+  'library.js',
+  'elevation.js',
+  'flowers.js',
+  'survey.js',
+];
+const data = [
+  'garden',
+  'encyclopedia',
+  'plantings',
+  'bulb_inventory',
+  'intentions',
+  'preferences',
+  'maintenance_rules',
+  'absent_plants',
+  'media',
+  'observations',
+  'monthly_plan',
+  'growing_methods',
+  'planting_ideas',
+  'suppliers',
+  'design',
+  'credits',
+];
+self.addEventListener('install', (event) =>
+  event.waitUntil(
+    (async () => {
+      const c = await caches.open(CACHE);
+      await c.addAll(
+        [...files, ...data.map((f) => 'data/' + f + '.json')].map(
+          (f) => new Request(new URL(f, self.registration.scope), { cache: 'reload' }),
+        ),
+      );
+      const credits = await (await c.match('data/credits.json')).json();
+      for (const key of Object.keys(credits)) await c.add('images/' + key + '.jpg').catch(() => {});
+      await self.skipWaiting();
+    })(),
+  ),
+);
+self.addEventListener('activate', (event) =>
+  event.waitUntil(
+    (async () => {
+      for (const k of await caches.keys())
+        if ((k.startsWith('simmer-gardens-') || k === 'garden-compact-layering-v1') && k !== CACHE)
+          await caches.delete(k);
+      await self.clients.claim();
+    })(),
+  ),
+);
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET' || !req.url.startsWith(self.registration.scope)) return;
+  event.respondWith(
+    (async () => {
+      const c = await caches.open(CACHE);
+      const cached = await c.match(req, { ignoreSearch: true });
+      if (cached && req.url.includes('/images/')) return cached;
+      try {
+        const res = await fetch(req, { cache: 'no-store' });
+        if (!res.ok && cached) return cached;
+        if (res.ok) await c.put(req, res.clone()).catch(() => {});
+        return res;
+      } catch (e) {
+        if (cached) return cached;
+        throw e;
+      }
+    })(),
+  );
+});

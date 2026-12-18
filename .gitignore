@@ -10,3 +10,7 @@ secrets.json
 private/
 .DS_Store
 node_modules/
+
+# Personal survey exports
+walks/
+Simmer-Gardens*.html

@@ -1,1 +1,27 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css"><title>Simmer Gardens</title></head><body><aside><h1>Simmer Gardens</h1><nav id="nav"></nav></aside><main id="main" aria-live="polite">Loading garden…</main><script src="app.js" defer></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Simmer Gardens</title>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to garden</a>
+    <aside>
+      <div class="brand"><img src="icon.svg" alt="" width="32" height="32" />Simmer Gardens</div>
+      <nav aria-label="Garden"></nav>
+      <footer></footer>
+    </aside>
+    <main id="main" tabindex="-1">Loading garden…</main>
+    <dialog>
+      <button id="close" aria-label="Close">×</button>
+      <div id="modal"></div>
+    </dialog>
+    <div role="status" id="toast"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

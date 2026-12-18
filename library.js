@@ -1,0 +1,178 @@
+import { frames, album } from './survey.js';
+import { range, months } from './garden.js';
+import {
+  D,
+  state as S,
+  local,
+  view,
+  areaName,
+  esc,
+  icon,
+  link,
+  rule,
+  areas,
+  external,
+  options,
+  heading,
+  plant,
+  now,
+  size,
+  buy,
+  colorInfo,
+  est,
+  safety,
+} from './ui.js';
+import { suppliers, ideas } from './planner.js';
+import { quantity, cover, plantPhoto, photoKey, empty } from './analysis.js';
+import { encyclopediaPhotos } from './photos.js';
+
+export function sections() {
+  return (
+    heading(
+      'Garden sections',
+      'Location notes include approximate and provisional assignments. Open an area to compare planting plans.',
+    ) +
+    `<div class="cards regions">${D.garden.sections
+      .map((s) => {
+        const v = view(s.name, 'planted'),
+          frame = frames(s.name)[0];
+        return `<article><button data-area="${s.name}" class="cardphoto"><img src="${frame ? esc(frame.path) : 'images/' + cover(s.name) + '.jpg'}" loading="lazy" alt="">${frame ? '<span>Garden walk</span>' : ''}</button><h3><button class="text" data-area="${s.name}">${s.name} ${icon('ArrowUpRight', 15)}</button></h3><p>${s.sunlight || 'Light to confirm'} · ${v.plants.length} profiles</p>
+ <details><summary>Inventory & site notes</summary><p>${esc(D.design.areas[s.name]?.field)}</p><p>${v.plants.map((p) => link(p)).join(', ') || 'No assigned plants yet.'}</p>
+ ${[
+   s.dimensions_note,
+   s.irrigation,
+   s.grass_health && 'Grass · ' + s.grass_health,
+   s.project,
+   s.research_constraint,
+ ]
+   .filter(Boolean)
+   .map((v) => '<p>' + esc(v) + '</p>')
+   .join(
+     '',
+   )}<button class="inline" data-copy="${s.name}">Copy interview prompt</button></details></article>`;
+      })
+      .join('')}</div>` +
+    rule('Garden-wide & unassigned records') +
+    D.plantings
+      .filter((x) => !x.location)
+      .map(
+        (e) => `<div class="item"><div>${link(plant(e.plant_id))}<p>${esc(e.details)}</p></div></div>`,
+      )
+      .join('') +
+    `<p class="footnote">Images without a Garden walk label are illustrative references. ${esc(D.garden.source)}</p>`
+  );
+}
+export function library() {
+  const included = new Set(view('all', S.scope).plants.map((p) => p.id));
+  const list = D.encyclopedia.filter(
+    (p) =>
+      (S.scope === 'all' || included.has(p.id)) &&
+      [
+        p.name,
+        p.botanical_name,
+        p.id,
+        p.sunlight,
+        ...D.plantings.filter((e) => e.plant_id === p.id).flatMap((e) => [e.location, e.details]),
+      ]
+        .join(' ')
+        .toLowerCase()
+        .includes(S.search.trim().toLowerCase()),
+  );
+  return (
+    heading('Plant encyclopedia') +
+    `<div class="controls"><input id="search" type="search" placeholder="Plant, botanical name or area" aria-label="Search plants" value="${esc(S.search)}"><select id="scope" aria-label="Inventory">${options(
+      [
+        ['all', 'All plants'],
+        ['planted', 'Planted'],
+        ['purchased', 'With purchases'],
+        ['planned', 'Full plan'],
+      ],
+      S.scope,
+    )}</select></div><p class="muted">${list.length} profiles · Includes preliminary estimates and reference images.</p>
+ <div class="cards library">${list.map((p) => `<button data-plant="${p.id}">${plantPhoto(p)}<b>${esc(p.name)}</b><small>${esc(p.botanical_name || 'Group to research')}</small><span>${p.calendar.flowering?.length ? 'Bloom · ' + range(p.calendar.flowering) : esc(p.foliage_type || 'Timing unknown')}</span></button>`).join('')}</div>` +
+    (list.length ? '' : empty('No matching plants.'))
+  );
+}
+export function credit(key) {
+  const c = D.credits[key];
+  return `<p class="muted">${external(c.url, c.title)} · ${esc(c.author)} · ${c.licenseURL ? external(c.licenseURL, c.license) : esc(c.license)}</p>`;
+}
+export function profile(id) {
+  const p = plant(id),
+    photo = photoKey(id);
+  const recs = [...D.plantings, ...D.bulb_inventory, ...D.intentions].filter((e) => e.plant_id === id);
+  const rows = [
+    ['Sunlight', p.sunlight],
+    ['Mature height', size(p)],
+    ['Mature spread', size(p, 'spread')],
+    ['Foliage', p.foliage_type],
+    ['Flower colour', colorInfo(p)[0]],
+    ['Order', buy(id)?.length && range(buy(id))],
+    ...Object.entries(p.calendar)
+      .filter(([, ms]) => ms?.length)
+      .map(([k, ms]) => [k.replaceAll('_', ' '), range(ms)]),
+  ];
+  return `<h1>${esc(p.name)}</h1><p><i>${esc(p.botanical_name)}</i></p>
+ ${D.credits[photo] ? `<img class="detail" alt="${esc(p.name)} reference" src="images/${photo}.jpg">${credit(photo)}<small>Illustrative reference. Cultivar and flower colour may differ.</small>` : ''}
+ <p>${esc(p.design_interest)}</p><div class="facts">${rows
+   .filter(([k, v]) => v)
+   .map(([k, v]) => `<div><small class="capitalize">${k}</small>${esc(v)}</div>`)
+   .join('')}</div>
+ ${[p.size_note, p.timing_note || est, p.maintenance, p.propagation]
+   .filter(Boolean)
+   .map((n) => '<p>' + esc(n) + '</p>')
+   .join('')}
+ <p class="hint">${esc(safety(id) || 'Safety unverified. Check the exact species for child and pet safety before planting.')}</p>
+ ${rule('In your garden')}${recs.map((e) => `<div class="item"><div><b>${esc(e.location || e.intended_location || e.candidate_locations?.join(' or ') || 'Garden-wide')}</b> · ${esc(e.status.replaceAll('_', ' '))}${e.status === 'purchased' || e.status === 'planted' ? ' · ' + quantity(e) : e.quantity != null ? ' · ' + e.quantity : ''}<small>${esc(e.details || e.plant)}</small><small>${esc(e.location_basis)}</small></div></div>`).join('') || '<p>Idea only.</p>'}
+ ${local.trials[id] ? '<p>Trial · ' + esc(local.trials[id]) + '</p>' : ''}
+ ${D.suppliers.nurseries.some((n) => n.plant_ids.includes(id)) ? rule('Where to look') + suppliers(id) : ''}
+ ${
+   document.getElementById('simmer-bundle')
+     ? ''
+     : `${rule('More reference photos')}<div data-cultivar-photo="${esc(p.botanical_name || p.name)}"><a target="_blank" rel="noopener">Look up flowers</a></div>
+ ${encyclopediaPhotos(p, true)}<p class="muted">Online matches from Wikimedia Commons. Check source and identification.</p>`
+ }`;
+}
+export function inspiration() {
+  return (
+    heading('Planting ideas', 'Browse your seasonal charts and edible almanac.') +
+    `<details class="panel"><summary>Your design preferences</summary>${Object.entries(
+      D.preferences.confirmed,
+    )
+      .map(([key, values]) => `<h4 class="capitalize">${key}</h4><p>${values.map(esc).join(' · ')}</p>`)
+      .join('')}</details>` +
+    D.media
+      .filter((x) => x.kind === 'inspiration')
+      .map(
+        (x) =>
+          `<figure><img src="${esc(x.path)}" alt="${esc(x.title)}"><figcaption>${esc(x.title)}</figcaption></figure>`,
+      )
+      .join('') +
+    ideas('all')
+  );
+}
+export function noteForm(kind) {
+  const { month, day, year } = now(),
+    today = [year, month, day].map((n) => String(n).padStart(2, '0')).join('-');
+  return `<h2>New observation</h2><form id="note"><label>Observed on<input name="date" type="date" value="${today}" max="${today}" required></label>
+ <label>Area<select name="area">${areas(S.area)}</select></label>
+ <label>Type<select name="kind">${options(
+   ['Flowering', 'Harvest', 'Site note', 'Survey'].map((n) => [n, n]),
+   kind,
+ )}</select></label>
+ <label>Plant<select name="plant">${options([['', 'General note'], ...D.encyclopedia.map((p) => [p.id, p.name]).sort((a, b) => a[1].localeCompare(b[1]))], '')}</select></label>
+ <label>What did you notice?<textarea name="note" maxlength="1600" required rows="3"></textarea></label>
+ <small>Saved in this browser only. Observations stay separate from estimated windows.</small><button class="primary">Save observation</button></form>`;
+}
+export function journal() {
+  const all = [...D.observations, ...local.notes].sort((a, b) => b.date.localeCompare(a.date));
+  return (
+    heading('Garden journal') +
+    `<div class="controls"><button class="primary" data-observe="Site note">${icon('Plus', 16)} Add observation</button><button class="outline" data-export>${icon('Download', 16)} Export my data</button><button class="outline" data-import>Import data</button><input hidden type="file" id="notebook" accept=".json,application/json"></div>
+ <p>Journal entries, trials, task checks and growing methods stay in this browser. Export a copy before clearing site data or moving to another device.</p>
+ ${rule('Survey coverage')}${[...new Set(all.map((n) => n.date.slice(0, 4)))].map((y) => `<h4>${y}</h4><div class="survey">${months.map((m, i) => `<span class="${all.some((n) => n.kind.toLowerCase() === 'survey' && n.date.startsWith(y) && Number(n.date.slice(5, 7)) === i + 1) ? 'recorded' : ''}">${m}</span>`).join('')}</div>`).join('')}
+ <p class="muted">Green indicates a survey. A survey alone says nothing about flowering.</p>
+ ${album('all')}
+ ${rule('Observations')}${all.map((n) => `<article class="entry"><small>${esc(n.date)}${n.date_precision === 'month' ? ' · approximate' : ''} · ${esc(n.kind)} ${n.area ? ' · ' + esc(areaName(n.area)) : ''}</small>${n.plant ? link(plant(n.plant)) : ''}<p>${esc(n.note)}</p>${local.notes.includes(n) ? '<button class="inline" data-delete="' + local.notes.indexOf(n) + '">Delete</button>' : ''}</article>`).join('')}`
+  );
+}
