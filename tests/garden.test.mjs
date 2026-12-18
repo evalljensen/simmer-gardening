@@ -245,3 +245,136 @@ test('camera plans are proposals linked to named viewpoints and valid source fra
           id,
         );
 });
+
+import { layerFor, simultaneous } from '../balance.js';
+import { analysis } from '../analysis.js';
+import { D, local, state } from '../ui.js';
+import { openAlbum, inspirationAlbum } from '../vision.js';
+
+test('the retired placeholder is absent and its notes survive as unassigned history', () => {
+  const old = 'Full-sun garden';
+  assert.ok(!names.includes(old));
+  assert.equal(names.length, 16);
+  const saved = notebook(d, {
+    methods: {},
+    checks: {},
+    trials: { geranium: old },
+    notes: [
+      { area: old, kind: 'Site note', date: '2026-03-01', plant: '', note: 'Check this corner' },
+    ],
+  });
+  assert.deepEqual(saved.trials, {});
+  assert.equal(saved.notes[0].area, 'all');
+  assert.match(saved.notes[0].note, /Check this corner/);
+});
+test('same-day flower color matches need distinct plants, one area and exact dates', () => {
+  const row = {
+    date: '2026-04-23',
+    area: 'Backyard',
+    plant: 'azalea',
+    colors: ['pink'],
+    kind: 'Flowering',
+    peak: true,
+    note: 'Peak',
+  };
+  const other = { ...row, plant: 'dogwood', peak: false };
+  for (const difference of [
+    { date: '2026-04-24' },
+    { date: '2026-06-23' },
+    { date: '2025-04-23' },
+    { area: cherry },
+    { plant: '' },
+    { plant: 'azalea' },
+    { date_precision: 'month' },
+    { colors: ['white'] },
+    { kind: 'No bloom seen' },
+  ]) {
+    assert.deepEqual(simultaneous([row, { ...other, ...difference }]), []);
+  }
+  assert.deepEqual(simultaneous([row, other].map((n) => ({ ...n, area: 'all' }))), []);
+  const hits = simultaneous([row, other, row]);
+  assert.equal(hits.length, 1);
+  assert.deepEqual([...hits[0].ids], ['azalea', 'dogwood']);
+  const saved = notebook(d, {
+    notes: [row, { ...other, colors: ['pink', 'bogus'] }],
+    checks: {},
+    methods: {},
+    trials: {},
+  });
+  assert.deepEqual(saved.notes[0], row);
+  assert.deepEqual(saved.notes[1].colors, ['pink']);
+  assert.equal(simultaneous(saved.notes).length, 1);
+  assert.deepEqual(simultaneous(d.observations), []);
+});
+test('evidence, dimensions and proposed accents stay separate in every area', () => {
+  Object.assign(D, d);
+  const prev = { ...state };
+  try {
+    assert.deepEqual([0.5, 1, 3, 8, null].map(layerFor), [0, 1, 2, 3, 4]);
+    assert.deepEqual(d.plantings.find((e) => e.plant_id === 'azalea').measured_ft, {
+      height: 4,
+      spread: 6,
+    });
+    const area = 'Backyard';
+    Object.assign(local.trials, { bergenia: area, 'moss-phlox': area });
+    for (const a of ['all', ...names]) {
+      Object.assign(state, { area: a, mode: 'planned', tab: 'overview', focus: 4 });
+      const html = analysis();
+      assert.doesNotMatch(html, /Bergenia|Emerald Pink|Walnut first|Full-sun garden|undefined|NaN/);
+      assert.match(html, /Height balance/);
+      assert.equal((html.match(/data-focus=/g) || []).length, 12);
+      for (const tab of ['inventory', 'seasons', 'height', 'plan', 'vision']) {
+        state.tab = tab;
+        assert.doesNotMatch(analysis(), /undefined|NaN|Full-sun garden/);
+      }
+    }
+    Object.assign(state, { area, tab: 'overview' });
+    assert.match(analysis(), /Peak date still open/);
+    assert.match(analysis(), /4 ft tall × 6 ft wide/);
+    state.tab = 'vision';
+    assert.match(analysis(), /Bergenia/);
+    const april = inventory(d, area, 'planned', local.trials).blooms[3];
+    for (const id of Object.keys(local.trials)) {
+      assert.ok(april.some((x) => x.id === id));
+      assert.ok(!inventory(d, area).base.has(id));
+    }
+    for (const n of d.observations.filter((n) => n.frame)) {
+      assert.ok(
+        d.media.some(
+          (f) =>
+            f.id === n.frame &&
+            f.kind === 'survey' &&
+            f.date === n.date &&
+            f.areas.includes(n.area),
+        ),
+      );
+    }
+  } finally {
+    Object.assign(state, prev);
+    local.trials = {};
+  }
+});
+test('walnut is the first design choice and private references never enter surveys', () => {
+  Object.assign(D, d);
+  const title = 'Walnut first';
+  const groups = d.design.inspiration;
+  assert.equal(new Set(groups.map((g) => g.title)).size, groups.length);
+  assert.ok(groups.every((g) => g.areas.every((a) => names.includes(a))));
+  assert.ok(groups.some((g) => g.kind === 'ai'));
+  assert.ok(groups.some((g) => g.title === title && g.areas.includes('Patio')));
+  assert.doesNotMatch(
+    JSON.stringify([...inventory(d, 'Patio', 'planned').plants, ...d.bulb_inventory]),
+    /walnut/i,
+  );
+  const before = d.media.length;
+  assert.throws(() => openAlbum([{ title, images: ['https://example.org'] }]));
+  assert.throws(() => openAlbum([{ title: 'unknown', images: ['/9j/'] }]));
+  try {
+    openAlbum([{ title, images: ['/9j/2Q=='] }]);
+    assert.match(inspirationAlbum(), /data-reference=/);
+    assert.equal(d.media.length, before);
+  } finally {
+    openAlbum(null);
+  }
+  assert.doesNotMatch(inspirationAlbum(), /data-reference=/);
+});

@@ -1,11 +1,11 @@
 import { areaPhoto } from './survey.js';
-import { D, esc, picture, source, view, link, icon } from './ui.js';
+import { D, esc, view, link, icon } from './ui.js';
 
 const places = [
   [52, 26, 'Flowering lawn', 'Opposite curved border'],
   [71, 32, 'Cherry tree border'],
   [29, 36, 'Carport trough', 'Carport baskets'],
-  [10, 48, 'Vegetable garden', 'Full-sun garden'],
+  [10, 48, 'Vegetable garden'],
   [49, 59, 'Back herb garden', 'Backyard foundation beds'],
   [72, 66, 'Patio'],
   [10, 18, 'Full-shade side yard'],
@@ -15,7 +15,7 @@ const places = [
   [11, 61, 'Raised retaining wall'],
   [32, 68, 'Backyard'],
 ];
-let selected = 1,
+let selected = 11,
   privateGuide = '';
 export function selectPlace(i) {
   selected = Number(i);
@@ -30,11 +30,12 @@ export async function loadGuide(file) {
   const hex = Array.from(new Uint8Array(hash), (n) => n.toString(16).padStart(2, '0')).join('');
   // Only mount the reviewed standalone export. Never execute arbitrary uploaded HTML.
   if (
+    hex !== 'f4bad6f5b44e8b1fb24551af26b87f095cf88af0eb11a6e6ad29ed049058c3c7' &&
     hex !== 'c74d0b7b2facaf2d972532baa73ae12485f23b0280e8e690ffa0c5519077b10e' &&
     hex !== 'f9977e58dcdb5c2a623f7aee9feed2e2ace2d04900eaa5ff68d4c03be0bc4012'
   )
     throw Error('Unrecognized guide');
-  privateGuide = new TextDecoder().decode(bytes);
+  privateGuide = new TextDecoder().decode(bytes).replace(', "Full-sun garden"', '');
 }
 export function mountGuide() {
   const frame = document.getElementById('atlas-frame');
@@ -51,7 +52,7 @@ export function atlas() {
   return `<section class="atlas">
  <div class="atlas-top"><h1>Garden atlas</h1><div class="controls">
  <button class="outline" id="atlas-open">Open private atlas</button><input type="file" id="atlas-file" accept=".html" hidden></div></div>
- <p>Explore the garden from the flowering lawn to the lower roses. Choose a number for planting ideas. <button class="text" data-walk="Back path">Compare July and December ${icon('ArrowUpRight', 14)}</button></p>
+ <p>Explore the garden from the flowering lawn to the lower roses. Choose a number to see what grows there. <button class="text" data-walk="Back path">Compare July and December ${icon('ArrowUpRight', 14)}</button></p>
  <div class="atlas-grid"><div class="atlas-plan">
  <svg viewBox="0 0 200 320" aria-label="Illustrative garden plan, driveway at top, roses at bottom" role="img">
  <path fill="#c9dab1" d="M5 12Q66 -12 102 25L189 105L160 311H5Z"/>
@@ -83,8 +84,8 @@ export function atlas() {
  <g fill="#98465b"><circle cx="16" cy="193" r="14"/><circle cx="27" cy="194" r="14"/><circle cx="22" cy="202" r="12"/></g>
  <g text-anchor="middle" font-size="8" fill="#203b30"><text x="58" y="52">Drive</text><text x="94" y="156" fill="white">HOUSE</text><text x="58" y="200">Yard</text><text x="99" y="208">Herbs</text><text x="144" y="195">Patio</text></g></svg>
  ${places.map(([x, y, n], i) => `<button data-place="${i}" aria-label="${esc(n)}" aria-pressed="${selected === i}" style="left:${x}%;top:${y}%">${i + 1}</button>`).join('')}</div>
- <div aria-live="polite"><div class="atlas-photo">${shot ? `<button class="atlas-yard" data-frame="${D.media.indexOf(shot)}"><img src="${esc(shot.path)}" alt="${esc(shot.title)}"><span class="credit">Your garden ${icon('ArrowUpRight', 12)}</span></button>` : picture(g.image, name) + source(g.image)}</div>
- <h2>${selected + 1}. ${esc(name)}</h2><p>${esc(g.aim)}</p>
+ <div aria-live="polite"><div class="atlas-photo">${shot ? `<button class="atlas-yard" data-frame="${D.media.indexOf(shot)}"><img src="${esc(shot.path)}" alt="${esc(shot.title)}"><span class="credit">Your garden ${icon('ArrowUpRight', 12)}</span></button>` : '<span class="placeholder">Garden photo pending</span>'}</div>
+ <h2>${selected + 1}. ${esc(name)}</h2><p>${esc(g.field)}</p>
  ${
    planted.plants.length
      ? `<p class="atlas-plants">${planted.plants
@@ -102,7 +103,7 @@ export function atlas() {
  }
  <strong>Estimated flowering groups</strong>
  <div class="atlas-months">${counts.map((n, i) => `<button data-area="${esc(name)}" data-cell="${i + 1}" title="Month ${i + 1}, ${n} groups"><span>${n}</span><i style="height:${3 + (n * 42) / Math.max(...counts, 1)}px"></i>${'JFMAMJJASOND'[i]}</button>`).join('')}</div>
- <p>${esc(g.check)}</p><button class="primary" data-walk="${esc(name)}">Through time ${icon('ArrowRight', 14)}</button>
- ${[name, ...nearby].map((a) => `<button class="outline" data-area="${esc(a)}">${esc(a)} →</button> `).join('')}</div></div>
+ <div class="controls"><button class="primary" data-area="${esc(name)}">Analyze garden</button><button class="outline" data-vision="${esc(name)}">My vision</button></div><button class="outline" data-walk="${esc(name)}">Through time ${icon('ArrowRight', 14)}</button>
+ ${nearby.map((a) => `<button class="outline" data-area="${esc(a)}">${esc(a)} →</button> `).join('')}</div></div>
  <p class="muted">Schematic only. Check slope conditions before disturbing the bank. ${document.getElementById('atlas-data') ? 'Open the private atlas for contours and aerial imagery.' : 'Your local terrain guide stays in this tab until closed or refreshed.'}</p></section>`;
 }

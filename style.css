@@ -1935,3 +1935,437 @@ dialog h2 {
     aspect-ratio: 4/3;
   }
 }
+/* Garden inventory and seasonal balance */
+.primary-view .tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px !important;
+  padding: 4px !important;
+}
+.primary-view .tabs button {
+  padding: 6px 12px;
+  text-align: center;
+  border: 0;
+}
+.primary-view .tabs button[aria-pressed='true'] {
+  color: white;
+  background: var(--green);
+}
+.hero.future {
+  background: #58442f;
+  min-height: 154px;
+  margin-bottom: 1.6rem;
+}
+.hero.future:before {
+  background:
+    repeating-radial-gradient(
+      ellipse at 85% -110%,
+      transparent 0 17px,
+      #eddbb429 18px,
+      transparent 19px 23px
+    ),
+    linear-gradient(105deg, #4e4a36, #89714c);
+}
+.hero.future:after {
+  background: linear-gradient(100deg, #423b28d9, transparent);
+}
+.balance-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  column-gap: clamp(30px, 4vw, 64px);
+}
+.balance-grid > section {
+  min-width: 0;
+}
+.balance-grid .rule {
+  padding-bottom: 8px;
+}
+.year-stack {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  margin: 22px 0 12px;
+}
+.year-stack section {
+  border-top: 2px solid var(--rule);
+  color: #4d655d;
+}
+.year-stack section:nth-child(2) {
+  border-color: #b4cd86;
+}
+.year-stack section:nth-child(3) {
+  border-color: #e6c570;
+}
+.year-stack section:nth-child(4) {
+  border-color: #ce9675;
+}
+.year-stack section > b {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-weight: 400;
+  text-align: center;
+  padding: 6px 0;
+}
+.year-stack section > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.year-stack button {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  padding: 7px 0;
+  border-radius: 7px;
+  font-size: 12px;
+}
+.year-stack button:hover {
+  background: var(--wash);
+}
+.year-stack button[aria-pressed='true'] {
+  color: white;
+  background: #164c3a;
+  font-weight: 600;
+}
+.year-stack button span {
+  display: flex;
+  flex-direction: column-reverse;
+  width: 72%;
+  height: 118px;
+  background: #9daf991a;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.year-stack button span i {
+  width: 100%;
+  box-shadow: inset 0 0 0 1px #29423820;
+  border-radius: 3px;
+}
+.visit-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+.seen {
+  background: currentColor;
+}
+.b-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  font-size: 12px;
+  color: var(--text);
+}
+.b-key .visit-dot {
+  margin-right: 7px;
+}
+.petal {
+  display: inline-block;
+  border-radius: 100%;
+  vertical-align: middle;
+  width: 1.05em;
+  height: 1.05em;
+  margin-right: 5px;
+  box-shadow: inset 0 0 0 1px #152d2320;
+}
+.azalea {
+  margin-top: 23px;
+  background: #fcf2f3;
+  padding: 20px 23px;
+  border-radius: 14px;
+}
+.azalea .eyebrow {
+  color: #914666;
+}
+.azalea h3 {
+  margin: 12px 0 5px;
+  letter-spacing: -0.02em;
+  font-size: 21px;
+}
+.azalea .controls {
+  margin: 14px 0 0;
+}
+.azalea .controls .text {
+  background: none;
+  border: 0;
+  padding: 6px;
+}
+.sighting button[data-frame] {
+  float: right;
+  margin-left: 10px;
+}
+.sighting img {
+  width: 96px;
+  height: 76px;
+  border-radius: 8px;
+}
+.sighting {
+  display: flow-root;
+  margin-bottom: 9px;
+  border-left: 2px solid #bacaad;
+  padding: 0 12px;
+}
+.month-palette > div {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 1px solid var(--rule);
+  padding: 10px 0;
+}
+.month-palette .petal {
+  width: 19px;
+  height: 19px;
+}
+.month-palette > div > div:last-child {
+  text-align: right;
+  font-size: 13px;
+  max-width: 140px;
+  text-transform: capitalize;
+}
+.month-palette small {
+  text-transform: none;
+}
+.layer-plot > div {
+  display: grid;
+  grid-template-columns: 120px 1fr 42px;
+  gap: 7px;
+  font-size: 13px;
+  margin-block: 14px;
+  align-items: center;
+}
+.layer-plot b {
+  text-align: right;
+}
+.layer-line {
+  background: var(--wash);
+  height: 16px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.layer-line > div {
+  height: 100%;
+  display: flex;
+  background: #a3bca5;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.layer-line i {
+  box-shadow: inset 0 0 0 1px #183b3124;
+  border-radius: 3px;
+}
+#note #flower-fields .choice {
+  display: flex;
+  align-items: center;
+}
+#flower-fields[hidden] {
+  display: none;
+}
+
+/* Album studies */
+.eyebrow {
+  font-size: 10px;
+  text-transform: uppercase;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  color: #45604f;
+}
+.vision-summary {
+  margin-block: 28px;
+}
+.vision-summary h2,
+.patio-study h2,
+.mood-board h3 {
+  font:
+    400 clamp(25px, 2.5vw, 34px)/1.16 Georgia,
+    serif;
+  letter-spacing: -0.025em;
+  margin-block: 10px;
+}
+.vision-summary h2,
+.vision-summary p {
+  max-width: 780px;
+}
+.vision-summary p {
+  font-size: 16px;
+}
+.patio-study {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  border-radius: 18px;
+  overflow: hidden;
+  align-items: center;
+  background: #f6f5eb;
+  margin-bottom: 24px;
+}
+.patio-study svg {
+  width: 100%;
+  display: block;
+}
+.patio-study > div {
+  padding: clamp(18px, 2vw, 35px);
+}
+.patio-study p {
+  margin-block: 12px;
+}
+.pink-study {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 6px;
+  text-align: center;
+  margin-block: 20px;
+  background: #f7f6f1;
+  border-radius: 12px;
+  padding: 15px 8px;
+}
+.pink-study > div {
+  display: grid;
+  grid-template-rows: 98px auto 1fr auto;
+  justify-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+.pink-study i {
+  display: block;
+  height: var(--h);
+  width: 75%;
+  max-width: 145px;
+  align-self: end;
+  background:
+    radial-gradient(circle, #fff4 2px, transparent 3px) 3px 2px/12px 9px,
+    var(--paint);
+  border-radius: 50% 50% 10px 10px;
+}
+.pink-study .text {
+  text-align: center;
+  align-self: start;
+}
+.mood-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 15px;
+  align-items: start;
+}
+.mood-board article {
+  min-width: 0;
+  padding: 20px;
+  background: #f6f8f4;
+  border-radius: 12px;
+}
+.mood-board h3 {
+  font-size: 23px;
+  margin: 7px 0;
+}
+.idea-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(95px, 100%), 1fr));
+  gap: 5px;
+  margin-top: 12px;
+}
+.idea-strip button {
+  height: 113px;
+}
+.idea-strip button:only-child {
+  height: 200px;
+}
+.idea-strip img {
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+}
+.reference-large {
+  width: 100%;
+  object-fit: contain;
+  max-height: 65vh;
+  margin: 14px auto;
+}
+@media (max-width: 1000px) {
+  .balance-grid,
+  .patio-study {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .patio-study svg {
+    max-height: 330px;
+  }
+  .balance-grid > section {
+    display: contents;
+  }
+  .balance-grid .calendar-block {
+    order: -3;
+  }
+  .balance-grid .palette-block {
+    order: -2;
+  }
+  .balance-grid .height-block {
+    order: 1;
+  }
+  .balance-grid .dated-block {
+    order: 0;
+  }
+  .year-stack button span {
+    height: 92px;
+  }
+  .balance-grid .rule {
+    padding-top: 20px;
+  }
+}
+@media (max-width: 720px) {
+  .primary-view .tabs button {
+    padding: 6px 2px !important;
+    font-size: clamp(11px, 3.2vw, 14px) !important;
+  }
+  .hero.future {
+    min-height: 162px;
+  }
+  .year-stack {
+    gap: 3px;
+    margin-top: 16px;
+  }
+  .year-stack button {
+    font-size: clamp(9px, 2.8vw, 12px);
+  }
+  .year-stack section > b {
+    font-size: 14px;
+  }
+  .b-key {
+    gap: 5px 9px;
+    font-size: 11px;
+  }
+  .azalea {
+    padding: 16px;
+  }
+  .azalea .controls button {
+    font-size: 12px;
+  }
+  .pink-study > div {
+    font-size: 12px;
+  }
+  .layer-plot > div {
+    font-size: 12px;
+    grid-template-columns: 108px 1fr 38px;
+  }
+  .picker select {
+    max-width: calc(100% - 28px);
+  }
+}
+
+.heat.one-hue .cell:not(.c0) {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--petal) 75%, white);
+  border: 1px solid #0002;
+  font-weight: 600;
+}
+#flowerFilter {
+  max-width: 43%;
+}
+@media (max-width: 420px) {
+  #flowerFilter {
+    padding-inline: 5px;
+    font-size: 12px;
+  }
+}

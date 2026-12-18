@@ -1,3 +1,5 @@
+import { balance, inventoryList } from './balance.js';
+import { vision } from './vision.js';
 import { repeatViews, cameraPlan } from './timeline.js';
 import { frames, album, areaPhoto, plantFrame } from './survey.js';
 import { months, monthName, range, trialOptions, located, comparison } from './garden.js';
@@ -11,7 +13,6 @@ import {
   icon,
   link,
   rule,
-  source,
   picture,
   tabs,
   dimensions,
@@ -23,6 +24,7 @@ import {
   buy,
   safety,
   colorInfo,
+  flowerPaint,
   est,
   calendarHead,
   track,
@@ -44,7 +46,6 @@ export const cover = (a) => {
     : {
         all: 'garden',
         'Backyard foundation beds': 'rhododendron',
-        'Full-sun garden': 'geranium',
         'Vegetable garden': 'veg',
         Patio: 'pear',
         Hillside: 'apple',
@@ -53,69 +54,47 @@ export const cover = (a) => {
         'Lower rose garden': 'english-shrub-roses',
       }[a] || 'cherry';
 };
-function hero() {
+function hero(v) {
   const a = S.area,
-    shot = areaPhoto(a),
-    photo = shot?.path || 'images/' + cover(a) + '.jpg';
+    shot = areaPhoto(a);
+  const current = !['plan', 'vision'].includes(S.tab);
+  const label = current
+    ? 'Existing garden'
+    : S.tab === 'vision'
+      ? 'Design vision'
+      : 'Planning only';
   return `<div class="bar"><div class="picker">${icon('Map', 17)}<select aria-label="Garden area" id="area">${areas(a)}</select></div>
- <div class="switch">${tabs(
-   'mode',
-   [
-     ['planted', 'Planted'],
-     ['purchased', '+ Purchased'],
-     ['planned', 'Full plan'],
-   ],
-   S.mode,
- )}</div></div>
- <section class="hero" style="--cover:url('${esc(photo)}')">
- <div class="cap">${shot ? 'Your garden · ' : ''}${a === 'all' ? icon('MapPin', 15) + ' Seattle, WA' : icon('Sun', 16) + ' ' + esc(section(a).sunlight || 'Light to confirm')}</div>
- <h1>${areaName(a)}</h1><p>${guide()?.aim || 'Compare flowering across all areas and plants still awaiting a location.'}</p>
- <div class="cycle"><button data-move="-1" aria-label="Previous area">${icon('ChevronLeft')}</button><button data-move="1" aria-label="Next area">${icon('ChevronRight')}</button></div>${shot ? `<button class="credit" data-frame="${D.media.indexOf(shot)}">Your garden ${icon('ArrowUpRight', 12)}</button>` : source(cover(a))}</section>
- ${tabs(
+ <div class="switch primary-view">${tabs(
    'tab',
    [
-     ['overview', 'Overview'],
+     ['overview', 'What’s here'],
+     ['vision', 'My vision'],
      ['plan', 'Planting plan'],
-     ['height', 'Height & layers'],
-     ['seasons', 'Seasons'],
-     ['areaMap', 'All areas'],
-     ['walk', 'Through time'],
    ],
-   S.tab,
- )}`;
-}
-function newArea() {
-  const g = guide();
-  const { ids, changes } = comparison(D, S.area, local.trials);
-  const timeline = ids
-    .map((id) => {
-      const p = plant(id);
-      return track(link(p), p.calendar.flowering, colorInfo(p)[1], S.focus, true);
-    })
-    .join('');
-  return (
-    fieldNotes() +
-    rule(
-      'Before you plant',
-      '<button class="inline" data-observe="Site note">Add site note ' +
-        icon('Plus', 15) +
-        '</button>',
-    ) +
-    `<p>${esc(g.check)}</p>
- <p class="muted">No profiles assigned in this view. Check existing plants before ordering. ${esc(g.review)}</p>` +
-    (changes.length
-      ? rule(
-          'Possible bloom windows',
-          '<button class="outline" data-preview>Compare a combination ' +
-            icon('ArrowRight', 15) +
-            '</button>',
-        ) +
-        '<p class="muted">Suggestions only · Choose a combination to see how these flowers could overlap.</p>' +
-        calendarHead(S.focus) +
-        timeline
-      : '') +
-    recommendations()
-  );
+   current ? 'overview' : S.tab,
+ )}</div></div>
+ <section class="hero ${current ? '' : 'future'}" ${current && shot ? `style="--cover:url('${esc(shot.path)}')"` : ''}>
+ <div class="cap">${icon(current ? 'MapPin' : 'Sprout', 16)} ${label} · ${a === 'all' ? 'Seattle, WA' : esc(section(a).sunlight || 'Light to confirm')}</div>
+ <h1>${areaName(a)}</h1>
+ <p>${current ? `${v.plants.length} recorded profiles · ${v.plants.length - v.unknown.length} bloom calendars` : S.tab === 'vision' ? 'Goals and inspiration for this space.' : 'Test future additions separately from existing plants.'}</p>
+ <div class="cycle"><button data-move="-1" aria-label="Previous area">${icon('ChevronLeft')}</button><button data-move="1" aria-label="Next area">${icon('ChevronRight')}</button></div>
+ ${current && shot ? `<button class="credit" data-frame="${D.media.indexOf(shot)}">Your garden ${icon('ArrowUpRight', 12)}</button>` : ''}</section>
+ ${
+   current
+     ? tabs(
+         'tab',
+         [
+           ['overview', 'Balance'],
+           ['height', 'Height & layers'],
+           ['seasons', 'Seasons'],
+           ['inventory', 'Plants'],
+           ['areaMap', 'All areas'],
+           ['walk', 'Through time'],
+         ],
+         S.tab,
+       )
+     : ''
+ }`;
 }
 function chart(v) {
   const counts = v.blooms.map((row) => row.length);
@@ -162,7 +141,7 @@ function chart(v) {
  <div class="legend"><span><i></i>Planted</span>${hasAdded ? '<span><i class="forecast"></i>Projected</span>' : ''}${goal() ? '<span><i class="goal"></i>Goal · 4–5 in bloom</span>' : ''}</div>
  <p class="muted">Choose a month to see the plants. Each profile counts once, regardless of quantity.</p></section>
  <section class="composition">${rule(
-   'In bloom',
+   'Estimated flowers',
    `<select id="focus" aria-label="Bloom month">${options(
      months.map((_, i) => [i + 1, monthName(i + 1)]),
      focus,
@@ -253,7 +232,8 @@ function planButton(id) {
 function recommendations() {
   const v = view(S.area, 'planned');
   const picks = Object.entries(guide().ideas).filter(([id]) => !v.base.has(id) || id === 'hostas');
-  return `${rule('What to plant', S.tab === 'overview' ? '<button class="inline" data-tab="plan">See planting plan ' + icon('ArrowRight', 15) + '</button>' : '')}
+  if (!picks.length) return '';
+  return `${rule('Planting ideas')}
  <div class="cards suggestions">${picks
    .map(([id, why]) => {
      const p = plant(id),
@@ -281,12 +261,32 @@ export function quantity(e) {
   }
   return e.quantity == null ? 'Quantity unknown' : e.quantity + ' ' + (e.unit || 'bulbs');
 }
+const familiesFor = (p) =>
+  colorInfo(p)[0]
+    .toLowerCase()
+    .split(' / ')
+    .map((c) => {
+      if (c.includes('unknown')) return 'unknown';
+      if (c.includes('pink')) return 'pink';
+      if (c.includes('blue')) return 'blue';
+      if (c === 'cream') return 'white';
+      return ['purple', 'lilac'].includes(c) ? 'violet' : c;
+    });
 function heatmap() {
-  const rows = D.garden.sections.map((s) => [s.name, view(s.name)]);
-  return `${rule('Across the garden')}<p>Choose a month in any row to inspect that area. Darker greens mean more flowering profiles. A dash means no recorded window.</p>
- <div class="heat"><div></div>${months.map((m) => `<small>${m[0]}<i>${m.slice(1)}</i></small>`).join('')}
- ${rows.map(([a, v]) => `<button class="text" data-area="${a}">${a}</button>${v.blooms.map((r, i) => `<button class="cell c${Math.min(5, r.length)}" data-area="${a}" data-cell="${i + 1}" aria-label="${a} ${months[i]} · ${r.length} flowering">${r.length || '–'}</button>`).join('')}`).join('')}</div>
- <p class="muted">Shared profiles appear in each assigned area and count once in the whole garden. Garden-wide records without an area are excluded here.</p>`;
+  const rows = D.garden.sections.map((s) => [s.name, view(s.name, 'planted')]);
+  const families = new Set(rows.flatMap(([, v]) => v.blooms.flat(1).flatMap(familiesFor)));
+  const key = S.flowerFilter;
+  const cell = (a, plants, i) => {
+    const matches = plants.filter((p) => key === 'all' || familiesFor(p).includes(key));
+    const label = `${a} · ${months[i]} · ${matches.length} estimated${matches.length ? ' · ' + matches.map((p) => p.name).join(', ') : ''}`;
+    return `<button class="cell c${Math.min(5, matches.length)}" data-area="${esc(a)}" data-cell="${i + 1}" title="${esc(label)}" aria-label="${esc(label)}">${matches.length || '–'}</button>`;
+  };
+  const filter = `<select aria-label="Flower color" id="flowerFilter">${options([['all', 'All colors'], ...[...families].sort().map((c) => [c, c === 'violet' ? 'Purple / violet' : c[0].toUpperCase() + c.slice(1)])], key)}</select>`;
+  return `${rule('Across the garden', filter)}
+ <p>Choose a month to inspect that area. Counts show estimated flowering profiles for existing plants. Mixed flowers appear under each of their colors.</p>
+ <div class="heat ${key === 'all' ? '' : 'one-hue'}" style="--petal:${flowerPaint[key] || '#c2c9c5'}"><div></div>${months.map((m) => `<small>${m[0]}<i>${m.slice(1)}</i></small>`).join('')}
+ ${rows.map(([a, v]) => `<button class="text" data-area="${esc(a)}">${esc(a)}</button>${v.blooms.map((ps, i) => cell(a, ps, i)).join('')}`).join('')}</div>
+ <p class="muted">A dash means there is no matching window on file. Shared profiles count once garden-wide. Check dated sightings for real overlap.</p>`;
 }
 function fieldNotes() {
   const g = guide(),
@@ -302,16 +302,14 @@ function steps(v) {
     (e) => !e.candidate_locations || e.candidate_locations.includes(S.area),
   );
   const extras = v.added.map((p) => p.id);
-  return (
-    fieldNotes() +
-    `<div class="steps">${rule('From survey to planting')}
+  return `<div class="steps">${rule('From survey to planting')}
  ${[
    ['Check the site', g.check],
    [
      'Choose the plants',
      'Try the ideas below. Check mature spread against actual bed width and confirm pet safety before ordering.',
    ],
-   ['Order and set out', g.steps],
+   ['Test the layout', g.steps],
    [
      'Review the result',
      'Record first flowers and gaps in the journal. Check the planting again after the first summer and before ordering more.',
@@ -333,8 +331,7 @@ function steps(v) {
    '',
  )}</select><button class="primary">Place here</button></form>
  ${picks.map((id) => `<div class="item">${link(plant(id))}${planButton(id)}</div>`).join('')}
- ${extras.length ? rule('In this projection') + schedule(extras) : '<p class="muted">Select Full plan to review trials and intended purchases.</p>'}`
-  );
+ ${extras.length ? rule('In this projection') + schedule(extras) : '<p class="muted">Select Full plan to review trials and intended purchases.</p>'}`;
 }
 export function schedule(ids) {
   return (
@@ -403,54 +400,65 @@ function foliage(v) {
     .join('');
 }
 function heights(v) {
+  const measured = D.plantings.filter((e) => e.measured_ft && v.base.has(e.plant_id));
   const known = v.plants
     .filter((p) => dimensions(p, 'height'))
     .sort((a, b) => dimensions(a, 'height')[1] - dimensions(b, 'height')[1]);
   const missing = v.plants.filter((p) => !dimensions(p, 'height'));
-  return `${rule('Mature height profile')}<p>Estimated height from ground to canopy, shortest to tallest. The drawings use the midpoint of each range. Numbered labels match the list below.</p>
+  return `${measured.map((e) => `<p class="hint">Measured in the garden · ${link(plant(e.plant_id))} · ${e.measured_ft.height} ft tall × ${e.measured_ft.spread} ft wide</p>`).join('')}${rule('Typical mature height')}<p>Estimated height from ground to canopy, shortest to tallest. The drawings use the midpoint of each range. Numbered labels match the list below.</p>
  ${known.length ? elevation(known) : empty('No recorded height ranges.')}
  ${missing.length ? `<p class="hint">No height estimate for ${missing.map((p) => link(p)).join(', ')}. Measure these on site, especially trained fruit trees.</p>` : ''}
  ${rule('Layering & spread')}<p>Use mature width to check spacing. Canopies may overlap. Bed measurements are still pending.</p>
  ${[...known, ...missing].map((p, i) => `<div class="role"><b>${i < known.length ? i + 1 : '–'}</b>${plantPhoto(p)}<div>${link(p)}${v.base.has(p.id) ? '' : ' · projected'}<small>${esc(p.design_interest || p.sunlight || '')}</small></div><div>Height <b>${size(p)}</b><br>Spread <b>${size(p, 'spread')}</b></div></div>`).join('')}${rule('Foliage persistence')}${foliage(v)}`;
 }
+function planning(v, whole) {
+  const instructions = whole
+    ? rule('Projected additions') +
+      (v.added.length ? schedule(v.added.map((p) => p.id)) : 'No projected additions in this view.')
+    : steps(v);
+  return `<div class="bar"><h2>Compare projections</h2><div class="switch">${tabs(
+    'mode',
+    [
+      ['planted', 'Existing'],
+      ['purchased', '+ Purchased'],
+      ['planned', 'Full plan'],
+    ],
+    S.mode,
+  )}</div></div>
+ <p class="muted">${S.mode === 'planted' ? 'Existing plants only.' : (S.mode === 'planned' ? 'Includes purchases, definite wishes and trial placements.' : 'Includes purchases and their trial placements.') + ' ' + v.unplaced.length + ' unplaced items count only in the whole garden.'} Suggestions below stay outside the inventory.</p>
+ ${chart(v)}
+ <details class="panel"><summary>Projected height and seasonal profile</summary>${heights(v)}${seasonal(v)}</details>
+ ${instructions}`;
+}
 export function analysis() {
-  const v = view();
+  const v = view(S.area, S.tab === 'plan' ? S.mode : 'planted');
   const whole = S.area === 'all';
-  let body = '';
-  if (S.tab === 'areaMap') body = heatmap();
-  if (S.tab === 'walk')
-    body =
+  const site = () => (whole ? '' : fieldNotes());
+  const content = {
+    overview: () => balance(v) + springSummary(S.area) + site(),
+    height: () => heights(v),
+    seasons: () => seasonal(v),
+    areaMap: heatmap,
+    inventory: () =>
+      site() +
+      springSummary(S.area) +
+      inventoryList(v) +
+      '<button class="outline" data-observe="Site note">Add site note</button>',
+    walk: () =>
       (whole
         ? '<button class="primary" data-walk="Back path">Compare the switchbacks</button>'
         : repeatViews(S.area)) +
       cameraPlan() +
-      album(S.area) +
-      (whole
-        ? ''
-        : `<p>${esc(guide().field)}</p><p class="hint">${esc(guide().check)}</p><button class="outline" data-tab="plan">Open planting plan ${icon('ArrowRight', 15)}</button>`);
-  if (S.tab === 'overview')
-    body =
-      !whole && !v.plants.length
-        ? newArea()
-        : chart(v) + springSummary(S.area) + (whole ? heatmap() : fieldNotes() + recommendations());
-  if (S.tab === 'height') body = heights(v);
-  if (S.tab === 'seasons') body = seasonal(v);
-  if (S.tab === 'plan')
-    body = whole
-      ? rule('Choose a bed for step-by-step guidance') +
-        heatmap() +
-        rule('Projected additions') +
-        (v.added.length
-          ? schedule(v.added.map((p) => p.id))
-          : 'Switch to Full plan to include your wish list.')
-      : steps(v);
+      album(S.area),
+    vision,
+    plan: () => planning(v, whole),
+  };
   return (
-    hero() +
-    (S.mode === 'planted'
+    hero(v) +
+    content[S.tab]() +
+    (S.tab === 'vision'
       ? ''
-      : `<p class="hint">${S.mode === 'planned' ? 'Planted, purchased, definite wishes and your trials. Research-only crocuses excluded.' : 'Planted plus purchases, using trial placements where set.'} ${v.unplaced.length} items without a location count only in the whole garden. <button class="text" data-mode="planted">Compare planted</button></p>`) +
-    body +
-    `<p class="footnote">${est} Missing windows do not establish absence. ${whole ? '' : 'Area assignments may be provisional.'} <button class="text" data-page="Garden Sections">See inventory</button></p>`
+      : `<p class="footnote">${est} Missing windows do not establish absence. ${whole ? '' : 'Area assignments may be provisional.'} <button class="text" data-page="Garden Sections">See inventory</button></p>`)
   );
 }
 export function previewPlan() {

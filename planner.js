@@ -95,7 +95,7 @@ export function dashboard() {
  ]
    .map(
      ([label, series]) =>
-       rule(label) +
+       rule(label + ' · estimated') +
        (series[S.month - 1]
          .map(
            (p) =>
@@ -180,9 +180,19 @@ export function calendar() {
       }
     body = [...lines].map(([name, tracks]) => `<h4>${name}</h4>${tracks}`).join('');
   } else {
-    const v = view(a, 'planned');
+    const v = view(a, S.calendarMode);
     h +=
-      '<p class="muted">Full plan · Stripes mark projected additions. Unallocated purchases and wishes appear in Unassigned. Mature annual windows repeat.</p>';
+      tabs(
+        'calendar-mode',
+        [
+          ['planted', 'In the garden'],
+          ['planned', 'Plan preview'],
+        ],
+        S.calendarMode,
+      ) +
+      (S.calendarMode === 'planned'
+        ? '<p class="muted">Stripes mark projected additions. Unallocated purchases and wishes appear in Unassigned.</p>'
+        : '<p class="muted">Estimated windows for existing plants. Dated sightings appear in Analysis and Journal.</p>');
     body = v.plants
       .filter((p) => active(p.calendar[k]))
       .sort((p, q) => p.calendar[k][0] - q.calendar[k][0])
