@@ -194,11 +194,11 @@ nav button {
   white-space: nowrap;
   font-size: 14px;
 }
-nav button:nth-child(5) {
+nav button:nth-child(6) {
   margin-top: 21px;
   position: relative;
 }
-nav button:nth-child(5):before {
+nav button:nth-child(6):before {
   content: '';
   position: absolute;
   top: -13px;
@@ -1135,10 +1135,10 @@ figcaption {
     gap: 6px;
     border-bottom: 2px solid transparent;
   }
-  nav button:nth-child(5) {
+  nav button:nth-child(6) {
     margin: 0;
   }
-  nav button:nth-child(5):before {
+  nav button:nth-child(6):before {
     display: none;
   }
   nav button[aria-current] {
@@ -1656,5 +1656,109 @@ dialog h2 {
   .tabs:has([data-tab]) button:nth-child(n) {
     font-size: clamp(11px, 3.4vw, 14px);
     text-align: center;
+  }
+}
+
+.atlas-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.atlas h1,
+.atlas h2 {
+  font:
+    normal 38px Georgia,
+    serif;
+  color: #194534;
+  margin: 10px 0;
+}
+.atlas h2 {
+  font-size: 28px;
+}
+.atlas-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 40%) minmax(0, 1fr);
+  gap: 4%;
+  margin: 24px 0;
+}
+.atlas-plan {
+  position: relative;
+  aspect-ratio: 5/8;
+  align-self: center;
+  background: #f7f6eb;
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+}
+.atlas-plan svg {
+  width: 100%;
+  display: block;
+}
+.atlas-plan button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: #194534;
+  color: white;
+  border: 2px solid white;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  text-align: center;
+}
+.atlas-plan button[aria-pressed='true'],
+.atlas-plan button:hover {
+  background: #ad4b35;
+  box-shadow: 0 0 0 5px #fff9;
+}
+.atlas-photo {
+  position: relative;
+}
+.atlas-photo img {
+  width: 100%;
+  height: clamp(150px, 19vw, 280px);
+  object-fit: cover;
+  border-radius: 14px;
+}
+.atlas-months {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  align-items: end;
+  margin: 10px 0;
+}
+.atlas-months button {
+  text-align: center;
+  font-size: 12px;
+}
+.atlas-months i {
+  display: block;
+  margin: 4px 2px;
+  background: #568363;
+  border-radius: 4px;
+}
+.atlas-months button:hover i {
+  background: #ad4b35;
+}
+#atlas-frame {
+  border: none;
+  width: 100%;
+  display: block;
+  height: 82dvh;
+  margin-top: 8px;
+}
+@media (max-width: 720px) {
+  nav {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .atlas-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .atlas-plan {
+    max-width: 285px;
+  }
+  .atlas h1 {
+    font-size: 29px;
   }
 }

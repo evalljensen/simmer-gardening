@@ -37,3 +37,9 @@ The JSON in `data/` supplies the inventory. `design.json` contains suggestions, 
 Keep personal media in a separate private copy. A survey record in `data/media.json` has kind `survey`, a relative JPEG path in `walks/`, areas, source, seconds, date, title and note. The source project includes no home images. Anything placed in a web server's root or packed into a portable copy is visible to anyone with access. The portable HTML and exported notebook can contain sensitive information.
 
 Bundled plant and landscape examples are Wikimedia Commons references. See the image credit links and `data/credits.json` for individual sources and licenses. Cultivar and flower colour can vary. Icons are from Lucide under the terms in `LICENSE-lucide.txt`.
+
+## Garden atlas
+
+Select a numbered area to see reference photography, planting guidance and projected flowering counts. Choose a month to open the analysis. The public diagram is schematic.
+
+Use **Open private atlas** with the original standalone Simmer Garden Atlas HTML export on HTTPS or localhost. The app checks the export's SHA-256 fingerprint before loading it in a sandboxed frame. The file stays in memory until you close the private atlas or refresh. Keep private exports outside the repository. A revised export needs a new reviewed fingerprint in atlas.js.
