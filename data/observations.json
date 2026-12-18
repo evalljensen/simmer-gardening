@@ -14,5 +14,41 @@
     "kind": "survey",
     "month": 12,
     "year": 2026
+  },
+  {
+    "date": "2026-07-01",
+    "date_precision": "day",
+    "note": "Two walks link the roadside border and lower roses in opposite directions. Overlapping sightings count once.",
+    "kind": "survey",
+    "month": 7,
+    "year": 2026
+  },
+  {
+    "date": "2026-12-02",
+    "date_precision": "day",
+    "note": "A winter walk follows the rear switchbacks. Evergreen shrubs and ferns frame the mossy stone edges.",
+    "kind": "survey",
+    "month": 12,
+    "year": 2026
+  },
+  {
+    "date": "2026-07-01",
+    "date_precision": "day",
+    "area": "Lower rose garden",
+    "plant": "english-shrub-roses",
+    "note": "Pink and orange roses open along the foot of the rock wall. Downhill 2:52 and uphill 0:00.",
+    "kind": "Flowering",
+    "month": 7,
+    "year": 2026
+  },
+  {
+    "date": "2026-07-01",
+    "date_precision": "day",
+    "area": "Backyard",
+    "plant": "hydrangea",
+    "note": "Purple heads open beside the chair on the back lawn. Uphill 1:10. Cultivar unconfirmed.",
+    "kind": "Flowering",
+    "month": 7,
+    "year": 2026
   }
 ]

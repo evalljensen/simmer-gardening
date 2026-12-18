@@ -1,4 +1,4 @@
-const CACHE = 'simmer-gardens-v4';
+const CACHE = 'simmer-gardens-v5';
 const files = [
   './',
   'index.html',
@@ -17,6 +17,7 @@ const files = [
   'elevation.js',
   'flowers.js',
   'survey.js',
+  'timeline.js',
 ];
 const data = [
   'garden',
@@ -47,6 +48,10 @@ self.addEventListener('install', (event) =>
       );
       const credits = await (await c.match('data/credits.json')).json();
       for (const key of Object.keys(credits)) await c.add('images/' + key + '.jpg').catch(() => {});
+      const media = await (await c.match('data/media.json')).json();
+      await Promise.all(
+        media.filter((f) => f.path?.startsWith('yard/')).map((f) => c.add(f.path).catch(() => {})),
+      );
       await self.skipWaiting();
     })(),
   ),
@@ -68,7 +73,7 @@ self.addEventListener('fetch', (event) => {
     (async () => {
       const c = await caches.open(CACHE);
       const cached = await c.match(req, { ignoreSearch: true });
-      if (cached && req.url.includes('/images/')) return cached;
+      if (cached && /\/(images|yard)\//.test(req.url)) return cached;
       try {
         const res = await fetch(req, { cache: 'no-store' });
         if (!res.ok && cached) return cached;

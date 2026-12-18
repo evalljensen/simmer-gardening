@@ -1016,7 +1016,8 @@
       "status": "idea",
       "caution": "True Crocus only; exclude Colchicum",
       "source": "Decorative garden chart; November window only",
-      "already_owned": false
+      "already_owned": true,
+      "completed": true
     },
     {
       "name": "Ipheion Jessie",
@@ -1244,7 +1245,8 @@
       "status": "idea",
       "caution": null,
       "source": "Decorative garden chart; November window only",
-      "already_owned": true
+      "already_owned": true,
+      "completed": true
     },
     {
       "name": "Green onions",

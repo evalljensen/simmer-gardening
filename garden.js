@@ -31,7 +31,8 @@ export const months = [
   'Nov',
   'Dec',
 ];
-export const monthName = (m) => new Date(2026, m - 1, 1).toLocaleDateString('en-US', { month: 'long' });
+export const monthName = (m) =>
+  new Date(2026, m - 1, 1).toLocaleDateString('en-US', { month: 'long' });
 export const research = (id) => ['autumn-flowering-crocuses', 'saffron-crocus'].includes(id);
 export const matches = (area, location) =>
   area === 'all' || (area === 'unassigned' ? !location : area === location);
@@ -45,7 +46,17 @@ export const wishlist = (d) =>
     (x) => x.status !== 'not_interested' && !purchased(d).some((b) => b.plant_id === x.plant_id),
   );
 export const needsReview = (x) => research(x.plant_id) || x.status === 'interested';
-export const located = (x) => x.location || x.intended_location;
+export const located = (x) => x.location || x.locations?.join(' & ') || x.intended_location;
+export const areaLabel = (x) =>
+  (x.location_status === 'tentative' ? 'Likely · ' : '') +
+  (located(x) || x.candidate_locations?.join(' or ') || 'Garden-wide');
+export const currentArea = (name) => (name === 'Backyard upper garden' ? 'Backyard' : name);
+export const plantedHere = (e, area) => {
+  // A local mix can describe part of a garden-wide inventory without adding a variety.
+  if (area === 'all') return !e.area_only;
+  if (e.locations?.length) return e.locations.includes(area);
+  return matches(area, e.location);
+};
 export const byId = (d, id) => d.encyclopedia.find((p) => p.id === id);
 export const range = (ms) => {
   const set = new Set(ms);
@@ -62,9 +73,12 @@ export const range = (ms) => {
 };
 export const trialOptions = (d) =>
   [...purchased(d), ...wishlist(d)]
-    .concat(d.design.candidates.map((p) => ({ plant_id: p.id, plant: p.name, status: 'interested' })))
+    .concat(
+      d.design.candidates.map((p) => ({ plant_id: p.id, plant: p.name, status: 'interested' })),
+    )
     .filter(
-      (e) => !located(e) && !research(e.plant_id) && byId(d, e.plant_id)?.calendar?.flowering?.length,
+      (e) =>
+        !located(e) && !research(e.plant_id) && byId(d, e.plant_id)?.calendar?.flowering?.length,
     );
 export function inventory(d, area = 'all', mode = 'planted', trials = {}) {
   const existing = established(d);
@@ -75,14 +89,15 @@ export function inventory(d, area = 'all', mode = 'planted', trials = {}) {
         .concat(d.design.candidates.map((p) => ({ plant_id: p.id, status: 'interested' })))
         .filter((e) => !needsReview(e) || (!research(e.plant_id) && trials[e.plant_id])),
     );
-  const base = new Set(existing.filter((e) => matches(area, e.location)).map((e) => e.plant_id));
+  const base = new Set(existing.filter((e) => plantedHere(e, area)).map((e) => e.plant_id));
   for (const id of d.design.areas[area]?.shared || [])
     if (existing.some((e) => e.plant_id === id)) base.add(id);
   const assigned = (e) => located(e) || trials[e.plant_id];
   const additions = extras.filter((e) => matches(area, assigned(e)));
   const added = new Set(additions.map((e) => e.plant_id));
   const plants = d.encyclopedia.filter((p) => base.has(p.id) || added.has(p.id));
-  const series = (key) => months.map((_, i) => plants.filter((p) => p.calendar?.[key]?.includes(i + 1)));
+  const series = (key) =>
+    months.map((_, i) => plants.filter((p) => p.calendar?.[key]?.includes(i + 1)));
   const blooms = series('flowering'),
     harvest = series('harvest');
   return {
@@ -109,7 +124,11 @@ export function tasks(d, year, methods = {}) {
     if (bulbs && !owned.some((x) => !x.unit)) continue;
     const group =
       t.phase ||
-      (/prune/i.test(t.title) ? 'pruning' : /plant|sow/i.test(t.title) ? 'planting' : 'maintenance');
+      (/prune/i.test(t.title)
+        ? 'pruning'
+        : /plant|sow/i.test(t.title)
+          ? 'planting'
+          : 'maintenance');
     add(
       t.title,
       group,
@@ -144,7 +163,12 @@ export function tasks(d, year, methods = {}) {
     null,
     'Flowering lawn',
   );
-  add('Winterize sprinklers', 'maintenance', [10], 'Aim for October 15, ahead of freezing weather.');
+  add(
+    'Winterize sprinklers',
+    'maintenance',
+    [10],
+    'Aim for October 15, ahead of freezing weather.',
+  );
   for (const e of wishlist(d).filter((e) => !needsReview(e))) {
     const id = e.plant_id,
       path = d.growing_methods.pathways[id],
@@ -210,7 +234,9 @@ export function comparison(d, area, trials) {
   const after = inventory(
     {
       ...d,
-      bulb_inventory: d.bulb_inventory.filter((e) => e.status === 'planted' || ids.includes(e.plant_id)),
+      bulb_inventory: d.bulb_inventory.filter(
+        (e) => e.status === 'planted' || ids.includes(e.plant_id),
+      ),
       intentions: d.intentions.filter((e) => ids.includes(e.plant_id)),
       design: { ...d.design, candidates: d.design.candidates.filter(included) },
     },
@@ -229,20 +255,30 @@ export function comparison(d, area, trials) {
 // Keep imports portable without trusting HTML, arbitrary keys or stale area names.
 export function notebook(d, raw) {
   const object = (x) => x && typeof x === 'object' && !Array.isArray(x);
-  if (!object(raw) || ![raw.trials, raw.methods, raw.checks].every(object) || !Array.isArray(raw.notes))
+  if (
+    !object(raw) ||
+    ![raw.trials, raw.methods, raw.checks].every(object) ||
+    !Array.isArray(raw.notes)
+  )
     throw Error('Notebook');
   const known = new Set(Object.keys(d.design.areas));
   const choices = trialOptions(d);
   const trials = Object.fromEntries(
-    Object.entries(raw.trials).filter(([id, area]) => {
-      const row = choices.find((q) => q.plant_id === id);
-      return (
-        row && known.has(area) && (!row.candidate_locations || row.candidate_locations.includes(area))
-      );
-    }),
+    Object.entries(raw.trials)
+      .map(([id, area]) => [id, currentArea(area)])
+      .filter(([id, area]) => {
+        const row = choices.find((q) => q.plant_id === id);
+        return (
+          row &&
+          known.has(area) &&
+          (!row.candidate_locations || row.candidate_locations.includes(area))
+        );
+      }),
   );
   const checks = Object.fromEntries(
-    Object.entries(raw.checks).filter(([key, done]) => typeof done === 'boolean' && key !== '__proto__'),
+    Object.entries(raw.checks).filter(
+      ([key, done]) => typeof done === 'boolean' && key !== '__proto__',
+    ),
   );
   const methods = Object.fromEntries(
     Object.entries(d.growing_methods.pathways).flatMap(([id, rows]) =>
@@ -252,9 +288,10 @@ export function notebook(d, raw) {
     ),
   );
   const notes = raw.notes.map(({ area, kind, date, plant, note }) => {
+    area = currentArea(area);
     if (
       (area !== 'all' && !known.has(area)) ||
-      !['Harvest', 'Flowering', 'Site note', 'Survey'].includes(kind) ||
+      !['Harvest', 'Flowering', 'No bloom seen', 'Site note', 'Survey'].includes(kind) ||
       typeof note !== 'string' ||
       typeof date !== 'string' ||
       !/^\d{4}-\d\d-\d\d$/.test(date) ||

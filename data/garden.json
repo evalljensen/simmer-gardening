@@ -27,12 +27,30 @@
         "Winter-flowering snowdrops"
       ],
       "research_constraint": "Assess cat toxicity before purchase; exclude Colchicum",
-      "project": "Restore lawn without damaging bulbs"
+      "project": "Restore lawn without damaging bulbs",
+      "viewpoints": [
+        {
+          "name": "Lawn from drive",
+          "guide": "From the upper drive, point across the same strip of grass toward the curved border.",
+          "frames": [
+            "front-33"
+          ]
+        }
+      ]
     },
     {
       "name": "Cherry tree border",
       "status": "working_inventory",
-      "sunlight": "Partial sun beneath deciduous canopy"
+      "sunlight": "Partial sun beneath deciduous canopy",
+      "viewpoints": [
+        {
+          "name": "Under the cherries",
+          "guide": "Frame the mossy trunk and fence. Include the ground to catch the first crocus flowers.",
+          "frames": [
+            "full-110"
+          ]
+        }
+      ]
     },
     {
       "name": "Opposite curved border",
@@ -42,7 +60,16 @@
     {
       "name": "Full-shade side yard",
       "status": "working_inventory",
-      "sunlight": "Shade"
+      "sunlight": "Shade",
+      "viewpoints": [
+        {
+          "name": "Driveway bed",
+          "guide": "From the driveway, face the fence on the right. Include the bases of both irises and the bulb patches.",
+          "frames": [
+            "front-12"
+          ]
+        }
+      ]
     },
     {
       "name": "Full-sun garden",
@@ -52,17 +79,44 @@
     {
       "name": "Hillside",
       "status": "working_inventory",
-      "sunlight": "Mixed light"
+      "sunlight": "Mixed light",
+      "viewpoints": [
+        {
+          "name": "Fence vine",
+          "guide": "From level ground above the steps, photograph the vine at the fence.",
+          "frames": [
+            "full-54"
+          ]
+        }
+      ]
     },
     {
       "name": "Lower rose garden",
       "status": "working_inventory",
-      "sunlight": "Sun"
+      "sunlight": "Sun",
+      "viewpoints": [
+        {
+          "name": "Rock wall",
+          "guide": "From safe footing away from traffic, include the stone steps and the same rose canes.",
+          "frames": [
+            "full-0"
+          ]
+        }
+      ]
     },
     {
       "name": "Patio",
       "status": "working_inventory",
-      "sunlight": "Mixed sun and shade"
+      "sunlight": "Mixed sun and shade",
+      "viewpoints": [
+        {
+          "name": "Fruit planters",
+          "guide": "Keep the two square planters and the table in view.",
+          "frames": [
+            "front-61"
+          ]
+        }
+      ]
     },
     {
       "name": "Vegetable garden",
@@ -70,9 +124,32 @@
       "sunlight": null
     },
     {
-      "name": "Backyard upper garden",
+      "name": "Backyard",
       "status": "working_inventory",
-      "sunlight": "Mixed light"
+      "sunlight": "Mixed light",
+      "viewpoints": [
+        {
+          "name": "Across the lawn",
+          "guide": "From the play lawn, include the patio table and the shrub edge on the right.",
+          "frames": [
+            "yard"
+          ]
+        },
+        {
+          "name": "Hydrangea edge",
+          "guide": "Frame the purple flower heads with the chair beside them.",
+          "frames": [
+            "full-70"
+          ]
+        },
+        {
+          "name": "Wild rose check",
+          "guide": "Include the top of the fence. Trace the canes before naming the flowers.",
+          "frames": [
+            "front-94"
+          ]
+        }
+      ]
     },
     {
       "name": "Backyard foundation beds",
@@ -82,22 +159,102 @@
     {
       "name": "Back herb garden",
       "sunlight": "Check sun along the wall",
-      "status": "working_inventory"
+      "status": "working_inventory",
+      "viewpoints": [
+        {
+          "name": "Window planter",
+          "guide": "Face the windows from the patio edge. Include both ends of the raised bed.",
+          "frames": [
+            "herbs"
+          ]
+        }
+      ]
     },
     {
       "name": "Back path",
       "sunlight": "Dappled to deep shade",
-      "status": "working_inventory"
+      "status": "working_inventory",
+      "viewpoints": [
+        {
+          "name": "Upper arch",
+          "guide": "From the top, line up the bright opening under the evergreen canopy. Stay on secure ground.",
+          "frames": [
+            "front-109",
+            "garden-12"
+          ]
+        },
+        {
+          "name": "Fern bend",
+          "guide": "From the stable inside of the bend, frame the fern left and the small tree right.",
+          "frames": [
+            "front-114",
+            "garden-25"
+          ]
+        },
+        {
+          "name": "Boulder bend",
+          "guide": "Look downhill with the boulder on the right and the bent trunk above. Skip this stop if footing is wet.",
+          "frames": [
+            "front-139",
+            "garden-53"
+          ]
+        },
+        {
+          "name": "Lower gate",
+          "guide": "Look toward the gate with the silver mound left and rhododendron right.",
+          "frames": [
+            "front-155",
+            "garden-75"
+          ]
+        }
+      ]
     },
     {
       "name": "Carport trough",
       "sunlight": "Check light at the outer lip",
-      "status": "working_inventory"
+      "status": "working_inventory",
+      "viewpoints": [
+        {
+          "name": "Trough and baskets",
+          "guide": "From the lawn side, keep the lip of the wall level and all four baskets in view.",
+          "frames": [
+            "front-43"
+          ]
+        }
+      ]
     },
     {
       "name": "Carport baskets",
       "sunlight": "Sheltered light under the roof",
       "status": "working_inventory"
+    },
+    {
+      "name": "Roadside border",
+      "status": "working_inventory",
+      "sunlight": "Check sun along the road",
+      "viewpoints": [
+        {
+          "name": "Berry row",
+          "guide": "From inside the property, include the same three bushes and the ground beneath. The hedge view is a location cue.",
+          "frames": [
+            "front-1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Raised retaining wall",
+      "status": "working_inventory",
+      "sunlight": "Dappled light under the maple",
+      "viewpoints": [
+        {
+          "name": "Japanese maple",
+          "guide": "From the lawn, keep the stone courses in the lower third and include the sweep of the canopy.",
+          "frames": [
+            "full-65"
+          ]
+        }
+      ]
     }
   ],
   "navigation": [
@@ -110,5 +267,85 @@
     "Inspiration",
     "Journal"
   ],
-  "source": "Working inventory from garden discussions and June/December 2026 surveys; visual identifications and area assignments may be revised."
+  "source": "Planting reports and June, July and December surveys. Check provisional identifications and placements in the garden.",
+  "spring_planting": {
+    "summary": "All remaining spring crocuses are in the ground. A few hundred corms were given away. Original order quantities are shown separately because the number planted per variety is unknown.",
+    "areas": {
+      "Roadside border": "Mixed spring crocuses grow along the road with three blueberries. The mix counts as one local group. Its individual varieties are unknown.",
+      "Cherry tree border": "Blue Marlin likely went here and in the side yard. Check both drifts when they flower.",
+      "Full-shade side yard": "Two irises, Muscari ‘Plumosum’ and striped squill are in the ground. Blue Marlin is a likely fourth planting. Check for flowers before adding more."
+    }
+  },
+  "camera_plan": [
+    {
+      "id": "view-01",
+      "area": "Flowering lawn",
+      "viewpoint": "Lawn from drive",
+      "goal": "Follow emergence, mowing and summer thinning across the turf.",
+      "optional": false
+    },
+    {
+      "id": "view-02",
+      "area": "Cherry tree border",
+      "viewpoint": "Under the cherries",
+      "goal": "See whether Blue Marlin finishes before leaf-out and when shade arrives.",
+      "optional": false
+    },
+    {
+      "id": "view-03",
+      "area": "Full-shade side yard",
+      "viewpoint": "Driveway bed",
+      "goal": "Check both irises and compare squill, Muscari and possible Blue Marlin.",
+      "optional": false
+    },
+    {
+      "id": "view-04",
+      "area": "Back herb garden",
+      "viewpoint": "Window planter",
+      "goal": "Include the patio edge. Track new growth and whether mint crowds rosemary.",
+      "optional": false
+    },
+    {
+      "id": "view-05",
+      "area": "Backyard",
+      "viewpoint": "Across the lawn",
+      "goal": "Compare the azalea, dogwood, rhododendrons and wild rose. Watch for gaps after spring.",
+      "optional": false
+    },
+    {
+      "id": "view-06",
+      "area": "Raised retaining wall",
+      "viewpoint": "Japanese maple",
+      "goal": "Keep the wall and vegetable garden edge in frame. Follow leaf-out, summer shade and fall colour.",
+      "optional": false
+    },
+    {
+      "id": "view-07",
+      "area": "Roadside border",
+      "viewpoint": "Berry row",
+      "goal": "Aim inward across the three blueberries. Check the low crocus layer separately.",
+      "optional": true
+    },
+    {
+      "id": "view-08",
+      "area": "Carport trough",
+      "viewpoint": "Trough and baskets",
+      "goal": "Capture the trough and four baskets without the drive or vehicles.",
+      "optional": true
+    },
+    {
+      "id": "view-09",
+      "area": "Back path",
+      "viewpoint": "Upper arch",
+      "goal": "Look down from secure ground at the first bend. Keep the other switchbacks as manual checks.",
+      "optional": true
+    },
+    {
+      "id": "view-10",
+      "area": "Lower rose garden",
+      "viewpoint": "Rock wall",
+      "goal": "Only if there is a safe sightline from the property. Use close-ups for repeat bloom and runners.",
+      "optional": true
+    }
+  ]
 }
