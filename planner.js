@@ -293,7 +293,7 @@ export function ideas(context) {
               const note = [p.succession, ideaCaution(p)].filter(Boolean).map(esc).join(' · ');
               if (cal)
                 return `<h4>${name}</h4>${w.purchase.length ? track('Buy', w.purchase, '#ae7852', m) : ''}${track('Plant', w.plant, '#57856e', m)}<small>${note}</small>`;
-              return `<div class="catalog">${img}<div><b>${name}</b><small>${(p.phases || [{ method: p.method, months: w.plant }]).map((x) => esc(x.method) + ' · ' + range(x.months)).join(' / ')}</small><small>${note}</small></div><span>${/saffron crocus/i.test(p.name) ? 'Research only' : p.completed ? 'Planted' : p.already_owned ? 'On hand' : 'Buy ' + range(w.purchase)}</span></div>`;
+              return `<div class="catalog">${img}<div><b>${name}</b><small>${(p.phases || [{ method: p.method, months: w.plant }]).map((x) => esc(x.method) + ' · ' + range(x.months)).join(' / ')}</small><small>${note}</small></div><span>${/saffron crocus/i.test(p.name) ? 'Order ' + range(buy('saffron-crocus')) : p.completed ? 'Planted' : p.already_owned ? 'On hand' : 'Buy ' + range(w.purchase)}</span></div>`;
             })
             .join(''),
       )
@@ -309,7 +309,7 @@ export function suppliers(id) {
     ns
       .map(
         (n) =>
-          `<div class="item"><div>${external(n.url, n.name)}<small>${esc(n.focus)} · ${esc(n.relationship)}</small></div></div>`,
+          `<div class="item"><div>${external(n.products?.[id] || n.url, n.name)}<small>${esc(n.focus)} · ${esc(n.relationship)}</small></div></div>`,
       )
       .join('') + (ns.length ? '<p class="muted">' + esc(D.suppliers.note) + '</p>' : '')
   );
@@ -368,7 +368,11 @@ export function shopping() {
       ]
         .filter(Boolean)
         .join(' · ');
-      sections.set(key, (sections.get(key) || '') + shopItem(id, e.plant, sub));
+      const supplier = D.suppliers.nurseries.find((n) => n.products?.[id]);
+      const product = supplier
+        ? external(supplier.products[id], 'Check availability at ' + supplier.name)
+        : '';
+      sections.set(key, (sections.get(key) || '') + shopItem(id, e.plant, sub) + product);
     }
     for (const [offset, rows] of [...sections].sort(([x], [y]) => x - y))
       h +=

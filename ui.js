@@ -69,6 +69,7 @@ export const safety = (id) =>
         peonies: 'Toxic to pets if eaten.',
         garlic: 'Alliums are toxic to cats and dogs.',
         'edible-flowering-onions': 'Alliums are toxic to cats and dogs.',
+        'saffron-crocus': 'Choose labeled Crocus sativus only. Avoid toxic Colchicum. Keep corms away from children and pets.',
         azalea: 'Toxic if ingested. Keep children and pets away.',
         rhododendron: 'Toxic if ingested. Keep children and pets away.',
         pieris: 'Toxic if ingested. Keep children and pets away.',

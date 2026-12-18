@@ -33,7 +33,7 @@ export const months = [
 ];
 export const monthName = (m) =>
   new Date(2026, m - 1, 1).toLocaleDateString('en-US', { month: 'long' });
-export const research = (id) => ['autumn-flowering-crocuses', 'saffron-crocus'].includes(id);
+export const research = (id) => id === 'autumn-flowering-crocuses';
 export const matches = (area, location) =>
   area === 'all' || (area === 'unassigned' ? !location : area === location);
 export const established = (d) => [
