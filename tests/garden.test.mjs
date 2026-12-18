@@ -82,7 +82,7 @@ test('spring planting is complete, including gifts and the tentative Blue Marlin
   assert.ok(!inventory(d, 'all', 'planned').base.has('saffron-crocus'));
   for (const year of [2026, 2027])
     assert.ok(
-      !tasks(d, year).some((t) => /remaining purchased bulbs|crocus|muscari|squill/i.test(t.title)),
+      !tasks(d, year).some((t) => t.plant_id !== 'saffron-crocus' && /remaining purchased bulbs|crocus|muscari|squill/i.test(t.title)),
     );
 });
 test('roadside groups and shared views do not increase garden totals', () => {
@@ -161,11 +161,14 @@ test('shopping and care respect specific years, crop methods and research holds'
   assert.ok(!next.some((t) => t.title === 'Repair sprinklers'));
   assert.ok(next.some((t) => t.section === 'Back path'));
   assert.ok(next.some((t) => t.title.startsWith('Buy seeds') && t.plant_id === 'tomatoes'));
-  assert.ok(
-    !next.some(
-      (t) => t.plant_id === 'saffron-crocus' || t.plant_id === 'autumn-flowering-crocuses',
-    ),
-  );
+  assert.ok(!next.some((t) => t.plant_id === 'autumn-flowering-crocuses'));
+  const saffron = next.filter((t) => t.plant_id === 'saffron-crocus');
+  assert.deepEqual(saffron.map((t) => [t.group, t.months]), [
+    ['shopping', [6, 7, 8]],
+    ['planting', [8, 9]],
+  ]);
+  assert.ok(inventory(d, 'all', 'planned').added.some((p) => p.id === 'saffron-crocus'));
+  assert.ok(!inventory(d, 'all').base.has('saffron-crocus'));
 });
 test('annual windows join across December and January', () => {
   assert.equal(range([2, 11, 12, 1, 2, 7]), 'Jul, Nov–Feb');
@@ -174,7 +177,7 @@ test('annual windows join across December and January', () => {
 });
 test('notebook round trip accepts only valid choices and known areas', () => {
   const raw = {
-    trials: { geranium: cherry, 'saffron-crocus': lawn, 'crocus-blue-pearl': 'Carport trough' },
+    trials: { geranium: cherry, 'autumn-flowering-crocuses': lawn, 'crocus-blue-pearl': 'Carport trough' },
     checks: { spring: true },
     notes: [
       {

@@ -1,4 +1,4 @@
-const CACHE = 'simmer-gardens-v6';
+const CACHE = 'simmer-gardens-v7';
 const files = [
   './',
   'index.html',
