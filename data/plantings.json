@@ -47,7 +47,7 @@
   {
     "plant": "Blueberry",
     "quantity": 5,
-    "details": "Five blueberries across multiple areas; Silver Dollar label recorded; exact distribution pending.",
+    "details": "Five blueberries in total, including three by the road. Two placements remain unresolved. Silver Dollar label recorded, exact plant unknown.",
     "status": "existing",
     "location": null,
     "plant_id": "blueberry",
@@ -91,7 +91,7 @@
   {
     "plant": "Kiwi",
     "quantity": 1,
-    "details": "",
+    "details": "Broad leaves and twining stems at the upper fence steps fit the existing kiwi record. Trace the vine to its label to confirm.",
     "status": "existing",
     "location": "Hillside",
     "plant_id": "kiwi",
@@ -100,16 +100,16 @@
   {
     "plant": "Rosemary",
     "quantity": null,
-    "details": "",
+    "details": "Tall aromatic foliage at the end of the masonry planter away from the grill. The older patio reference may describe this same clump.",
     "status": "existing",
-    "location": "Patio",
+    "location": "Back herb garden",
     "plant_id": "rosemary",
-    "location_basis": "Working assignment from garden discussions and survey; revise if needed"
+    "location_basis": "Back herb garden photo and uphill walk at 1:22."
   },
   {
     "plant": "Mint",
     "quantity": null,
-    "details": "",
+    "details": "The low leafy patch at the grill end of the window bed appears to match the recorded mint. Confirm before harvesting.",
     "status": "existing",
     "location": "Backyard foundation beds",
     "plant_id": "mint",
@@ -121,7 +121,8 @@
     "status": "existing",
     "location": "Lower rose garden",
     "plant_id": "english-shrub-roses",
-    "location_basis": "Working assignment from garden discussions and survey; revise if needed"
+    "location_basis": "Working assignment from garden discussions and survey; revise if needed",
+    "details": "Open pink and orange flowers on the lower wall in July. Count and rose class come from the original record."
   },
   {
     "plant": "Hostas",
@@ -134,41 +135,41 @@
   {
     "plant": "Azalea",
     "plant_id": "azalea",
-    "location": "Cherry tree border",
+    "location": "Backyard",
     "quantity": null,
-    "details": "Hot pink; working area assignment.",
+    "details": "Hot pink azalea in the backyard.",
     "status": "existing",
-    "location_basis": "Working survey or discussion assignment",
+    "location_basis": "Backyard placement confirmed by owner.",
     "inventory_subset": false
   },
   {
     "plant": "Japanese maple",
     "plant_id": "japanese-maple",
-    "location": "Full-shade side yard",
+    "location": "Raised retaining wall",
     "quantity": null,
-    "details": "Working assignment of shaded woodland path and maple.",
+    "details": "The feature tree above the stone wall below the vegetable garden. Finely divided burgundy foliage. Cultivar unknown.",
     "status": "existing",
-    "location_basis": "Working survey or discussion assignment",
+    "location_basis": "Owner confirmed. Uphill walk at 1:05.",
     "inventory_subset": false
   },
   {
     "plant": "Western sword fern",
     "plant_id": "sword-fern",
-    "location": "Full-shade side yard",
+    "location": "Back path",
     "quantity": null,
-    "details": "Visible woodland understory.",
+    "details": "Long arching fronds over the rocks inside the lower gate and at the upper turn. Ferns are clear, species provisional.",
     "status": "existing",
-    "location_basis": "Working survey or discussion assignment",
+    "location_basis": "Uphill 0:11 and 0:41, downhill 2:37. These bends are on the rear switchbacks.",
     "inventory_subset": false
   },
   {
     "plant": "Moss",
     "plant_id": "moss",
-    "location": "Full-shade side yard",
+    "location": "Back path",
     "quantity": null,
-    "details": "Visible groundcover.",
+    "details": "Bright green strips beside the tread and on the stones. Keep walking surfaces clear.",
     "status": "existing",
-    "location_basis": "Working survey or discussion assignment",
+    "location_basis": "Winter switchbacks at 0:25 and 0:47.",
     "inventory_subset": false
   },
   {
@@ -204,7 +205,7 @@
   {
     "plant": "Juniper",
     "plant_id": "juniper",
-    "location": "Backyard upper garden",
+    "location": "Backyard",
     "quantity": null,
     "details": "Visible low evergreen shrub.",
     "status": "existing",
@@ -214,7 +215,7 @@
   {
     "plant": "Blue spruce",
     "plant_id": "blue-spruce",
-    "location": "Backyard upper garden",
+    "location": "Backyard",
     "quantity": null,
     "details": "Working visual identification.",
     "status": "existing",
@@ -234,7 +235,7 @@
   {
     "plant": "Doublefile viburnum",
     "plant_id": "doublefile-viburnum",
-    "location": "Backyard upper garden",
+    "location": "Backyard",
     "quantity": null,
     "details": "Label identification; cultivar uncertain.",
     "status": "existing",
@@ -244,7 +245,7 @@
   {
     "plant": "Dappled willow",
     "plant_id": "dappled-willow",
-    "location": "Backyard upper garden",
+    "location": "Backyard",
     "quantity": null,
     "details": "Hakuro Nishiki label.",
     "status": "existing",
@@ -266,19 +267,19 @@
     "plant_id": "rosemary",
     "location": "Backyard foundation beds",
     "quantity": null,
-    "details": "Visible established herb; may overlap patio record.",
+    "details": "The raised herb garden is part of this foundation bed. This is the same rosemary.",
     "status": "existing",
-    "location_basis": "Working survey or discussion assignment",
+    "location_basis": "Matching window and wall in the two July walks.",
     "inventory_subset": true
   },
   {
     "plant": "Flowering dogwood",
     "plant_id": "dogwood",
-    "location": "Opposite curved border",
+    "location": "Backyard",
     "quantity": null,
-    "details": "Pink dogwood from discussion; location provisional.",
+    "details": "Pink dogwood in the backyard.",
     "status": "existing",
-    "location_basis": "Working survey or discussion assignment",
+    "location_basis": "Backyard placement confirmed by owner.",
     "inventory_subset": false
   },
   {
@@ -381,11 +382,11 @@
     "plant": "Rhododendrons",
     "plant_id": "rhododendron",
     "quantity": null,
-    "location": "Backyard upper garden",
+    "location": "Backyard",
     "status": "existing",
     "inventory_subset": true,
-    "details": "Part of garden-wide approximately 40 shrubs.",
-    "location_basis": "User confirmed broad area"
+    "details": "Backyard group within the garden-wide estimate of about 40 shrubs.",
+    "location_basis": "Backyard placement confirmed by owner."
   },
   {
     "plant": "Rhododendrons",
@@ -412,5 +413,73 @@
     "location": "Full-shade side yard",
     "status": "existing",
     "details": "A couple of large camellias along path; approximate count and path section assignment."
+  },
+  {
+    "plant": "Blueberry",
+    "plant_id": "blueberry",
+    "quantity": 3,
+    "inventory_subset": true,
+    "location": "Roadside border",
+    "status": "existing",
+    "details": "Three of the five recorded blueberry shrubs grow along the road.",
+    "location_basis": "Owner confirmed"
+  },
+  {
+    "plant": "Mixed spring crocuses",
+    "plant_id": "crocus-mixed",
+    "quantity": null,
+    "inventory_subset": true,
+    "area_only": true,
+    "location": "Roadside border",
+    "status": "planted",
+    "details": "Part of the spring crocus planting. Counted together here because the cultivars in this mix are unknown.",
+    "location_basis": "Owner confirmed"
+  },
+  {
+    "plant": "Iris",
+    "plant_id": "iris",
+    "quantity": 2,
+    "location": "Full-shade side yard",
+    "status": "planted",
+    "details": "Two irises beside the driveway. Check the flower and leaf shape to identify the type.",
+    "location_basis": "Owner confirmed"
+  },
+  {
+    "plant": "Hydrangea",
+    "plant_id": "hydrangea",
+    "quantity": null,
+    "location": "Backyard",
+    "status": "existing",
+    "details": "Purple flower heads along the lawn beside the chair. Species and cultivar unknown.",
+    "location_basis": "Visual identification at genus level, uphill walk at 1:10."
+  },
+  {
+    "plant": "Rhododendron",
+    "plant_id": "rhododendron",
+    "quantity": null,
+    "inventory_subset": true,
+    "location": "Back path",
+    "status": "existing",
+    "details": "Part of the existing garden-wide estimate of about 40 shrubs.",
+    "location_basis": "Clusters of long evergreen leaves over the steps. Downhill 2:08 and winter switchbacks 1:15."
+  },
+  {
+    "plant": "Rhododendron",
+    "plant_id": "rhododendron",
+    "quantity": null,
+    "inventory_subset": true,
+    "location": "Roadside border",
+    "status": "existing",
+    "details": "Part of the existing garden-wide estimate of about 40 shrubs.",
+    "location_basis": "Working match to the roadside foliage at the start of the downhill walk. Check the exact hedge boundary."
+  },
+  {
+    "plant": "Wild rose",
+    "plant_id": "wild-rose",
+    "location": "Backyard",
+    "status": "existing",
+    "quantity": null,
+    "details": "Separate from the lower rose border. Confirm which canes belong to the wild rose before pruning.",
+    "location_basis": "Backyard placement confirmed by owner."
   }
 ]

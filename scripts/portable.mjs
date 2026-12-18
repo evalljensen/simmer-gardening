@@ -11,11 +11,11 @@ const data = Object.fromEntries(
 );
 const paths = [
   ...Object.keys(data.credits).map((k) => 'images/' + k + '.jpg'),
-  ...data.media.map((x) => x.path),
+  ...data.media.map((x) => x.path).filter(Boolean),
 ];
 const images = Object.fromEntries(
   paths.map((f) => {
-    if (!/^(images|walks)\/[\w-]+\.jpg$/.test(f)) throw Error('Unexpected image path');
+    if (!/^(images|walks|yard)\/[\w-]+\.jpg$/.test(f)) throw Error('Unexpected image path');
     return [f, 'data:image/jpeg;base64,' + inline(f)];
   }),
 );

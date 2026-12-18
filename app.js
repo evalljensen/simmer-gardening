@@ -1,6 +1,14 @@
 import { atlas, selectPlace, loadGuide, mountGuide } from './atlas.js';
 import { lightbox } from './survey.js';
-import { comparePrice, files, months, comparison, located, notebook } from './garden.js';
+import {
+  comparePrice,
+  files,
+  months,
+  comparison,
+  located,
+  notebook,
+  currentArea,
+} from './garden.js';
 import { D, local, state as S, storageKey, icon, now, plant, view } from './ui.js';
 import { analysis, previewPlan } from './analysis.js';
 import { dashboard, calendar, shopping } from './planner.js';
@@ -10,7 +18,7 @@ const packed = document.getElementById('simmer-bundle');
 const bundle = packed ? JSON.parse(packed.textContent) : null;
 const assets = (html) =>
   bundle
-    ? html.replace(/(?:images|walks)\/[\w-]+\.jpg/g, (path) => bundle.images[path] || path)
+    ? html.replace(/(?:images|walks|yard)\/[\w-]+\.jpg/g, (path) => bundle.images[path] || path)
     : html;
 const $ = (s) => document.querySelector(s),
   main = $('main'),
@@ -148,7 +156,12 @@ document.addEventListener('click', async (e) => {
     location.reload();
     return;
   }
-  if (b.id === 'atlas-open') return $('#atlas-file').click();
+  if (b.id === 'atlas-open') {
+    const embedded = $('#atlas-data');
+    if (!embedded) return $('#atlas-file').click();
+    await loadGuide(new Blob([JSON.parse(embedded.textContent)]));
+    return render();
+  }
   if (b.id === 'atlas-close') {
     await loadGuide(null);
     return render();
@@ -165,6 +178,19 @@ document.addEventListener('click', async (e) => {
   if (d.visit) {
     dialog.close();
     return area(d.visit);
+  }
+  if (d.walk) {
+    S.area = d.walk;
+    S.spot = '';
+    S.tab = 'walk';
+    S.mode = 'planted';
+    return go('Analysis');
+  }
+  if (d.surveyMonth) {
+    S.walkMonth = Number(d.surveyMonth);
+    render();
+    main.querySelector('[data-survey-month="' + S.walkMonth + '"]').focus({ preventScroll: true });
+    return;
   }
   if (d.area) return area(d.area, Number(d.cell));
   if (d.move) {
@@ -284,6 +310,10 @@ document.addEventListener('submit', (e) => {
   }
 });
 document.addEventListener('input', (e) => {
+  if (e.target.id === 'seasonSlide') {
+    e.target.parentElement.style.setProperty('--split', Number(e.target.value) + '%');
+    return;
+  }
   if (e.target.type === 'search') {
     S[e.target.id] = e.target.value;
     render();
@@ -305,9 +335,24 @@ document.addEventListener('change', (e) => {
     save('This month updated');
     return;
   }
+  if (id === 'area' && S.tab === 'walk') {
+    S.area = value;
+    S.spot = '';
+    return render(true);
+  }
   if (id === 'area') return area(value);
   if (
-    !['focus', 'calendarArea', 'calendarMonth', 'year', 'scope', 'ideaMonth', 'kind'].includes(id)
+    ![
+      'focus',
+      'calendarArea',
+      'calendarMonth',
+      'year',
+      'scope',
+      'spot',
+      'walkYear',
+      'ideaMonth',
+      'kind',
+    ].includes(id)
   )
     return;
   S[id] = typeof S[id] === 'number' ? Number(value) : value;
@@ -384,9 +429,9 @@ window.addEventListener('message', (e) => {
   if (
     frame &&
     e.source === frame.contentWindow &&
-    D.garden.sections.some((s) => s.name === e.data?.simmerArea)
+    D.garden.sections.some((s) => s.name === currentArea(e.data?.simmerArea))
   )
-    area(e.data.simmerArea);
+    area(currentArea(e.data.simmerArea));
 });
 main.addEventListener('change', async (e) => {
   if (e.target.id !== 'atlas-file' || !e.target.files.length) return;

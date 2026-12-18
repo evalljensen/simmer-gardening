@@ -1,1 +1,610 @@
-[]
+[
+  {
+    "kind": "survey",
+    "id": "front-1",
+    "source": "Downhill · road to roses",
+    "date": "2026-07-01",
+    "seconds": 1,
+    "title": "Evergreens along the road",
+    "areas": [
+      "Roadside border"
+    ],
+    "note": "Broad leaves form a dense front edge. Locate the three blueberries and flag the mixed crocuses at emergence. This July view predates the bulb update.",
+    "cover": [
+      "Roadside border"
+    ],
+    "path": "yard/front-1.jpg"
+  },
+  {
+    "kind": "survey",
+    "id": "front-12",
+    "source": "Downhill · road to roses",
+    "date": "2026-07-01",
+    "seconds": 12,
+    "title": "Right of the driveway",
+    "areas": [
+      "Full-shade side yard"
+    ],
+    "note": "Facing the house, the fence and shaded strip on the right locate bed 7. The planting details come from your notes.",
+    "cover": [
+      "Full-shade side yard"
+    ],
+    "path": "yard/front-12.jpg"
+  },
+  {
+    "kind": "survey",
+    "id": "front-21",
+    "source": "Downhill · road to roses",
+    "date": "2026-07-01",
+    "seconds": 21,
+    "title": "Shrubs by the front lawn",
+    "areas": [
+      "Cherry tree border"
+    ],
+    "note": "Long evergreen leaves and old flower clusters flank the lawn. A small fern grows on the open edge. Check its species before extending the planting.",
+    "plants": [
+      "rhododendron"
+    ],
+    "path": "yard/front-21.jpg"
+  },
+  {
+    "kind": "survey",
+    "id": "front-33",
+    "source": "Downhill · road to roses",
+    "date": "2026-07-01",
+    "seconds": 33,
+    "title": "From the drive across the lawn",
+    "areas": [
+      "Flowering lawn",
+      "Cherry tree border",
+      "Opposite curved border"
+    ],
+    "note": "The central lawn looks thinner than the edge under the trees. Compare water distribution before disturbing the turf.",
+    "cover": [
+      "Flowering lawn",
+      "all"
+    ],
+    "path": "yard/front-33.jpg"
+  },
+  {
+    "kind": "survey",
+    "id": "front-43",
+    "source": "Downhill · road to roses",
+    "date": "2026-07-01",
+    "seconds": 43,
+    "title": "Four baskets above the trough",
+    "areas": [
+      "Carport baskets",
+      "Carport trough"
+    ],
+    "note": "The baskets and masonry trough are separate planting spaces. Take a close-up of each before assigning plant names.",
+    "cover": [
+      "Carport baskets",
+      "Carport trough"
+    ],
+    "path": "yard/front-43.jpg"
+  },
+  {
+    "kind": "survey",
+    "id": "front-48",
+    "source": "Downhill · road to roses",
+    "date": "2026-07-01",
+    "seconds": 48,
+    "title": "Canopy by the fence",
+    "areas": [
+      "Cherry tree border",
+      "Opposite curved border"
+    ],
+    "note": "The tree and shrub canopy creates deep shade above the path. The trunk and fruit labels will help distinguish the trees.",
+    "path": "yard/front-48.jpg"
+  },
+  {
+    "kind": "survey",
+    "id": "front-57",
+    "source": "Downhill · road to roses",
+    "date": "2026-07-01",
+    "seconds": 57,
+    "title": "Evergreen beside the steps",
+    "areas": [
+      "Patio"
+    ],
+    "note": "A dense, low conifer runs alongside the steps to the paving. Confirm the species before pruning."
+  },
+  {
+    "kind": "survey",
+    "id": "front-61",
+    "source": "Downhill · road to roses",
+    "date": "2026-07-01",
+    "seconds": 61,
+    "title": "Patio fruit planters",
+    "areas": [
+      "Patio",
+      "Back herb garden"
+    ],
+    "note": "The square planters stand apart from the herb bed. Check graft and fruit labels before assigning the individual trees.",
+    "cover": [
+      "Patio"
+    ],
+    "path": "yard/front-61.jpg"
+  },
+  {
+    "kind": "survey",
+    "id": "front-71",
+    "source": "Downhill · road to roses",
+    "date": "2026-07-01",
+    "seconds": 71,
+    "title": "Herbs by the patio",
+    "areas": [
+      "Back herb garden",
+      "Backyard foundation beds"
+    ],
+    "note": "Rosemary rises above the wall near the lawn. The lower leafy patch near the grill matches the existing mint record. Verify before harvesting.",
+    "plants": [
+      "mint",
+      "rosemary"
+    ]
+  },
+  {
+    "kind": "survey",
+    "id": "front-75",
+    "source": "Downhill · road to roses",
+    "date": "2026-07-01",
+    "seconds": 75,
+    "title": "The view toward the maple",
+    "areas": [
+      "Backyard",
+      "Raised retaining wall",
+      "Backyard foundation beds"
+    ],
+    "note": "The red canopy rises behind the play lawn. Its lower branches frame the retaining stones."
+  },
+  {
+    "kind": "survey",
+    "id": "front-94",
+    "source": "Downhill · road to roses",
+    "date": "2026-07-01",
+    "seconds": 94,
+    "title": "Pink clusters at the fence",
+    "areas": [
+      "Backyard",
+      "Hillside"
+    ],
+    "note": "Pink flowers arch over mesh bags. Confirm which canes belong to the wild rose by tracing them back to the base.",
+    "path": "yard/front-94.jpg"
+  },
+  {
+    "kind": "survey",
+    "id": "front-95",
+    "source": "Downhill · road to roses",
+    "date": "2026-07-01",
+    "seconds": 95,
+    "title": "Green berries beside the fence",
+    "areas": [
+      "Hillside",
+      "Backyard"
+    ],
+    "note": "Clusters with little crowns look like blueberries. Confirm the stems and planting side. No extra shrub has been added to the five on record.",
+    "path": "yard/front-95.jpg"
+  },
+  {
+    "kind": "survey",
+    "id": "front-109",
+    "source": "Downhill · road to roses",
+    "date": "2026-07-01",
+    "seconds": 109,
+    "title": "Where the descent begins",
+    "areas": [
+      "Back path"
+    ],
+    "note": "The evergreen canopy closes over the upper bend. Keep the tread visible and preserve the arch.",
+    "path": "yard/front-109.jpg"
+  },
+  {
+    "kind": "survey",
+    "id": "front-114",
+    "source": "Downhill · road to roses",
+    "date": "2026-07-01",
+    "seconds": 114,
+    "title": "The fern bend in July",
+    "areas": [
+      "Back path"
+    ],
+    "note": "Fronds reach across the inside of the bend. The small tree marks the outer edge.",
+    "path": "yard/front-114.jpg"
+  },
+  {
+    "kind": "survey",
+    "id": "front-128",
+    "source": "Downhill · road to roses",
+    "date": "2026-07-01",
+    "seconds": 128,
+    "title": "Layers of the bank",
+    "areas": [
+      "Hillside",
+      "Back path"
+    ],
+    "note": "Evergreen shrubs rise behind upright fern fronds. Compare this view with the same bends in winter.",
+    "plants": [
+      "rhododendron"
+    ],
+    "cover": [
+      "Hillside"
+    ],
+    "path": "yard/front-128.jpg"
+  },
+  {
+    "kind": "survey",
+    "id": "front-139",
+    "source": "Downhill · road to roses",
+    "date": "2026-07-01",
+    "seconds": 139,
+    "title": "The bent trunk in July",
+    "areas": [
+      "Back path"
+    ],
+    "note": "Look past the arching branch to the boulder on the right.",
+    "path": "yard/front-139.jpg"
+  },
+  {
+    "kind": "survey",
+    "id": "front-155",
+    "source": "Downhill · road to roses",
+    "date": "2026-07-01",
+    "seconds": 155,
+    "title": "The last turn before the gate",
+    "areas": [
+      "Back path"
+    ],
+    "note": "The silver mound is on the left, with a rhododendron opposite it.",
+    "path": "yard/front-155.jpg"
+  },
+  {
+    "kind": "survey",
+    "id": "front-157",
+    "source": "Downhill · road to roses",
+    "date": "2026-07-01",
+    "seconds": 157,
+    "title": "The lower gate",
+    "areas": [
+      "Back path"
+    ],
+    "note": "Ferns spill from the stone edge just inside the gate. This matches the uphill view at 0:11.",
+    "plants": [
+      "sword-fern"
+    ],
+    "path": "yard/front-157.jpg"
+  },
+  {
+    "kind": "survey",
+    "id": "front-172",
+    "source": "Downhill · road to roses",
+    "date": "2026-07-01",
+    "seconds": 172,
+    "title": "Roses below the switchbacks",
+    "areas": [
+      "Lower rose garden"
+    ],
+    "note": "Pink and orange flowers mark the return to the lower road. These same canes appear at the start of the uphill walk.",
+    "path": "yard/front-172.jpg"
+  },
+  {
+    "kind": "survey",
+    "id": "full-0",
+    "source": "Uphill · roses to front",
+    "date": "2026-07-01",
+    "seconds": 0,
+    "title": "Roses at the rock wall",
+    "areas": [
+      "Lower rose garden"
+    ],
+    "note": "Open flowers and runners share the strip under the rocks. Leave access for deadheading. Individual rose cultivars are unresolved.",
+    "plants": [
+      "english-shrub-roses"
+    ],
+    "cover": [
+      "Lower rose garden"
+    ],
+    "blooms": [
+      "english-shrub-roses"
+    ],
+    "path": "yard/full-0.jpg"
+  },
+  {
+    "kind": "survey",
+    "id": "full-11",
+    "source": "Uphill · roses to front",
+    "date": "2026-07-01",
+    "seconds": 11,
+    "title": "Fern above the first turn",
+    "areas": [
+      "Back path"
+    ],
+    "note": "Fronds cross the stone edge inside the gate. The sword fern profile is a working species match.",
+    "plants": [
+      "sword-fern"
+    ],
+    "path": "yard/full-11.jpg"
+  },
+  {
+    "kind": "survey",
+    "id": "full-41",
+    "source": "Uphill · roses to front",
+    "date": "2026-07-01",
+    "seconds": 41,
+    "title": "The upper turn",
+    "areas": [
+      "Back path"
+    ],
+    "note": "Ferns return above the bend. Both fern sightings are on the switchbacks between the house and roses."
+  },
+  {
+    "kind": "survey",
+    "id": "full-54",
+    "source": "Uphill · roses to front",
+    "date": "2026-07-01",
+    "seconds": 54,
+    "title": "Vine over the fence steps",
+    "areas": [
+      "Hillside",
+      "Back path"
+    ],
+    "note": "The broad leaves and young fuzzy fruit fit the recorded kiwi. Confirm the label before harvest.",
+    "plants": [
+      "kiwi"
+    ],
+    "path": "yard/full-54.jpg"
+  },
+  {
+    "kind": "survey",
+    "id": "full-65",
+    "source": "Uphill · roses to front",
+    "date": "2026-07-01",
+    "seconds": 65,
+    "title": "The maple on the raised wall",
+    "areas": [
+      "Raised retaining wall",
+      "Backyard"
+    ],
+    "note": "Finely divided burgundy leaves sweep over the retaining stones below the vegetable garden. Keep this view open from the lawn.",
+    "plants": [
+      "japanese-maple"
+    ],
+    "cover": [
+      "Raised retaining wall"
+    ],
+    "path": "yard/full-65.jpg"
+  },
+  {
+    "kind": "survey",
+    "id": "full-70",
+    "source": "Uphill · roses to front",
+    "date": "2026-07-01",
+    "seconds": 70,
+    "title": "Purple flowers by the chair",
+    "areas": [
+      "Backyard"
+    ],
+    "note": "Hydrangea flower heads are open along the lawn in July. Check the species before deciding when to prune.",
+    "plants": [
+      "hydrangea"
+    ],
+    "blooms": [
+      "hydrangea"
+    ],
+    "path": "yard/full-70.jpg"
+  },
+  {
+    "kind": "survey",
+    "id": "full-84",
+    "source": "Uphill · roses to front",
+    "date": "2026-07-01",
+    "seconds": 84,
+    "title": "The long window border",
+    "areas": [
+      "Backyard foundation beds",
+      "Back herb garden"
+    ],
+    "note": "The upright rosemary clump meets lower foliage beneath the windows. Follow the wall to the patio before counting the herbs.",
+    "plants": [
+      "rosemary"
+    ],
+    "cover": [
+      "Backyard foundation beds"
+    ],
+    "path": "yard/full-84.jpg"
+  },
+  {
+    "kind": "survey",
+    "id": "full-87",
+    "source": "Uphill · roses to front",
+    "date": "2026-07-01",
+    "seconds": 87,
+    "title": "Mint at the grill end",
+    "areas": [
+      "Back herb garden",
+      "Backyard foundation beds",
+      "Patio"
+    ],
+    "note": "New growth spills over the wall here in July. Compare the stems with the confirmed mint before picking.",
+    "plants": [
+      "mint"
+    ],
+    "path": "yard/full-87.jpg"
+  },
+  {
+    "kind": "survey",
+    "id": "full-110",
+    "source": "Uphill · roses to front",
+    "date": "2026-07-01",
+    "seconds": 110,
+    "title": "Under the front trees",
+    "areas": [
+      "Cherry tree border"
+    ],
+    "note": "Green fruit hangs in front of the fence. The crabapple is recorded here. This view alone cannot establish the fruit variety.",
+    "cover": [
+      "Cherry tree border"
+    ],
+    "path": "yard/full-110.jpg"
+  },
+  {
+    "kind": "survey",
+    "id": "full-115",
+    "source": "Uphill · roses to front",
+    "date": "2026-07-01",
+    "seconds": 115,
+    "title": "Rounded shrubs facing the lawn",
+    "areas": [
+      "Opposite curved border",
+      "Flowering lawn"
+    ],
+    "note": "Check the curve from the house side to confirm its limits. The patchy area is most visible in the middle of the grass."
+  },
+  {
+    "kind": "survey",
+    "id": "garden-12",
+    "source": "Winter · switchbacks",
+    "date": "2026-12-02",
+    "seconds": 12,
+    "title": "Under the evergreen arch",
+    "areas": [
+      "Back path"
+    ],
+    "note": "Large evergreen leaves overhang the upper passage. Compare with the downhill view at 1:49.",
+    "plants": [
+      "rhododendron"
+    ],
+    "path": "yard/garden-12.jpg"
+  },
+  {
+    "kind": "survey",
+    "id": "garden-25",
+    "source": "Winter · switchbacks",
+    "date": "2026-12-02",
+    "seconds": 25,
+    "title": "Fern and moss at the edge",
+    "areas": [
+      "Back path"
+    ],
+    "note": "The mossy edge follows the drop. Check from secure footing and keep the walking surface clear.",
+    "plants": [
+      "moss",
+      "sword-fern"
+    ],
+    "path": "yard/garden-25.jpg"
+  },
+  {
+    "kind": "survey",
+    "id": "garden-47",
+    "source": "Winter · switchbacks",
+    "date": "2026-12-02",
+    "seconds": 47,
+    "title": "The mossy bend",
+    "areas": [
+      "Back path"
+    ],
+    "note": "Winter makes the green strip beside the rocks easy to trace. Preserve moss away from the tread.",
+    "plants": [
+      "moss"
+    ],
+    "cover": [
+      "Back path"
+    ],
+    "path": "yard/garden-47.jpg"
+  },
+  {
+    "kind": "survey",
+    "id": "garden-53",
+    "source": "Winter · switchbacks",
+    "date": "2026-12-02",
+    "seconds": 53,
+    "title": "Boulders and branches",
+    "areas": [
+      "Back path",
+      "Hillside"
+    ],
+    "note": "Bent trunks and exposed stone define the inner turn. Keep established roots undisturbed.",
+    "path": "yard/garden-53.jpg"
+  },
+  {
+    "kind": "survey",
+    "id": "garden-75",
+    "source": "Winter · switchbacks",
+    "date": "2026-12-02",
+    "seconds": 75,
+    "title": "Speckled leaves near the gate",
+    "areas": [
+      "Back path"
+    ],
+    "note": "The gold-speckled shrub resembles spotted laurel. Check its leaf arrangement and berries. Identify the silver mound separately before pruning.",
+    "plants": [
+      "rhododendron"
+    ],
+    "path": "yard/garden-75.jpg"
+  },
+  {
+    "kind": "survey",
+    "id": "above",
+    "title": "From the deck",
+    "source": "Garden album",
+    "date": "2026-02-07",
+    "areas": [
+      "Patio",
+      "Backyard"
+    ],
+    "note": "The back lawn and patio share a level stretch before the ground drops away."
+  },
+  {
+    "kind": "survey",
+    "id": "yard",
+    "title": "The open backyard",
+    "source": "Garden album",
+    "date": "2026-07-05",
+    "areas": [
+      "Backyard",
+      "Patio"
+    ],
+    "note": "Evergreens and flowering shrubs frame the space between the patio and play lawn.",
+    "cover": [
+      "Backyard"
+    ],
+    "path": "yard/yard.jpg"
+  },
+  {
+    "kind": "survey",
+    "id": "herbs",
+    "title": "Raised herbs beside the patio",
+    "source": "Garden album",
+    "date": "2026-07-05",
+    "areas": [
+      "Back herb garden",
+      "Backyard foundation beds",
+      "Patio"
+    ],
+    "note": "The bed runs below the windows. The rosemary and the mint meet near the middle. The nearby tree grows in its own planter.",
+    "cover": [
+      "Back herb garden"
+    ],
+    "plants": [
+      "rosemary",
+      "mint"
+    ],
+    "path": "yard/herbs.jpg"
+  },
+  {
+    "kind": "survey",
+    "id": "screen",
+    "title": "The patio screen",
+    "source": "Garden album",
+    "date": "2026-07-05",
+    "areas": [
+      "Patio",
+      "Backyard"
+    ],
+    "note": "Evergreen branches shelter the table. The exact conifer species remains open.",
+    "plants": [
+      "privacy-conifer"
+    ],
+    "path": "yard/screen.jpg"
+  }
+]

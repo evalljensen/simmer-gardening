@@ -2099,5 +2099,78 @@
     "research_status": "draft_unverified",
     "sources": [],
     "timing_note": "Provisional japonica-type flowering window; autumn-flowering sasanqua and other cultivars differ."
+  },
+  {
+    "id": "iris",
+    "name": "Iris",
+    "botanical_name": "Iris spp.",
+    "calendar": {
+      "flowering": [],
+      "planting": [],
+      "harvest": []
+    },
+    "flower_colors": null,
+    "timing_note": "Two plants recorded. Bloom time and mature size depend on the iris type. Photograph the flower and leaf fan before choosing care or division timing.",
+    "research_status": "draft_unverified",
+    "sources": [],
+    "toxicity": "Keep pets and children from eating any part, particularly bulbs and rhizomes."
+  },
+  {
+    "id": "crocus-mixed",
+    "name": "Mixed spring crocuses",
+    "botanical_name": "Crocus spp.",
+    "calendar": {
+      "flowering": [
+        2,
+        3
+      ],
+      "planting": [],
+      "harvest": []
+    },
+    "flower_colors": null,
+    "timing_note": "Estimated spring window. This local group represents an unknown mix from the existing crocus order and adds no extra variety to the whole garden.",
+    "research_status": "draft_unverified",
+    "sources": [],
+    "mature_height_range_cm": [
+      8,
+      15
+    ],
+    "sunlight": "sun / part shade"
+  },
+  {
+    "id": "hydrangea",
+    "name": "Hydrangea",
+    "botanical_name": "Hydrangea spp.",
+    "calendar": {
+      "flowering": [
+        6,
+        7,
+        8
+      ],
+      "planting": [],
+      "harvest": []
+    },
+    "flower_colors": [
+      "violet"
+    ],
+    "timing_note": "Purple flowers were visible on July 1. June to August is a working summer estimate. Verify the species before pruning.",
+    "research_status": "draft_unverified",
+    "sources": [],
+    "maintenance": "Avoid cutting back flower-bearing wood until the type is known.",
+    "toxicity": "Keep out of reach of pets and children. Toxic if eaten."
+  },
+  {
+    "id": "wild-rose",
+    "name": "Wild rose",
+    "botanical_name": "Rosa sp.",
+    "calendar": {
+      "flowering": [],
+      "planting": [],
+      "harvest": []
+    },
+    "timing_note": "Species unknown. Pink flower clusters are visible by the fence in July. Trace the canes to the plant before attributing a bloom window.",
+    "maintenance": "Keep thorny canes clear of the play lawn and path.",
+    "research_status": "draft_unverified",
+    "sources": []
   }
 ]

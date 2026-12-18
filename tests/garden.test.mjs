@@ -14,7 +14,10 @@ import {
   located,
 } from '../garden.js';
 const d = Object.fromEntries(
-  files.map((f) => [f, JSON.parse(readFileSync(new URL('../data/' + f + '.json', import.meta.url)))]),
+  files.map((f) => [
+    f,
+    JSON.parse(readFileSync(new URL('../data/' + f + '.json', import.meta.url))),
+  ]),
 );
 d.encyclopedia.push(...d.design.candidates);
 const names = d.garden.sections.map((s) => s.name);
@@ -47,22 +50,94 @@ test('each area has a working guide, and every idea has a placement, a profile a
 });
 test('repeated and shared records count once per profile, including foundation rosemary', () => {
   const v = inventory(d);
-  assert.equal(v.plants.length, 35);
-  assert.deepEqual(numbers(v), [1, 2, 12, 21, 19, 14, 7, 6, 2, 1, 0, 0]);
-  assert.deepEqual(numbers(inventory(d, cherry)), [0, 1, 3, 5, 3, 2, 1, 1, 0, 0, 0, 0]);
+  assert.equal(v.plants.length, 47);
+  assert.deepEqual(numbers(v), [1, 8, 20, 24, 20, 15, 8, 7, 2, 1, 0, 0]);
+  assert.deepEqual(numbers(inventory(d, cherry)), [0, 2, 4, 4, 2, 2, 1, 1, 0, 0, 0, 0]);
   assert.equal(inventory(d, 'Back herb garden').plants[0].id, 'rosemary');
   assert.equal(v.plants.filter((p) => p.id === 'rosemary').length, 1);
   assert.equal(inventory(d, 'Carport trough').plants.length, 0);
 });
-test('unallocated bulbs remain garden-wide until assigned, with intended daisies on the lawn', () => {
-  const id = 'crocus-blue-pearl',
-    trials = { [id]: cherry };
-  assert.ok(inventory(d, 'all', 'purchased').plants.some((p) => p.id === id));
-  assert.equal(inventory(d, lawn, 'purchased').plants.length, 3);
-  assert.equal(inventory(d, lawn, 'planted', trials).plants.length, 2);
-  assert.equal(inventory(d, cherry, 'purchased', trials).added[0].id, id);
-  assert.equal(inventory(d, lawn, 'purchased', trials).added[0].id, 'english-daisy');
-  assert.ok(!inventory(d, 'all', 'planned').plants.some((p) => p.id === 'narcissus-thalia'));
+test('spring planting is complete, including gifts and the tentative Blue Marlin split', () => {
+  const order = d.bulb_inventory.filter((e) => e.plant_id.startsWith('crocus-'));
+  assert.equal(order.length, 7);
+  assert.equal(
+    order.reduce((n, e) => n + (e.purchased_quantity || 0), 0),
+    970,
+  );
+  assert.ok(order.every((e) => e.quantity === null && e.status === 'planted'));
+  assert.ok(order.every((e) => inventory(d).base.has(e.plant_id)));
+  assert.ok(!trialOptions(d).some((e) => order.some((x) => x.plant_id === e.plant_id)));
+  const marlin = order.find((e) => e.plant_id === 'crocus-blue-marlin');
+  assert.equal(marlin.location_status, 'tentative');
+  const side = 'Full-shade side yard';
+  assert.ok(inventory(d, cherry).base.has(marlin.plant_id));
+  for (const id of [marlin.plant_id, 'iris', 'striped-squill', 'muscari-plumosum'])
+    assert.ok(inventory(d, side).base.has(id));
+  assert.equal(d.plantings.find((e) => e.location === side && e.plant_id === 'iris').quantity, 2);
+  assert.deepEqual([...inventory(d, lawn).base], ['ipheion-jessie', 'narcissus-pueblo']);
+  assert.deepEqual(
+    inventory(d, lawn, 'purchased').added.map((p) => p.id),
+    ['english-daisy'],
+  );
+  assert.ok(!inventory(d, 'all', 'planned').base.has('saffron-crocus'));
+  for (const year of [2026, 2027])
+    assert.ok(
+      !tasks(d, year).some((t) => /remaining purchased bulbs|crocus|muscari|squill/i.test(t.title)),
+    );
+});
+test('roadside groups and shared views do not increase garden totals', () => {
+  const road = 'Roadside border';
+  assert.ok(inventory(d, road).base.has('crocus-mixed'));
+  assert.ok(!inventory(d).base.has('crocus-mixed'));
+  assert.deepEqual(
+    d.plantings
+      .filter((e) => e.plant_id === 'blueberry')
+      .map((e) => [e.location, e.quantity, !!e.inventory_subset]),
+    [
+      [null, 5, false],
+      [road, 3, true],
+    ],
+  );
+  assert.equal(inventory(d).plants.filter((p) => p.id === 'blueberry').length, 1);
+  for (const id of ['wild-rose', 'azalea', 'dogwood', 'rhododendron', 'hydrangea'])
+    assert.ok(inventory(d, 'Backyard').base.has(id));
+  assert.ok(inventory(d, 'Raised retaining wall').base.has('japanese-maple'));
+  assert.ok(inventory(d, 'Back herb garden').base.has('mint'));
+  assert.ok(!inventory(d, 'Patio').base.has('rosemary'));
+  for (const id of ['sword-fern', 'rhododendron', 'moss'])
+    assert.ok(inventory(d, 'Back path').base.has(id));
+});
+test('walks link to real profiles and distinguish observations from estimates', () => {
+  assert.equal(new Set(d.media.map((f) => f.id)).size, d.media.length);
+  for (const f of d.media) {
+    assert.ok(f.areas.every((a) => names.includes(a)));
+    assert.ok((f.plants || []).every((id) => d.encyclopedia.some((p) => p.id === id)));
+    assert.ok((f.blooms || []).every((id) => f.plants.includes(id)));
+    if (f.path) {
+      assert.equal(f.path, 'yard/' + f.id + '.jpg');
+      const photo = readFileSync(new URL('../' + f.path, import.meta.url));
+      assert.equal(photo.readUInt16BE(0), 0xffd8);
+      for (const tag of ['Exif', 'GPSLatitude', 'GPSLongitude', 'http://ns.adobe'])
+        assert.ok(!photo.includes(tag));
+    }
+  }
+  assert.deepEqual(d.media.find((f) => f.id === 'full-11').areas, ['Back path']);
+  assert.ok(
+    d.observations.some(
+      (n) => n.kind === 'Flowering' && n.area === 'Backyard' && n.plant === 'hydrangea',
+    ),
+  );
+});
+test('old backyard notes and valid trials survive while completed bulb trials drop out', () => {
+  const old = 'Backyard upper garden';
+  const saved = notebook(d, {
+    notes: [{ area: old, plant: '', date: '2026-06-15', kind: 'Survey', note: 'Stones' }],
+    trials: { geranium: old, 'crocus-blue-pearl': lawn, 'striped-squill': cherry },
+    methods: {},
+    checks: {},
+  });
+  assert.deepEqual(saved.trials, { geranium: 'Backyard' });
+  assert.equal(saved.notes[0].area, 'Backyard');
 });
 test('the cherry combination is isolated from other trial placements and does not change planted stock', () => {
   const { ids, changes } = comparison(d, cherry, {});
@@ -87,7 +162,9 @@ test('shopping and care respect specific years, crop methods and research holds'
   assert.ok(next.some((t) => t.section === 'Back path'));
   assert.ok(next.some((t) => t.title.startsWith('Buy seeds') && t.plant_id === 'tomatoes'));
   assert.ok(
-    !next.some((t) => t.plant_id === 'saffron-crocus' || t.plant_id === 'autumn-flowering-crocuses'),
+    !next.some(
+      (t) => t.plant_id === 'saffron-crocus' || t.plant_id === 'autumn-flowering-crocuses',
+    ),
   );
 });
 test('annual windows join across December and January', () => {
@@ -100,7 +177,13 @@ test('notebook round trip accepts only valid choices and known areas', () => {
     trials: { geranium: cherry, 'saffron-crocus': lawn, 'crocus-blue-pearl': 'Carport trough' },
     checks: { spring: true },
     notes: [
-      { date: '2026-06-01', area: cherry, plant: 'geranium', note: 'First buds', kind: 'Site note' },
+      {
+        date: '2026-06-01',
+        area: cherry,
+        plant: 'geranium',
+        note: 'First buds',
+        kind: 'Site note',
+      },
     ],
     methods: { peas: [], fake: ['no'] },
   };
@@ -125,4 +208,40 @@ test('reference images are attributed and available offline', () => {
   );
   for (const credit of Object.values(d.credits))
     assert.ok(credit.author && credit.license && credit.url.startsWith('https://'));
+});
+
+import { monthlyEvidence } from '../timeline.js';
+test('a survey, a single quiet visit and a repeated gap are distinct from a confirmed bloom', () => {
+  const row = { area: cherry, date: '2026-05-02', kind: 'No bloom seen' };
+  const may = (rows) => monthlyEvidence(rows, cherry, 2026)[4].status;
+  assert.equal(
+    may([
+      { ...row, area: lawn },
+      { ...row, date: '2025-05-02' },
+    ]),
+    'Unseen',
+  );
+  assert.equal(may([{ ...row, kind: 'Survey' }]), 'Survey only');
+  assert.equal(may([row, row, { ...row, date: '2026-05-12', plant: 'apple' }]), 'Revisit');
+  const two = [row, { ...row, date: '2026-05-12' }];
+  assert.equal(may(two), 'Check gap');
+  assert.equal(may([...two, { ...row, kind: 'Flowering' }]), 'Flowering');
+});
+test('camera plans are proposals linked to named viewpoints and valid source frames', () => {
+  const plan = d.garden.camera_plan;
+  assert.equal(plan.length, 10);
+  assert.equal(plan.filter((x) => !x.optional).length, 6);
+  for (const c of plan)
+    assert.ok(
+      d.garden.sections
+        .find((a) => a.name === c.area)
+        .viewpoints.some((p) => p.name === c.viewpoint),
+    );
+  for (const s of d.garden.sections)
+    for (const spot of s.viewpoints || [])
+      for (const id of spot.frames)
+        assert.ok(
+          d.media.some((f) => f.id === id && f.areas.includes(s.name)),
+          id,
+        );
 });

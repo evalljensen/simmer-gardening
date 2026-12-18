@@ -52,9 +52,9 @@ export const size = (p, key = 'height') => {
   if (!r) return 'Unknown';
   const ft = r[0] >= 60;
   return (
-    [...new Set(r.map((n) => (ft ? +((n / 30.48) * 2).toFixed(0) / 2 : Math.round(n / 2.54))))].join(
-      '–',
-    ) + (ft ? ' ft' : '″')
+    [
+      ...new Set(r.map((n) => (ft ? +((n / 30.48) * 2).toFixed(0) / 2 : Math.round(n / 2.54)))),
+    ].join('–') + (ft ? ' ft' : '″')
   );
 };
 export const buy = (id) =>
@@ -84,6 +84,9 @@ export const now = () => {
 const today = now();
 export const state = {
   page: 'Atlas',
+  walkMonth: today.month,
+  walkYear: today.year,
+  spot: '',
   area: 'Cherry tree border',
   mode: 'planted',
   tab: 'overview',
@@ -102,7 +105,8 @@ export const state = {
 };
 export const local = { trials: {}, checks: {}, methods: {}, notes: [] };
 export const storageKey = 'simmer-gardens-v1';
-export const view = (area = state.area, mode = state.mode) => inventory(D, area, mode, local.trials);
+export const view = (area = state.area, mode = state.mode) =>
+  inventory(D, area, mode, local.trials);
 export const colorInfo = (p) =>
   lawnPalette[p.id] || [
     p.id === 'azalea' ? 'Hot pink' : p.flower_colors?.join(' / ') || 'Colour unknown',

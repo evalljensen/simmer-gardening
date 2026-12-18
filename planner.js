@@ -2,7 +2,7 @@ import {
   monthName,
   range,
   tasks,
-  located,
+  areaLabel,
   matches,
   wishlist,
   needsReview,
@@ -35,7 +35,7 @@ import {
   colorInfo,
   est,
 } from './ui.js';
-import { empty, plantPhoto, quantity } from './analysis.js';
+import { empty, plantPhoto, quantity, springSummary } from './analysis.js';
 import { ideaThumb } from './photos.js';
 const order = (id) => D.monthly_plan.shopping.find((t) => t.plant_id === id);
 const inPlan = () => Object.keys(local.trials).filter((id) => !stock(id));
@@ -67,6 +67,7 @@ export function dashboard() {
   const v = view('all', 'planted');
   const title = monthName(S.month) + ' ' + S.year;
   return `<div class="bar">${heading(title)}<div class="controls"><button data-offset="-1" aria-label="Previous month">${icon('ChevronLeft')}</button><button data-today>This month</button><button data-offset="1" aria-label="Next month">${icon('ChevronRight')}</button></div></div>
+ ${current() ? springSummary('all') : ''}
  <p>${current() ? 'Your garden this month' : 'Monthly preview'} · Seattle, WA</p><div class="columns"><div>
  ${
    Object.entries(groups)
@@ -198,11 +199,13 @@ export function calendar() {
   }
   return (
     h +
-    (body ? calendarHead(m) + body : empty('No matching windows.', 'Try All year or Whole garden.')) +
+    (body
+      ? calendarHead(m) + body
+      : empty('No matching windows.', 'Try All year or Whole garden.')) +
     `<p class="footnote">${est}</p>`
   );
 }
-const ideaCaution = (p) => (/saffron|crocus/i.test(p.name) ? safety('saffron-crocus') : p.caution);
+const ideaCaution = (p) => (/saffron/i.test(p.name) ? safety('saffron-crocus') : p.caution);
 function ideaMatch(p) {
   const aliases = {
     Tomato: 'tomatoes',
@@ -216,7 +219,8 @@ function ideaMatch(p) {
     'Garden strawberry': 'strawberry',
   };
   return (
-    plant(aliases[p.name]) || D.encyclopedia.find((q) => q.name.toLowerCase() === p.name.toLowerCase())
+    plant(aliases[p.name]) ||
+    D.encyclopedia.find((q) => q.name.toLowerCase() === p.name.toLowerCase())
   );
 }
 export function ideas(context) {
@@ -243,7 +247,7 @@ export function ideas(context) {
         !(p.name + ' ' + p.category).toLowerCase().includes(S.ideaSearch.trim().toLowerCase()))
     )
       return false;
-    if ((shop || cal) && /saffron crocus/i.test(p.name)) return false;
+    if ((shop || cal) && (p.completed || /saffron crocus/i.test(p.name))) return false;
     return shop
       ? w.purchase.length && (!m || w.purchase.includes(m))
       : !m || w.purchase.includes(m) || w.plant.includes(m);
@@ -279,7 +283,7 @@ export function ideas(context) {
               const note = [p.succession, ideaCaution(p)].filter(Boolean).map(esc).join(' · ');
               if (cal)
                 return `<h4>${name}</h4>${w.purchase.length ? track('Buy', w.purchase, '#ae7852', m) : ''}${track('Plant', w.plant, '#57856e', m)}<small>${note}</small>`;
-              return `<div class="catalog">${img}<div><b>${name}</b><small>${(p.phases || [{ method: p.method, months: w.plant }]).map((x) => esc(x.method) + ' · ' + range(x.months)).join(' / ')}</small><small>${note}</small></div><span>${/saffron crocus/i.test(p.name) ? 'Research only' : p.already_owned ? 'On hand' : 'Buy ' + range(w.purchase)}</span></div>`;
+              return `<div class="catalog">${img}<div><b>${name}</b><small>${(p.phases || [{ method: p.method, months: w.plant }]).map((x) => esc(x.method) + ' · ' + range(x.months)).join(' / ')}</small><small>${note}</small></div><span>${/saffron crocus/i.test(p.name) ? 'Research only' : p.completed ? 'Planted' : p.already_owned ? 'On hand' : 'Buy ' + range(w.purchase)}</span></div>`;
             })
             .join(''),
       )
@@ -328,17 +332,23 @@ export function shopping() {
     );
   h += priceForm();
   const month = now().month;
+  if (S.shop !== 'needed') h += springSummary('all');
   if (S.shop !== 'purchased') {
     const items = wishlist(D);
     for (const id of inPlan())
-      if (!items.some((e) => e.plant_id === id)) items.push({ plant_id: id, plant: plant(id).name });
+      if (!items.some((e) => e.plant_id === id))
+        items.push({ plant_id: id, plant: plant(id).name });
     const sections = new Map();
     for (const e of items) {
       const id = e.plant_id,
         ms = buy(id),
         a = local.trials[id],
         research = needsReview(e) && !a;
-      const key = research ? 100 : ms?.length ? Math.min(...ms.map((m) => (m - month + 12) % 12)) : 99;
+      const key = research
+        ? 100
+        : ms?.length
+          ? Math.min(...ms.map((m) => (m - month + 12) % 12))
+          : 99;
       const sub = [
         'Order ' + range(ms),
         'Plant ' + range(plant(id).calendar.planting),
@@ -359,7 +369,8 @@ export function shopping() {
               ? 'Check timing'
               : offset === 0
                 ? 'Order now · ' + monthName(month)
-                : monthName(((month + offset - 1) % 12) + 1) + (month + offset > 12 ? ' next year' : ''),
+                : monthName(((month + offset - 1) % 12) + 1) +
+                  (month + offset > 12 ? ' next year' : ''),
         ) + rows;
   }
   if (S.shop !== 'needed')
@@ -368,19 +379,18 @@ export function shopping() {
       ['planted', 'Already planted'],
       ['uncertain', 'Check stock before ordering'],
     ]) {
+      const group = D.bulb_inventory.filter((e) => e.status === key);
+      if (!group.length) continue;
       h +=
         rule(label) +
-        D.bulb_inventory
-          .filter((e) => e.status === key)
+        group
           .map((e) =>
             shopItem(
               e.plant_id,
               e.plant,
               [
                 quantity(e) + money(e.costUSD),
-                located(e) ||
-                  (local.trials[e.plant_id] && 'Trial · ' + local.trials[e.plant_id]) ||
-                  e.candidate_locations?.join(' or '),
+                local.trials[e.plant_id] ? 'Trial · ' + local.trials[e.plant_id] : areaLabel(e),
                 key === 'purchased' ? 'Plant ' + range(plant(e.plant_id).calendar.planting) : null,
               ]
                 .filter(Boolean)

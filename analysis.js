@@ -1,4 +1,5 @@
-import { frames, album } from './survey.js';
+import { repeatViews, cameraPlan } from './timeline.js';
+import { frames, album, areaPhoto, plantFrame } from './survey.js';
 import { months, monthName, range, trialOptions, located, comparison } from './garden.js';
 import {
   D,
@@ -32,7 +33,8 @@ import { lawnPalette, lawnFlowerIcon } from './flowers.js';
 import { elevation } from './elevation.js';
 const guide = () => D.design.areas[S.area];
 
-const goal = () => !guide()?.focus && !['all', 'Vegetable garden', 'Flowering lawn'].includes(S.area);
+const goal = () =>
+  !guide()?.focus && !['all', 'Vegetable garden', 'Flowering lawn'].includes(S.area);
 const windowOf = (rows) => rows.flatMap((r, i) => (r.length ? [i + 1] : []));
 const gapMonths = (rows) => rows.flatMap((r, i) => (r.length ? [] : [i + 1]));
 export const cover = (a) => {
@@ -46,14 +48,15 @@ export const cover = (a) => {
         'Vegetable garden': 'veg',
         Patio: 'pear',
         Hillside: 'apple',
-        'Backyard upper garden': 'shade',
+        Backyard: 'shade',
         'Opposite curved border': 'sweet-cherry',
         'Lower rose garden': 'english-shrub-roses',
       }[a] || 'cherry';
 };
 function hero() {
   const a = S.area,
-    photo = D.credits[cover(a)] ? cover(a) : 'cherry';
+    shot = areaPhoto(a),
+    photo = shot?.path || 'images/' + cover(a) + '.jpg';
   return `<div class="bar"><div class="picker">${icon('Map', 17)}<select aria-label="Garden area" id="area">${areas(a)}</select></div>
  <div class="switch">${tabs(
    'mode',
@@ -64,11 +67,22 @@ function hero() {
    ],
    S.mode,
  )}</div></div>
- <section class="hero" style="--cover:url('images/${photo}.jpg')">
- <div class="cap">${a === 'all' ? icon('MapPin', 15) + ' Seattle, WA' : icon('Sun', 16) + ' ' + esc(section(a).sunlight || 'Light to confirm')}</div>
+ <section class="hero" style="--cover:url('${esc(photo)}')">
+ <div class="cap">${shot ? 'Your garden · ' : ''}${a === 'all' ? icon('MapPin', 15) + ' Seattle, WA' : icon('Sun', 16) + ' ' + esc(section(a).sunlight || 'Light to confirm')}</div>
  <h1>${areaName(a)}</h1><p>${guide()?.aim || 'Compare flowering across all areas and plants still awaiting a location.'}</p>
- <div class="cycle"><button data-move="-1" aria-label="Previous area">${icon('ChevronLeft')}</button><button data-move="1" aria-label="Next area">${icon('ChevronRight')}</button></div>${source(photo)}</section>
- ${tabs('tab', [['overview', 'Overview'], ['plan', 'Planting plan'], ['height', 'Height & layers'], ['seasons', 'Seasons'], ['areaMap', 'All areas'], ...(frames(a).length ? [['walk', 'Garden walk']] : [])], S.tab)}`;
+ <div class="cycle"><button data-move="-1" aria-label="Previous area">${icon('ChevronLeft')}</button><button data-move="1" aria-label="Next area">${icon('ChevronRight')}</button></div>${shot ? `<button class="credit" data-frame="${D.media.indexOf(shot)}">Your garden ${icon('ArrowUpRight', 12)}</button>` : source(cover(a))}</section>
+ ${tabs(
+   'tab',
+   [
+     ['overview', 'Overview'],
+     ['plan', 'Planting plan'],
+     ['height', 'Height & layers'],
+     ['seasons', 'Seasons'],
+     ['areaMap', 'All areas'],
+     ['walk', 'Through time'],
+   ],
+   S.tab,
+ )}`;
 }
 function newArea() {
   const g = guide();
@@ -83,7 +97,9 @@ function newArea() {
     fieldNotes() +
     rule(
       'Before you plant',
-      '<button class="inline" data-observe="Site note">Add site note ' + icon('Plus', 15) + '</button>',
+      '<button class="inline" data-observe="Site note">Add site note ' +
+        icon('Plus', 15) +
+        '</button>',
     ) +
     `<p>${esc(g.check)}</p>
  <p class="muted">No profiles assigned in this view. Check existing plants before ordering. ${esc(g.review)}</p>` +
@@ -111,7 +127,7 @@ function chart(v) {
     peak = counts.flatMap((n, i) => (n === highest ? [i + 1] : []));
   const gaps = gapMonths(v.blooms),
     met = counts.filter((n) => n >= 4).length;
-  const notes = local.notes.filter(
+  const notes = [...D.observations, ...local.notes].filter(
     (n) => n.kind === 'Flowering' && (S.area === 'all' || S.area === n.area),
   );
   const focus = S.focus,
@@ -162,6 +178,9 @@ function chart(v) {
 export const empty = (title, msg = '') =>
   `<div class="empty">${icon('Leaf', 22)}<p>${esc(title)}</p><small>${esc(msg)}</small></div>`;
 export function plantPhoto(p, bloom = false) {
+  const frame = plantFrame(p.id, bloom);
+  if (frame)
+    return `<img src="${esc(frame.path)}" alt="${esc(frame.title)} · Your garden" loading="lazy">`;
   const id = photoKey(p.id);
   if (
     D.credits[id] &&
@@ -253,6 +272,13 @@ function recommendations() {
    )}</div><p class="muted">Projections use mature plants and compare each idea with the rest of your full plan. Check drainage, space, cultivar and safety for cats and children before buying. Reference photos may show related varieties.</p>`;
 }
 export function quantity(e) {
+  if (e.quantity == null && e.status === 'planted') {
+    return (
+      (e.purchased_quantity != null
+        ? e.purchased_quantity + ' ' + (e.unit || 'bulbs') + ' bought · '
+        : '') + 'Planted count unknown'
+    );
+  }
   return e.quantity == null ? 'Quantity unknown' : e.quantity + ' ' + (e.unit || 'bulbs');
 }
 function heatmap() {
@@ -264,9 +290,10 @@ function heatmap() {
 }
 function fieldNotes() {
   const g = guide(),
-    walk = frames(S.area);
+    walk = frames(S.area),
+    shot = areaPhoto(S.area);
   if (!g.field && !walk.length) return '';
-  return `<section class="field">${walk.length ? `<button class="snapshot" data-frame="${D.media.indexOf(walk[0])}"><img loading="lazy" src="${esc(walk[0].path)}" alt="${esc(walk[0].title)}"><span>Garden walk ${icon('ArrowUpRight', 13)}</span></button>` : ''}<div><h3>${esc(g.zone || 'Site notes')} · ${esc(S.area)}</h3><p>${esc(g.field || walk[0].note)}</p>${walk.length ? '<button class="inline" data-tab="walk">View garden walk ' + icon('ArrowRight', 14) + '</button>' : ''}</div></section>`;
+  return `<section class="field">${shot ? `<button class="snapshot" data-frame="${D.media.indexOf(shot)}"><img loading="lazy" src="${esc(shot.path)}" alt="${esc(shot.title)}"><span>Garden walk ${icon('ArrowUpRight', 13)}</span></button>` : ''}<div><h3>${esc(g.zone || 'Site notes')} · ${esc(S.area)}</h3><p>${esc(g.field || walk[0].note)}</p>${walk.length ? '<button class="inline" data-tab="walk">View garden walk ' + icon('ArrowRight', 14) + '</button>' : ''}</div></section>`;
 }
 function steps(v) {
   const g = guide();
@@ -294,7 +321,7 @@ function steps(v) {
    .join('')}</div>
  ${g.review ? `<p class="hint">${g.review}</p>` : ''}
  ${recommendations()}
- ${bulbPool()}
+ ${springSummary(S.area)}
  ${rule('Test a placement')}<p>Allocate one purchase or wish to a single area. Changing the area moves the entire group. Trials stay on this device and never change your inventory.</p>
  <form id="placement" class="bar"><select name="id" aria-label="Trial plant">${options(
    moving.map((e) => [
@@ -393,6 +420,10 @@ export function analysis() {
   if (S.tab === 'areaMap') body = heatmap();
   if (S.tab === 'walk')
     body =
+      (whole
+        ? '<button class="primary" data-walk="Back path">Compare the switchbacks</button>'
+        : repeatViews(S.area)) +
+      cameraPlan() +
       album(S.area) +
       (whole
         ? ''
@@ -401,7 +432,7 @@ export function analysis() {
     body =
       !whole && !v.plants.length
         ? newArea()
-        : chart(v) + (whole ? heatmap() : fieldNotes() + recommendations());
+        : chart(v) + springSummary(S.area) + (whole ? heatmap() : fieldNotes() + recommendations());
   if (S.tab === 'height') body = heights(v);
   if (S.tab === 'seasons') body = seasonal(v);
   if (S.tab === 'plan')
@@ -441,40 +472,11 @@ export function previewPlan() {
  <button class="primary" data-combo>${missing.length ? 'Try in full plan' : 'Show full plan'} ${icon('ArrowRight', 16)}</button>`;
 }
 
-function bulbPool() {
-  const pool = D.bulb_inventory.filter(
-    (e) => e.status === 'purchased' && e.candidate_locations?.includes(S.area),
-  );
-  if (!pool.length) return '';
-  const count = (rows) => rows.reduce((n, x) => n + (x.quantity || 0), 0).toLocaleString('en-US');
-  const available = pool.filter((e) => !local.trials[e.plant_id]);
-  return (
-    rule('Bulbs still to place') +
-    `<p>You have ${count(pool)} bulbs with recorded quantities for the lawn and cherry border, plus ${pool
-      .filter((x) => x.quantity == null)
-      .map((x) => x.plant)
-      .join(
-        ', ',
-      )} with an unknown count. The lawn already has 400 Jessie and 100 Pueblo. Check what remains in storage first.</p>
- <p class="muted">${available.length} of ${pool.length} purchased groups have no trial placement. These possible bloom windows appear in the area’s projected chart only after a group is assigned. Move a whole group between the lawn and cherry border or remove it without changing inventory.</p>
- ${calendarHead()}${pool
-   .map((e) => {
-     const p = plant(e.plant_id),
-       here = local.trials[p.id] === S.area;
-     const [label, colour] = colorInfo(p);
-     return (
-       track(
-         link(p, e.plant) + '<small>' + quantity(e) + ' · ' + label + '</small>',
-         p.calendar.flowering,
-         colour,
-         0,
-         !here,
-       ) +
-       `<div class="stock-action">${local.trials[p.id] ? esc(local.trials[p.id]) + ' · ' : ''}${planButton(p.id)}</div>`
-     );
-   })
-   .join('')}`
-  );
+export function springSummary(area) {
+  const report = D.garden.spring_planting;
+  const note = area === 'all' ? report.summary : report.areas[area];
+  if (!note) return '';
+  return `<section class="planting-done"><h3>${icon('Check', 18)} Spring planting complete</h3><p>${esc(note)}</p></section>`;
 }
 function palette(v) {
   const groups = new Map();
