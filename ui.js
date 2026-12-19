@@ -69,6 +69,8 @@ export const safety = (id) =>
         peonies: 'Toxic to pets if eaten.',
         garlic: 'Alliums are toxic to cats and dogs.',
         'edible-flowering-onions': 'Alliums are toxic to cats and dogs.',
+        'saffron-crocus':
+          'Choose labeled Crocus sativus only. Avoid toxic Colchicum. Keep corms away from children and pets.',
         azalea: 'Toxic if ingested. Keep children and pets away.',
         rhododendron: 'Toxic if ingested. Keep children and pets away.',
         pieris: 'Toxic if ingested. Keep children and pets away.',
@@ -83,7 +85,7 @@ export const now = () => {
 };
 const today = now();
 export const state = {
-  page: 'Atlas',
+  page: 'Dashboard',
   walkMonth: today.month,
   walkYear: today.year,
   spot: '',
@@ -101,6 +103,14 @@ export const state = {
   calendar: 'acquire',
   calendarArea: 'all',
   calendarMonth: today.month,
+  carePane: 'prune',
+  reviewArea: 'all',
+  reviewMonth: 0,
+  careMonth: today.month,
+  careArea: 'all',
+  careGroup: 'all',
+  careKind: 'all',
+  careSearch: '',
   shop: 'needed',
   ideaMonth: today.month,
   search: '',

@@ -7,6 +7,7 @@ export const files = [
   'intentions',
   'preferences',
   'maintenance_rules',
+  'care',
   'absent_plants',
   'media',
   'observations',
@@ -33,7 +34,7 @@ export const months = [
 ];
 export const monthName = (m) =>
   new Date(2026, m - 1, 1).toLocaleDateString('en-US', { month: 'long' });
-export const research = (id) => ['autumn-flowering-crocuses', 'saffron-crocus'].includes(id);
+export const research = (id) => id === 'autumn-flowering-crocuses';
 export const matches = (area, location) =>
   area === 'all' || (area === 'unassigned' ? !location : area === location);
 export const established = (d) => [
@@ -154,8 +155,6 @@ export function tasks(d, year, methods = {}) {
         located(x),
       );
   }
-  if (d.plantings.some((e) => e.plant_id === 'apple'))
-    add('Prune apple trees', 'pruning', [1, 2], 'Adjust for tree form and vigor.', 'apple');
   add(
     'Mow the flowering lawn',
     'maintenance',
@@ -253,6 +252,7 @@ export function comparison(d, area, trials) {
   return { ids, changes, phase };
 }
 
+export const isCareNote = (kind) => kind === 'Pruning' || kind === 'Feeding';
 // Keep imports portable without trusting HTML, arbitrary keys or stale area names.
 export function notebook(d, raw) {
   const object = (x) => x && typeof x === 'object' && !Array.isArray(x);
@@ -281,6 +281,13 @@ export function notebook(d, raw) {
       ([key, done]) => typeof done === 'boolean' && key !== '__proto__',
     ),
   );
+  // Carry completed jobs from the former monthly list into their seasonal windows.
+  for (const [name, done] of Object.entries(checks)) {
+    const previous = /^(\d{4})-[12]-Prune (English shrub roses|apple trees)$/.exec(name);
+    if (!done || !previous) continue;
+    const id = previous[2] === 'apple trees' ? 'apple' : 'english-shrub-roses';
+    checks['care-done-' + previous[1] + '-' + id + '-main'] ??= true;
+  }
   const methods = Object.fromEntries(
     Object.entries(d.growing_methods.pathways).flatMap(([id, rows]) =>
       Array.isArray(raw.methods[id])
@@ -288,7 +295,7 @@ export function notebook(d, raw) {
         : [],
     ),
   );
-  const notes = raw.notes.map(({ area, kind, date, plant, note, colors, peak }) => {
+  const notes = raw.notes.map(({ area, kind, date, plant, note, colors, peak, specimen }) => {
     if (area === 'Full-sun garden' && typeof note === 'string') {
       note = '[Archived area] ' + note;
       area = 'all';
@@ -296,7 +303,8 @@ export function notebook(d, raw) {
     area = currentArea(area);
     if (
       (area !== 'all' && !known.has(area)) ||
-      !['Harvest', 'Flowering', 'No bloom seen', 'Site note', 'Survey'].includes(kind) ||
+      (!isCareNote(kind) &&
+        !['Harvest', 'Flowering', 'No bloom seen', 'Site note', 'Survey'].includes(kind)) ||
       typeof note !== 'string' ||
       typeof date !== 'string' ||
       !/^\d{4}-\d\d-\d\d$/.test(date) ||
@@ -305,6 +313,8 @@ export function notebook(d, raw) {
     )
       throw Error('Observation');
     const record = { area, kind, date, plant, note };
+    if (isCareNote(kind) && typeof specimen === 'string' && specimen.trim())
+      record.specimen = specimen.trim().slice(0, 80);
     if (kind === 'Flowering') {
       const valid = Array.isArray(colors) ? colors.filter((c) => petals.includes(c)) : [];
       if (valid.length) record.colors = [...new Set(valid)];

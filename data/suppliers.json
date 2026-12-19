@@ -3,6 +3,9 @@
     {
       "name": "Nichols Garden Nursery",
       "url": "https://nicholsgardennursery.com/",
+      "products": {
+        "saffron-crocus": "https://nicholsgardennursery.com/products/saffron-bulbs-will-ship-early-to-mid-sept"
+      },
       "relationship": "Previous supplier (saffron)",
       "focus": "Edible planting stock",
       "plant_ids": [

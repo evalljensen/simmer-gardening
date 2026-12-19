@@ -1,0 +1,1557 @@
+{
+  "guides": [
+    {
+      "plants": [
+        "hydrangea"
+      ],
+      "sources": [
+        "hydrangea"
+      ],
+      "note": "Keep the live stems. The purple heads beside the chair in the July walk do not identify the species. A hard cut could cost a whole season of flowers.",
+      "care": "Keep the roots evenly moist in summer. Water the soil deeply when it starts to dry and keep mulch clear of the stems. Photograph leaves, blooms and the stems they grow on together.",
+      "windows": [
+        {
+          "kind": "light",
+          "months": [
+            3,
+            4
+          ],
+          "title": "Clip spent heads above live buds",
+          "when": "After the hardest freezes, when pairs of buds are easy to see.",
+          "limit": "One old head at a time. Leave the full length of healthy stems.",
+          "how": "Follow each faded head down to the first strong pair of live buds. Snip just above them. Wait for leaf-out before removing a stem you think is dead. If unsure, leave it.",
+          "remind": "Clip dry heads only once live buds show"
+        },
+        {
+          "kind": "check",
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "title": "Find the flowering wood",
+          "when": "When the first flower heads open.",
+          "limit": "No size reduction while the type is uncertain.",
+          "how": "Follow a flowering shoot to its base. Mark the older canes with loose ties and look for flowers on entirely new basal shoots too. Save a label or a clear photo. Some cultivars flower on both."
+        }
+      ],
+      "group": "woody",
+      "feed": "hydrangea"
+    },
+    {
+      "plants": [
+        "english-shrub-roses"
+      ],
+      "sources": [
+        "roses",
+        "austin",
+        "oregonrose"
+      ],
+      "note": "The lower wall has 13 recorded English shrub roses. Work one bush at a time. Check which ones rebloom before shortening stems. A climbing or once-flowering rose needs a different cut.",
+      "care": "Wear thorn-resistant gloves. Collect spotted leaves and spent petals off the strawberries. Water at the base in dry weather. Keep clear of the steep bank and work only from stable footing.",
+      "windows": [
+        {
+          "kind": "main",
+          "months": [
+            2,
+            3
+          ],
+          "title": "Shape established repeat bloomers",
+          "when": "When buds swell and the risk of hard frost has eased, usually late February to early March.",
+          "limit": "Start with about ⅓ of last year’s strong shoot length. Up to ½ only on vigorous, confirmed repeat-flowering English shrubs.",
+          "how": "Remove dead or damaged wood first. Choose the better of two rubbing stems. Shorten long shoots about ¼ inch above outward buds, sloping away. Keep an open, rounded outline. Go lighter on young or weak bushes. Leave unknown or once-blooming canes until after flowering.",
+          "remind": "Shape as buds swell after hard frosts"
+        },
+        {
+          "kind": "light",
+          "months": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "title": "Deadhead between flushes",
+          "when": "As individual blooms fade and again when a whole cluster is spent.",
+          "limit": "Just the faded flower or cluster. Keep leafy canes.",
+          "how": "Pinch individual spent blooms. When a cluster finishes, snip above the first strong outward-facing leaf below it. Stop toward fall if you want hips. Save any substantial shaping for the main window."
+        }
+      ],
+      "group": "woody",
+      "feed": "roses"
+    },
+    {
+      "plants": [
+        "wild-rose"
+      ],
+      "sources": [
+        "roses"
+      ],
+      "note": "Treat the backyard rose as a once-bloomer until you see it repeat. Winter shortening can take off the shoots that would flower in spring.",
+      "care": "Trace canes to their base before cutting. The pink clusters at the fence are still unidentified. Protect hands and eyes and keep thorns clear of the play lawn.",
+      "windows": [
+        {
+          "kind": "light",
+          "months": [
+            6,
+            7,
+            8
+          ],
+          "title": "Clear the path after flowering",
+          "when": "After its main flush, once the canes are positively identified.",
+          "limit": "Tie stems aside first. Remove at most one old cane from a crowded, vigorous plant this season.",
+          "how": "Keep new arching shoots. Follow a worn-out cane to its origin and cut there with clean loppers. Leave spent flowers for hips. If a thorn is a hazard, clear only that obstruction promptly."
+        }
+      ],
+      "group": "woody",
+      "feed": "native"
+    },
+    {
+      "plants": [
+        "azalea"
+      ],
+      "sources": [
+        "rhody",
+        "prune"
+      ],
+      "note": "The 4 ft by 6 ft neon-pink azalea is the spring focal point. Keep the sweep of color and check nearby flowers before changing its shape.",
+      "care": "Photograph peak pink from the patio. Mulch lightly over shallow roots, away from the trunk. Water in dry spells as new flower buds develop.",
+      "windows": [
+        {
+          "kind": "light",
+          "months": [
+            4,
+            5,
+            6
+          ],
+          "title": "Tidy the outline after peak pink",
+          "when": "As the final flowers fade, before new buds form. Skip if buds are already set.",
+          "limit": "Only isolated protruding tips. No annual shearing or wholesale reduction.",
+          "how": "Trace a long shoot back to a leafy fork inside the outline. Cut there and step back. Check the view from the table before making another cut.",
+          "remind": "Tidy as the last pink flowers fade"
+        }
+      ],
+      "group": "woody",
+      "feed": "acid"
+    },
+    {
+      "plants": [
+        "rhododendron"
+      ],
+      "sources": [
+        "rhody"
+      ],
+      "note": "The roughly 40 shrubs flower at different times across the garden. Judge each one by its own last truss, especially in the shady beds.",
+      "care": "Keep the root zone cool with mulch, leaving the crown clear. Check soil moisture through late summer. Avoid disturbing the shallow roots or bank.",
+      "windows": [
+        {
+          "kind": "light",
+          "months": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "title": "Remove spent trusses selectively",
+          "when": "Right after each shrub finishes flowering.",
+          "limit": "Just faded clusters and the odd straying branch. Leave the emerging shoots below.",
+          "how": "Steady the branch and snap or snip off the spent flower stalk above the new growth. For clearance, return a small branch to a leafy side shoot. Skip unreachable clusters.",
+          "remind": "Remove spent clusters after each shrub blooms"
+        },
+        {
+          "kind": "check",
+          "months": [
+            4,
+            5,
+            6
+          ],
+          "title": "Assess overgrown shrubs",
+          "when": "Once you can see this year’s growth and which branches still carry leaves.",
+          "limit": "No blanket hard prune. Plan major reductions over several growing seasons.",
+          "how": "Confirm the variety tolerates renewal before cutting into bare wood. Start with one small test branch on an accessible shrub, then wait for regrowth before doing more."
+        }
+      ],
+      "group": "woody",
+      "feed": "acid"
+    },
+    {
+      "plants": [
+        "japanese-maple"
+      ],
+      "sources": [
+        "maple"
+      ],
+      "note": "At least four Japanese maples grow here. The burgundy tree above the wall is one of them. Assess each tree separately. Preserve low branches and the natural silhouette. Most years no shaping is needed.",
+      "care": "Photograph from the table before and after. Protect shallow roots, mulch away from the trunk and check moisture during heat. Leave high cuts and work over the wall to an arborist.",
+      "windows": [
+        {
+          "kind": "light",
+          "months": [
+            8,
+            9
+          ],
+          "title": "Preserve the low canopy",
+          "when": "After the summer flush hardens, on a cool dry day. Skip heat or drought stress.",
+          "limit": "One small rubbing branch if necessary. Keep healthy low tiers intact.",
+          "how": "Find the less useful of two crossing branches. Shorten to a well-placed side branch, or remove it just outside the collar. Stop and check the silhouette. Never top, shear or strip out the inner foliage."
+        }
+      ],
+      "group": "woody",
+      "feed": "ornamental"
+    },
+    {
+      "plants": [
+        "dogwood"
+      ],
+      "sources": [
+        "dogwood"
+      ],
+      "note": "Keep the natural outline of your pink flowering dogwood. Cutting it to the ground like a red-twig shrub would destroy the tree’s framework.",
+      "care": "Keep mower damage and mulch away from the trunk. Collect fallen diseased leaves. Have spreading dieback or trunk damage diagnosed before pruning.",
+      "windows": [
+        {
+          "kind": "light",
+          "months": [
+            1,
+            2
+          ],
+          "title": "Check the branch tiers",
+          "when": "During dormancy on a dry, frost-free day.",
+          "limit": "Only dead or damaged twigs and a small rubbing branch if needed.",
+          "how": "Keep horizontal branches and plump flower buds. Cut at the collar, leaving the swollen branch base intact. Avoid large wounds and elective height reduction."
+        }
+      ],
+      "group": "woody",
+      "feed": "ornamental"
+    },
+    {
+      "plants": [
+        "camellia"
+      ],
+      "sources": [
+        "camellia"
+      ],
+      "note": "One large tree stands by the crabapple. About two more are reported along the side path. Check when each finishes flowering before you trim.",
+      "care": "Pick up blighted blooms. Check moisture in summer and early fall while buds form. Leave large limbs to an arborist.",
+      "windows": [
+        {
+          "kind": "light",
+          "months": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "title": "Shorten wayward shoots",
+          "when": "Just after a spring-flowering plant finishes. For a winter bloomer wait until the worst freezes pass.",
+          "limit": "Only selected tips or a single crowded small branch.",
+          "how": "Cut back to a leaf or side branch within the outline. Stop if new flower buds are forming. Renovation can suppress bloom for years, so stage major work with expert help.",
+          "remind": "Trim lightly after bloom and hard frosts"
+        }
+      ],
+      "group": "woody",
+      "feed": "acid"
+    },
+    {
+      "plants": [
+        "doublefile-viburnum"
+      ],
+      "sources": [
+        "prune"
+      ],
+      "note": "Keep the distinctive horizontal tiers. A hedge cut would remove both the shape and many of next year’s flowers.",
+      "care": "Water deeply in dry stretches. Look beneath leaves for pests and leave some spent clusters if you want berries.",
+      "windows": [
+        {
+          "kind": "light",
+          "months": [
+            5,
+            6,
+            7
+          ],
+          "title": "Thin after the flower rows fade",
+          "when": "Soon after bloom on a confirmed doublefile viburnum.",
+          "limit": "One older crowded stem on a strong multistem plant, only if needed.",
+          "how": "Trace the stem to its base and remove it without shortening the horizontal fans. Keep vigorous replacement shoots."
+        }
+      ],
+      "group": "woody",
+      "feed": "ornamental"
+    },
+    {
+      "plants": [
+        "dappled-willow"
+      ],
+      "sources": [
+        "prune"
+      ],
+      "note": "Before renewing the Hakuro Nishiki willow, find out whether it grows on its own roots or as a grafted top on a straight trunk.",
+      "care": "Maintain even moisture during new growth. If the tips are brown, check heat, drought and root stress before you reach for the pruners.",
+      "windows": [
+        {
+          "kind": "main",
+          "months": [
+            2,
+            3
+          ],
+          "title": "Renew the variegated shoots",
+          "when": "Before leaves open, after severe freezes. Confirm the rootstock and graft first.",
+          "limit": "On a vigorous own-root shrub, thin up to ⅓ of the oldest stems. On a grafted tree, keep the trunk and graft intact.",
+          "how": "Cut selected old shrub stems low. On a standard, lightly shorten only last year’s shoots in the crown above the union to live outward buds. Never cut the head off."
+        },
+        {
+          "kind": "light",
+          "months": [
+            6,
+            7
+          ],
+          "title": "Check for reverted shoots",
+          "when": "When variegated foliage is fully visible.",
+          "limit": "Only confirmed green reversions or rootstock suckers.",
+          "how": "Trace each shoot to its origin. Remove suckers below the graft without injuring the trunk. Older leaves naturally become greener, so check the newest leaves first."
+        }
+      ],
+      "group": "woody",
+      "feed": "ornamental"
+    },
+    {
+      "plants": [
+        "pieris"
+      ],
+      "sources": [
+        "prune"
+      ],
+      "note": "New shoots sit close to the old flower clusters. Preserve the red leaf flush and leave the flower buds for next spring.",
+      "care": "Keep soil evenly moist and well drained. Wear gloves and keep toxic clippings away from children and pets.",
+      "windows": [
+        {
+          "kind": "light",
+          "months": [
+            4,
+            5,
+            6
+          ],
+          "title": "Snip spent flower tassels",
+          "when": "After the last bells fade and before next year’s buds set.",
+          "limit": "Remove spent tassels only, plus an occasional awkward tip.",
+          "how": "Cut the thin stalk at its base without taking the whorl of new leaves. Shorten only into leafy growth."
+        }
+      ],
+      "group": "woody",
+      "feed": "acid"
+    },
+    {
+      "plants": [
+        "sweet-box"
+      ],
+      "sources": [
+        "prune"
+      ],
+      "note": "Preserve the scented winter flowers. The side-yard assignment is provisional, so confirm the shrub before trimming.",
+      "care": "Check for dry soil beneath the overhead canopy. Mulch lightly and clear invading weeds by hand.",
+      "windows": [
+        {
+          "kind": "light",
+          "months": [
+            3,
+            4
+          ],
+          "title": "Tuck back path-side tips",
+          "when": "After the winter flowers finish and hard frosts ease.",
+          "limit": "One or two long stems if they intrude.",
+          "how": "Trace shoots into the plant and shorten to a leafy side branch. Leave most flowered stems alone if you want berries."
+        }
+      ],
+      "group": "woody",
+      "feed": "ornamental"
+    },
+    {
+      "plants": [
+        "ceanothus"
+      ],
+      "sources": [
+        "ceanothus"
+      ],
+      "note": "Treat this as an evergreen California lilac until the type is confirmed. Deciduous forms can need different timing.",
+      "care": "Keep the crown well drained. Check the hillside from a stable path. Aged bare stems may never reshoot.",
+      "windows": [
+        {
+          "kind": "light",
+          "months": [
+            5,
+            6,
+            7
+          ],
+          "title": "Tip back leafy growth",
+          "when": "Just after a confirmed evergreen spring bloomer finishes.",
+          "limit": "Only the soft ends of shoots that are too long. Leave green leaves below every cut.",
+          "how": "Snip just above a leaf or leafy side shoot. Skip cutting into bare, brown wood. If the plant is deciduous or flowers late, identify it before cutting."
+        }
+      ],
+      "group": "woody",
+      "feed": "ornamental"
+    },
+    {
+      "plants": [
+        "juniper"
+      ],
+      "sources": [
+        "conifers",
+        "prune"
+      ],
+      "note": "The low spreading mound may leave a permanent gap if cut back to bare brown wood.",
+      "care": "Check whether dead patches come from shading or disease. Clear litter gently to keep air moving.",
+      "windows": [
+        {
+          "kind": "light",
+          "months": [
+            4,
+            5,
+            6
+          ],
+          "title": "Keep the edge green",
+          "when": "As new tips extend, after confirming the shrub.",
+          "limit": "Only individual overlong green tips.",
+          "how": "Follow each stray branch back to a green side shoot. Leave a leafy tip on every retained branch. Never shear through to the bare center."
+        }
+      ],
+      "group": "woody",
+      "feed": "conifers"
+    },
+    {
+      "plants": [
+        "blue-spruce"
+      ],
+      "sources": [
+        "prune",
+        "conifers"
+      ],
+      "note": "Preserve the single upright leader. The backyard spruce identification is provisional.",
+      "care": "Check lower needles for persistent discoloration or drop. Ask for a diagnosis before stripping branches. Keep work at ground level.",
+      "windows": [
+        {
+          "kind": "check",
+          "months": [
+            1,
+            2,
+            3
+          ],
+          "title": "Inspect the leader and lower limbs",
+          "when": "Before new spring growth.",
+          "limit": "No regular size cut. Remove only a small dead or broken twig within reach.",
+          "how": "Confirm the species. Cut a damaged twig back to a sound side branch. Leave the leader and low skirt intact. Refer competing tops and limbs over play areas to an arborist."
+        }
+      ],
+      "group": "woody",
+      "feed": "conifers"
+    },
+    {
+      "plants": [
+        "privacy-conifer"
+      ],
+      "sources": [
+        "conifers"
+      ],
+      "note": "The patio screen’s species is unconfirmed. Most conifers will not fill a hole cut into the bare interior.",
+      "care": "Inspect for nesting birds and check for drought stress at the base. Keep ladders away from the slope and have a professional assess height or stability problems.",
+      "windows": [
+        {
+          "kind": "check",
+          "months": [
+            5,
+            6,
+            7
+          ],
+          "title": "Find the green boundary",
+          "when": "When new tips extend. Identify the screen and check for nests first.",
+          "limit": "No height reduction. Trim only soft tips after confirming a hedge species that tolerates it.",
+          "how": "Part the foliage to locate the brown interior. Keep cuts well outside that boundary. Avoid topping and postpone all work near active nests."
+        }
+      ],
+      "group": "woody",
+      "feed": "conifers"
+    },
+    {
+      "plants": [
+        "apple"
+      ],
+      "sources": [
+        "osu",
+        "apples"
+      ],
+      "note": "The cherry border has a crabapple and the hillside has two columnar apples. Keep the narrow trees’ upright leaders and short knobby fruiting spurs.",
+      "care": "Thin an overloaded crop in early summer. Check tree ties, water deeply through dry spells and seek help for blackened hooked shoots or large branches.",
+      "windows": [
+        {
+          "kind": "main",
+          "months": [
+            1,
+            2,
+            3
+          ],
+          "title": "Thin clashing branches",
+          "when": "After leaf fall, on a dry day before green tips open. Avoid hard freezes.",
+          "limit": "Take very little from columnar trees. On an established free-standing crabapple, aim for under 10% of the live crown if minor thinning is enough.",
+          "how": "Take out dead twigs, then one of each rubbing pair. Keep fruiting spurs. On the columnar trees, remove a competing upright shoot only if needed. Never shorten the main leader to fit the space.",
+          "remind": "Thin while dormant on a dry day"
+        },
+        {
+          "kind": "light",
+          "months": [
+            6,
+            7
+          ],
+          "title": "Check upright water shoots",
+          "when": "When surplus shoots are still soft.",
+          "limit": "Just a few inward shoots. Count these toward the season’s total.",
+          "how": "Rub off unwanted soft sprouts near earlier cuts. Keep enough leaf cover to shade fruit and bark. Avoid opening big holes in the crown."
+        }
+      ],
+      "group": "fruit",
+      "feed": "orchard"
+    },
+    {
+      "plants": [
+        "pear"
+      ],
+      "sources": [
+        "apples",
+        "osu"
+      ],
+      "note": "Find and label each graft before making a cut. The mixed pear includes Red Bartlett and Bosc. Removing a whole limb could erase a variety.",
+      "care": "Photograph the graft map and check that ties are loose. Keep water consistent while fruit swells. Have suspected fire blight diagnosed separately.",
+      "windows": [
+        {
+          "kind": "main",
+          "months": [
+            1,
+            2,
+            3
+          ],
+          "title": "Balance the pear grafts",
+          "when": "In dry dormant weather before bud break.",
+          "limit": "A few small cuts, roughly 10% of the live crown or less this year. Never remove an entire variety.",
+          "how": "Keep short fruiting spurs and weaker varieties. Trace a vigorous crossing shoot back to a smaller outward branch. Leave a productive branch above every graft. Defer a major size change.",
+          "remind": "Check grafts before bud break"
+        }
+      ],
+      "group": "fruit",
+      "feed": "orchard"
+    },
+    {
+      "plants": [
+        "sweet-cherry"
+      ],
+      "sources": [
+        "stone",
+        "osu"
+      ],
+      "note": "Save large reductions for an arborist. In wet Seattle weather, stone fruit wounds are vulnerable to canker and silver leaf.",
+      "care": "Look for sunken bark and amber gum. Stop and diagnose suspicious wounds. Pick damaged fruit and avoid leaving mummified cherries.",
+      "windows": [
+        {
+          "kind": "light",
+          "months": [
+            7,
+            8
+          ],
+          "title": "Thin sweet cherries after harvest",
+          "when": "After picking, while still in leaf, with dry weather ahead. Skip wet winter pruning.",
+          "limit": "One or two small crossing shoots if needed. Preserve the short fruiting spurs.",
+          "how": "Remove a competing shoot at its origin or shorten it to a strong outward lateral. Keep the natural crown and avoid heading back every tip.",
+          "remind": "Thin in dry weather after harvest"
+        }
+      ],
+      "group": "fruit",
+      "feed": "orchard"
+    },
+    {
+      "plants": [
+        "sour-cherry"
+      ],
+      "sources": [
+        "stone",
+        "osu"
+      ],
+      "note": "The hillside bush and reported Montmorency tree may bear differently. Watch where each fruits. Both young wood and older spurs can matter.",
+      "care": "Mark productive wood at harvest. Collect shriveled fruit. Watch for canker. Work only where footing is secure.",
+      "windows": [
+        {
+          "kind": "light",
+          "months": [
+            7,
+            8
+          ],
+          "title": "Keep replacement cherry shoots",
+          "when": "After harvest during a dry spell while leafy.",
+          "limit": "One spent, drooping lateral at a time. Keep vigorous young shoots and productive spurs.",
+          "how": "Trace the spent section back to an outward young side shoot and cut above the junction. Do not copy a sweet cherry or hedge cut across the whole plant.",
+          "remind": "Check shoots after harvest in dry weather"
+        }
+      ],
+      "group": "fruit",
+      "feed": "orchard"
+    },
+    {
+      "plants": [
+        "plum"
+      ],
+      "sources": [
+        "plums",
+        "osu"
+      ],
+      "note": "The hillside tree has a plum base with multiple fruits. Identify every graft first. One vigorous variety can shade out the rest.",
+      "care": "Check fruit load before limbs bend and thin clusters early. Avoid work that requires standing on the bank. Have damaged unions assessed.",
+      "windows": [
+        {
+          "kind": "light",
+          "months": [
+            7,
+            8
+          ],
+          "title": "Balance the grafted canopy",
+          "when": "For an established tree in active summer growth, on a dry day. Avoid fall and winter cuts.",
+          "limit": "Only small competing or crowded shoots. Leave each graft with healthy growth.",
+          "how": "Label the varieties. Shorten only the most vigorous strays to a side branch. Preserve fruiting spurs and avoid major limb cuts. If the tree is still in training, get a form-specific plan first.",
+          "remind": "Balance grafts on a dry summer day"
+        }
+      ],
+      "group": "fruit",
+      "feed": "orchard"
+    },
+    {
+      "plants": [
+        "blueberry"
+      ],
+      "sources": [
+        "blueberries"
+      ],
+      "note": "Three of five bushes are along the road. Blueberries fruit on growth from last year. Rounded buds at the tips are valuable.",
+      "care": "Maintain acidic soil and even moisture. Use a shallow layer of mulch away from the stems. Check each bush individually, especially compact cultivars.",
+      "windows": [
+        {
+          "kind": "main",
+          "months": [
+            2,
+            3
+          ],
+          "title": "Renew mature blueberry canes",
+          "when": "When dormant after the coldest weather, before growth resumes.",
+          "limit": "Young plants need only damaged wood removed. On a crowded mature bush, start with one declining old cane.",
+          "how": "Trace the gray, weakly productive cane to ground level and cut it there. Keep stout new shoots and plump flower buds. Remove low twigs that would drag under fruit. Do not shear the top.",
+          "remind": "Renew mature canes before bud break"
+        }
+      ],
+      "group": "fruit",
+      "feed": "blueberries"
+    },
+    {
+      "plants": [
+        "raspberry"
+      ],
+      "sources": [
+        "rasp",
+        "raspberries"
+      ],
+      "note": "Your box record does not say summer or fall bearing. Mark the canes that fruit before deciding how much to remove.",
+      "care": "Tie new growth loosely to supports and water evenly at the roots while berries fill. Remove diseased material and check ties each month in summer.",
+      "windows": [
+        {
+          "kind": "check",
+          "months": [
+            2,
+            3
+          ],
+          "title": "Choose the raspberry crop",
+          "when": "While dormant, only after identifying how the canes bore fruit.",
+          "limit": "Unknown type? Keep live canes. Cut all canes to ground level only for a confirmed fall-bearing patch managed for one fall crop.",
+          "how": "For two crops on fall bearers, remove just last fall’s spent tips down to healthy buds. On summer bearers retain last year’s strong canes for this summer."
+        },
+        {
+          "kind": "main",
+          "months": [
+            7,
+            8,
+            9
+          ],
+          "title": "Remove exhausted second-year canes",
+          "when": "After the summer crop, when you can trace the canes that finished fruiting and are dying.",
+          "limit": "All confirmed spent second-year canes, zero healthy first-year canes.",
+          "how": "Cut spent canes at ground level without nicking replacements. Tie the fresh canes apart. A green cane with only a spent fall tip may fruit again farther down next summer.",
+          "remind": "Remove spent summer canes after harvest"
+        }
+      ],
+      "group": "fruit",
+      "feed": "canes"
+    },
+    {
+      "plants": [
+        "blackberry"
+      ],
+      "sources": [
+        "blackberry"
+      ],
+      "note": "Most blackberries crop on second-year canes. Until the type is known, do not remove a green cane simply because its tip has fruited.",
+      "care": "Use heavy gloves, keep long canes off the path and check for rooted tips. Avoid pulling roots out of a slope.",
+      "windows": [
+        {
+          "kind": "main",
+          "months": [
+            8,
+            9,
+            10
+          ],
+          "title": "Separate old and new canes",
+          "when": "After the last harvest, as spent second-year canes die back.",
+          "limit": "Only confirmed exhausted canes to the base. Save the live replacements.",
+          "how": "Untie each old cane, cut near soil level, then extract it in short pieces. Train replacements apart. Wait on shortening tips until the variety and growth habit are known.",
+          "remind": "Remove spent canes after harvest"
+        }
+      ],
+      "group": "fruit",
+      "feed": "canes"
+    },
+    {
+      "plants": [
+        "strawberry"
+      ],
+      "sources": [
+        "strawberry"
+      ],
+      "note": "The boxes, rose strip and planter include different types. Avoid mowing the mixed planting. Alpine, wild and repeat-bearing strawberries need their crowns protected.",
+      "care": "Keep berries off wet soil and remove rotting fruit. Check containers frequently during warm weather. Avoid burying crowns under mulch.",
+      "windows": [
+        {
+          "kind": "clean",
+          "months": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "title": "Tidy leaves and runners",
+          "when": "When leaves die back or runners start to crowd neighboring plants.",
+          "limit": "One dead leaf or unwanted runner at a time. Retain the central green crown.",
+          "how": "Use scissors rather than pulling. Clip unwanted runners near their origin. Keep a few healthy daughter plants only where you want them to root."
+        }
+      ],
+      "group": "fruit",
+      "feed": "strawberries"
+    },
+    {
+      "plants": [
+        "grape"
+      ],
+      "sources": [
+        "grapes"
+      ],
+      "note": "The three hillside vines need a training plan. Identify the permanent trunk and arms, then distinguish cane pruning from spur pruning before making large cuts.",
+      "care": "Check wires and ties before the canopy fills. Thin only from a safe path. Ask for hands-on help if the supports or original vine structure are hidden.",
+      "windows": [
+        {
+          "kind": "main",
+          "months": [
+            1,
+            2
+          ],
+          "title": "Select fruiting wood on trained vines",
+          "when": "Fully dormant, before buds open, after the worst cold. Identify the training system first.",
+          "limit": "On a known spur-trained vine, leave about two buds per selected spur. Never apply that cut across a cane-trained or untrained vine.",
+          "how": "Mark the permanent arms and pencil-thick one-year wood. On a cane-trained vine retain selected long fruiting canes and short renewal spurs by the head. Remove competing canes only after the keepers are marked. If unsure, tie and label only.",
+          "remind": "Check training before dormant pruning"
+        },
+        {
+          "kind": "light",
+          "months": [
+            5,
+            6
+          ],
+          "title": "Space new grape shoots",
+          "when": "While shoots are soft and flower clusters are visible.",
+          "limit": "Remove only duplicate or badly placed shoots. Keep fruit shade.",
+          "how": "Keep the better shoot from a crowded bud and tie it loosely. Preserve renewal shoots near the framework."
+        }
+      ],
+      "group": "fruit",
+      "feed": "vines"
+    },
+    {
+      "plants": [
+        "kiwi"
+      ],
+      "sources": [
+        "kiwi"
+      ],
+      "note": "The fence vine looks consistent with kiwi. Confirm identity, sex and training before removing productive wood. Keep the permanent arms.",
+      "care": "Check that the support can carry the fruit. Loosen ties and train tangled shoots away from the steps. Avoid leaning out over the bank.",
+      "windows": [
+        {
+          "kind": "main",
+          "months": [
+            1,
+            2
+          ],
+          "title": "Renew trained kiwi laterals",
+          "when": "While dormant, before sap starts to rise. If buds are moving, skip major cuts.",
+          "limit": "On a confirmed mature fruiting vine start with at most a quarter of the oldest side branches.",
+          "how": "Choose a strong replacement before cutting a worn lateral back to it. Tie in last year’s vigorous growth. Do not use this fruiting cut on an unidentified vine or a male pollinator.",
+          "remind": "Renew laterals before sap rises"
+        },
+        {
+          "kind": "light",
+          "months": [
+            7,
+            8
+          ],
+          "title": "Shorten kiwi tangles",
+          "when": "After fruit has set and replacements are tied in.",
+          "limit": "On fruiting side shoots leave four or five leaves beyond the last fruit.",
+          "how": "Pinch only the surplus tip. Keep the trained main shoots growing and avoid stripping shade from the fruit."
+        }
+      ],
+      "group": "fruit",
+      "feed": "vines"
+    },
+    {
+      "plants": [
+        "currant"
+      ],
+      "sources": [
+        "currants"
+      ],
+      "note": "Location and species still need confirmation. Black currants favor young wood. Red and white currants also crop on older spurs. This guidance is for fruiting bushes.",
+      "care": "Label the bush at harvest. Keep an open center and water through dry spells. If this is an ornamental flowering currant, skip the dormant fruiting cut.",
+      "windows": [
+        {
+          "kind": "main",
+          "months": [
+            2,
+            3
+          ],
+          "title": "Renew old currant canes",
+          "when": "Only on an identified, established fruiting bush, before bud break.",
+          "limit": "Start with one unproductive old stem on a crowded mature bush. Leave young plants alone.",
+          "how": "Cut low at the base. Keep vigorous replacements of different ages. Preserve short spurs on red and white currants. Avoid shortening every shoot.",
+          "remind": "Check type before dormant pruning"
+        }
+      ],
+      "group": "fruit",
+      "feed": "vines"
+    },
+    {
+      "plants": [
+        "evergreen-huckleberry"
+      ],
+      "sources": [
+        "prune"
+      ],
+      "note": "Confirm the Thunderbird label and location before cutting. Preserve the dense evergreen habit and flower-bearing shoots.",
+      "care": "Keep the root zone cool and acidic. Check moisture beneath taller neighbors and leave fruit for wildlife where practical.",
+      "windows": [
+        {
+          "kind": "light",
+          "months": [
+            2,
+            3
+          ],
+          "title": "Check for winter damage",
+          "when": "After the worst freezes. Wait for regrowth if a tip may still be alive.",
+          "limit": "Only dead tips and a single obstructing twig if necessary.",
+          "how": "Shorten back to live leafy growth without shearing the surface. Leave flowering tips and the rest of the framework intact."
+        }
+      ],
+      "group": "fruit",
+      "feed": "native"
+    },
+    {
+      "plants": [
+        "rosemary"
+      ],
+      "sources": [
+        "rosemary"
+      ],
+      "note": "The tall clump under the windows appears in two area views. Count it as one job. Old leafless rosemary wood often fails to reshoot.",
+      "care": "Check drainage along the wall and let the topsoil dry between waterings. Root cuttings from healthy green shoots before replacing a very woody plant.",
+      "windows": [
+        {
+          "kind": "light",
+          "months": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "title": "Shorten leafy rosemary tips",
+          "when": "After hard freezes and the main flush of flowers, while growing strongly.",
+          "limit": "Start with 1–2 inches of leafy tip, leaving green needles below the cut.",
+          "how": "Clip just above a leafy fork. Rotate harvests around the plant. If the window is blocked by bare woody stems, grow a replacement rather than sawing back the clump."
+        }
+      ],
+      "group": "soft",
+      "feed": "herbs"
+    },
+    {
+      "plants": [
+        "mint"
+      ],
+      "sources": [
+        "mint"
+      ],
+      "note": "The low growth near the grill still needs a positive ID before picking. The herb and foundation views share this bed.",
+      "care": "Keep the root zone evenly moist. Trace runners as they emerge. Move spreading mint to its own pot rather than letting it take over the wall.",
+      "windows": [
+        {
+          "kind": "light",
+          "months": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "title": "Pinch mint for fresh growth",
+          "when": "Once confirmed and growing strongly, before or as flower spikes form.",
+          "limit": "Take a few stems at a time. Leave at least two leafy pairs on each cut stem.",
+          "how": "Pinch just above a pair of leaves. Rotate around the patch. Snip unwanted runners at the edge and collect the pieces so they do not root."
+        },
+        {
+          "kind": "clean",
+          "months": [
+            10,
+            11
+          ],
+          "title": "Clear collapsed mint stems",
+          "when": "After frost kills the tops. Skip any stems still growing well.",
+          "limit": "Only fully dead stems down to a short stub.",
+          "how": "Clip above the crown without pulling the roots. Keep the neighboring rosemary separate."
+        }
+      ],
+      "group": "soft",
+      "feed": "herbs"
+    },
+    {
+      "plants": [
+        "hostas"
+      ],
+      "sources": [
+        "hostas",
+        "perennial"
+      ],
+      "note": "Protect the broad leaves under the cherry canopy. They feed next year’s shoots until they yellow.",
+      "care": "Check for slugs as new tips open. Water the soil in dry shade. Keep trimmings away from pets.",
+      "windows": [
+        {
+          "kind": "light",
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "title": "Remove finished flower spikes",
+          "when": "Once the last flower on a stalk fades, if you do not want seed.",
+          "limit": "Flower stalks only. Leave the leaf fan.",
+          "how": "Follow each stalk down through the leaves and snip close to its base without nicking the crown."
+        },
+        {
+          "kind": "clean",
+          "months": [
+            10,
+            11,
+            12
+          ],
+          "title": "Lift out collapsed leaves",
+          "when": "After leaves turn yellow or collapse with frost.",
+          "limit": "Remove spent foliage only.",
+          "how": "Cut old leaf stalks an inch or two above the crown. Remove soggy debris where slugs shelter."
+        }
+      ],
+      "group": "soft",
+      "feed": "foliage"
+    },
+    {
+      "plants": [
+        "sword-fern"
+      ],
+      "sources": [
+        "perennial"
+      ],
+      "note": "Preserve the evergreen cover along the switchbacks. The fern species is still provisional, so avoid a blanket cut.",
+      "care": "Clear leaves by hand from the walking line and keep the roots cool. Work from the tread, without disturbing moss or the bank.",
+      "windows": [
+        {
+          "kind": "clean",
+          "months": [
+            2,
+            3,
+            4
+          ],
+          "title": "Clear old fern fronds",
+          "when": "Before new fiddleheads unfurl. If they are already rising, work around each coil.",
+          "limit": "Only broken, brown or obstructing fronds. Keep green fronds and all new coils.",
+          "how": "Follow each old frond to its base and snip just clear of the crown. Never shear across a fern."
+        }
+      ],
+      "group": "soft",
+      "feed": "foliage"
+    },
+    {
+      "plants": [
+        "moss"
+      ],
+      "sources": [
+        "moss"
+      ],
+      "note": "Moss has no woody framework to prune. Protect the soft patches among rocks while keeping the walking surface safe.",
+      "care": "Clear leaves gently by hand. Avoid pressure washing the bank or diverting drainage. Check the steps after rain and do not step on slippery stone.",
+      "windows": [
+        {
+          "kind": "check",
+          "months": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "title": "Check the tread after rain",
+          "when": "After wet weather or leaf fall, from stable ground.",
+          "limit": "No pruning. Clear only slippery growth on the walking line.",
+          "how": "Brush the tread gently when safe and dry enough to work. Leave the moss on adjacent rocks and soil intact."
+        }
+      ],
+      "group": "soft",
+      "feed": "moss"
+    },
+    {
+      "plants": [
+        "acanthus"
+      ],
+      "sources": [
+        "perennial"
+      ],
+      "note": "The side-yard bear’s breeches may keep green leaves through a mild winter. Do not strip the crown on a calendar date.",
+      "care": "Wear gloves near the spiny flower bracts and clear slug hiding places. Avoid digging through roots, which can resprout from fragments.",
+      "windows": [
+        {
+          "kind": "light",
+          "months": [
+            7,
+            8,
+            9
+          ],
+          "title": "Remove fading flower spikes",
+          "when": "Before seed scatters if you want to limit spread.",
+          "limit": "Cut the finished flower stalks only.",
+          "how": "Follow each stalk to its origin. Snip just above the crown and collect seed heads."
+        },
+        {
+          "kind": "clean",
+          "months": [
+            2,
+            3,
+            4
+          ],
+          "title": "Clear winter damage",
+          "when": "When fresh basal leaves are visible.",
+          "limit": "Only collapsed or blackened leaves.",
+          "how": "Lift the old foliage and clip each stem clear of the young rosette."
+        }
+      ],
+      "group": "soft",
+      "feed": "foliage"
+    },
+    {
+      "plants": [
+        "iris"
+      ],
+      "sources": [
+        "iris",
+        "perennial"
+      ],
+      "note": "The two irises beside the driveway have not been identified to type. Keep green fans and avoid a routine midsummer haircut.",
+      "care": "Photograph the flowers and bases before dividing or changing soil cover. Check for spots and soft tissue. Remove diseased debris.",
+      "windows": [
+        {
+          "kind": "light",
+          "months": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "title": "Cut finished iris stalks",
+          "when": "Only when the last bud on each stalk is spent.",
+          "limit": "One spent flower stem at its base. Leave all green leaves.",
+          "how": "Check for unopened side buds, then cut above the base without cutting the leaf fan or rhizome."
+        },
+        {
+          "kind": "clean",
+          "months": [
+            9,
+            10,
+            11
+          ],
+          "title": "Remove dead iris leaves",
+          "when": "When foliage dies naturally.",
+          "limit": "Only yellow, dead or diseased leaves.",
+          "how": "Clip individually. Leave healthy evergreen fans and any emerging tips."
+        }
+      ],
+      "group": "soft",
+      "feed": "bulbs"
+    },
+    {
+      "plants": [
+        "crocus-blue-pearl",
+        "crocus-jeanne-d-arc",
+        "crocus-barr-s-purple",
+        "crocus-blue-marlin",
+        "crocus-tricolor",
+        "crocus-prins-claus",
+        "crocus-firefly",
+        "crocus-mixed"
+      ],
+      "sources": [
+        "bulbs"
+      ],
+      "note": "The spring order was split between planting and gifts. Protect the leafy drifts where you find them, including the possible Blue Marlin patches. No exact cultivar count is assumed.",
+      "care": "Flag emerging patches before mowing. Keep pets away and never harvest unidentified crocuses. Keep the bulbs well drained.",
+      "windows": [
+        {
+          "kind": "clean",
+          "months": [
+            4,
+            5,
+            6
+          ],
+          "title": "Let spring crocus leaves recharge",
+          "when": "Only when the leaves have yellowed and withered, even if lawn mowing has begun elsewhere.",
+          "limit": "Zero green leaf removal. Clear only straw-dry foliage.",
+          "how": "Mow around green drifts, including along the road. Leave leaves untied and clip dry remnants without pulling corms."
+        }
+      ],
+      "name": "Spring crocuses",
+      "group": "soft",
+      "feed": "bulbs"
+    },
+    {
+      "plants": [
+        "striped-squill",
+        "muscari-plumosum",
+        "ipheion-jessie"
+      ],
+      "sources": [
+        "bulbs"
+      ],
+      "note": "The squill and Muscari are in the driveway bed. Jessie grows in the lawn. Let each patch finish independently.",
+      "care": "Keep ground markers through dormancy. Do not confuse a fresh flush of leaves in fall with weeds.",
+      "windows": [
+        {
+          "kind": "clean",
+          "months": [
+            5,
+            6,
+            7
+          ],
+          "title": "Wait for each bulb patch to fade",
+          "when": "When leaves yellow and collapse naturally. Delay mowing if still green.",
+          "limit": "No green leaf removal. Spent stalks can stay if you want seedlings.",
+          "how": "Clip only dry leaves or faded flower stalks if seed is unwanted. Do not braid foliage. Keep mowing around slow patches."
+        }
+      ],
+      "name": "Squill, Muscari & Jessie",
+      "group": "soft",
+      "feed": "bulbs"
+    },
+    {
+      "plants": [
+        "narcissus-pueblo"
+      ],
+      "sources": [
+        "bulbs"
+      ],
+      "note": "The Pueblo daffodils are in the flowering lawn. The last green clump sets the first safe mowing date for that patch.",
+      "care": "Flag the drifts. Keep cut material and bulbs away from pets and children. Water during active growth if spring is dry.",
+      "windows": [
+        {
+          "kind": "light",
+          "months": [
+            3,
+            4,
+            5
+          ],
+          "title": "Remove spent daffodil heads",
+          "when": "When individual flowers fade.",
+          "limit": "Pinch off the spent head and seed pod only.",
+          "how": "Wear gloves. Keep the green leaves and flower stems standing to replenish the bulbs."
+        },
+        {
+          "kind": "clean",
+          "months": [
+            5,
+            6,
+            7
+          ],
+          "title": "Release the lawn for mowing",
+          "when": "Wait for natural yellowing and collapse, typically at least six weeks after bloom.",
+          "limit": "Zero green leaves cut.",
+          "how": "Mow around remaining green patches. Do not tie or fold the leaves to make them shorter."
+        }
+      ],
+      "group": "soft",
+      "feed": "bulbs"
+    }
+  ],
+  "sources": {
+    "hydrangea": {
+      "label": "RHS · Hydrangeas",
+      "url": "https://www.rhs.org.uk/plants/hydrangea/pruning-guide"
+    },
+    "roses": {
+      "label": "RHS · Shrub roses",
+      "url": "https://www.rhs.org.uk/plants/roses/shrub/pruning-guide"
+    },
+    "austin": {
+      "label": "David Austin · Repeat-flowering roses",
+      "url": "https://www.davidaustinroses.com/blogs/rose-care/how-to-prune-an-english-shrub-rose"
+    },
+    "oregonrose": {
+      "label": "Oregon State Extension · Roses",
+      "url": "https://extension.oregonstate.edu/gardening/flowers-shrubs-trees/pruning-roses"
+    },
+    "rhody": {
+      "label": "RHS · Rhododendrons",
+      "url": "https://www.rhs.org.uk/plants/rhododendron/growing-guide"
+    },
+    "prune": {
+      "label": "University of Minnesota Extension · Trees and shrubs",
+      "url": "https://extension.umn.edu/planting-and-growing-guides/pruning-trees-and-shrubs"
+    },
+    "maple": {
+      "label": "RHS · Japanese maples",
+      "url": "https://www.rhs.org.uk/plants/acer/japanese-maples/growing-guide"
+    },
+    "dogwood": {
+      "label": "RHS · Dogwood",
+      "url": "https://www.rhs.org.uk/plants/cornus/flowering/growing-guide"
+    },
+    "camellia": {
+      "label": "RHS · Camellia",
+      "url": "https://www.rhs.org.uk/plants/camellia/growing-guide"
+    },
+    "ceanothus": {
+      "label": "RHS · Ceanothus",
+      "url": "https://www.rhs.org.uk/plants/ceanothus/growing-guide"
+    },
+    "conifers": {
+      "label": "RHS · Conifers",
+      "url": "https://www.rhs.org.uk/plants/types/conifers/growing-guide"
+    },
+    "osu": {
+      "label": "Oregon State Extension · Home orchards",
+      "url": "https://extension.oregonstate.edu/catalog/pub/pnw-400-training-pruning-your-home-orchard"
+    },
+    "apples": {
+      "label": "RHS · Apples and pears",
+      "url": "https://www.rhs.org.uk/fruit/apples/winter-pruning"
+    },
+    "stone": {
+      "label": "RHS · Cherries",
+      "url": "https://www.rhs.org.uk/fruit/cherries/grow-your-own"
+    },
+    "plums": {
+      "label": "RHS · Plums",
+      "url": "https://www.rhs.org.uk/fruit/plums/pruning"
+    },
+    "blueberries": {
+      "label": "University of Minnesota Extension · Blueberries",
+      "url": "https://extension.umn.edu/fruit/growing-blueberries-home-garden"
+    },
+    "rasp": {
+      "label": "Oregon State Extension · Raspberries",
+      "url": "https://extension.oregonstate.edu/catalog/pub/ec-1306-growing-raspberries-your-home-garden"
+    },
+    "raspberries": {
+      "label": "University of Minnesota Extension · Raspberries",
+      "url": "https://extension.umn.edu/fruit/growing-raspberries-home-garden"
+    },
+    "blackberry": {
+      "label": "RHS · Blackberries",
+      "url": "https://www.rhs.org.uk/fruit/blackberries/grow-your-own"
+    },
+    "strawberry": {
+      "label": "University of Minnesota Extension · Strawberries",
+      "url": "https://extension.umn.edu/fruit/growing-strawberries-home-garden"
+    },
+    "grapes": {
+      "label": "University of Minnesota Extension · Grapes",
+      "url": "https://extension.umn.edu/fruit/growing-grapes-home-garden"
+    },
+    "kiwi": {
+      "label": "RHS · Kiwi",
+      "url": "https://www.rhs.org.uk/fruit/kiwi/grow-your-own"
+    },
+    "currants": {
+      "label": "University of Minnesota Extension · Currants",
+      "url": "https://extension.umn.edu/fruit/growing-currants-and-gooseberries-home-garden"
+    },
+    "rosemary": {
+      "label": "RHS · Rosemary",
+      "url": "https://www.rhs.org.uk/herbs/rosemary/grow-your-own"
+    },
+    "mint": {
+      "label": "RHS · Mint",
+      "url": "https://www.rhs.org.uk/herbs/mint/grow-your-own"
+    },
+    "hostas": {
+      "label": "RHS · Hostas",
+      "url": "https://www.rhs.org.uk/plants/hosta/growing-guide"
+    },
+    "perennial": {
+      "label": "RHS · Perennial cleanup",
+      "url": "https://www.rhs.org.uk/plants/types/perennials/cutting-back"
+    },
+    "iris": {
+      "label": "RHS · Iris",
+      "url": "https://www.rhs.org.uk/plants/iris/border/growing-guide"
+    },
+    "bulbs": {
+      "label": "University of Minnesota Extension · Bulbs",
+      "url": "https://extension.umn.edu/how/planting-bulbs-tubers-and-rhizomes"
+    },
+    "rosesfood": {
+      "label": "RHS · Rose care",
+      "url": "https://www.rhs.org.uk/plants/roses/growing-guide"
+    },
+    "treefruit": {
+      "label": "RHS · Feeding fruit trees",
+      "url": "https://www.rhs.org.uk/fruit/fruit-trees/feeding-and-mulching"
+    },
+    "bluefeed": {
+      "label": "Oregon State Extension · Blueberries",
+      "url": "https://extension.oregonstate.edu/catalog/pub/ec-1304-growing-blueberries-your-home-garden"
+    },
+    "strawfeed": {
+      "label": "Oregon State Extension · Strawberries",
+      "url": "https://extension.oregonstate.edu/catalog/pub/ec-1307-growing-strawberries-your-home-garden"
+    },
+    "soil": {
+      "label": "Oregon State Extension · Garden fertilizers",
+      "url": "https://extension.oregonstate.edu/catalog/pub/ec-1503-fertilizing-your-garden-vegetables-fruits-ornamentals"
+    },
+    "trees": {
+      "label": "University of Minnesota Extension · Evergreens",
+      "url": "https://extension.umn.edu/trees-and-shrubs/fertilizing-evergreens"
+    },
+    "moss": {
+      "label": "RHS · Moss on paths and steps",
+      "url": "https://www.rhs.org.uk/biodiversity/algae-lichens-liverworts-moss-hard-surfaces"
+    }
+  },
+  "fruit_estimate": 40,
+  "feeding": [
+    {
+      "id": "roses",
+      "title": "English shrub roses",
+      "month": 3,
+      "food": "Slow-release rose fertilizer with a spring application on the label. Choose low phosphorus if the soil already has enough.",
+      "when": "Check as the 13 bushes leaf out after winter pruning. If growth was weak and soil nutrients are low, use one label-rate feed on moist soil around the roots. Keep granules off the canes and water in.",
+      "skip": "Skip vigorous bushes or ground already enriched with enough compost. No automatic feed after every flush. Check water, light and disease first if flowering disappoints.",
+      "source": "rosesfood",
+      "remind": true
+    },
+    {
+      "id": "acid",
+      "title": "Camellias, rhododendrons, azalea & pieris",
+      "month": 4,
+      "food": "A light, slow-release fertilizer labeled for acid-loving shrubs, only if nutrition is limiting.",
+      "when": "Look at new growth in spring. Check the pH first if leaves are yellow with green veins. For a confirmed need, apply once to moist soil under the outer branches, away from shallow stems.",
+      "skip": "Healthy plants in suitable soil usually need none. Rule out poor drainage and high pH before feeding. Avoid lime and heavy summer nitrogen.",
+      "source": "rhody",
+      "remind": true
+    },
+    {
+      "id": "hydrangea",
+      "title": "Hydrangea",
+      "month": 4,
+      "food": "A small amount of slow-release shrub fertilizer matched to the soil test.",
+      "when": "Assess at leaf-out. If the soil is deficient and growth was weak, feed once in spring. Keep mulch and fertilizer away from the central stems.",
+      "skip": "Skip when leaves are lush. Missing flowers can follow bud loss or deep shade. Extra nitrogen can favor leaves. Leave bloom color alone until the type and pH are known.",
+      "source": "soil",
+      "remind": true
+    },
+    {
+      "id": "orchard",
+      "title": "Apples, pear, cherries & plum",
+      "month": 3,
+      "food": "Fruit-tree fertilizer for the nutrient the soil is missing. For nitrogen alone, use a low-phosphorus product labeled for fruit trees.",
+      "when": "Check last year’s shoot growth and fruiting at bud break. If the tree needs feeding, use the product rate for its size once around the root zone. Count the entire grafted tree as one plant.",
+      "skip": "Skip trees making long vigorous shoots. Count nearby lawn fertilizer too. For trees in planters, check the potting mix and use only a container rate. Poor pollination is a separate issue.",
+      "source": "treefruit",
+      "remind": true
+    },
+    {
+      "id": "blueberries",
+      "title": "Blueberries",
+      "month": 4,
+      "food": "Blueberry-specific slow-release food with ammonium or urea nitrogen. Choose a product labeled for the plant age and soil or pot.",
+      "when": "Check at spring bud break for all five bushes, including the three by the road. Aim for acid soil around pH 4.5–5.5. Use a single spring release only if the label covers the season that way.",
+      "skip": "These roots are sensitive to salts. A soluble or quick-release program may need small split applications. Never combine those doses into one. Skip new feed if the current product is still active.",
+      "source": "bluefeed",
+      "remind": true
+    },
+    {
+      "id": "canes",
+      "title": "Raspberries & blackberries",
+      "month": 4,
+      "food": "Slow-release cane fruit fertilizer or a soil-test-based nitrogen source labeled for edible berries.",
+      "when": "Check new shoots as they start extending. If needed, use a spring application appropriate for the row length and plant age. Spread along the root zone rather than against the canes.",
+      "skip": "Skip excess nitrogen on lush, sprawling plants. Follow split directions for soluble feeds or heavily cropped container plants only when needed. Never repeat the full annual dose.",
+      "source": "rasp",
+      "remind": true
+    },
+    {
+      "id": "strawberries",
+      "title": "Strawberry patches",
+      "month": 7,
+      "food": "A berry fertilizer labeled for edible crops, chosen for soil or pot culture.",
+      "when": "For an established June-bearing patch, check after harvest and renovation. For day-neutral containers, check at active growth and follow the potting mix and label. Keep fertilizer off crowns and fruit.",
+      "skip": "Confirm the type first. Never apply a whole season of soluble feed at once. Only split the seasonal amount when the crop or label needs it. Healthy wild patches can be left alone.",
+      "source": "strawfeed",
+      "remind": true
+    },
+    {
+      "id": "vines",
+      "title": "Grapes, kiwi & currants",
+      "month": 4,
+      "food": "A thin surface layer of finished compost or a targeted fruit fertilizer if tests warrant it.",
+      "when": "Review at bud break. Where growth is weak and the soil is poor, choose one amendment. Keep compost off the trunks. Do not spread material on unstable ground.",
+      "skip": "Skip if shoots are already vigorous. Check light, pollination and training first if fruiting is poor.",
+      "source": "soil",
+      "remind": true
+    },
+    {
+      "id": "native",
+      "title": "Evergreen huckleberry & wild rose",
+      "month": 4,
+      "food": "Usually none. For a diagnosed deficiency use a species-appropriate product, keeping huckleberry soil acidic.",
+      "when": "Check moisture, soil and mulch before considering nutrients in spring.",
+      "skip": "Leave healthy plants alone. Extra growth on the thorny fence line can create clearance problems.",
+      "source": "soil",
+      "remind": false
+    },
+    {
+      "id": "ornamental",
+      "title": "Maples, dogwood & established shrubs",
+      "month": 4,
+      "food": "Usually no fertilizer. A light surface mulch of leaves or bark helps conserve moisture. Keep trunks clear.",
+      "when": "Check leaf-out and soil moisture. If a deficiency is confirmed, address that nutrient only. Use container-specific advice for a potted maple.",
+      "skip": "Healthy in-ground maples and ceanothus need no routine feed. Do not force soft growth on a stressed tree.",
+      "source": "soil",
+      "remind": false
+    },
+    {
+      "id": "conifers",
+      "title": "Conifers & screens",
+      "month": 4,
+      "food": "Usually none. Consider slow-release evergreen fertilizer only for a confirmed nutrient shortage.",
+      "when": "Check the roots, drainage and moisture first if older needles discolor.",
+      "skip": "Avoid blanket lawn fertilizer around the screen. Brown interiors and bare wood cannot be repaired with more fertilizer.",
+      "source": "trees",
+      "remind": false
+    },
+    {
+      "id": "herbs",
+      "title": "Mint & rosemary",
+      "month": 4,
+      "food": "Rosemary usually needs none. Mint in depleted potting mix can take a light, controlled-release feed labeled for edible herbs.",
+      "when": "Check new leaves in spring. Use separate treatments at the two ends of the wall. Confirm the mint’s identity before harvest.",
+      "skip": "Avoid rich feeding for established rosemary, or adding more to a pre-fertilized mix.",
+      "source": "rosemary",
+      "remind": false
+    },
+    {
+      "id": "foliage",
+      "title": "Ferns, hostas & bear’s breeches",
+      "month": 4,
+      "food": "A thin top-dressing of finished leaf mold or compost, if the soil is poor.",
+      "when": "Check new shoots as they unfurl. Keep crowns clear. Leave stable natural leaf litter under the canopy.",
+      "skip": "Skip fertile soil and avoid disturbing the fern bank. Do not apply fertilizer to steps or watercourses.",
+      "source": "hostas",
+      "remind": false
+    },
+    {
+      "id": "moss",
+      "title": "Moss",
+      "month": 4,
+      "food": "No fertilizer.",
+      "when": "Check shade, moisture and foot traffic instead.",
+      "skip": "Keep lawn products off the rocks and moss.",
+      "source": "moss",
+      "remind": false
+    },
+    {
+      "id": "bulbs",
+      "title": "Bulbs & irises",
+      "month": 3,
+      "food": "Usually none. If a test finds a deficiency, choose a low-nitrogen bulb or iris product that supplies the missing nutrient.",
+      "when": "Review at leaf emergence. Keep any granules off foliage and rhizomes. Leave green leaves to recharge the bulbs.",
+      "skip": "Do not add bone meal or phosphorus by default. Check what the flowering lawn already received.",
+      "source": "bulbs",
+      "remind": false
+    }
+  ],
+  "seasonal": [
+    {
+      "title": "Check for frost and protect pots",
+      "months": [
+        1,
+        2,
+        3,
+        10,
+        11,
+        12
+      ],
+      "action": "Before a forecast freeze, check tender plants and exposed planters. Move vulnerable pots to shelter where practical and remove temporary covers when temperatures recover. Delay major cuts during hard freezes."
+    },
+    {
+      "title": "Check mulch and irrigation",
+      "months": [
+        4,
+        5
+      ],
+      "action": "Pull mulch away from trunks and crowns. Check the drip lines and sprinkler reach. Run a short test on level ground and stop if water runs toward the bank."
+    },
+    {
+      "title": "Check moisture before watering",
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "action": "Feel the soil below the mulch. If dry, water the root zone slowly, then recheck. Watch new plantings, fruit planters and hanging baskets more often during heat. Avoid runoff on the slope."
+    },
+    {
+      "title": "Clear fallen fruit and diseased leaves",
+      "months": [
+        9,
+        10,
+        11
+      ],
+      "action": "Pick up fallen fruit and infected rose leaves. Keep drains and the walking line clear, leaving healthy leaf litter on beds. Mark suspect branches for diagnosis before cutting."
+    }
+  ]
+}

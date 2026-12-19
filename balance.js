@@ -229,7 +229,7 @@ export function inventoryList(v) {
     v.plants
       .map((p) => {
         const r = record(p);
-        return `<div class="item"><div>${link(p)}<small>${esc(r?.location_basis || (S.area === 'all' ? 'Garden record' : 'Shared planting'))}</small></div><div>${tentative(p) ? '<b>Location tentative</b>' : r?.quantity ? esc(r.quantity) + ' ' + esc(r.unit || 'recorded') : ''}<small>${height(p)}</small></div></div>`;
+        return `<div class="item"><div>${link(p)}<small>${esc(r?.location_basis || (S.area === 'all' ? 'Garden record' : 'Shared planting'))}</small></div><div>${tentative(p) ? '<b>Location tentative</b>' : r?.quantity ? (r.quantity_kind === 'minimum' ? 'At least ' : '') + esc(r.quantity) + ' ' + esc(r.unit || 'recorded') : ''}<small>${height(p)}</small></div></div>`;
       })
       .join('')
   );

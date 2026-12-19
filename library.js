@@ -1,6 +1,7 @@
+import { careLink } from './care.js';
 import { inspirationAlbum } from './vision.js';
 import { areaPhoto, album, plantFrame, frameLink } from './survey.js';
-import { petals, range, months, areaLabel, established, located } from './garden.js';
+import { isCareNote, petals, range, months, areaLabel, established, located } from './garden.js';
 import {
   D,
   state as S,
@@ -136,7 +137,7 @@ export function profile(id) {
       .filter(([, ms]) => ms?.length)
       .map(([k, ms]) => [k.replaceAll('_', ' '), range(ms)]),
   ];
-  return `<h1>${esc(p.name)}</h1><p><i>${esc(p.botanical_name)}</i></p>
+  return `<h1>${esc(p.name)}</h1><p><i>${esc(p.botanical_name)}</i></p>${careLink(id)}
  ${shot ? frameLink(shot) : D.credits[photo] ? `<img class="detail" alt="${esc(p.name)} reference" src="images/${photo}.jpg">${credit(photo)}<small>Illustrative reference. Cultivar and flower colour may differ.</small>` : ''}
  <p>${esc(p.design_interest)}</p><div class="facts">${rows
    .filter(([k, v]) => v)
@@ -147,7 +148,7 @@ export function profile(id) {
    .map((n) => '<p>' + esc(n) + '</p>')
    .join('')}
  <p class="hint">${esc(safety(id) || 'Safety unverified. Check the exact species for child and pet safety before planting.')}</p>
- ${rule(view('all', 'planted').base.has(id) ? 'Garden record' : 'Planning record')}${recs.map((e) => `<div class="item"><div><b>${esc(areaLabel(e))}</b> · ${esc(e.status.replaceAll('_', ' '))}${D.bulb_inventory.includes(e) && (e.status === 'purchased' || e.status === 'planted') ? ' · ' + quantity(e) : e.quantity != null ? ' · ' + e.quantity : ''}<small>${esc(e.details || e.plant)}</small><small>${esc(e.location_basis)}</small></div></div>`).join('') || '<p>Idea only.</p>'}
+ ${rule(view('all', 'planted').base.has(id) ? 'Garden record' : 'Planning record')}${recs.map((e) => `<div class="item"><div><b>${esc(areaLabel(e))}</b> · ${esc(e.status.replaceAll('_', ' '))}${D.bulb_inventory.includes(e) && (e.status === 'purchased' || e.status === 'planted') ? ' · ' + quantity(e) : e.quantity != null ? ' · ' + (e.quantity_kind === 'minimum' ? 'at least ' : '') + e.quantity : ''}<small>${esc(e.details || e.plant)}</small><small>${esc(e.location_basis)}</small></div></div>`).join('') || '<p>Idea only.</p>'}
  ${local.trials[id] ? '<p>Trial · ' + esc(local.trials[id]) + '</p>' : ''}
  ${D.suppliers.nurseries.some((n) => n.plant_ids.includes(id)) ? rule('Where to look') + suppliers(id) : ''}
  ${
@@ -182,21 +183,25 @@ export function inspiration() {
     (S.ideasView === 'album' ? inspirationAlbum() : ideas('all'))
   );
 }
-export function noteForm(kind, id = '') {
+export function noteForm(kind, id = '', area = S.area) {
   const { month, day, year } = now(),
     today = [year, month, day].map((n) => String(n).padStart(2, '0')).join('-');
-  return `<h2>New observation</h2><form id="note"><label>Observed on<input name="date" type="date" value="${today}" max="${today}" required></label>
- <label>Area<select name="area">${areas(S.area)}</select></label>
+  return `<h2>${isCareNote(kind) ? 'Log ' + kind.toLowerCase() : 'New observation'}</h2><form id="note"><label>Observed on<input name="date" type="date" value="${today}" max="${today}" required></label>
+ <label>Area<select name="area">${areas(area)}</select></label>
  <label>Type<select name="kind">${options(
-   ['Flowering', 'No bloom seen', 'Harvest', 'Site note', 'Survey'].map((n) => [n, n]),
+   ['Flowering', 'No bloom seen', 'Harvest', 'Site note', 'Survey', 'Pruning', 'Feeding'].map(
+     (n) => [n, n],
+   ),
    kind,
  )}</select></label>
  <label>Plant<select name="plant">${options([['', 'General note'], ...D.encyclopedia.map((p) => [p.id, p.name]).sort((a, b) => a[1].localeCompare(b[1]))], id)}</select></label>
- <div id="flower-fields" ${kind === 'Flowering' ? '' : 'hidden'}>
+ <div id="care-fields" ${isCareNote(kind) ? '' : 'hidden'}><label>Individual plant or tag (optional)<input name="specimen" list="specimens" maxlength="80" placeholder="e.g. Maple by the wall"></label>
+ <datalist id="specimens">${[...new Set(local.notes.filter((n) => isCareNote(n.kind) && n.specimen && (!id || n.plant === id)).map((n) => n.specimen))].map((v) => `<option value="${esc(v)}"></option>`).join('')}</datalist></div>
+ <div id="flower-fields"  ${kind === 'Flowering' ? '' : 'hidden'}>
  <label>Flower color<select name="flowerColor">${options([['', 'Unknown'], ...petals.map((c) => [c, c === 'violet' ? 'Purple / violet' : c])], id === 'azalea' ? 'pink' : '')}</select></label>
  <label class="choice"><input type="checkbox" name="peak" ${id === 'azalea' ? 'checked' : ''}> Peak bloom for this plant</label>
  <small>Log a separate entry for each plant seen in bloom together on the same day.</small></div>
- <label>What did you notice?<textarea name="note" maxlength="1600" required rows="3"></textarea></label>
+ <label>${isCareNote(kind) ? 'What did you do or skip, and how much did you cut or apply?' : 'What did you notice?'}<textarea name="note" maxlength="1600" required rows="3"></textarea></label>
  <small>For a whole-bed check, leave Plant on General note. Select the actual visit date. Saved in this browser only.</small><button class="primary">Save observation</button></form>`;
 }
 export function journal() {
@@ -208,6 +213,6 @@ export function journal() {
  ${rule('Survey coverage')}${[...new Set(all.map((n) => n.date.slice(0, 4)))].map((y) => `<h4>${y}</h4><div class="survey">${months.map((m, i) => `<span class="${all.some((n) => n.kind.toLowerCase() === 'survey' && n.date.startsWith(y) && Number(n.date.slice(5, 7)) === i + 1) ? 'recorded' : ''}">${m}</span>`).join('')}</div>`).join('')}
  <p class="muted">Green indicates a survey. A survey alone says nothing about flowering.</p>
  ${album('all')}
- ${rule('Observations')}${all.map((n) => `<article class="entry"><small>${esc(n.date)}${n.date_precision === 'month' ? ' · approximate' : ''} · ${esc(n.kind)}${n.peak ? ' · Peak' : ''}${n.colors?.length ? ' · ' + esc(n.colors.join(' / ')) : ''} ${n.area ? ' · ' + esc(areaName(n.area)) : ''}</small>${n.plant ? link(plant(n.plant)) : ''}<p>${esc(n.note)}</p>${local.notes.includes(n) ? '<button class="inline" data-delete="' + local.notes.indexOf(n) + '">Delete</button>' : ''}</article>`).join('')}`
+ ${rule('Observations')}${all.map((n) => `<article class="entry"><small>${esc(n.date)}${n.date_precision === 'month' ? ' · approximate' : ''} · ${esc(n.kind)}${n.specimen ? ' · ' + esc(n.specimen) : ''}${n.peak ? ' · Peak' : ''}${n.colors?.length ? ' · ' + esc(n.colors.join(' / ')) : ''} ${n.area ? ' · ' + esc(areaName(n.area)) : ''}</small>${n.plant ? link(plant(n.plant)) : ''}<p>${esc(n.note)}</p>${local.notes.includes(n) ? '<button class="inline" data-delete="' + local.notes.indexOf(n) + '">Delete</button>' : ''}</article>`).join('')}`
   );
 }

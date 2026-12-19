@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import {
   files,
+  established,
   range,
   inventory,
   trialOptions,
@@ -82,7 +83,11 @@ test('spring planting is complete, including gifts and the tentative Blue Marlin
   assert.ok(!inventory(d, 'all', 'planned').base.has('saffron-crocus'));
   for (const year of [2026, 2027])
     assert.ok(
-      !tasks(d, year).some((t) => /remaining purchased bulbs|crocus|muscari|squill/i.test(t.title)),
+      !tasks(d, year).some(
+        (t) =>
+          t.plant_id !== 'saffron-crocus' &&
+          /remaining purchased bulbs|crocus|muscari|squill/i.test(t.title),
+      ),
     );
 });
 test('roadside groups and shared views do not increase garden totals', () => {
@@ -161,11 +166,17 @@ test('shopping and care respect specific years, crop methods and research holds'
   assert.ok(!next.some((t) => t.title === 'Repair sprinklers'));
   assert.ok(next.some((t) => t.section === 'Back path'));
   assert.ok(next.some((t) => t.title.startsWith('Buy seeds') && t.plant_id === 'tomatoes'));
-  assert.ok(
-    !next.some(
-      (t) => t.plant_id === 'saffron-crocus' || t.plant_id === 'autumn-flowering-crocuses',
-    ),
+  assert.ok(!next.some((t) => t.plant_id === 'autumn-flowering-crocuses'));
+  const saffron = next.filter((t) => t.plant_id === 'saffron-crocus');
+  assert.deepEqual(
+    saffron.map((t) => [t.group, t.months]),
+    [
+      ['shopping', [6, 7, 8]],
+      ['planting', [8, 9]],
+    ],
   );
+  assert.ok(inventory(d, 'all', 'planned').added.some((p) => p.id === 'saffron-crocus'));
+  assert.ok(!inventory(d, 'all').base.has('saffron-crocus'));
 });
 test('annual windows join across December and January', () => {
   assert.equal(range([2, 11, 12, 1, 2, 7]), 'Jul, Nov–Feb');
@@ -174,7 +185,11 @@ test('annual windows join across December and January', () => {
 });
 test('notebook round trip accepts only valid choices and known areas', () => {
   const raw = {
-    trials: { geranium: cherry, 'saffron-crocus': lawn, 'crocus-blue-pearl': 'Carport trough' },
+    trials: {
+      geranium: cherry,
+      'autumn-flowering-crocuses': lawn,
+      'crocus-blue-pearl': 'Carport trough',
+    },
     checks: { spring: true },
     notes: [
       {
@@ -377,4 +392,132 @@ test('walnut is the first design choice and private references never enter surve
     openAlbum(null);
   }
   assert.doesNotMatch(inspirationAlbum(), /data-reference=/);
+});
+
+import {
+  careRows,
+  monthlyPruning,
+  careGuide,
+  feedingRows,
+  careSummary,
+  pruningCalendar,
+  generalCalendar,
+} from '../care.js';
+
+test('every established profile has a single care guide and feeding review, including local mixtures', () => {
+  Object.assign(D, d);
+  const existing = [...new Set(established(d).map((r) => r.plant_id))].sort();
+  const { guides, sources } = d.care;
+  assert.deepEqual(guides.flatMap((g) => g.plants).sort(), existing);
+  assert.deepEqual(
+    feedingRows(d)
+      .flatMap((f) => f.plants)
+      .sort(),
+    existing,
+  );
+  for (const id of existing) {
+    const html = careGuide(id);
+    assert.match(html, /How much/);
+    assert.match(html, /When to skip/);
+    assert.doesNotMatch(html, /undefined|NaN/);
+  }
+  assert.equal(careGuide('saffron-crocus'), '');
+  for (const g of guides) {
+    assert.ok(g.care && g.note && g.sources.length && g.windows.length);
+    assert.ok(g.sources.every((key) => sources[key]?.url.startsWith('https://')));
+    assert.equal(new Set(g.windows.map((w) => w.kind)).size, g.windows.length);
+    for (const w of g.windows) {
+      assert.ok(w.when && w.limit && w.how && w.title && w.months.length);
+      assert.ok(w.months.every((m) => Number.isInteger(m) && m >= 1 && m <= 12));
+    }
+  }
+  for (const f of feedingRows(d)) {
+    assert.ok(f.when && f.skip && f.food && sources[f.source]?.url);
+    assert.ok(Number.isInteger(f.month) && f.month >= 1 && f.month <= 12);
+  }
+  assert.match(careGuide('hydrangea'), /Type unknown/);
+  assert.match(careGuide('hydrangea'), /old wood/);
+  assert.match(careGuide('hydrangea'), /new wood/);
+  assert.match(careGuide('english-shrub-roses'), /⅓/);
+});
+test('month, group, area, work and variety filters retain only matching established plants', () => {
+  Object.assign(D, d);
+  const ids = (filters) =>
+    new Set(careRows(d, filters).flatMap((r) => r.profiles.map((x) => x.p.id)));
+  assert.equal(ids({ group: 'fruit' }).size, 13);
+  assert.deepEqual(
+    [...ids({ area: 'Lower rose garden', kind: 'main', month: 2 })],
+    ['english-shrub-roses'],
+  );
+  assert.deepEqual([...ids({ area: 'Lower rose garden', kind: 'main', month: 7 })], []);
+  assert.deepEqual([...ids({ search: 'Blue Marlin', area: cherry })], ['crocus-blue-marlin']);
+  assert.ok(ids({ area: 'Backyard' }).has('dogwood'));
+  assert.ok(ids({ area: 'unassigned' }).has('japanese-maple'));
+  assert.ok(ids({ area: 'Raised retaining wall' }).has('japanese-maple'));
+  assert.ok(ids({ area: 'Backyard', group: 'woody' }).has('rhododendron'));
+  for (const area of names) {
+    assert.deepEqual(ids({ area }), inventory(d, area).base, area);
+    assert.deepEqual(new Set(feedingRows(d, area).flatMap((f) => f.plants)), ids({ area }));
+  }
+  assert.match(pruningCalendar(3, 'Backyard'), /data-guide="hydrangea"/);
+  assert.doesNotMatch(generalCalendar(4, 'Backyard'), /Camellia/);
+});
+test('important pruning jobs appear once per window, with configurable reminder preferences', () => {
+  const year = 2027,
+    march = monthlyPruning(d, 3, year, {});
+  const ids = (rows) => rows.map((r) => r.profiles[0].p.id);
+  assert.deepEqual(ids(march).slice(0, 3), ['english-shrub-roses', 'rhododendron', 'camellia']);
+  const key = march[0].key;
+  const checked = { [key]: true, 'care-remind-camellia-light': false };
+  assert.equal(monthlyPruning(d, 2, year, checked)[0].done, true);
+  assert.equal(monthlyPruning(d, 3, year, checked)[0].done, true);
+  assert.equal(monthlyPruning(d, 3, year + 1, checked)[0].done, false);
+  assert.ok(!ids(monthlyPruning(d, 5, year, checked)).includes('camellia'));
+  const all = (checks) =>
+    Array.from({ length: 12 }, (_, i) => ids(monthlyPruning(d, i + 1, year, checks))).flat();
+  assert.ok(!all({}).includes('japanese-maple'));
+  assert.ok(all({ 'care-remind-japanese-maple-light': true }).includes('japanese-maple'));
+  assert.ok(!tasks(d, year).some((t) => t.group === 'pruning'));
+});
+test('annual feeding decisions clear the prompt, seasonal care stays independent', () => {
+  Object.assign(D, d);
+  const old = local.checks;
+  try {
+    local.checks = {};
+    const march = feedingRows(d, 'all', 3)
+      .filter((f) => f.remind)
+      .flatMap((f) => f.plants);
+    assert.ok(march.includes('english-shrub-roses') && march.includes('apple'));
+    assert.ok(!feedingRows(d).some((f) => f.remind && f.plants.includes('japanese-maple')));
+    assert.match(careSummary(3, 2027), /Annual feeding check/);
+    for (const id of march) local.checks['care-reviewed-2027-' + id] = true;
+    assert.doesNotMatch(careSummary(3, 2027), /Annual feeding check/);
+    assert.match(careSummary(3, 2027), /frost/);
+    assert.match(careSummary(3, 2028), /Annual feeding check/);
+    assert.match(careSummary(8, 2027), /moisture/);
+    assert.match(careSummary(9, 2027), /fallen fruit/);
+  } finally {
+    local.checks = old;
+  }
+});
+test('care history keeps plant tags, preserves old completions and permits unchecking', () => {
+  const notes = ['Pruning', 'Feeding'].map((kind) => ({
+    area: 'Backyard',
+    kind,
+    date: '2027-04-01',
+    plant: 'hydrangea',
+    specimen: 'By the chair',
+    note: 'No action today',
+  }));
+  const restored = notebook(d, {
+    methods: {},
+    trials: {},
+    notes,
+    checks: { '2027-2-Prune English shrub roses': true, '2027-1-Prune apple trees': true },
+  });
+  assert.deepEqual(restored.notes, notes);
+  assert.equal(restored.checks['care-done-2027-apple-main'], true);
+  assert.equal(monthlyPruning(d, 3, 2027, restored.checks)[0].done, true);
+  restored.checks['care-done-2027-english-shrub-roses-main'] = false;
+  assert.equal(monthlyPruning(d, 3, 2027, notebook(d, restored).checks)[0].done, false);
 });
