@@ -1,3 +1,4 @@
+import { illustration } from './readingFigures.js';
 import { bookNoteForm } from './reading.js';
 import { gardenCare, careGuide } from './care.js';
 import { atlas, selectPlace, loadGuide, mountGuide } from './atlas.js';
@@ -192,22 +193,18 @@ document.addEventListener('click', async (e) => {
     if (innerWidth <= 720) main.querySelector('.atlas-photo').scrollIntoView({ block: 'start' });
     return;
   }
-  if (d.bookTasks) {
-    S.month = Number(d.bookTasks);
-    return go('Dashboard');
-  }
   if (d.bookNote) return modal(bookNoteForm(d.bookNote));
   if (d.bookRemove) {
-    if (!confirm('Delete this reading note and its linked idea or task?')) return;
+    if (!confirm('Delete this reading note?')) return;
     delete local.reading[d.bookRemove];
-    delete local.checks['book-task-' + d.bookRemove];
     dialog.close();
     save('Reading note deleted');
     return render();
   }
   if (d.readingMonth) {
+    const paging = b.closest('.essay-pager');
     S.readingMonth = Number(d.readingMonth);
-    render();
+    render(!!paging);
     main
       .querySelector('[data-reading-month="' + d.readingMonth + '"]')
       .focus({ preventScroll: true });
@@ -391,9 +388,6 @@ document.addEventListener('submit', (e) => {
   if (e.target.id === 'book-note') {
     const { area, note, target, key } = data;
     if (!note.trim()) return toast('Write a note before saving.');
-    const old = local.reading[key];
-    if (old?.note !== note.trim() || old?.area !== area || target !== 'task')
-      delete local.checks['book-task-' + key];
     local.reading[key] = { area, note: note.trim(), target };
     dialog.close();
     save('Reading note saved to Journal');
@@ -432,6 +426,11 @@ document.addEventListener('submit', (e) => {
   }
 });
 document.addEventListener('input', (e) => {
+  if (e.target.dataset.figure) {
+    const plot = e.target.closest('figure').querySelector('.illustration');
+    plot.innerHTML = illustration(e.target.dataset.figure, e.target.valueAsNumber);
+    return;
+  }
   if (e.target.id === 'seasonSlide') {
     e.target.parentElement.style.setProperty('--split', Number(e.target.value) + '%');
     return;

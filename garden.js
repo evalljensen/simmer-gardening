@@ -336,7 +336,9 @@ export function notebook(d, raw) {
         entry.note.length > 800
       )
         throw Error('Reading note');
-      return [key, { area: entry.area, note: entry.note.trim(), target: entry.target }];
+      // Retire the old reading reminder while preserving everything the gardener wrote.
+      const target = entry.target === 'task' ? 'note' : entry.target;
+      return [key, { area: entry.area, note: entry.note.trim(), target }];
     }),
   );
   return { checks, trials, methods, notes, reading };

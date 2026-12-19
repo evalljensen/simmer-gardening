@@ -3075,9 +3075,6 @@ dialog h2 {
   margin: 3px 0;
   color: #41301e;
 }
-.shelf > .bar {
-  margin: 12px 0;
-}
 .reading-months {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -3100,141 +3097,6 @@ dialog h2 {
   color: white;
   font-weight: 600;
 }
-.reading-question {
-  display: flex;
-  border-radius: 14px;
-  overflow: hidden;
-  background: #f4f4e8;
-  color: #183d2e;
-}
-.reading-question > div {
-  padding: 23px 26px;
-  flex: 1;
-}
-.reading-question small {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.11em;
-  font-weight: 600;
-  color: #43644b;
-}
-.reading-question h2 {
-  font:
-    normal clamp(25px, 2.6vw, 38px)/1.07 Georgia,
-    serif;
-  letter-spacing: -0.03em;
-  margin: 10px 0;
-}
-.reading-question p {
-  font-size: 15px;
-  margin: 8px 0;
-}
-.reading-question figure {
-  margin: 0;
-  position: relative;
-  flex: 0 0 37%;
-}
-.reading-question img {
-  position: absolute;
-  inset: 0;
-  object-fit: cover;
-  width: 100%;
-  height: 100%;
-}
-.reading-question figcaption {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  border-radius: 5px;
-  background: #0a2418c9;
-  padding: 4px 9px;
-  color: white;
-  font-size: 11px;
-}
-.book-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-.book-card {
-  --binding: #1f5648;
-  display: flex;
-  flex-direction: column;
-  padding: 0 18px;
-  border-radius: 12px;
-  border: 1px solid var(--rule);
-  overflow: hidden;
-}
-.book-tilth {
-  --binding: #815029;
-}
-.book-stewart {
-  --binding: #794454;
-}
-.book-band {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 7px;
-  color: white;
-  padding: 12px 18px 12px 24px;
-  font-size: 14px;
-  letter-spacing: 0.02em;
-  background: var(--binding);
-  margin: 0 -18px;
-  position: relative;
-}
-.book-band:before {
-  content: '';
-  position: absolute;
-  inset: 0 auto 0 9px;
-  border-inline: 1px solid #f7deb584;
-  width: 3px;
-}
-.book-card h3 {
-  font:
-    normal 24px/1.15 Georgia,
-    serif;
-  color: var(--binding);
-  margin: 16px 0 5px;
-  letter-spacing: -0.025em;
-}
-.book-card p {
-  font-size: 15px;
-  margin: 14px 0;
-}
-.book-card > small {
-  margin-bottom: 10px;
-}
-.book-card > h3 + small {
-  margin-bottom: 0;
-}
-.book-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: auto;
-  border-top: 1px solid var(--rule);
-  padding: 6px 0;
-}
-.book-actions label,
-.book-actions button {
-  font-size: 14px;
-  min-height: 34px;
-}
-.book-excerpt,
-.book-entry p,
-.reading-preview + .task span {
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
-}
-.book-excerpt {
-  background: #faf5e9;
-  border-radius: 8px;
-  padding: 9px 11px;
-}
 #book-note,
 #book-note label {
   display: grid;
@@ -3248,39 +3110,216 @@ dialog h2 {
 #book-note textarea {
   resize: vertical;
 }
-@media (max-width: 960px) {
-  .book-grid {
-    gap: 10px;
-  }
-  .book-card {
-    padding: 0 12px;
-  }
-  .book-band {
-    margin: 0 -12px;
-  }
-  .book-actions .text {
-    font-size: 13px;
-  }
+.book-entry p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
-@media (max-width: 740px) {
+.essay-intro {
+  display: flex;
+  align-items: stretch;
+  background: #f3f3e9;
+  border-radius: 16px;
+  overflow: hidden;
+  margin: 20px 0 29px;
+}
+.essay-intro > div {
+  flex: 1;
+  padding: clamp(23px, 3vw, 42px);
+}
+.essay-intro .eyebrow {
+  color: #626f4c;
+}
+.essay-intro h2 {
+  font:
+    normal clamp(34px, 3.7vw, 54px)/1.04 Georgia,
+    serif;
+  color: #193f32;
+  letter-spacing: -0.038em;
+  margin: 12px 0 16px;
+}
+.essay-intro p {
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.5;
+  color: #354337;
+  margin: 0;
+  max-width: 56ch;
+}
+.essay-place {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 18px;
+  color: #4a5b4f;
+  font-size: 13px;
+}
+.essay-photo {
+  position: relative;
+  flex: 0 0 39%;
+}
+.essay-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.essay-photo figcaption {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  background: #10261ebe;
+  border-radius: 6px;
+  padding: 5px 9px;
+  color: #fff;
+  font-size: 11px;
+}
+.essay-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(295px, 1fr);
+  gap: 0 clamp(28px, 3.2vw, 50px);
+  align-items: start;
+  max-width: 1130px;
+  margin: auto;
+}
+.essay-layout p {
+  font:
+    normal clamp(18px, 1.45vw, 20px)/1.62 Georgia,
+    serif;
+  color: #26362c;
+  margin: 0 0 1em;
+  text-wrap: pretty;
+}
+.essay-layout > p:first-letter {
+  float: left;
+  font-size: 3.45em;
+  line-height: 0.86;
+  margin: 5px 8px 0 0;
+  color: #456347;
+}
+.essay-layout h3 {
+  color: #183d2e;
+  font-size: 22px;
+  letter-spacing: -0.025em;
+  margin: 8px 0 13px;
+}
+.essay-layout section {
+  grid-column: 1;
+}
+.lesson-figure {
+  grid-column: 2;
+  grid-row: 1/3;
+  margin-top: 4px;
+  padding: 16px 20px 20px;
+  background: #faf6ec;
+  border-radius: 13px;
+}
+.illustration svg {
+  width: 100%;
+  display: block;
+  max-height: 275px;
+}
+.illustration output {
+  display: block;
+  text-align: center;
+  color: #265540;
+  font:
+    normal 23px Georgia,
+    serif;
+}
+.lesson-figure label {
+  display: block;
+  padding: 14px 0 0;
+  font-size: 13px;
+  color: #37483d;
+  text-align: center;
+}
+.lesson-figure input[type='range'] {
+  display: block;
+  width: 100%;
+  min-height: 31px;
+  cursor: pointer;
+  accent-color: #24553f;
+  padding: 0;
+  margin: 0;
+  outline-offset: 1px;
+}
+.lesson-figure figcaption {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #565342;
+  padding-top: 12px;
+  border-top: 1px solid #e4ddc8;
+  margin-top: 10px;
+}
+.essay-sources {
+  padding-block: 18px;
+  margin-top: 10px;
+  border-top: 1px solid var(--rule);
+}
+.essay-sources h3 {
+  font-size: 16px;
+}
+.essay-sources > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin: 12px 0 20px;
+}
+.essay-sources summary {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-weight: 500;
+}
+.essay-sources summary:after {
+  content: '+';
+}
+.essay-sources details[open] summary:after {
+  content: '−';
+}
+.essay-sources p {
+  margin: 7px 0;
+}
+.essay-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  border-top: 1px solid var(--rule);
+  padding-top: 18px;
+}
+.essay-pager button {
+  font:
+    normal 20px/1.25 Georgia,
+    serif;
+  align-self: start;
+  color: #1a4938;
+}
+.essay-pager small {
+  font:
+    500 13px/1.4 Arial,
+    sans-serif;
+  color: #5c6d58;
+  margin-bottom: 6px;
+}
+.essay-pager button:last-child {
+  text-align: right;
+}
+.essay-pager button:hover {
+  text-decoration: underline;
+}
+@media (max-width: 790px) {
+  .essay-layout {
+    display: block;
+  }
+  .lesson-figure {
+    margin: 22px auto;
+    max-width: 470px;
+  }
   .reading-months {
     grid-template-columns: repeat(6, 1fr);
     gap: 5px;
   }
   .reading-months button {
     font-size: 13px;
-  }
-  .book-grid {
-    grid-template-columns: 1fr;
-  }
-  .reading-question {
-    flex-direction: column-reverse;
-  }
-  .reading-question > div {
-    padding: 16px 18px;
-  }
-  .reading-question figure {
-    flex: 0 0 125px;
   }
   .reading-preview {
     gap: 10px;
@@ -3289,17 +3328,37 @@ dialog h2 {
   .reading-preview strong {
     font-size: 19px;
   }
-  .book-card {
-    padding: 0 16px;
-  }
-  .book-band {
-    margin: 0 -16px;
-  }
   .pruning > .tabs:has([data-review='library']) {
     gap: 4px;
     justify-content: space-between;
   }
   .pruning > .tabs:has([data-review='library']) button:nth-child(n) {
     font-size: clamp(11px, 3.45vw, 14px);
+  }
+}
+@media (max-width: 620px) {
+  .essay-intro {
+    flex-direction: column;
+    margin: 16px 0 22px;
+    border-radius: 13px;
+  }
+  .essay-intro > div {
+    padding: 20px;
+  }
+  .essay-intro h2 {
+    font-size: clamp(29px, 8.5vw, 38px);
+    margin: 8px 0 12px;
+  }
+  .essay-photo {
+    flex-basis: clamp(136px, 43vw, 200px);
+  }
+  .essay-place {
+    margin-top: 12px;
+  }
+  .lesson-figure {
+    padding: 12px 14px 16px;
+  }
+  .essay-pager button {
+    font-size: 17px;
   }
 }

@@ -157,7 +157,7 @@ export function gardenCare() {
     D.care.guides.flatMap((g) => g.plants).filter((id) => locations(D, id).length),
   ).size;
   const header = `<section class="pruning">
- <div class="bar"><div><small class="eyebrow">Seattle · ${count} care profiles</small><h1>Garden care</h1></div>
+ <div class="bar"><div><small class="eyebrow">${S.carePane === 'library' ? 'Seattle · Seasonal essays' : `Seattle · ${count} care profiles`}</small><h1>${S.carePane === 'library' ? 'Garden library' : 'Garden care'}</h1></div>
  <button class="outline" data-page="Plant Encyclopedia">${icon('BookOpenText', 16)} Encyclopedia</button></div>
  ${tabs(
    'review',
