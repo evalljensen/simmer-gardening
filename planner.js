@@ -1,3 +1,4 @@
+import { pruningReminders, pruningCalendar, careSummary, generalCalendar } from './care.js';
 import {
   monthName,
   range,
@@ -44,7 +45,6 @@ const money = (n) => (n == null ? '' : ' · $' + n.toFixed(2));
 const groups = {
   shopping: 'Shopping',
   planting: 'Plant & sow',
-  pruning: 'Prune',
   maintenance: 'Seasonal care',
   propagation: 'Propagate & divide',
 };
@@ -67,6 +67,8 @@ export function dashboard() {
   const v = view('all', 'planted');
   const title = monthName(S.month) + ' ' + S.year;
   return `<div class="bar">${heading(title)}<div class="controls"><button data-offset="-1" aria-label="Previous month">${icon('ChevronLeft')}</button><button data-today>This month</button><button data-offset="1" aria-label="Next month">${icon('ChevronRight')}</button></div></div>
+ ${pruningReminders(S.month, S.year)}
+ ${careSummary(S.month, S.year)}
  ${current() ? springSummary('all') : ''}
  <p>${current() ? 'Your garden this month' : 'Monthly preview'} · Seattle, WA</p><div class="columns"><div>
  ${
@@ -88,7 +90,7 @@ export function dashboard() {
      })
      .join('') || empty('No tasks in this window.')
  }
- <p class="muted">Checks apply to this month on this device. Update the inventory separately. Choose seed or starter activities in Calendar.</p></div><div>
+ <p class="muted">These tasks are saved by month on this device. Update the inventory separately. Choose seed or starter activities in Calendar.</p></div><div>
  ${[
    ['Harvest', v.harvest],
    ['Flowering', v.blooms],
@@ -129,6 +131,7 @@ export function calendar() {
         ['acquire', 'Buy & plant'],
         ['harvest', 'Harvest'],
         ['flowering', 'Flowering'],
+        ['pruning', 'Pruning'],
         ['care', 'Care'],
         ['ideas', 'Shopping ideas'],
       ],
@@ -138,6 +141,8 @@ export function calendar() {
       [now().year - 1, now().year, now().year + 1].map((y) => [y, y]),
       S.year,
     )}</select></div>`;
+  if (k === 'pruning') return h + pruningCalendar(m, a);
+  if (k === 'care') h += generalCalendar(m, a);
   if (k === 'ideas') return h + ideas('calendar');
   let body = '';
   if (k === 'acquire' || k === 'care') {
@@ -211,7 +216,9 @@ export function calendar() {
     h +
     (body
       ? calendarHead(m) + body
-      : empty('No matching windows.', 'Try All year or Whole garden.')) +
+      : k === 'care'
+        ? ''
+        : empty('No matching windows.', 'Try All year or Whole garden.')) +
     `<p class="footnote">${est}</p>`
   );
 }

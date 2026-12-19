@@ -1,7 +1,9 @@
+import { gardenCare, careGuide } from './care.js';
 import { atlas, selectPlace, loadGuide, mountGuide } from './atlas.js';
 import { referenceView, openAlbum } from './vision.js';
 import { lightbox } from './survey.js';
 import {
+  isCareNote,
   comparePrice,
   files,
   months,
@@ -25,15 +27,22 @@ const $ = (s) => document.querySelector(s),
   main = $('main'),
   dialog = $('dialog');
 const routes = {
-  Atlas: ['Trees', 'Garden atlas', atlas],
-  Analysis: ['ChartNoAxesColumn', 'Analysis', analysis],
   Dashboard: ['House', 'This month', dashboard],
   Calendar: ['CalendarDays', 'Calendar', calendar],
   'Shopping List': ['ShoppingBasket', 'Shopping', shopping],
+  Care: ['Sprout', 'Garden care', gardenCare],
+  Atlas: ['Trees', 'Garden atlas', atlas],
+  Analysis: ['ChartNoAxesColumn', 'Analysis', analysis],
   'Garden Sections': ['Map', 'Sections', sections],
   'Plant Encyclopedia': ['Leaf', 'Encyclopedia', library],
   Inspiration: ['Images', 'Inspiration', inspiration],
   Journal: ['BookOpen', 'Journal', journal],
+};
+const compactNav = {
+  Atlas: 'Atlas',
+  'Plant Encyclopedia': 'Plants',
+  'Garden Sections': 'Areas',
+  Inspiration: 'Ideas',
 };
 let timer;
 function toast(message) {
@@ -57,7 +66,7 @@ function render(top = false) {
     $('nav').innerHTML = Object.entries(routes)
       .map(
         ([key, [i, title]]) =>
-          `<button data-page="${key}" ${S.page === key ? 'aria-current="page"' : ''}>${icon(i)}${title}</button>`,
+          `<button data-page="${key}" ${S.page === key ? 'aria-current="page"' : ''}>${icon(i)}${compactNav[key] ? `<span class="nav-long">${title}</span><span class="nav-short">${compactNav[key]}</span>` : title}</button>`,
       )
       .join('');
 
@@ -182,6 +191,43 @@ document.addEventListener('click', async (e) => {
     if (innerWidth <= 720) main.querySelector('.atlas-photo').scrollIntoView({ block: 'start' });
     return;
   }
+  if (d.review) {
+    S.carePane = d.review;
+    if (d.review !== 'prune') {
+      S.reviewMonth = Number(d.period || 0);
+      S.reviewArea = d.reviewArea || 'all';
+    }
+    if (S.page !== 'Care') return go('Care');
+    render();
+    main.querySelector('.tabs [data-review="' + d.review + '"]').focus({ preventScroll: true });
+    return;
+  }
+  if (d.careGroup) {
+    S.careGroup = d.careGroup;
+    render();
+    main.querySelector('[data-care-group="' + S.careGroup + '"]').focus({ preventScroll: true });
+    return;
+  }
+  if (d.guide) return modal(careGuide(d.guide));
+  if (d.careMonth !== undefined) {
+    S.careMonth = Number(d.careMonth);
+    render();
+    const selector = S.careMonth ? '.trim-chart ' : '.trim-shortcuts ';
+    main
+      .querySelector(selector + '[data-care-month="' + S.careMonth + '"]')
+      ?.focus({ preventScroll: true });
+    return;
+  }
+  if (d.pruning || d.clearPruning !== undefined) {
+    S.carePane = 'prune';
+    S.careMonth = Number(d.period ?? now().month);
+    S.careArea = d.pruning || 'all';
+    S.careKind = 'all';
+    S.careGroup = 'all';
+    S.careSearch = '';
+    if (dialog.open) dialog.close();
+    return go('Care');
+  }
   if (d.page) {
     if (d.page === 'Analysis') {
       S.mode = 'planted';
@@ -249,7 +295,7 @@ document.addEventListener('click', async (e) => {
     render(true);
     return;
   }
-  if (d.observe) return modal(noteForm(d.observe, d.forPlant));
+  if (d.observe) return modal(noteForm(d.observe, d.forPlant, d.noteArea));
   if (d.copy) {
     const s = d.copy,
       prompt =
@@ -341,6 +387,8 @@ document.addEventListener('submit', (e) => {
       if (S.page === 'Analysis' && (S.area === 'all' || S.area === data.area))
         S.focus = Number(data.date.slice(5, 7));
     } else delete data.peak;
+    if (!isCareNote(data.kind) || !data.specimen?.trim()) delete data.specimen;
+    else data.specimen = data.specimen.trim();
     delete data.flowerColor;
     local.notes.unshift(data);
     save('Observation saved in Journal');
@@ -362,6 +410,7 @@ document.addEventListener('change', async (e) => {
   const { id, value, dataset, checked } = e.target;
   if (e.target.name === 'kind' && e.target.form?.id === 'note') {
     $('#flower-fields').hidden = value !== 'Flowering';
+    $('#care-fields').hidden = !isCareNote(value);
     return;
   }
   if (id === 'album-file') {
@@ -381,6 +430,7 @@ document.addEventListener('change', async (e) => {
   if (dataset.check) {
     local.checks[dataset.check] = checked;
     save();
+    if (dataset.check.startsWith('care-')) render();
     return;
   }
   if (dataset.method) {
@@ -396,6 +446,10 @@ document.addEventListener('change', async (e) => {
     ![
       'focus',
       'calendarArea',
+      'careArea',
+      'careKind',
+      'reviewMonth',
+      'reviewArea',
       'albumChapter',
       'flowerFilter',
       'calendarMonth',

@@ -151,12 +151,22 @@
   {
     "plant": "Japanese maple",
     "plant_id": "japanese-maple",
+    "quantity": 4,
+    "quantity_kind": "minimum",
+    "location": null,
+    "status": "existing",
+    "details": "At least four Japanese maples garden-wide, including the tree above the wall. Locations of the other trees still need confirmation.",
+    "location_basis": "Gardener confirmed at least four trees."
+  },
+  {
+    "plant": "Japanese maple",
+    "plant_id": "japanese-maple",
     "location": "Raised retaining wall",
-    "quantity": null,
+    "quantity": 1,
     "details": "The feature tree above the stone wall below the vegetable garden. Finely divided burgundy foliage. Cultivar unknown.",
     "status": "existing",
     "location_basis": "Owner confirmed. Uphill walk at 1:05.",
-    "inventory_subset": false
+    "inventory_subset": true
   },
   {
     "plant": "Western sword fern",
@@ -291,7 +301,7 @@
     "plant": "Flowering dogwood",
     "plant_id": "dogwood",
     "location": "Backyard",
-    "quantity": null,
+    "quantity": 1,
     "details": "Pink dogwood in the backyard.",
     "status": "existing",
     "location_basis": "Backyard placement confirmed by owner.",
