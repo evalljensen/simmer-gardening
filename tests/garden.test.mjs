@@ -522,31 +522,48 @@ test('care history keeps plant tags, preserves old completions and permits unche
   assert.equal(monthlyPruning(d, 3, 2027, notebook(d, restored).checks)[0].done, false);
 });
 
-import { books, readings, gardenLibrary, readingNotes, readingPreview } from '../reading.js';
+import { books, gardenLibrary, readingNotes, readingPreview, bookNoteForm } from '../reading.js';
+import { essays } from '../essays.js';
+import { bloomOverlap, shadowLength } from '../readingFigures.js';
 
-test('library covers the real garden throughout the year and cites only known chapter starts', () => {
+test('each month is a self-contained illustrated essay with no reading assignments', () => {
   Object.assign(D, d);
   const saved = { ...state };
   try {
-    assert.equal(readings.length, 12);
+    assert.equal(essays.length, 12);
     assert.deepEqual(books[0].pages, { 3: 2, 4: 34, 5: 68 });
-    for (const [i, [area, title, question, ...prompts]] of readings.entries()) {
-      assert.ok(names.includes(area) && title && question);
-      assert.equal(prompts.length, books.length);
-      state.readingMonth = i + 1;
+    for (const [index, essay] of essays.entries()) {
+      const month = index + 1;
+      state.readingMonth = month;
+      assert.ok(names.includes(essay.area));
+      assert.ok(essay.opening && essay.explanation && essay.close && essay.caption);
       const html = gardenLibrary();
-      assert.doesNotMatch(html, /undefined|NaN/);
+      const preview = readingPreview(month);
+      assert.ok(html.includes(essay.title) && preview.includes(essay.title));
+      assert.match(html, /class="lesson-figure"/);
       assert.match(html, /dgoJL227ZpkC/);
-      assert.equal((html.match(/data-reading-month=/g) || []).length, 12);
-      const start = books[0].pages[i + 1];
-      assert.equal(html.includes(' · p. '), !!start);
-      if (start) assert.ok(readingPreview(i + 1, 2027).includes(' · p. ' + start + '<'));
+      assert.match(html, /class="essay-sources"/);
+      assert.equal((html.match(/data-reading-month=/g) || []).length, 14);
+      assert.doesNotMatch(
+        html + preview,
+        /undefined|NaN|type="checkbox"|data-check=|data-book-|Add note| of 3 read/,
+      );
+      const page = books[0].pages[month];
+      assert.equal(html.includes('begins on p.'), !!page);
+      if (page) assert.ok(html.includes('begins on p. ' + page));
     }
   } finally {
     Object.assign(state, saved);
   }
 });
-test('reading ideas and tasks survive import without counting as observations or recurring next year', () => {
+
+test('illustrations use inclusive bloom days and the shadow of a ten-foot point', () => {
+  assert.deepEqual([1, 6, 10, 15, 16, 21].map(bloomOverlap), [5, 10, 6, 1, 0, 0]);
+  assert.ok(Math.abs(shadowLength(45) - 10) < 0.001);
+  assert.equal(shadowLength(30).toFixed(1), '17.3');
+  assert.equal(shadowLength(60).toFixed(1), '5.8');
+});
+test('former reading tasks become private notes and saved ideas stay in vision', () => {
   const empty = { checks: {}, notes: [], methods: {}, trials: {} };
   assert.deepEqual(notebook(d, empty).reading, {});
   const reading = {
@@ -559,7 +576,11 @@ test('reading ideas and tasks survive import without counting as observations or
     '2027-4-stewart': { target: 'note', area: 'Backyard', note: 'Color wheel' },
   };
   const stored = notebook(d, { ...empty, reading });
-  assert.deepEqual(stored.reading, reading);
+  assert.deepEqual(stored.reading, {
+    ...reading,
+    '2027-4-tilth': { ...reading['2027-4-tilth'], target: 'note' },
+  });
+  assert.deepEqual(notebook(d, stored).reading, stored.reading);
   assert.deepEqual(stored.notes, []);
   const saved = local.reading;
   try {
@@ -568,9 +589,11 @@ test('reading ideas and tasks survive import without counting as observations or
     assert.doesNotMatch(readingNotes('Backyard'), /Color wheel|Compare notes/);
     assert.equal(readingNotes('Patio'), '');
     assert.match(readingNotes(), /Color wheel/);
-    assert.match(readingPreview(4, 2027), /Compare notes/);
-    assert.doesNotMatch(readingPreview(4, 2028), /Compare notes/);
-    assert.doesNotMatch(readingPreview(5, 2027), /Compare notes/);
+    assert.match(readingNotes(), /Compare notes/);
+    assert.doesNotMatch(bookNoteForm('2027-4-tilth'), /value="task"|This month/);
+    assert.doesNotMatch(readingPreview(4), /Compare notes/);
+    assert.doesNotMatch(readingPreview(3), /Compare notes/);
+    assert.doesNotMatch(readingPreview(5), /Compare notes/);
     for (const key of ['2027-13-tilth', '2027-1-invented', '<b>'])
       assert.throws(() => notebook(d, { ...empty, reading: { [key]: reading['2027-4-allison'] } }));
   } finally {

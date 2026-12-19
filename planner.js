@@ -70,7 +70,6 @@ export function dashboard() {
   return `<div class="bar">${heading(title)}<div class="controls"><button data-offset="-1" aria-label="Previous month">${icon('ChevronLeft')}</button><button data-today>This month</button><button data-offset="1" aria-label="Next month">${icon('ChevronRight')}</button></div></div>
  ${pruningReminders(S.month, S.year)}
  ${careSummary(S.month, S.year)}
- ${readingPreview(S.month, S.year)}
  ${current() ? springSummary('all') : ''}
  <p>${current() ? 'Your garden this month' : 'Monthly preview'} · Seattle, WA</p><div class="columns"><div>
  ${
@@ -93,6 +92,7 @@ export function dashboard() {
      .join('') || empty('No tasks in this window.')
  }
  <p class="muted">These tasks are saved by month on this device. Update the inventory separately. Choose seed or starter activities in Calendar.</p></div><div>
+ ${readingPreview(S.month)}
  ${[
    ['Harvest', v.harvest],
    ['Flowering', v.blooms],
