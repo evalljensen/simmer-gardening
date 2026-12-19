@@ -103,6 +103,7 @@ export const state = {
   calendar: 'acquire',
   calendarArea: 'all',
   calendarMonth: today.month,
+  readingMonth: today.month,
   carePane: 'prune',
   reviewArea: 'all',
   reviewMonth: 0,
@@ -118,7 +119,7 @@ export const state = {
   ideaSearch: '',
   kind: 'all',
 };
-export const local = { trials: {}, checks: {}, methods: {}, notes: [] };
+export const local = { reading: {}, trials: {}, checks: {}, methods: {}, notes: [] };
 export const storageKey = 'simmer-gardens-v1';
 export const view = (area = state.area, mode = state.mode) =>
   inventory(D, area, mode, local.trials);

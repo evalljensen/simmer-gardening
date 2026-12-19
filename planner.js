@@ -1,3 +1,4 @@
+import { readingPreview } from './reading.js';
 import { pruningReminders, pruningCalendar, careSummary, generalCalendar } from './care.js';
 import {
   monthName,
@@ -69,6 +70,7 @@ export function dashboard() {
   return `<div class="bar">${heading(title)}<div class="controls"><button data-offset="-1" aria-label="Previous month">${icon('ChevronLeft')}</button><button data-today>This month</button><button data-offset="1" aria-label="Next month">${icon('ChevronRight')}</button></div></div>
  ${pruningReminders(S.month, S.year)}
  ${careSummary(S.month, S.year)}
+ ${readingPreview(S.month, S.year)}
  ${current() ? springSummary('all') : ''}
  <p>${current() ? 'Your garden this month' : 'Monthly preview'} · Seattle, WA</p><div class="columns"><div>
  ${
