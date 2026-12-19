@@ -322,7 +322,24 @@ export function notebook(d, raw) {
     }
     return record;
   });
-  return { checks, trials, methods, notes };
+  // Reading notes are plans or reflections. Keep them outside survey evidence.
+  if (raw.reading !== undefined && !object(raw.reading)) throw Error('Reading notes');
+  const reading = Object.fromEntries(
+    Object.entries(raw.reading ?? {}).map(([key, entry]) => {
+      if (
+        !/^\d{4}-(?:[1-9]|1[0-2])-(?:allison|tilth|stewart)$/.test(key) ||
+        !object(entry) ||
+        !['note', 'idea', 'task'].includes(entry.target) ||
+        (entry.area !== 'all' && !known.has(entry.area)) ||
+        typeof entry.note !== 'string' ||
+        !entry.note.trim() ||
+        entry.note.length > 800
+      )
+        throw Error('Reading note');
+      return [key, { area: entry.area, note: entry.note.trim(), target: entry.target }];
+    }),
+  );
+  return { checks, trials, methods, notes, reading };
 }
 
 // Compare equal grades using equivalent totals, including delivery.

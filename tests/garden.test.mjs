@@ -521,3 +521,59 @@ test('care history keeps plant tags, preserves old completions and permits unche
   restored.checks['care-done-2027-english-shrub-roses-main'] = false;
   assert.equal(monthlyPruning(d, 3, 2027, notebook(d, restored).checks)[0].done, false);
 });
+
+import { books, readings, gardenLibrary, readingNotes, readingPreview } from '../reading.js';
+
+test('library covers the real garden throughout the year and cites only known chapter starts', () => {
+  Object.assign(D, d);
+  const saved = { ...state };
+  try {
+    assert.equal(readings.length, 12);
+    assert.deepEqual(books[0].pages, { 3: 2, 4: 34, 5: 68 });
+    for (const [i, [area, title, question, ...prompts]] of readings.entries()) {
+      assert.ok(names.includes(area) && title && question);
+      assert.equal(prompts.length, books.length);
+      state.readingMonth = i + 1;
+      const html = gardenLibrary();
+      assert.doesNotMatch(html, /undefined|NaN/);
+      assert.match(html, /dgoJL227ZpkC/);
+      assert.equal((html.match(/data-reading-month=/g) || []).length, 12);
+      const start = books[0].pages[i + 1];
+      assert.equal(html.includes(' · p. '), !!start);
+      if (start) assert.ok(readingPreview(i + 1, 2027).includes(' · p. ' + start + '<'));
+    }
+  } finally {
+    Object.assign(state, saved);
+  }
+});
+test('reading ideas and tasks survive import without counting as observations or recurring next year', () => {
+  const empty = { checks: {}, notes: [], methods: {}, trials: {} };
+  assert.deepEqual(notebook(d, empty).reading, {});
+  const reading = {
+    '2027-4-allison': { target: 'idea', area: 'Backyard', note: 'Try pink <b>near the steps</b>' },
+    '2027-4-tilth': {
+      target: 'task',
+      area: 'Backyard',
+      note: 'Compare notes on the first flowers',
+    },
+    '2027-4-stewart': { target: 'note', area: 'Backyard', note: 'Color wheel' },
+  };
+  const stored = notebook(d, { ...empty, reading });
+  assert.deepEqual(stored.reading, reading);
+  assert.deepEqual(stored.notes, []);
+  const saved = local.reading;
+  try {
+    local.reading = stored.reading;
+    assert.match(readingNotes('Backyard'), /Try pink &lt;b&gt;/);
+    assert.doesNotMatch(readingNotes('Backyard'), /Color wheel|Compare notes/);
+    assert.equal(readingNotes('Patio'), '');
+    assert.match(readingNotes(), /Color wheel/);
+    assert.match(readingPreview(4, 2027), /Compare notes/);
+    assert.doesNotMatch(readingPreview(4, 2028), /Compare notes/);
+    assert.doesNotMatch(readingPreview(5, 2027), /Compare notes/);
+    for (const key of ['2027-13-tilth', '2027-1-invented', '<b>'])
+      assert.throws(() => notebook(d, { ...empty, reading: { [key]: reading['2027-4-allison'] } }));
+  } finally {
+    local.reading = saved;
+  }
+});

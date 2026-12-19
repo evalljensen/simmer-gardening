@@ -1,3 +1,4 @@
+import { bookNoteForm } from './reading.js';
 import { gardenCare, careGuide } from './care.js';
 import { atlas, selectPlace, loadGuide, mountGuide } from './atlas.js';
 import { referenceView, openAlbum } from './vision.js';
@@ -137,7 +138,7 @@ async function importNotebook(input) {
     const restored = notebook(D, JSON.parse(await file.text()));
     if (
       !confirm(
-        'Replace the saved journal, checkmarks, growing methods and trials in this browser with the chosen file?',
+        'Replace the saved journal, reading notes, checkmarks, growing methods and trials in this browser with the chosen file?',
       )
     )
       return;
@@ -191,9 +192,32 @@ document.addEventListener('click', async (e) => {
     if (innerWidth <= 720) main.querySelector('.atlas-photo').scrollIntoView({ block: 'start' });
     return;
   }
+  if (d.bookTasks) {
+    S.month = Number(d.bookTasks);
+    return go('Dashboard');
+  }
+  if (d.bookNote) return modal(bookNoteForm(d.bookNote));
+  if (d.bookRemove) {
+    if (!confirm('Delete this reading note and its linked idea or task?')) return;
+    delete local.reading[d.bookRemove];
+    delete local.checks['book-task-' + d.bookRemove];
+    dialog.close();
+    save('Reading note deleted');
+    return render();
+  }
+  if (d.readingMonth) {
+    S.readingMonth = Number(d.readingMonth);
+    render();
+    main
+      .querySelector('[data-reading-month="' + d.readingMonth + '"]')
+      .focus({ preventScroll: true });
+    return;
+  }
   if (d.review) {
     S.carePane = d.review;
-    if (d.review !== 'prune') {
+    if (d.review === 'library') {
+      S.readingMonth = Number(d.period || S.readingMonth);
+    } else if (d.review !== 'prune') {
       S.reviewMonth = Number(d.period || 0);
       S.reviewArea = d.reviewArea || 'all';
     }
@@ -364,6 +388,17 @@ document.addEventListener('click', async (e) => {
 document.addEventListener('submit', (e) => {
   e.preventDefault();
   const data = Object.fromEntries(new FormData(e.target));
+  if (e.target.id === 'book-note') {
+    const { area, note, target, key } = data;
+    if (!note.trim()) return toast('Write a note before saving.');
+    const old = local.reading[key];
+    if (old?.note !== note.trim() || old?.area !== area || target !== 'task')
+      delete local.checks['book-task-' + key];
+    local.reading[key] = { area, note: note.trim(), target };
+    dialog.close();
+    save('Reading note saved to Journal');
+    return render();
+  }
   if (e.target.id === 'prices') {
     const result = comparePrice(+data.count, +data.usual, +data.offer);
     e.target.querySelector('output').textContent = result

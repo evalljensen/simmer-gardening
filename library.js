@@ -1,3 +1,4 @@
+import { readingNotes } from './reading.js';
 import { careLink } from './care.js';
 import { inspirationAlbum } from './vision.js';
 import { areaPhoto, album, plantFrame, frameLink } from './survey.js';
@@ -209,7 +210,8 @@ export function journal() {
   return (
     heading('Garden journal') +
     `<div class="controls"><button class="primary" data-observe="Site note">${icon('Plus', 16)} Add observation</button><button class="outline" data-export>${icon('Download', 16)} Export my data</button><button class="outline" data-import>Import data</button><input hidden type="file" id="notebook" accept=".json,application/json"></div>
- <p>Journal entries, trials, task checks and growing methods stay in this browser. Export a copy before clearing site data or moving to another device.</p>
+ <p>Journal entries, reading notes, trials, task checks and growing methods stay in this browser. Export a copy before clearing site data or moving to another device.</p>
+ ${readingNotes()}
  ${rule('Survey coverage')}${[...new Set(all.map((n) => n.date.slice(0, 4)))].map((y) => `<h4>${y}</h4><div class="survey">${months.map((m, i) => `<span class="${all.some((n) => n.kind.toLowerCase() === 'survey' && n.date.startsWith(y) && Number(n.date.slice(5, 7)) === i + 1) ? 'recorded' : ''}">${m}</span>`).join('')}</div>`).join('')}
  <p class="muted">Green indicates a survey. A survey alone says nothing about flowering.</p>
  ${album('all')}

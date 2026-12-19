@@ -3043,3 +3043,263 @@ dialog h2 {
     line-height: 1.3;
   }
 }
+
+/* Monthly reading */
+.reading-preview {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 14px 20px;
+  margin-block: 10px 20px;
+  background: #faf5e9;
+  border-radius: 12px;
+  color: #664829;
+  text-align: left;
+}
+.reading-preview:hover {
+  background: #f6ebd3;
+}
+.reading-preview span {
+  flex: 1;
+}
+.reading-preview small {
+  display: block;
+  color: #766047;
+}
+.reading-preview strong {
+  display: block;
+  font:
+    normal 21px/1.25 Georgia,
+    serif;
+  margin: 3px 0;
+  color: #41301e;
+}
+.shelf > .bar {
+  margin: 12px 0;
+}
+.reading-months {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0 0 17px;
+}
+.reading-months button {
+  background: var(--wash);
+  border-radius: 8px;
+  min-height: 38px;
+  text-align: center;
+  color: var(--green);
+  font-size: 14px;
+}
+.reading-months button:hover {
+  background: var(--pale);
+}
+.reading-months button[aria-pressed='true'] {
+  background: var(--green);
+  color: white;
+  font-weight: 600;
+}
+.reading-question {
+  display: flex;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #f4f4e8;
+  color: #183d2e;
+}
+.reading-question > div {
+  padding: 23px 26px;
+  flex: 1;
+}
+.reading-question small {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  font-weight: 600;
+  color: #43644b;
+}
+.reading-question h2 {
+  font:
+    normal clamp(25px, 2.6vw, 38px)/1.07 Georgia,
+    serif;
+  letter-spacing: -0.03em;
+  margin: 10px 0;
+}
+.reading-question p {
+  font-size: 15px;
+  margin: 8px 0;
+}
+.reading-question figure {
+  margin: 0;
+  position: relative;
+  flex: 0 0 37%;
+}
+.reading-question img {
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+.reading-question figcaption {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  border-radius: 5px;
+  background: #0a2418c9;
+  padding: 4px 9px;
+  color: white;
+  font-size: 11px;
+}
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.book-card {
+  --binding: #1f5648;
+  display: flex;
+  flex-direction: column;
+  padding: 0 18px;
+  border-radius: 12px;
+  border: 1px solid var(--rule);
+  overflow: hidden;
+}
+.book-tilth {
+  --binding: #815029;
+}
+.book-stewart {
+  --binding: #794454;
+}
+.book-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  color: white;
+  padding: 12px 18px 12px 24px;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  background: var(--binding);
+  margin: 0 -18px;
+  position: relative;
+}
+.book-band:before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 9px;
+  border-inline: 1px solid #f7deb584;
+  width: 3px;
+}
+.book-card h3 {
+  font:
+    normal 24px/1.15 Georgia,
+    serif;
+  color: var(--binding);
+  margin: 16px 0 5px;
+  letter-spacing: -0.025em;
+}
+.book-card p {
+  font-size: 15px;
+  margin: 14px 0;
+}
+.book-card > small {
+  margin-bottom: 10px;
+}
+.book-card > h3 + small {
+  margin-bottom: 0;
+}
+.book-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  border-top: 1px solid var(--rule);
+  padding: 6px 0;
+}
+.book-actions label,
+.book-actions button {
+  font-size: 14px;
+  min-height: 34px;
+}
+.book-excerpt,
+.book-entry p,
+.reading-preview + .task span {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.book-excerpt {
+  background: #faf5e9;
+  border-radius: 8px;
+  padding: 9px 11px;
+}
+#book-note,
+#book-note label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+#book-note {
+  gap: 16px;
+  margin-top: 14px;
+}
+#book-note textarea {
+  resize: vertical;
+}
+@media (max-width: 960px) {
+  .book-grid {
+    gap: 10px;
+  }
+  .book-card {
+    padding: 0 12px;
+  }
+  .book-band {
+    margin: 0 -12px;
+  }
+  .book-actions .text {
+    font-size: 13px;
+  }
+}
+@media (max-width: 740px) {
+  .reading-months {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+  }
+  .reading-months button {
+    font-size: 13px;
+  }
+  .book-grid {
+    grid-template-columns: 1fr;
+  }
+  .reading-question {
+    flex-direction: column-reverse;
+  }
+  .reading-question > div {
+    padding: 16px 18px;
+  }
+  .reading-question figure {
+    flex: 0 0 125px;
+  }
+  .reading-preview {
+    gap: 10px;
+    padding: 12px;
+  }
+  .reading-preview strong {
+    font-size: 19px;
+  }
+  .book-card {
+    padding: 0 16px;
+  }
+  .book-band {
+    margin: 0 -16px;
+  }
+  .pruning > .tabs:has([data-review='library']) {
+    gap: 4px;
+    justify-content: space-between;
+  }
+  .pruning > .tabs:has([data-review='library']) button:nth-child(n) {
+    font-size: clamp(11px, 3.45vw, 14px);
+  }
+}

@@ -1,3 +1,4 @@
+import { gardenLibrary } from './reading.js';
 import { isCareNote, established, months, monthName, range, byId, plantedHere } from './garden.js';
 import {
   D,
@@ -164,9 +165,11 @@ export function gardenCare() {
      ['prune', 'Pruning'],
      ['food', 'Feeding'],
      ['season', 'Seasonal tasks'],
+     ['library', 'Library'],
    ],
    S.carePane,
  )}`;
+  if (S.carePane === 'library') return header + gardenLibrary() + '</section>';
   if (S.carePane !== 'prune') return header + carePane() + '</section>';
   return `${header}
  ${!filtered ? `<div class="trim-features">${feature('hydrangea', 'Cut it way back?', 'Keep live stems until you know the type.')}${feature('english-shrub-roses', 'Shape or deadhead?', 'When to cut the 13 roses by the wall.')}</div>` : ''}

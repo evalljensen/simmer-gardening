@@ -1,3 +1,4 @@
+import { readingNotes } from './reading.js';
 import { D, state as S, esc, icon, options, rule, plant, link, size } from './ui.js';
 import { range } from './garden.js';
 
@@ -130,12 +131,14 @@ function springStudy() {
  <p class="muted">Estimated windows. Bergenia suits bright partial shade. Try moss phlox only on a sunny, free-draining edge. Neither is a confirmed match for the azalea.</p>`
   );
 }
+
 export function vision() {
-  if (S.area === 'all') return rule('Garden vision') + inspirationAlbum();
+  if (S.area === 'all') return rule('Garden vision') + readingNotes(S.area) + inspirationAlbum();
   const g = D.design.areas[S.area],
     groups = D.design.inspiration.filter((group) => group.areas.includes(S.area));
   return `<section class="vision-summary"><small class="eyebrow">${g.vision ? 'My vision' : 'Suggested direction'} · ${esc(S.area)}</small>
  <h2>${esc(g.aim)}</h2>${g.vision ? `<p>${esc(g.vision)}</p>` : ''}</section>
+ ${readingNotes(S.area)}
  ${S.area === 'Patio' ? patioStudy() : S.area === 'Backyard' ? springStudy() : ''}
  <div class="bar"><button class="primary" data-tab="plan">Explore planting options ${icon('ArrowRight', 15)}</button><button class="text" data-page="Inspiration">All inspiration ${icon('ArrowUpRight', 14)}</button></div>
  ${groups.length ? rule('From the inspiration album') + board(groups) : ''}`;
