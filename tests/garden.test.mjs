@@ -329,8 +329,45 @@ test('the December 20 nursery sheets match the original shopping list and remain
     assert.ok(html.includes(`src="${path}"`));
     const png = readFileSync(new URL('../' + path, import.meta.url));
     assert.equal(png.readUInt32BE(0), 0x89504e47);
-    assert.equal(png.readUInt32BE(16), 1024);
-    assert.equal(png.readUInt32BE(20), 1536);
+    assert.equal(png.readUInt32BE(16), 2400);
+    assert.equal(png.readUInt32BE(20), 3600);
+  }
+});
+
+test('each planting map shows the right areas, plant keys and seasonal quantities', () => {
+  Object.assign(D, d);
+  const { sheets } = d.garden.journal_plans.find((p) => p.id === 'nursery-guides');
+  function checkViewBox(bounds) {
+    const [x, y, w, h] = bounds.split(' ').map(Number);
+    assert.ok(x >= 0 && y >= 0 && w > 0 && h > 0 && x + w <= 1200 && y + h <= 1800);
+  }
+  for (const sheet of sheets) {
+    assert.equal(new Set(sheet.plants.map((p) => p.key)).size, sheet.plants.length);
+    assert.deepEqual(new Set(sheet.plants.map((p) => p.area)), new Set(sheet.beds.map((b) => b.area)));
+    for (const bed of sheet.beds) {
+      checkViewBox(bed.diagram);
+      let total = 0;
+      let optional = 0;
+      for (const p of sheet.plants.filter((p) => p.area === bed.area)) {
+        checkViewBox(p.symbol);
+        assert.ok(p.site.startsWith(`#${bed.area} ${bed.name} · `));
+        total += parseInt(p.label);
+        optional += p.portion === 'Optional' ? 1 : Number(p.portion?.match(/(\d+) optional/)[1] || 0);
+      }
+      assert.equal(parseInt(bed.quantity), total - optional);
+      assert.equal(Number(bed.quantity.match(/(\d+) optional/)?.[1] || 0), optional);
+    }
+  }
+  try {
+    for (const area of [1, 2, 3, 7, 10]) {
+      state.nurseryArea = area;
+      const html = journal().split('<div class="nursery-sheets">')[0];
+      assert.equal((html.match(/class="bed-map"/g) || []).length, area <= 2 ? 3 : 2);
+      for (const plant of sheets.flatMap((s) => s.plants))
+        assert.equal(html.includes(plant.label), plant.area === area, plant.label);
+    }
+  } finally {
+    state.nurseryArea = 0;
   }
 });
 

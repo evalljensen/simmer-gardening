@@ -187,7 +187,7 @@ document.addEventListener('click', async (e) => {
     try {
       await Promise.all([...article.querySelectorAll('img')].map((img) => img.decode()));
     } catch {
-      return toast('Wait for all four images to load, then try printing again.');
+      return toast('Wait for the planting maps to load, then try printing again.');
     }
     article.classList.add('print-guides');
     window.addEventListener('afterprint', () => article.classList.remove('print-guides'), { once: true });
@@ -535,6 +535,7 @@ document.addEventListener('change', async (e) => {
       'calendarArea',
       'careArea',
       'careKind',
+      'nurseryArea',
       'reviewMonth',
       'reviewArea',
       'albumChapter',

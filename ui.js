@@ -88,6 +88,7 @@ export const state = {
   page: 'Dashboard',
   walkMonth: today.month,
   walkYear: today.year,
+  nurseryArea: 0,
   spot: '',
   area: 'Backyard',
   flowerFilter: 'all',

@@ -270,7 +270,7 @@
       "id": "nursery-guides",
       "date": "2026-12-20",
       "title": "What to buy and when",
-      "note": "One illustrated sheet for each buying season. Tap to zoom or save a copy for the nursery.",
+      "note": "These proposed layouts show where each new plant goes. Choose an area to see the same bed across seasons, or open a whole map to save it for the nursery.",
       "related": "after-the-crocuses",
       "sheets": [
         {
@@ -283,93 +283,167 @@
             {
               "label": "4 × Western sword fern",
               "botanical": "Polystichum munitum",
-              "site": "#7 Side yard · Shaded back row",
+              "site": "#7 Side yard · Right of the drive facing the house. Set one fern by the fence in each of three sections, then a fourth in a free 4 ft pocket.",
               "season": "Evergreen · 24–48″ tall · 48″ apart",
-              "portion": "2 planned + 2 optional"
+              "portion": "2 planned + 2 optional",
+              "key": "A",
+              "area": 7,
+              "symbol": "606 267 109 60"
             },
             {
               "label": "12 × Bigroot geranium ‘White-Ness’",
               "botanical": "Geranium macrorrhizum",
-              "site": "#7 Side yard · Brighter edge",
+              "site": "#7 Side yard · Repeat four per section along the brighter driveway edge. Leave clearance for doors and emerging bulbs.",
               "season": "May–Jun · 10–16″ tall · 18–24″ apart",
-              "portion": "5 planned + 7 optional"
+              "portion": "5 planned + 7 optional",
+              "key": "D",
+              "area": 7,
+              "symbol": "606 462 109 60"
             },
             {
               "label": "3 × Clumping lilyturf ‘Big Blue’",
               "botanical": "Liriope muscari",
-              "site": "#7 Driveway shade · Filtered light",
-              "season": "Aug–Sep · 12–18″ tall · 15–18″ apart"
+              "site": "#7 Side yard · Keep all three together at the brightest end of the drive. Leave room for one new spring iris.",
+              "season": "Aug–Sep · 12–18″ tall · 15–18″ apart",
+              "key": "E",
+              "area": 7,
+              "symbol": "606 527 109 60"
             },
             {
               "label": "12 × Snowy barrenwort ‘Niveum’",
               "botanical": "Epimedium × youngianum",
-              "site": "#7 Filtered shade",
+              "site": "#7 Side yard · Repeat four per section in filtered light between the ferns and geraniums. Check that the drip reaches them.",
               "season": "Apr–May · 6–8″ tall · 18″ apart",
-              "portion": "12 optional"
+              "portion": "12 optional",
+              "key": "C",
+              "area": 7,
+              "symbol": "606 397 109 60"
             },
             {
               "label": "9 × Inside-out flower",
               "botanical": "Vancouveria hexandra",
-              "site": "#7 Cooler woodland gaps",
+              "site": "#7 Side yard · Arrange three groups of three in cool, watered gaps beside the ferns. Leave the existing groundcover intact.",
               "season": "May–Jun · 8–12″ tall · 18–24″ apart",
-              "portion": "9 optional"
+              "portion": "9 optional",
+              "key": "B",
+              "area": 7,
+              "symbol": "606 332 109 60"
             },
             {
               "label": "3 × Coral bells ‘Autumn Bride’",
               "botanical": "Heuchera villosa",
-              "site": "#2 Cherry border · Moist part shade",
-              "season": "Aug–Oct · 24–36″ tall · 24–30″ apart"
+              "site": "#2 Cherry border · Group in a cool, moist opening below the cherries, away from the trunk flares.",
+              "season": "Aug–Oct · 24–36″ tall · 24–30″ apart",
+              "key": "F",
+              "area": 2,
+              "symbol": "606 673 109 60"
             },
             {
               "label": "3 × White peach-leaved bellflower ‘Alba’",
               "botanical": "Campanula persicifolia",
-              "site": "#2 Bright outer rim",
+              "site": "#2 Cherry border · Line the back of the brighter 3 × 7 ft opening with three tall white bellflowers. Check morning sun after leaf-out.",
               "season": "Jun–Jul · 18–36″ tall · 18–24″ apart",
-              "portion": "3 optional"
+              "portion": "3 optional",
+              "key": "H",
+              "area": 2,
+              "symbol": "606 807 109 60"
             },
             {
               "label": "4 × Blue balloon flower",
               "botanical": "Platycodon grandiflorus",
-              "site": "#2 Morning sun, good drainage",
+              "site": "#2 Cherry border · Stagger four along the lawn side, in front of the white bellflowers. Mark their late-emerging crowns.",
               "season": "Jul–Aug · 12–24″ tall · 18″ apart",
-              "portion": "4 optional"
+              "portion": "4 optional",
+              "key": "I",
+              "area": 2,
+              "symbol": "606 874 109 60"
             },
             {
               "label": "3 × Chinese astilbe ‘Vision in White’",
               "botanical": "Astilbe chinensis",
-              "site": "#2 Moist dappled shade",
+              "site": "#2 Cherry border · Use a separate moist pocket with its own drip line, clear of woody roots. Wait until spring if soil is cold and wet.",
               "season": "Jul–Aug · 12–24″ tall · 20–24″ apart",
-              "portion": "3 optional"
+              "portion": "3 optional",
+              "key": "G",
+              "area": 2,
+              "symbol": "606 740 109 60"
             },
             {
               "label": "1 × Sedge ‘Evergold’",
               "botanical": "Carex oshimensis",
-              "site": "#3 Carport · Part shade",
-              "season": "Foliage · 10–14″ tall · 18–24″ apart"
+              "site": "#3 Carport · Use a separate 14–16″ draining pot at the entrance, clear of cars.",
+              "season": "Foliage · 10–14″ tall · 18–24″ apart",
+              "key": "L",
+              "area": 3,
+              "symbol": "606 1289 109 60"
             },
             {
               "label": "3 × Blue and white violas",
               "botanical": "Viola hybrids · seasonal",
-              "site": "#3 Carport · Bright trough",
-              "season": "Mar–May · 5–8″ tall · 8″ apart"
+              "site": "#3 Carport · Use 2 ft of open trough below the baskets. Plant blue, white, blue clear of returning shoots.",
+              "season": "Mar–May · 5–8″ tall · 8″ apart",
+              "key": "M",
+              "area": 3,
+              "symbol": "606 1362 109 60"
             },
             {
               "label": "5 × Evergreen candytuft",
               "botanical": "Iberis sempervirens",
-              "site": "#1 Lawn curve · Sun, free drainage",
-              "season": "Apr–May · 8–12″ tall · 22–26″ apart"
+              "site": "#1 Lawn curve · Curve five low white mounds along the well-drained grass edge. Keep the existing lawn bulbs clear.",
+              "season": "Apr–May · 8–12″ tall · 22–26″ apart",
+              "key": "K",
+              "area": 1,
+              "symbol": "606 1100 109 60"
             },
             {
               "label": "3 × Woodland sage ‘Caradonna’",
               "botanical": "Salvia nemorosa",
-              "site": "#1 Lawn curve · Full sun",
-              "season": "Jun–Jul · 18–24″ tall · 18–24″ apart"
+              "site": "#1 Lawn curve · Face the bed from the grass. Set a triangle at middle left. Leave the back row for peonies and middle right for coneflowers.",
+              "season": "Jun–Jul · 18–24″ tall · 18–24″ apart",
+              "key": "J",
+              "area": 1,
+              "symbol": "606 1031 109 60"
             },
             {
               "label": "3 × Winter heath ‘Springwood White’",
               "botanical": "Erica carnea",
-              "site": "#10 Roadside · Sunny acidic pocket",
-              "season": "Jan–Apr · 6–10″ tall · 22–24″ apart"
+              "site": "#10 Roadside · Find a clear, sunny 6 × 2 ft strip with acidic soil on the street side of the three blueberries. Keep roots and sightlines clear.",
+              "season": "Jan–Apr · 6–10″ tall · 22–24″ apart",
+              "key": "N",
+              "area": 10,
+              "symbol": "606 1519 109 60"
+            }
+          ],
+          "beds": [
+            {
+              "area": 7,
+              "name": "Side yard",
+              "diagram": "43 268 538 323",
+              "quantity": "10 plants + 30 optional"
+            },
+            {
+              "area": 2,
+              "name": "Cherry border",
+              "diagram": "43 672 538 275",
+              "quantity": "3 plants + 10 optional"
+            },
+            {
+              "area": 1,
+              "name": "Lawn curve",
+              "diagram": "43 1027 538 183",
+              "quantity": "8 plants"
+            },
+            {
+              "area": 3,
+              "name": "Carport",
+              "diagram": "43 1287 538 153",
+              "quantity": "4 plants"
+            },
+            {
+              "area": 10,
+              "name": "Roadside",
+              "diagram": "43 1517 538 153",
+              "quantity": "3 plants"
             }
           ]
         },
@@ -383,70 +457,135 @@
             {
               "label": "1 × White wood aster",
               "botanical": "Eurybia divaricata",
-              "site": "#2 Cherry border · Light shade",
-              "season": "Aug–Oct · 18–36″ tall · 30–36″ apart"
+              "site": "#2 Cherry border · Plant one on the outer bend in light shade, with room to spread away from crocuses.",
+              "season": "Aug–Oct · 18–36″ tall · 30–36″ apart",
+              "key": "E",
+              "area": 2,
+              "symbol": "606 685 109 60"
             },
             {
               "label": "2 × Hardy geranium ‘Rozanne’",
               "botanical": "Geranium hybrid",
-              "site": "#2 Cherry border · Part sun, summer water",
-              "season": "Jun–Oct · 12–20″ tall · 36–42″ apart"
+              "site": "#2 Cherry border · Place two on the brighter watered rim beside the lawn, clear of the bellflower patch.",
+              "season": "Jun–Oct · 12–20″ tall · 36–42″ apart",
+              "key": "F",
+              "area": 2,
+              "symbol": "606 758 109 60"
             },
             {
               "label": "1 × Pacific Coast iris ‘Canyon Snow’",
               "botanical": "Iris douglasiana hybrid",
-              "site": "#7 Driveway shade · Filtered light, free drainage",
-              "season": "Apr–May · 14–18″ tall · 24–30″ apart"
+              "site": "#7 Side yard · Set one new iris beside the lilyturf in the brightest free-draining gap to the right of the driveway. Keep the two established irises and bulbs clear.",
+              "season": "Apr–May · 14–18″ tall · 24–30″ apart",
+              "key": "H",
+              "area": 7,
+              "symbol": "606 1021 109 60"
             },
             {
               "label": "5 × Alpine strawberry ‘Alexandria’",
               "botanical": "Fragaria vesca",
-              "site": "#10 Roadside · Clean sunny inner edge",
-              "season": "May–Aug · 6–10″ tall · 12–15″ apart"
+              "site": "#10 Roadside · Plant five in a sunny, watered 6 ft strip on the house side of the blueberries. Use a clean patio planter if road spray or soil is a concern.",
+              "season": "May–Aug · 6–10″ tall · 12–15″ apart",
+              "key": "K",
+              "area": 10,
+              "symbol": "606 1512 109 60"
             },
             {
               "label": "3 × White coneflower ‘White Swan’",
               "botanical": "Echinacea purpurea",
-              "site": "#1 Lawn curve · Sunny, airy border",
-              "season": "Jul–Sep · 24–36″ tall · 22–24″ apart"
+              "site": "#1 Lawn curve · Face the bed from the grass. Group three at middle right opposite the ‘Caradonna’ sage, behind the candytuft.",
+              "season": "Jul–Sep · 24–36″ tall · 22–24″ apart",
+              "key": "C",
+              "area": 1,
+              "symbol": "606 417 109 60"
             },
             {
               "label": "2 × Dalmatian bellflower",
               "botanical": "Campanula portenschlagiana",
-              "site": "#3 Carport · Bright trough or pot",
-              "season": "Jun–Aug · 4–8″ tall · 15–18″ apart"
+              "site": "#3 Carport · After the violas finish, use 3 ft of open trough or two pots. Let the stems trail over the garden-facing wall.",
+              "season": "Jun–Aug · 4–8″ tall · 15–18″ apart",
+              "key": "I",
+              "area": 3,
+              "symbol": "606 1251 109 60"
             },
             {
               "label": "1 × Common thyme",
               "botanical": "Thymus vulgaris",
-              "site": "#3 Carport · Sunny pot away from exhaust",
-              "season": "May–Jul · 6–12″ tall · 12–16″ apart"
+              "site": "#3 Carport · Use a separate clean pot at the sunny house end, far from exhaust. Move it to the herb garden if necessary.",
+              "season": "May–Jul · 6–12″ tall · 12–16″ apart",
+              "key": "J",
+              "area": 3,
+              "symbol": "606 1322 109 60"
             },
             {
               "label": "1 × Heath aster ‘Snow Flurry’",
               "botanical": "Symphyotrichum ericoides f. prostratum",
-              "site": "#1 Lawn curve · Full sun, 4 ft of spread",
+              "site": "#1 Lawn curve · Allow a separate sunny 4 ft pocket beyond the end of the curve. Keep off lawn and bulb patches.",
               "season": "Sep–Oct · 4–8″ tall · 48″ apart",
-              "portion": "Optional"
+              "portion": "Optional",
+              "key": "D",
+              "area": 1,
+              "symbol": "606 490 109 60"
             },
             {
               "label": "1 × Blue wood aster · tall form",
               "botanical": "Symphyotrichum cordifolium",
-              "site": "#2 Cherry border · Airy part shade",
+              "site": "#2 Cherry border · Give the tall aster a separate airy opening behind the coral bells, clear of cherry roots.",
               "season": "Sep–Oct · 36–48″ tall · 24–30″ apart",
-              "portion": "Optional"
+              "portion": "Optional",
+              "key": "G",
+              "area": 2,
+              "symbol": "606 831 109 60"
             },
             {
               "label": "2 × Peony ‘Krinkled White’",
               "botanical": "Paeonia lactiflora",
-              "site": "#1 Lawn curve · Full sun",
-              "season": "May–Jun · 30–36″ tall · 42″ apart"
+              "site": "#1 Lawn curve · In May, put one at each end of the back row. Check for at least six hours of sun after leaf-out.",
+              "season": "May–Jun · 30–36″ tall · 42″ apart",
+              "key": "A",
+              "area": 1,
+              "symbol": "606 271 109 60"
             },
             {
               "label": "1 × Peony ‘Festiva Maxima’",
               "botanical": "Paeonia lactiflora",
-              "site": "#1 Lawn curve · Full sun, support early",
-              "season": "May–Jun · 32–38″ tall · 42″ apart"
+              "site": "#1 Lawn curve · In May, place the fragrant double at the center of the back row, between the two singles. Support early.",
+              "season": "May–Jun · 32–38″ tall · 42″ apart",
+              "key": "B",
+              "area": 1,
+              "symbol": "606 344 109 60"
+            }
+          ],
+          "beds": [
+            {
+              "area": 1,
+              "name": "Lawn curve",
+              "diagram": "43 268 538 330",
+              "quantity": "6 plants + 1 optional"
+            },
+            {
+              "area": 2,
+              "name": "Cherry border",
+              "diagram": "43 681 538 260",
+              "quantity": "3 plants + 1 optional"
+            },
+            {
+              "area": 7,
+              "name": "Side yard",
+              "diagram": "43 1019 538 153",
+              "quantity": "1 plant"
+            },
+            {
+              "area": 3,
+              "name": "Carport",
+              "diagram": "43 1250 538 178",
+              "quantity": "3 plants"
+            },
+            {
+              "area": 10,
+              "name": "Roadside",
+              "diagram": "43 1508 538 159",
+              "quantity": "5 plants"
             }
           ]
         },
@@ -460,20 +599,43 @@
             {
               "label": "30 × Blue great camas",
               "botanical": "Camassia leichtlinii subsp. suksdorfii",
-              "site": "#1 Lawn curve · Sun, moist spring soil",
-              "season": "May–Jun · 24–36″ tall · 6″ apart"
+              "site": "#1 Lawn curve · Set three groups of ten on a separate sunny shoulder that stays moist in spring. Plant 5–6″ deep, away from previous bulb patches.",
+              "season": "May–Jun · 24–36″ tall · 6″ apart",
+              "key": "A",
+              "area": 1,
+              "symbol": "607 275 177 119"
             },
             {
               "label": "30 × Great camas ‘Alba’",
               "botanical": "Camassia leichtlinii",
-              "site": "#2 Cherry border · Bright edge, moist spring soil",
-              "season": "May–Jun · 24–36″ tall · 5–6″ apart"
+              "site": "#2 Cherry border · Set three groups of ten along the bright, spring-moist outer edge beyond the cherry roots. Plant about 5″ deep. Check the earlier order first.",
+              "season": "May–Jun · 24–36″ tall · 5–6″ apart",
+              "key": "C",
+              "area": 2,
+              "symbol": "607 1087 177 119"
             },
             {
               "label": "45 × Triteleia ‘Queen Fabiola’",
               "botanical": "Triteleia laxa",
-              "site": "#1 Lawn curve · Full sun, dry summers",
-              "season": "Jun–Jul · 12–24″ tall · 3–4″ apart"
+              "site": "#1 Lawn curve · Set three groups of fifteen on a different sunny lip that dries in summer, beyond the peony drip and lawn sprinklers. Plant about 3″ deep.",
+              "season": "Jun–Jul · 12–24″ tall · 3–4″ apart",
+              "key": "B",
+              "area": 1,
+              "symbol": "607 666 177 119"
+            }
+          ],
+          "beds": [
+            {
+              "area": 1,
+              "name": "Lawn curve",
+              "diagram": "43 268 538 711",
+              "quantity": "75 bulbs & corms"
+            },
+            {
+              "area": 2,
+              "name": "Cherry border",
+              "diagram": "43 1080 538 347",
+              "quantity": "30 bulbs"
             }
           ]
         }

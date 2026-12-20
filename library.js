@@ -251,13 +251,53 @@ function februaryNotes() {
     · ${external('https://www.rhs.org.uk/plants/astilbe/growing-guide', 'Astilbe')}</small>
   </details>`;
 }
+// The view boxes use the map's 1200 × 1800 design grid. Reuse the same seasonal
+// PNG for the whole sheet, the enlarged diagram and the plant portraits.
+function mapDetail(url, viewBox) {
+  return `<svg aria-hidden="true" viewBox="${esc(viewBox)}" overflow="hidden">
+    <image href="${url}" width="1200" height="1800"/></svg>`;
+}
+function nurseryPlants(sheet, bed, url) {
+  return sheet.plants
+    .filter((p) => !bed || p.area === bed.area)
+    .sort((a, b) => a.key.localeCompare(b.key))
+    .map((p) => `<li>
+      ${bed ? mapDetail(url, p.symbol) : ''}
+      <div><b><span class="${bed ? 'sr' : 'map-key'}">${esc(p.key)}</span> ${esc(p.label)}</b>
+      ${p.portion ? `<small>${esc(p.portion)}</small>` : ''}<i>${esc(p.botanical)}</i>
+      ${esc(bed ? p.site.split(' · ').at(-1) : p.site)}<small>${esc(p.season)}</small></div>
+    </li>`).join('');
+}
+function bedMaps(plan, area, fileUrl) {
+  return plan.sheets.map((sheet) => {
+    const bed = sheet.beds.find((b) => b.area === area);
+    if (!bed) return '';
+    const url = esc(fileUrl('plans/nursery/' + sheet.id + '.png'));
+    const bulbs = sheet.id === 'summer';
+    return `<section class="bed-map">
+      <div>
+        <h3>${esc(sheet.title)} · ${esc(bed.quantity)}</h3>
+        <p>${esc(sheet.timing)}${bulbs ? ' · Plant October–November' : ''}</p>
+        <a href="${url}" target="_blank" rel="noopener">
+          ${mapDetail(url, bed.diagram)}
+          Full ${esc(sheet.id)} map ${icon('ArrowUpRight', 14)}
+        </a>
+        <a class="save-map" href="${url}" download="Simmer-${esc(sheet.id)}-2027.png">${icon('Download', 14)} Save map</a>
+        <small>${bulbs ? 'Each dot marks one bulb or corm. Each oval is a group.' : 'Each letter marks one plant. Outlined letters are optional.'}</small>
+      </div>
+      <ul>${nurseryPlants(sheet, bed, url)}</ul>
+    </section>`;
+  }).join('');
+}
 function illustratedGuides(plan, date, fileUrl) {
   const related = D.garden.journal_plans.find((entry) => entry.id === plan.related);
+  const beds = new Map(plan.sheets.flatMap((s) => s.beds.map((b) => [b.area, '#' + b.area + ' ' + b.name])));
+  const choices = [[0, 'All areas'], ...[...beds].sort(([a], [b]) => a - b)];
   const sheets = plan.sheets.map((sheet) => {
     const url = esc(fileUrl('plans/nursery/' + sheet.id + '.png'));
     return `<figure>
       <a href="${url}" target="_blank" rel="noopener" aria-label="Open ${esc(sheet.title)} at full size">
-        <img src="${url}" alt="${esc(sheet.title)} botanical guide" width="1024" height="1536">
+        <img src="${url}" alt="${esc(sheet.title)} planting map. ${esc(sheet.beds.map((b) => b.name + ' · ' + b.quantity).join('. '))}" width="2400" height="3600">
         <b>${esc(sheet.title)} ${icon('ArrowUpRight', 14)}</b>
       </a>
       <figcaption>${esc(sheet.timing)}<small>${esc(sheet.quantity)}</small>
@@ -268,29 +308,32 @@ function illustratedGuides(plan, date, fileUrl) {
   const lists = plan.sheets.map((sheet) => `<section>
     <h3>${esc(sheet.title)} · ${esc(sheet.timing)}</h3>
     <p>${esc(sheet.tip)}</p>
-    <ul>${sheet.plants.map((p) => `<li><b>${esc(p.label)}</b>${p.portion ? `<small>${esc(p.portion)}</small>` : ''}<i>${esc(p.botanical)}</i>
-      ${esc(p.site)}<small>${esc(p.season)}</small></li>`).join('')}</ul>
+    <ul>${nurseryPlants(sheet)}</ul>
   </section>`).join('');
   return `<article class="nursery" id="journal/${esc(plan.id)}" aria-labelledby="title-${esc(plan.id)}">
     <div>
-      <small><time datetime="${esc(plan.date)}">${date}</time> · Shopping guides</small>
+      <small><time datetime="${esc(plan.date)}">${date}</time> · Proposed planting maps</small>
       <h2 id="title-${esc(plan.id)}"><a href="#journal/${esc(plan.id)}" title="Link to this journal entry">${esc(plan.title)}</a></h2>
       <p>${esc(plan.note)}</p>
       ${related ? `<div class="controls">
-        <a class="primary" href="${esc(fileUrl('plans/' + related.id + '.html'))}" target="_blank" rel="noopener">Open planting plan ${icon('ArrowUpRight', 16)}</a>
+        <a href="${esc(fileUrl('plans/' + related.id + '.html'))}" target="_blank" rel="noopener">Open planting plan ${icon('ArrowUpRight', 16)}</a>
         <a href="#journal/${esc(related.id)}">${esc(related.title)} · Journal entry ↓</a>
       </div>` : ''}
+      <label class="map-picker">Planting maps
+        <select id="nurseryArea">${options(choices, S.nurseryArea)}</select>
+      </label>
     </div>
+    ${S.nurseryArea ? bedMaps(plan, S.nurseryArea, fileUrl) : ''}
     <div class="nursery-sheets">${sheets}</div>
     <div>
-      <small>AI illustrations show mature plants. Check the cultivar on the nursery label. Bloom dates are estimates for Seattle.</small>
+      <small>Layouts are approximate. Check clear space and sunlight before buying. AI illustrations show mature plants. Bloom dates are estimates for Seattle.</small>
       <div class="controls">
         <a class="primary" href="${esc(fileUrl('plans/nursery/' + plan.order + '.csv'))}" download="Simmer-February-2027.csv">${icon('Download', 15)} February order (CSV)</a>
         <button class="outline" data-print-guides>Print all ${plan.sheets.length} sheets</button>
       </div>
       <p><b>Winter quantities include the optional plants.</b> The CSV separates the original 28 from the extra 30 in #7 and 10 in #2. Check the drip coverage before repeating a group. The December 19 plan keeps its original quantities.</p>
       ${februaryNotes()}
-      <details class="plant-list"><summary>Plant names, placements and spacing</summary>${lists}</details>
+      <details class="plant-list"><summary>All areas · Plant names, placements and spacing</summary>${lists}</details>
     </div>
   </article>`;
 }
@@ -302,6 +345,7 @@ function journalPlan(plan, fileUrl) {
     timeZone: 'UTC',
   });
   if (plan.sheets) return illustratedGuides(plan, date, fileUrl);
+  const maps = D.garden.journal_plans.find((entry) => entry.related === plan.id && entry.sheets);
   return `<article class="journal-plan" id="journal/${esc(plan.id)}" aria-labelledby="title-${esc(plan.id)}">
     ${photo?.path ? `<img src="${esc(photo.path)}" alt="${esc(photo.title)}">` : ''}
     <div>
@@ -309,6 +353,7 @@ function journalPlan(plan, fileUrl) {
       <h2 id="title-${esc(plan.id)}"><a href="#journal/${esc(plan.id)}" title="Link to this journal entry">${esc(plan.title)}</a></h2>
       <b>${esc(plan.area)}</b>
       <p>${esc(plan.note)}</p>
+      ${maps ? `<a href="#journal/${esc(maps.id)}">Seasonal planting maps and updated quantities ↑</a>` : ''}
       <div class="controls">
         <a class="primary" href="${esc(fileUrl(path + '.html'))}" target="_blank" rel="noopener">Interactive plan ${icon('ArrowUpRight', 16)}</a>
         <a class="outline" href="${esc(fileUrl(path + '.pdf'))}" target="_blank" rel="noopener">Printable guide (PDF) ${icon('ArrowUpRight', 16)}</a>

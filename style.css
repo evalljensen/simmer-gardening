@@ -793,6 +793,100 @@ nav button:focus-visible {
   margin-block: 22px 32px;
   scroll-margin-top: 16px;
 }
+.map-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  background: var(--wash);
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: var(--green);
+  font-weight: 600;
+}
+.map-picker select {
+  font-size: 16px;
+  min-width: min(220px, 100%);
+}
+.map-key {
+  display: inline-block;
+  text-align: center;
+  min-width: 1.6em;
+  border-radius: 50%;
+  background: var(--green);
+  color: white;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-right: 4px;
+}
+.bed-map {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: 12px 28px;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--rule);
+}
+.bed-map h3 {
+  margin-top: 0;
+}
+.bed-map a > svg:not(.icon) {
+  display: block;
+  width: 100%;
+  margin: 12px 0 6px;
+}
+.save-map {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  min-height: 40px;
+  margin-left: 16px;
+}
+.nursery .bed-map ul {
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  gap: 0;
+}
+.bed-map li {
+  display: grid;
+  grid-template-columns: clamp(74px, 8vw, 102px) minmax(0, 1fr);
+  gap: 10px;
+  background: none;
+  padding: 12px 0;
+  border-radius: 0;
+}
+.bed-map li + li {
+  border-top: 1px solid var(--rule);
+}
+.bed-map li svg {
+  width: 100%;
+  border-radius: 6px;
+}
+.bed-map li div > small:last-child {
+  margin-top: 4px;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 600;
+}
+@media screen {
+  .bed-map + .nursery-sheets {
+    display: none;
+  }
+}
+@media screen and (min-width: 1001px) and (min-height: 750px) {
+  .bed-map > div {
+    position: sticky;
+    top: 14px;
+  }
+}
+@media (max-width: 1000px) {
+  .bed-map {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bed-map > div {
+    width: min(100%, 538px);
+  }
+}
 .nursery-sheets {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -835,7 +929,7 @@ nav button:focus-visible {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 12px;
 }
-.nursery li {
+.plant-list li {
   padding: 12px;
   border-radius: 7px;
   background: var(--wash);
