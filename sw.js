@@ -1,4 +1,4 @@
-const CACHE = 'simmer-gardens-v13';
+const CACHE = 'simmer-gardens-v14';
 const files = [
   './',
   'index.html',
@@ -30,6 +30,12 @@ const files = [
   'plans/after-the-crocuses.html',
   'plans/after-the-crocuses.pdf',
   'plans/after-the-crocuses.csv',
+  'plans/nursery/winter.png',
+  'plans/nursery/february.png',
+  'plans/nursery/february-order.csv',
+  'plans/nursery/spring.png',
+  'plans/nursery/peonies.png',
+  'plans/nursery/autumn.png',
 ];
 const data = [
   'garden',
@@ -86,7 +92,7 @@ self.addEventListener('fetch', (event) => {
     (async () => {
       const c = await caches.open(CACHE);
       const cached = await c.match(req, { ignoreSearch: true });
-      if (cached && /\/(images|yard)\//.test(req.url)) return cached;
+      if (cached && /\/(images|yard|plans\/nursery)\//.test(req.url)) return cached;
       try {
         const res = await fetch(req, { cache: 'no-store' });
         if (!res.ok && cached) return cached;
