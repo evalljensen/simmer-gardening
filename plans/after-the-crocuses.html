@@ -1,0 +1,2408 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>After the crocuses · Simmer Gardens</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --ink: #183e32;
+        --green: #28644b;
+        --line: #d6ded4;
+        --purple: #655082;
+        --gray: #4f685f;
+        --wash: #eff3e9;
+      }
+      body {
+        margin: 0;
+        background: #eef0e9;
+        color: var(--ink);
+        font:
+          16px/1.52 Arial,
+          sans-serif;
+      }
+      main {
+        width: min(960px, 100%);
+        margin: auto;
+      }
+      .sheet {
+        background: #fffef9;
+        margin: 18px auto;
+        padding: 42px 50px 48px;
+        scroll-margin-top: 74px;
+        border-radius: 12px;
+      }
+      nav,
+      header,
+      .report,
+      .filters,
+      .carttools {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+      }
+      nav {
+        position: sticky;
+        top: 0;
+        background: #123f32;
+        color: white;
+        overflow: auto;
+        white-space: nowrap;
+        justify-content: center;
+        gap: 22px;
+        padding: 10px 14px;
+        z-index: 2;
+        font-size: 14px;
+      }
+      nav a {
+        color: #f1f2e9;
+        text-decoration: none;
+      }
+      a {
+        color: #315f51;
+        text-underline-offset: 3px;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      select {
+        cursor: pointer;
+        border: 1px solid var(--line);
+        background: #fffef9;
+        padding: 8px 13px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      nav button {
+        color: var(--ink);
+      }
+      button:hover,
+      button[aria-pressed='true'] {
+        color: white;
+        background: var(--green);
+      }
+      header,
+      small {
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        line-height: 1.35;
+        text-transform: uppercase;
+        font-weight: bold;
+      }
+      header {
+        padding-bottom: 13px;
+        border-bottom: 1px solid #bec9ba;
+        margin-bottom: 22px;
+        color: var(--green);
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-weight: 400;
+        line-height: 1.13;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(44px, 7.8vw, 82px);
+        margin: 8px 0 11px;
+        letter-spacing: -3px;
+      }
+      h2 {
+        font-size: clamp(32px, 4.9vw, 49px);
+        margin: 18px 0 14px;
+        letter-spacing: -1.3px;
+      }
+      h3 {
+        font-size: 26px;
+        margin: 12px 0 9px;
+        letter-spacing: -0.5px;
+      }
+      h4 {
+        font-size: 13px;
+        background: var(--wash);
+        margin: 9px 0 0;
+        padding: 5px 7px;
+      }
+      p {
+        margin: 9px 0 14px;
+      }
+      .title small,
+      .zones article > small,
+      .steps small,
+      .bulbplan small {
+        color: var(--purple);
+      }
+      .title h2 {
+        margin-top: 6px;
+      }
+      .caption,
+      .sources,
+      .interactive p,
+      .labels,
+      .carttools span {
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--gray);
+      }
+      .cover {
+        position: relative;
+        border-radius: 9px;
+        overflow: hidden;
+        padding: 35px;
+        min-height: 375px;
+        display: grid;
+        align-items: end;
+        color: white;
+        background: #24473b;
+        isolation: isolate;
+      }
+      .cover img,
+      .cover:after {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .cover:after {
+        content: '';
+        background: linear-gradient(0deg, #061e18ed, #061e1877 47%, transparent 95%);
+      }
+      .cover p {
+        font-size: 18px;
+        max-width: 620px;
+        line-height: 1.4;
+        margin: 0;
+      }
+      .intro {
+        font:
+          20px/1.44 Georgia,
+          serif;
+        color: #345444;
+      }
+      .startband,
+      .pair,
+      .map,
+      .steps,
+      .bulbplan,
+      .agenda > div {
+        display: grid;
+        gap: 26px;
+      }
+      .startband {
+        grid-template-columns: 0.9fr 1.1fr;
+        padding: 24px;
+        margin: 25px 0;
+        background: #204939;
+        color: white;
+        border-radius: 9px;
+      }
+      .startband p,
+      .startband ol,
+      .note,
+      .strip {
+        font-size: 15px;
+      }
+      .startband small {
+        color: #e2dfb7;
+      }
+      .startband ol {
+        padding: 0 0 0 22px;
+        margin: 0;
+      }
+      .startband li {
+        padding: 5px 0 6px 5px;
+      }
+      .startband p,
+      .steps p,
+      .bulbplan p,
+      .note p {
+        margin-bottom: 0;
+      }
+      .steps,
+      .bulbplan {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin: 17px 0 22px;
+      }
+      .steps > div,
+      .bulbplan > div {
+        border-top: 2px solid #94ab94;
+        padding-top: 10px;
+      }
+      .steps strong,
+      .report b {
+        display: block;
+        font:
+          32px Georgia,
+          serif;
+        margin-top: 6px;
+      }
+      .steps p,
+      .bulbplan p {
+        font-size: 15px;
+        margin: 5px 0;
+      }
+      .note,
+      .strip {
+        border-left: 3px solid #8272a0;
+        background: #f4f1f7;
+        padding: 15px 18px;
+        margin: 16px 0;
+      }
+      .strip {
+        line-height: 1.75;
+        padding: 13px;
+      }
+      .pair {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+      }
+      .map {
+        grid-template-columns: 1.85fr 1fr;
+        align-items: center;
+        padding: 18px 24px;
+        background: var(--wash);
+        border-radius: 10px;
+        margin: 19px 0 15px;
+      }
+      .map > div:first-child {
+        text-align: center;
+      }
+      .map svg {
+        width: 100%;
+        display: block;
+        text-anchor: middle;
+        font: bold 16px Arial;
+      }
+      .map h3 {
+        margin-top: 0;
+      }
+      .map p {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        font-size: 15px;
+        line-height: 1.24;
+        margin: 8px 0;
+      }
+      .map p b {
+        border-radius: 50%;
+        width: 29px;
+        height: 29px;
+        text-align: center;
+        padding-top: 5px;
+        color: white;
+      }
+      .map p small,
+      .map p:last-child {
+        font:
+          13px/1.25 Arial,
+          sans-serif;
+        text-transform: none;
+        letter-spacing: 0;
+        color: #4c6256;
+      }
+      .zones img {
+        height: 200px;
+        width: 100%;
+        object-fit: cover;
+        border-radius: 8px;
+        display: block;
+        margin: 9px auto 18px;
+      }
+      .zones article > small {
+        letter-spacing: 1px;
+      }
+      .zones article > p:last-child {
+        margin-bottom: 0;
+      }
+      #presets > div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      #totals,
+      #metricTable {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin: 17px 0;
+      }
+      #totals > div,
+      #metricTable > div {
+        padding: 12px;
+        background: var(--wash);
+        font-size: 14px;
+        border-radius: 7px;
+      }
+      #totals b,
+      #metricTable strong {
+        display: block;
+        font:
+          29px/1.25 Georgia,
+          serif;
+      }
+      .buy {
+        display: grid;
+        grid-template-columns: 54px 37px 1fr 85px 78px 85px;
+        gap: 10px;
+        align-items: baseline;
+        padding: 6px 4px;
+        border-bottom: 1px solid var(--line);
+        font-size: 14px;
+      }
+      .buy input {
+        width: 100%;
+        border: 1px solid #acbbae;
+        background: #fff;
+        color: var(--green);
+        border-radius: 4px;
+        text-align: center;
+        font-weight: bold;
+        padding: 6px 0;
+      }
+      .buy summary {
+        font-weight: bold;
+      }
+      .buy.off {
+        color: #69756c;
+        background: #fafbf7;
+      }
+      summary {
+        cursor: pointer;
+      }
+      .carttools,
+      .filters {
+        justify-content: start;
+        flex-wrap: wrap;
+        margin: 17px 0;
+      }
+      #csv {
+        background: var(--ink);
+        color: white;
+      }
+      .filters label {
+        font-size: 14px;
+      }
+      .filters a {
+        margin-left: auto;
+      }
+      .report {
+        background: #1c4839;
+        color: white;
+        padding: 15px;
+        border-radius: 8px;
+      }
+      .report b {
+        font-size: 23px;
+        margin: 0;
+      }
+      #year {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 4px;
+        margin: 16px 0 6px;
+      }
+      #year button {
+        border: 0;
+        background: #f1f3ea;
+        padding: 9px 1px;
+        min-width: 0;
+        font-size: 13px;
+      }
+      #year button:is(:hover, [aria-pressed='true']) {
+        background: #e3dcec;
+        color: #422e5e;
+        outline: 2px solid #695583;
+      }
+      #year span {
+        display: flex;
+        flex-direction: column;
+        justify-content: end;
+        height: 113px;
+        border-bottom: 1px solid #a9bfae;
+        margin: 6px 0 9px;
+      }
+      #year i {
+        display: block;
+        width: 58%;
+        background: #a897c7;
+        margin: 0 auto;
+      }
+      #year i + i {
+        background: #33745a;
+      }
+      #year strong {
+        font-size: 17px;
+      }
+      #detail {
+        border-block: 1px solid var(--line);
+        font-size: 15px;
+      }
+      #metricTable small {
+        font-size: 11px;
+        letter-spacing: 0.9px;
+      }
+      #metricTable strong {
+        margin-top: 7px;
+      }
+      #metricTable p {
+        margin: 5px 0 0;
+        font-size: 13px;
+        color: var(--gray);
+      }
+      em {
+        color: var(--purple);
+        font-style: normal;
+      }
+      #names {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+      }
+      .agenda > div {
+        grid-template-columns: 105px 1fr;
+        border-top: 1px solid var(--line);
+        gap: 14px;
+        padding: 11px 0;
+        font-size: 15px;
+      }
+      .agenda p {
+        margin: 0;
+      }
+      .bulbplan h3 {
+        font-size: 23px;
+      }
+      @media screen and (max-width: 850px) {
+        nav {
+          justify-content: start;
+        }
+        .sheet {
+          padding: 22px 20px;
+        }
+        .map {
+          padding: 16px;
+        }
+        .buy {
+          grid-template-columns: 46px 28px 1fr 62px 68px 65px;
+          gap: 6px;
+          font-size: 13px;
+        }
+      }
+      @media screen and (max-width: 660px) {
+        .sheet {
+          padding: 24px 15px;
+          margin: 8px 0;
+        }
+        .cover {
+          padding: 19px;
+          min-height: 350px;
+        }
+        .cover p,
+        .intro {
+          font-size: 17px;
+        }
+        header,
+        small {
+          font-size: 10px;
+          letter-spacing: 0.9px;
+        }
+        header span + span {
+          text-align: right;
+        }
+        .pair,
+        .steps,
+        .startband,
+        .map,
+        .bulbplan {
+          grid-template-columns: 1fr;
+          gap: 15px;
+        }
+        #totals,
+        #metricTable {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .buy.labels {
+          display: none;
+        }
+        .buy {
+          grid-template-columns: 45px 1fr 1fr 1fr;
+          align-items: center;
+          padding: 9px 0;
+        }
+        .buy details {
+          grid-row: 1;
+          grid-column: 3/5;
+        }
+        .buy > span:nth-child(2) {
+          grid-row: 1;
+          grid-column: 2;
+        }
+        .buy > span:nth-child(4) {
+          grid-column: 2;
+        }
+        .buy > span:nth-child(4):before {
+          content: 'Space ';
+          display: block;
+        }
+        .buy > span:nth-child(5):before {
+          content: 'Height ';
+          display: block;
+        }
+        .buy > span:last-child:before {
+          content: 'Bloom ';
+          display: block;
+        }
+        .buy span:before {
+          font-size: 10px;
+          text-transform: uppercase;
+          color: var(--purple);
+        }
+        .buy input {
+          padding: 10px 0;
+        }
+        .buy details p {
+          font-size: 12px;
+        }
+        .report {
+          display: block;
+          font-size: 13px;
+        }
+        #year {
+          gap: 2px;
+        }
+        #year button {
+          font-size: 10px;
+        }
+        #year strong {
+          font-size: 13px;
+        }
+        .agenda > div {
+          grid-template-columns: 74px 1fr;
+          gap: 10px;
+        }
+        .carttools button {
+          font-size: 12px;
+        }
+        .startband {
+          padding: 18px;
+        }
+      }
+      @page {
+        size: letter;
+        margin: 0;
+      }
+      @media print {
+        * {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        body {
+          background: white;
+          line-height: 1.4;
+          font-size: 14px;
+        }
+        main {
+          width: 100%;
+        }
+        nav,
+        .interactive {
+          display: none !important;
+        }
+        .sheet {
+          margin: 0;
+          break-before: page;
+          min-height: 10.97in;
+          padding: 36px 43px 30px;
+          border-radius: 0;
+        }
+        .sheet:first-child {
+          break-before: auto;
+        }
+        header {
+          margin-bottom: 18px;
+        }
+        h1 {
+          font-size: 65px;
+        }
+        h2 {
+          font-size: 37px;
+        }
+        h3 {
+          font-size: 24px;
+        }
+        .intro {
+          font-size: 18px;
+        }
+        .cover {
+          min-height: 300px;
+        }
+        .startband p,
+        .startband ol,
+        .note,
+        .strip,
+        .steps p,
+        .bulbplan p {
+          font-size: 14px;
+        }
+        .startband {
+          margin: 18px 0;
+        }
+        .zones img {
+          height: 173px;
+        }
+        .strip {
+          padding: 11px;
+          font-size: 13px;
+        }
+        .map {
+          padding: 13px 20px;
+        }
+        .map p {
+          margin: 6px 0;
+        }
+        .note {
+          padding: 14px;
+        }
+        .caption,
+        .sources {
+          font-size: 12px;
+        }
+        .agenda > div {
+          padding: 8px 0;
+          font-size: 14px;
+        }
+        .buy {
+          padding: 4px 3px;
+          grid-template-columns: 42px 30px 1fr 72px 70px 75px;
+          font-size: 13px;
+          gap: 6px;
+        }
+        .buy input {
+          border: 0;
+          background: none;
+          padding: 0;
+          appearance: textfield;
+        }
+        .buy summary {
+          list-style: none;
+        }
+        .buy p {
+          display: none;
+        }
+        .buy.labels span:nth-child(3) {
+          font-size: 0;
+        }
+        .buy.labels span:nth-child(3):before {
+          content: 'Plant';
+          font-size: 13px;
+        }
+        #cart h4 {
+          margin: 4px 0 0;
+        }
+        .steps,
+        .bulbplan {
+          margin: 13px 0;
+        }
+        #totals {
+          margin: 12px 0;
+        }
+        #totals > div {
+          padding: 8px 11px;
+        }
+        #year span {
+          height: 160px;
+        }
+        #compare .note {
+          margin-top: 23px;
+        }
+      }
+
+      @media print {
+        .sheet {
+          width: 100%;
+          padding: 32px 43px 27px;
+          min-height: 0;
+        }
+        main {
+          width: 100%;
+          zoom: 0.88;
+        }
+        .map svg {
+          max-height: 277px;
+        }
+        .map p {
+          margin: 4px 0;
+        }
+        #shop .buy {
+          padding-block: 3px;
+        }
+        #shop h4 {
+          padding: 4px 7px;
+        }
+      }
+      @media print {
+        #shop .buy {
+          padding-block: 2px;
+        }
+        #shop .note {
+          font-size: 13px;
+          margin-top: 9px;
+          padding-block: 9px;
+        }
+        #shop .caption {
+          margin: 7px 0;
+        }
+        #shop h2 {
+          margin-bottom: 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a id="journal-link" href="../#journal/after-the-crocuses">← Journal</a><a href="#start">Start</a
+      ><a href="#sun">Peonies</a><a href="#shade">Shade</a><a href="#entry">Entry</a
+      ><a href="#shop">Shopping</a><a href="#compare">Analytics</a><a href="#fall">Fall</a
+      ><button onclick="window.print()">Print</button>
+    </nav>
+    <main>
+      <section class="sheet" id="start">
+        <header>
+          <span>Simmer Gardens &nbsp; / &nbsp; Seattle</span
+          ><span>01 &nbsp; Front garden · 2027–28</span>
+        </header>
+        <div class="cover">
+          <img src="../yard/front-33.jpg" alt="Summer view of the open front lawn and shrub borders" />
+          <div>
+            <small>Planting proposal &nbsp; · &nbsp; Atlas 1, 2, 3, 7 &amp; 10</small>
+            <h1>After the crocuses</h1>
+            <p>
+              White peonies above a river of blue. Ferns under the trees. A second season of flowers just
+              as the cherries go quiet.
+            </p>
+          </div>
+        </div>
+        <p class="caption">
+          Your July walkthrough looking across the lawn. This is the existing garden. Drawings and
+          quantities below are proposals.
+        </p>
+        <h2>Make the edges generous first.</h2>
+        <p class="intro">
+          The trees and shrubs already give this garden height. What’s missing is a middle layer that
+          stays visible after the bulbs disappear. Leave the center open. Build one deep, sunny curve of
+          peonies, then repeat white flowers and blue accents along the paths to the carport.
+        </p>
+        <div class="startband">
+          <div>
+            <small>If you have one weekend</small>
+            <h3>Eleven plants. Three views.</h3>
+            <p>
+              Finish these small groups before spreading out. Buy outdoor-grown plants with established
+              roots. The fern, coral bells and sedge give the quickest change in silhouette.
+            </p>
+          </div>
+          <ol>
+            <li><b>#7</b> One sword fern and three white bigroot geraniums beside the drive.</li>
+            <li><b>#2</b> Three ‘Autumn Bride’ coral bells together at the lawn edge.</li>
+            <li><b>#3</b> One striped sedge and three blue-and-white violas beside the carport.</li>
+          </ol>
+        </div>
+        <h3>One order at a time</h3>
+        <div class="steps">
+          <div>
+            <small>Now to Feb 25, 2027</small><strong>11 → 28</strong>
+            <p>
+              Rooted plants, including the starter eleven. Add a white winter heath drift, the rest of #7
+              and the first sunny edge only if they fit.
+            </p>
+          </div>
+          <div>
+            <small>March to May</small><strong>17 + 3</strong>
+            <p>
+              Up to 17 spring additions. Reserve three peonies for late spring in pots or autumn as bare
+              roots.
+            </p>
+          </div>
+          <div>
+            <small>September to November</small><strong>Up to 105</strong>
+            <p>
+              Bulbs and corms in nine loose drifts. These are for 2028. Skip any group without its own
+              patch of suitable ground.
+            </p>
+          </div>
+        </div>
+        <div class="note">
+          <b>Weather decides the date.</b> If a handful of soil smears, water pools, the ground is frozen
+          or a hard freeze is forecast, wait. Dry shade in July can be soaked in February. Use empty pots
+          to test spacing. Keep peonies, iris and bulbs out of reach of pets and children.
+        </div>
+        <p class="caption interactive">
+          Choose a planting stage in <a href="#shop">Shopping</a> to change the quantities and update the
+          <a href="#compare">before-and-after analysis</a>. Nothing is added to your planted inventory.
+        </p>
+      </section>
+
+      <section class="sheet" id="sun">
+        <header>
+          <span>01 &nbsp; / &nbsp; Lawn and curved border</span><span>02 &nbsp; The sunny bed</span>
+        </header>
+        <div class="title">
+          <small>The focal point &nbsp; · &nbsp; White, cobalt and violet</small>
+          <h2>A pair of singles and a fragrant double</h2>
+        </div>
+        <p class="intro">
+          Use the brightest stretch of lawn edge for three peonies. Arrange the group for the view from
+          the walk. Put the double in the middle where you can enjoy the scent. Repeat the open white
+          flowers on either side, then let violet spires and white daisies take over.
+        </p>
+        <div class="map" id="bed"></div>
+        <div class="pair">
+          <div>
+            <h3>Choose the site before the cultivar.</h3>
+            <p>
+              Look for <b>six or more hours of direct sun after leaf-out</b>, free drainage and no
+              competition from large tree roots. The app labels the lawn sunny, but the walk shows canopy
+              shade. A bright February afternoon won’t settle this.
+            </p>
+            <p>
+              The plan needs a clear <b>12 × 7 ft</b> crescent outside the mown strip. For a small site,
+              use one ‘Festiva Maxima’, one sage, one coneflower and two candytuft in about 5 × 7 ft. If
+              #1 is too shaded, test a sunny, level, accessible pocket near #9, clear of rose roots and
+              the bank. Otherwise keep the peonies on hold.
+            </p>
+          </div>
+          <div>
+            <h3>Choose one planting window.</h3>
+            <p>
+              <b>Reserve now.</b> Choose two ‘Krinkled White’ singles for open pollen centers and one
+              fragrant ‘Festiva Maxima’ with fine crimson flecks. Allow about 42″ between centers.
+            </p>
+            <p>
+              <b>For earlier enjoyment</b> choose well-rooted, outdoor-grown potted plants already in bud
+              in May. Plant at nursery depth. <b>For best bare-root establishment</b> reserve 3–5 eye
+              divisions for September–October. Keep the upper eyes about 1″ below finished soil. Keep
+              mulch off crowns and put a support ring around the double as growth starts.
+            </p>
+          </div>
+        </div>
+        <div class="note">
+          <b>What you’ll see.</b> The 400 ‘Jessie’ starflowers and 100 ‘Pueblo’ daffodils already carry
+          spring. Keep the lawn bulbs intact. The new peony foliage stays after bloom, coneflowers pick
+          up July–September, and candytuft carries a low green edge into winter. Expect a fuller peony
+          show in years two and three.
+        </div>
+        <p class="caption">
+          Shade fallback for the opposite curve · Repeat three coral bells in a moist bright gap or three
+          white bigroot geraniums where it runs dry. Use these as substitutes. Never cut through roots or
+          cover existing bulbs with new sod.
+        </p>
+      </section>
+
+      <section class="sheet" id="shade">
+        <header>
+          <span>07 &amp; 02 &nbsp; / &nbsp; Two kinds of shade</span
+          ><span>03 &nbsp; The woodland edge</span>
+        </header>
+        <div class="title">
+          <small>Start where the ground feels empty</small>
+          <h2>Give the shade a permanent shape.</h2>
+        </div>
+        <div class="pair zones">
+          <article>
+            <img
+              src="../yard/front-12.jpg"
+              alt="Shade under the conifer branches along the side fence"
+            /><small>07 &nbsp; / &nbsp; Right of the drive facing the house</small>
+            <h3>Ferns first, iris in the light</h3>
+            <p>
+              Protect the two existing irises, striped squill, Muscari and possible ‘Blue Marlin’. Keep
+              the possible Christmas box for winter fragrance. In the darkest pockets, judge success by
+              foliage.
+            </p>
+            <div class="strip">
+              <b>Fence</b> &nbsp; 1 fern · bulb gap · 1 fern<br /><b>Middle</b> &nbsp; 3 white geraniums
+              · gap · 2 more<br /><b>Drive</b> &nbsp; 3 lilyturf · 1 iris in the brightest gap
+            </div>
+            <p>
+              <b>Allow about 12 × 5 ft</b> in broken pockets. Put the sword ferns at least 3–4 ft apart,
+              away from the car doors. The geranium leaves are aromatic and the upright lilyturf repeats
+              the blades of the spring bulbs. Buy clumping <i>Liriope muscari</i>. It differs from the
+              grape hyacinth already here.
+            </p>
+            <p>
+              <b>The one iris I’d try</b> is ‘Canyon Snow’. Its white flowers rise to about 18″ in
+              April–May above evergreen fans. Use one pot with intact roots in March or April, on the
+              open, free-draining margin. Wait until new growth is active. In solid shade, skip it. If it
+              thrives, repeat with two more in 2028.
+            </p>
+            <p>
+              Keep the root ball lightly moist as it settles. Avoid a wet summer crown. Never divide the
+              two mystery irises to make this planting.
+            </p>
+          </article>
+          <article>
+            <img src="../yard/front-21.jpg" alt="Rhododendron and tree trunks beside the lawn" /><small
+              >02 &nbsp; / &nbsp; Cherry border</small
+            >
+            <h3>Turn spring into September.</h3>
+            <p>
+              The cherry border has four plants listed for April bloom, one for August and none for
+              September. Start with these three groups in gaps beyond the trunks.
+            </p>
+            <div class="strip">
+              <b>Outer bend</b> &nbsp; 1 white wood aster<br /><b>Cool pocket</b> &nbsp; 3 ‘Autumn Bride’
+              together<br /><b>Lawn side</b> &nbsp; 2 separated ‘Rozanne’ mounds
+            </div>
+            <p>
+              In a run of roughly <b>12–15 × 4 ft</b>, plant the coral bells first where the soil holds
+              some moisture. Their maple-like leaves give the bed a broad base. Airy white stems rise
+              above them in late summer.
+            </p>
+            <p>
+              <b>Blue from June into fall.</b> Leave three feet or more for each ‘Rozanne’. Favor light
+              shade and reliable summer water. In a dry pocket, substitute #7’s bigroot geranium and
+              expect a shorter flowering season.
+            </p>
+            <p>
+              <b>White stars from August.</b> Start with one white wood aster in a bounded patch with
+              several hours of light. It travels by rhizomes. Skip it where it could run into the lawn or
+              bulbs.
+            </p>
+            <p>
+              The cherries, crabapple and evergreen shrubs supply the upper layer. Keep trunk flares
+              clear. Fit small pots between roots by hand. If the trowel hits wood, move the pot.
+            </p>
+          </article>
+        </div>
+        <div class="note">
+          <b>Dry-shade rule.</b> A big canopy can intercept rain. Check soil just inside a root ball and
+          beside it. Water slowly when it starts drying, even under established conifers. Use a thin leaf
+          mulch around them. Avoid raising the grade around trees.
+        </div>
+      </section>
+
+      <section class="sheet" id="entry">
+        <header>
+          <span>03 &amp; 10 &nbsp; / &nbsp; Carport and road</span><span>04 &nbsp; Small spaces</span>
+        </header>
+        <div class="title">
+          <small>Two small repeats &nbsp; · &nbsp; Protect the harvest</small>
+          <h2>Carry the white all the way to the street.</h2>
+        </div>
+        <div class="pair zones">
+          <article>
+            <img
+              src="../yard/front-43.jpg"
+              alt="Masonry planter under the carport roof and four hanging baskets"
+            /><small>03 &nbsp; / &nbsp; Trough and four baskets</small>
+            <h3>A stripe beneath the roof</h3>
+            <p>
+              The walk shows a planted trough and four baskets. Their identities are unresolved. Keep the
+              returning plants and red flowers. The chart has no identified profiles here yet.
+            </p>
+            <p>
+              <b>February.</b> In a clear, draining two-foot section with bright light, set three hardy
+              violas 8″ apart, blue–white–blue. Use one striped ‘Evergold’ sedge for year-round shape, in
+              its own 14–16″ pot if the trough is crowded. The violas are temporary.
+            </p>
+            <p>
+              <b>May.</b> After the violas, let two violet-blue Dalmatian bellflowers spill over a bright
+              3 ft stretch or two separate pots. Grow one culinary thyme plant in a clean, sunny pot on
+              the house side, away from exhaust. If unsuitable, use #5 instead. Keep its soil drier than
+              the violas’.
+            </p>
+            <p>
+              <b>Optional summer color.</b> After frost risk, try one white-flowered trailing fuchsia
+              only in a vacant bright basket. Check the weight and daily water demand before filling
+              more. This seasonal extra is outside the shopping total.
+            </p>
+          </article>
+          <article>
+            <img
+              src="../yard/front-1.jpg"
+              alt="Low wall and existing evergreen masses along the road"
+            /><small>10 &nbsp; / &nbsp; The three roadside blueberries</small>
+            <h3>A low winter ribbon</h3>
+            <p>
+              This front edge already looks dense in the footage. The blueberries and mixed crocuses came
+              later. Leave their root zones intact. Any open ground at the front of the planting is
+              valuable.
+            </p>
+            <p>
+              <b>February.</b> If there is a separate 6 × 2 ft sunny, well-drained, acidic pocket, plant
+              three white winter heaths about 2 ft apart. They should read as a single low, white
+              cushion. Skip them if the hedge already fills the space.
+            </p>
+            <p>
+              <b>Spring.</b> Five clumping alpine strawberries could follow the crocuses with white
+              flowers and fruit. Allow a separate 6 × 1½ ft strip on the clean, inward side with light
+              and water. If road spray, soil history or root competition is a concern, grow them in clean
+              planters on the patio instead.
+            </p>
+            <p>
+              Retain a picking route, clear driver sightlines and working irrigation. Keep all digging
+              outside blueberry feeding roots. Avoid lime in the blueberry bed.
+            </p>
+          </article>
+        </div>
+        <div class="note">
+          <b>Two optional plants for September height.</b> A single ‘Snow Flurry’ heath aster can cover a
+          separate 4 ft sunny patch at the end of #1 with a low white carpet. In #2 choose one tall blue
+          wood aster labeled 3–4 ft in a separate airy, partly shaded pocket. Its pale blue stars rise
+          behind the coral bells. Remove spent heads before it seeds. The full list includes both. Set
+          quantities to zero if space is tight.
+        </div>
+        <div class="note">
+          <b>My only extra priority · #12, backyard.</b> For a matching pink while your azalea flowers,
+          test three ‘Bressingham Ruby’ bergenias in one bright, partly shaded spot across the lawn,
+          spaced 18–24″ apart. In April or May, choose pots actually flowering on the azalea’s peak day.
+          If the timing misses, leave the trio at the nursery. This optional echo stays separate from the
+          front garden totals.
+        </div>
+        <p class="caption">
+          If you move an edible to the back, set its quantity to zero on the front shopping list so the
+          chart reflects its new location. Keep ornamental and culinary plants clearly labeled.
+        </p>
+      </section>
+      <section class="sheet" id="shop">
+        <header>
+          <span>Simmer Gardens &nbsp; / &nbsp; Nursery copy</span
+          ><span>05 &nbsp; Quantities &amp; spacing</span>
+        </header>
+        <div class="title">
+          <small>One complete planting of each area</small>
+          <h2>Buy in waves.</h2>
+        </div>
+        <p>
+          Counts are targets for the example spaces. Measure free ground first. Allow the listed center
+          spacing or more if the tag calls for it.
+        </p>
+        <div id="presets" class="interactive"></div>
+        <div id="totals" aria-live="polite"></div>
+        <div id="cart"></div>
+        <div class="interactive carttools">
+          <button id="csv">Save shopping list · CSV</button
+          ><button id="restore">Restore full plan</button><span id="saving"></span>
+        </div>
+        <p class="caption">
+          Timing is cumulative. The starter quantities are included in February. Pots are individual
+          plants. The final three rows count individual bulbs or corms. Times are Seattle estimates. No
+          stock or prices have been assumed.
+        </p>
+        <div class="note">
+          <b>How to source it.</b> Try <a href="https://www.swansonsnursery.com/">Swansons</a> and
+          <a href="https://www.skynursery.com/">Sky</a> for hardy, outdoor-grown plants. Ask for 4″ or
+          quart pots to fit root gaps, gallon plants for focal points. Try
+          <a href="https://peonyparadise.com/">Adelman in Oregon</a> for fall divisions and
+          <a href="https://brentandbeckysbulbs.com/">Brent &amp; Becky’s</a> for fall bulbs. Confirm
+          cultivar, delivery date and cost including shipping. Substitute a later delivery for a forced
+          plant.
+        </div>
+      </section>
+      <section class="sheet" id="compare">
+        <header>
+          <span>Simmer Gardens &nbsp; / &nbsp; Seasonal comparison</span
+          ><span>06 &nbsp; The eight measures</span>
+        </header>
+        <div class="title">
+          <small>Existing records vs. selected planting</small>
+          <h2>What changes after spring?</h2>
+        </div>
+        <div class="filters interactive">
+          <label
+            >Area
+            <select id="zone">
+              <option value="0">All five areas</option>
+              <option value="1">#1 Lawn &amp; curve</option>
+              <option value="2">#2 Cherry border</option>
+              <option value="3">#3 Carport</option>
+              <option value="7">#7 Dry shade</option>
+              <option value="10">#10 Roadside</option>
+            </select></label
+          ><label
+            >Month
+            <select id="month"></select></label
+          ><a href="#shop">Adjust plants ↑</a>
+        </div>
+        <div id="compareText"></div>
+        <div id="year"></div>
+        <p class="caption">
+          Bars count profiles with a bloom window. Dark green is existing, lilac is added. Each profile
+          counts once even in a large drift.
+          <span class="interactive">Tap a month to change the comparison.</span>
+        </p>
+        <div id="detail"></div>
+        <div id="metricTable"></div>
+        <details class="interactive" id="recordDetails">
+          <summary>Plant names behind the numbers</summary>
+          <div id="names"></div>
+        </details>
+        <div class="note">
+          <b>How to read this.</b> This models a settled planting in a typical year, assuming suitable
+          light, water and room. Color, height and texture count groups. Other rows count profiles.
+          Calendar overlap cannot prove simultaneous bloom. The iris and lilyturf may flower sparsely in
+          shade. Repeat salvia bloom is excluded. The spring violas count only for their display season.
+        </div>
+        <p class="caption">
+          Existing data come from Simmer Gardens, including tentative assignments. #1 combines lawn and
+          opposite curve. #3 combines trough and baskets. A mixed crocus group is counted once locally
+          and may overlap a named variety elsewhere. Newly reported crocus coverage across the front is
+          treated as planted ground, without inventing varieties, dates or quantities. An empty record
+          leaves the question open.
+        </p>
+      </section>
+      <section class="sheet" id="fall">
+        <header>
+          <span>Simmer Gardens &nbsp; / &nbsp; Second spring</span
+          ><span>07 &nbsp; Planting calendar</span>
+        </header>
+        <div class="title">
+          <small>December 2026 through September 2028</small>
+          <h2>Leave room for the second wave.</h2>
+        </div>
+        <div class="agenda">
+          <div>
+            <b>Dec–Jan</b>
+            <p>
+              Choose the small groups first. Lay empty pots in place. Reserve peonies, mark the two
+              existing irises and treat all five zones as occupied by bulbs. Leave uncertain ground alone
+              until it emerges. Start the evergreen groups only in workable soil.
+            </p>
+          </div>
+          <div>
+            <b>Feb 1–25</b>
+            <p>
+              Start with the 11 plants on page one. Add only what fits in clear gaps. Prioritize visible
+              winter foliage and heath in flower before dormant pots. Check first-season watering access
+              now. A late freeze moves the remaining work to March.
+            </p>
+          </div>
+          <div>
+            <b>Mar–Apr</b>
+            <p>
+              Photograph and flag the spring drifts before digging. Set the iris, hardy geraniums, white
+              wood aster and strawberries. Add the two optional asters in April if space allows. Keep
+              bulb leaves until yellow. Recheck light after leaf-out.
+            </p>
+          </div>
+          <div>
+            <b>May–June</b>
+            <p>
+              Set bellflowers, coneflowers and thyme after cold wet weather. Choose potted peonies only
+              if sun and drainage check out. In June photograph the view from the street, mark gaps and
+              reserve autumn stock, checking the uncertain white camas order first.
+            </p>
+          </div>
+          <div>
+            <b>Jul–Aug</b>
+            <p>
+              Test soil under the canopy and beneath the roof. Water new plants deeply as the root zone
+              begins to dry. Check pots daily during heat. Keep the lawn open and map where the blue
+              groundcover can spread. Delay new planting in heat.
+            </p>
+          </div>
+          <div>
+            <b>Sep–Oct</b>
+            <p>
+              Plant the peony roots if you skipped pots. After autumn rains return, repeat the
+              best-performing group only where there is room. Divide nothing newly planted. Leave
+              coneflower seed heads standing for birds.
+            </p>
+          </div>
+          <div>
+            <b>Oct–Nov</b>
+            <p>
+              Plant bulbs and corms in the marked gaps before prolonged cold or saturation. Dig small
+              holes by hand, points up. Use the supplier’s depth for that bulb size. Don’t plant all 105
+              if the clear footprints below aren’t available.
+            </p>
+          </div>
+        </div>
+        <div class="bulbplan">
+          <div>
+            <small>#1 &nbsp; Moist spring shoulder</small>
+            <h3>30 blue camas</h3>
+            <p>
+              3 groups of 10. Reserve about 2 × 2 ft per group apart from the peony crowns. About 6″
+              apart, 5–6″ deep.
+            </p>
+          </div>
+          <div>
+            <small>#2 &nbsp; Bright outer edge</small>
+            <h3>30 white camas</h3>
+            <p>
+              3 groups of 10. Same footprint, 5–6″ apart, about 5″ deep. Skip dry root mats. Allow the
+              leaves to fade.
+            </p>
+          </div>
+          <div>
+            <small>#1 &nbsp; Summer-dry lip</small>
+            <h3>45 ‘Queen Fabiola’</h3>
+            <p>
+              3 groups of 15, about 18 × 18″ each, 3–4″ apart, 3″ deep. Keep clear of the watered camas
+              pockets.
+            </p>
+          </div>
+        </div>
+        <p>
+          <b>In 2028.</b> Compare the same view in April, June and September. Repeat the iris if it
+          flowers and the geranium if it leaves the bulb drifts visible. Fill the largest remaining bare
+          patch with a repeat before adding a new variety.
+        </p>
+        <div class="note">
+          <b>Family and pet safety.</b> Peonies and iris can poison pets. Use inaccessible locations or
+          omit them. Keep children and pets away from rhizomes, bulbs and ornamental berries. Treat all
+          ornamental bulbs as inedible. Keep camas separate from food crops because of dangerous
+          lookalikes. Avoid true lilies and daylilies around cats.
+        </div>
+        <div class="sources">
+          <b>Growing references</b> &nbsp;
+          <a href="https://americanpeonysociety.org/learn/growing/planting/">Peony roots</a> ·
+          <a href="https://www.rhs.org.uk/plants/peony/herbaceous/growing-guide">Potted peonies</a> ·
+          <a href="https://americanpeonysociety.org/cultivars/peony-registry/krinkled-white/"
+            >Krinkled White</a
+          >
+          ·
+          <a href="https://americanpeonysociety.org/cultivars/peony-registry/festiva-maxima/"
+            >Festiva Maxima</a
+          >
+          · <a href="https://www.rhs.org.uk/plants/types/perennials/planting">Perennial timing</a> ·
+          <a href="https://xeraplants.com/plants/iris-douglasiana/">Pacific iris</a> ·
+          <a href="https://xeraplants.com/genus/polystichum/">Ferns</a> ·
+          <a href="https://plants.ces.ncsu.edu/plants/liriope-muscari/">Lilyturf</a> ·
+          <a href="https://plants.ces.ncsu.edu/plants/eurybia-divaricata/">White wood aster</a> ·
+          <a href="https://xeraplants.com/plants/geranium-rozanne/">Rozanne</a> ·
+          <a href="https://xeraplants.com/genus/camassia/">Blue camas</a> ·
+          <a href="https://www.johnscheepers.com/camassia-leichtlinii-alba.html">White camas</a> ·
+          <a href="https://www.gardenia.net/plant/triteleia-laxa-queen-fabiola">Triteleia</a> ·
+          <a href="https://plants.ces.ncsu.edu/plants/symphyotrichum-cordifolium/">Blue wood aster</a> ·
+          <a href="https://www.plantdelights.com/products/aster-ericoides-snow-flurry">Snow Flurry</a> ·
+          ASPCA
+          <a href="https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/peony"
+            >peony</a
+          >
+          /
+          <a href="https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/iris"
+            >iris</a
+          >
+          ·
+          <a
+            href="https://www.fda.gov/animal-veterinary/animal-health-literacy/lovely-lilies-and-curious-cats-dangerous-combination"
+            >FDA and cats</a
+          >
+        </div>
+      </section>
+    </main>
+    <script>
+      if (location.protocol === 'blob:') document.getElementById('journal-link').remove();
+      const garden = {
+        base: [
+          {
+            id: 'ipheion-jessie',
+            z: 1,
+            name: 'Ipheion Jessie',
+            uncertain: false,
+            bloom: [3, 4, 5],
+            color: ['blue'],
+            height: ['Low · under 1 ft'],
+            scent: [3, 4, 5],
+            food: [],
+            forage: [3, 4, 5],
+            texture: ['Fine'],
+            leaf: [2, 3, 4, 5, 6],
+            evergreen: false,
+          },
+          {
+            id: 'narcissus-pueblo',
+            z: 1,
+            name: 'Narcissus Pueblo',
+            uncertain: false,
+            bloom: [3, 4],
+            color: ['white'],
+            height: ['Low · under 1 ft'],
+            scent: [3, 4],
+            food: [],
+            forage: [],
+            texture: ['Fine'],
+            leaf: [2, 3, 4, 5, 6],
+            evergreen: false,
+          },
+          {
+            id: 'rhododendron',
+            z: 1,
+            name: 'Rhododendrons',
+            uncertain: true,
+            bloom: [3, 4, 5, 6],
+            color: [],
+            height: ['Upper · 3–8 ft'],
+            scent: [],
+            food: [],
+            forage: [3, 4, 5, 6],
+            texture: ['Bold'],
+            leaf: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            evergreen: true,
+          },
+          {
+            id: 'apple',
+            z: 2,
+            name: 'Apple',
+            uncertain: false,
+            bloom: [4, 5],
+            color: ['white'],
+            height: [],
+            scent: [4, 5],
+            food: [],
+            forage: [4, 5],
+            texture: ['Leafy'],
+            leaf: [4, 5, 6, 7, 8, 9, 10],
+            evergreen: false,
+          },
+          {
+            id: 'sweet-cherry',
+            z: 2,
+            name: 'Sweet cherry',
+            uncertain: false,
+            bloom: [3, 4],
+            color: ['white'],
+            height: [],
+            scent: [],
+            food: [6, 7],
+            forage: [3, 4],
+            texture: ['Leafy'],
+            leaf: [4, 5, 6, 7, 8, 9, 10],
+            evergreen: false,
+          },
+          {
+            id: 'hostas',
+            z: 2,
+            name: 'Hostas',
+            uncertain: true,
+            bloom: [6, 7, 8],
+            color: [],
+            height: ['Middle · 1–3 ft'],
+            scent: [],
+            food: [],
+            forage: [6, 7, 8],
+            texture: ['Bold'],
+            leaf: [5, 6, 7, 8, 9, 10],
+            evergreen: false,
+          },
+          {
+            id: 'crocus-blue-marlin',
+            z: 2,
+            name: 'Crocus Blue Marlin',
+            uncertain: true,
+            bloom: [2, 3],
+            color: ['blue', 'violet'],
+            height: ['Low · under 1 ft'],
+            scent: [],
+            food: [],
+            forage: [2, 3],
+            texture: ['Fine'],
+            leaf: [2, 3, 4, 5],
+            evergreen: false,
+          },
+          {
+            id: 'rhododendron',
+            z: 2,
+            name: 'Rhododendrons',
+            uncertain: false,
+            bloom: [3, 4, 5, 6],
+            color: [],
+            height: ['Upper · 3–8 ft'],
+            scent: [],
+            food: [],
+            forage: [3, 4, 5, 6],
+            texture: ['Bold'],
+            leaf: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            evergreen: true,
+          },
+          {
+            id: 'camellia',
+            z: 2,
+            name: 'Camellia',
+            uncertain: false,
+            bloom: [2, 3, 4],
+            color: [],
+            height: ['Tall · 8 ft+'],
+            scent: [],
+            food: [],
+            forage: [],
+            texture: ['Leafy'],
+            leaf: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            evergreen: true,
+          },
+          {
+            id: 'crocus-blue-marlin',
+            z: 7,
+            name: 'Crocus Blue Marlin',
+            uncertain: true,
+            bloom: [2, 3],
+            color: ['blue', 'violet'],
+            height: ['Low · under 1 ft'],
+            scent: [],
+            food: [],
+            forage: [2, 3],
+            texture: ['Fine'],
+            leaf: [2, 3, 4, 5],
+            evergreen: false,
+          },
+          {
+            id: 'striped-squill',
+            z: 7,
+            name: 'Striped squill',
+            uncertain: false,
+            bloom: [3, 4],
+            color: ['blue', 'white'],
+            height: ['Low · under 1 ft'],
+            scent: [],
+            food: [],
+            forage: [3, 4],
+            texture: ['Fine'],
+            leaf: [2, 3, 4, 5, 6],
+            evergreen: false,
+          },
+          {
+            id: 'muscari-plumosum',
+            z: 7,
+            name: 'Muscari Plumosum',
+            uncertain: false,
+            bloom: [4, 5],
+            color: ['violet'],
+            height: ['Middle · 1–3 ft'],
+            scent: [],
+            food: [],
+            forage: [],
+            texture: ['Fine'],
+            leaf: [2, 3, 4, 5, 6],
+            evergreen: false,
+          },
+          {
+            id: 'sweet-box',
+            z: 7,
+            name: 'Sweet box (Christmas box)',
+            uncertain: true,
+            bloom: [1, 2, 3],
+            color: ['white'],
+            height: ['Upper · 3–8 ft'],
+            scent: [1, 2, 3],
+            food: [],
+            forage: [1, 2, 3],
+            texture: ['Leafy'],
+            leaf: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            evergreen: true,
+          },
+          {
+            id: 'rhododendron',
+            z: 7,
+            name: 'Rhododendrons',
+            uncertain: false,
+            bloom: [3, 4, 5, 6],
+            color: [],
+            height: ['Upper · 3–8 ft'],
+            scent: [],
+            food: [],
+            forage: [3, 4, 5, 6],
+            texture: ['Bold'],
+            leaf: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            evergreen: true,
+          },
+          {
+            id: 'acanthus',
+            z: 7,
+            name: "Bear's breeches (Acanthus)",
+            uncertain: false,
+            bloom: [6, 7, 8],
+            color: ['white', 'violet'],
+            height: ['Upper · 3–8 ft'],
+            scent: [],
+            food: [],
+            forage: [],
+            texture: ['Bold'],
+            leaf: [4, 5, 6, 7, 8, 9, 10],
+            evergreen: false,
+          },
+          {
+            id: 'camellia',
+            z: 7,
+            name: 'Camellia',
+            uncertain: true,
+            bloom: [2, 3, 4],
+            color: [],
+            height: ['Tall · 8 ft+'],
+            scent: [],
+            food: [],
+            forage: [],
+            texture: ['Leafy'],
+            leaf: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            evergreen: true,
+          },
+          {
+            id: 'iris',
+            z: 7,
+            name: 'Iris',
+            uncertain: false,
+            bloom: [],
+            color: [],
+            height: [],
+            scent: [],
+            food: [],
+            forage: [],
+            texture: ['Fine'],
+            leaf: [4, 5, 6, 7, 8, 9, 10],
+            evergreen: false,
+          },
+          {
+            id: 'blueberry',
+            z: 10,
+            name: 'Blueberry',
+            uncertain: false,
+            bloom: [4, 5],
+            color: ['white'],
+            height: [],
+            scent: [],
+            food: [6, 7, 8, 9],
+            forage: [4, 5],
+            texture: ['Leafy'],
+            leaf: [4, 5, 6, 7, 8, 9, 10],
+            evergreen: false,
+          },
+          {
+            id: 'rhododendron',
+            z: 10,
+            name: 'Rhododendrons',
+            uncertain: true,
+            bloom: [3, 4, 5, 6],
+            color: [],
+            height: ['Upper · 3–8 ft'],
+            scent: [],
+            food: [],
+            forage: [3, 4, 5, 6],
+            texture: ['Bold'],
+            leaf: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            evergreen: true,
+          },
+          {
+            id: 'crocus-mixed',
+            z: 10,
+            name: 'Mixed spring crocuses',
+            uncertain: false,
+            bloom: [2, 3],
+            color: [],
+            height: ['Low · under 1 ft'],
+            scent: [],
+            food: [],
+            forage: [2, 3],
+            texture: ['Fine'],
+            leaf: [2, 3, 4, 5],
+            evergreen: false,
+          },
+        ],
+        adds: [
+          {
+            id: 'fern',
+            z: 7,
+            name: 'Western sword fern',
+            latin: 'Polystichum munitum',
+            qty: 2,
+            start: 1,
+            phase: 1,
+            space: '36–48″',
+            tall: [24, 48],
+            tip: 'One anchor at each end. Allow 3–4 ft of spread per fern, away from car doors.',
+            bloom: [],
+            color: [],
+            texture: ['Divided'],
+            leaf: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            height: [],
+            forage: [],
+            evergreen: true,
+            food: [],
+            scent: [],
+            features: 'evergreen',
+          },
+          {
+            id: 'white',
+            z: 7,
+            name: 'Bigroot geranium ‘White-Ness’',
+            latin: 'Geranium macrorrhizum',
+            qty: 5,
+            start: 3,
+            phase: 1,
+            space: '18–24″',
+            tall: [10, 16],
+            tip: 'Repeat as two loose groups of 3 and 2. Aromatic leaves. Clip the edge to protect bulb pockets.',
+            bloom: [5, 6],
+            color: ['white'],
+            texture: ['Divided'],
+            leaf: [3, 4, 5, 6, 7, 8, 9, 10, 11],
+            height: ['Middle · 1–3 ft'],
+            forage: [5, 6],
+            evergreen: false,
+            food: [],
+            scent: [3, 4, 5, 6, 7, 8, 9, 10, 11],
+            features: 'aroma bee',
+          },
+          {
+            id: 'alum',
+            z: 2,
+            name: 'Coral bells ‘Autumn Bride’',
+            latin: 'Heuchera villosa',
+            qty: 3,
+            start: 3,
+            phase: 1,
+            space: '24–30″',
+            tall: [24, 36],
+            tip: 'Three broad leafy mounds in the cooler pocket with summer moisture. White flower wands above the leaves.',
+            bloom: [8, 9, 10],
+            color: ['white'],
+            texture: ['Bold'],
+            leaf: [3, 4, 5, 6, 7, 8, 9, 10, 11],
+            height: ['Middle · 1–3 ft'],
+            forage: [8, 9, 10],
+            evergreen: false,
+            food: [],
+            scent: [],
+            features: 'bee',
+          },
+          {
+            id: 'sedge',
+            z: 3,
+            name: 'Sedge ‘Evergold’',
+            latin: 'Carex oshimensis',
+            qty: 1,
+            start: 1,
+            phase: 1,
+            space: '18–24″',
+            tall: [10, 14],
+            tip: 'Use a separate 14–16″ draining pot by the entrance if the trough is narrow. Keep clear of vehicles.',
+            bloom: [],
+            color: [],
+            texture: ['Fine'],
+            leaf: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            height: [],
+            forage: [],
+            evergreen: true,
+            food: [],
+            scent: [],
+            features: 'evergreen',
+          },
+          {
+            id: 'viola',
+            z: 3,
+            name: 'Blue and white violas',
+            latin: 'Viola hybrids · seasonal',
+            qty: 3,
+            start: 3,
+            phase: 1,
+            space: '8″',
+            tall: [5, 8],
+            tip: 'One blue–white–blue run in 2 ft of open trough. Use outdoor-hardened stock. A spring display only.',
+            bloom: [3, 4, 5],
+            color: ['blue', 'white'],
+            texture: ['Leafy'],
+            leaf: [2, 3, 4, 5],
+            height: ['Low · under 1 ft'],
+            forage: [],
+            evergreen: false,
+            food: [],
+            scent: [],
+            features: 'seasonal',
+          },
+          {
+            id: 'lirio',
+            z: 7,
+            name: 'Clumping lilyturf ‘Big Blue’',
+            latin: 'Liriope muscari',
+            qty: 3,
+            start: 0,
+            phase: 1,
+            space: '15–18″',
+            tall: [12, 18],
+            tip: 'One group on the brighter driveway lip. Buy clumping L. muscari, avoid running L. spicata. Bloom depends on light.',
+            bloom: [8, 9],
+            color: ['violet'],
+            texture: ['Fine'],
+            leaf: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            height: ['Middle · 1–3 ft'],
+            forage: [8, 9],
+            evergreen: true,
+            food: [],
+            scent: [],
+            features: 'evergreen bee',
+          },
+          {
+            id: 'iberis',
+            z: 1,
+            name: 'Evergreen candytuft',
+            latin: 'Iberis sempervirens',
+            qty: 5,
+            start: 0,
+            phase: 1,
+            space: '22–26″',
+            tall: [8, 12],
+            tip: 'White cushions beside the lawn where water drains freely. Keep out of soggy soil.',
+            bloom: [4, 5],
+            color: ['white'],
+            texture: ['Fine'],
+            leaf: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            height: ['Low · under 1 ft'],
+            forage: [4, 5],
+            evergreen: true,
+            food: [],
+            scent: [],
+            features: 'evergreen bee',
+          },
+          {
+            id: 'salvia',
+            z: 1,
+            name: 'Woodland sage ‘Caradonna’',
+            latin: 'Salvia nemorosa',
+            qty: 3,
+            start: 0,
+            phase: 1,
+            space: '18–24″',
+            tall: [18, 24],
+            tip: 'Three violet spires in sun. Outdoors-grown pots only. Shear spent stems for possible repeat bloom.',
+            bloom: [6, 7],
+            color: ['violet'],
+            texture: ['Leafy'],
+            leaf: [4, 5, 6, 7, 8, 9, 10],
+            height: ['Middle · 1–3 ft'],
+            forage: [6, 7],
+            evergreen: false,
+            food: [],
+            scent: [],
+            features: 'bee',
+          },
+          {
+            id: 'heath',
+            z: 10,
+            name: 'Winter heath ‘Springwood White’',
+            latin: 'Erica carnea',
+            qty: 3,
+            start: 0,
+            phase: 1,
+            space: '22–24″',
+            tall: [6, 10],
+            tip: 'One bright acidic, drained pocket away from blueberry roots. Buy in flower for an immediate white ribbon.',
+            bloom: [1, 2, 3, 4],
+            color: ['white'],
+            texture: ['Fine'],
+            leaf: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            height: ['Low · under 1 ft'],
+            forage: [1, 2, 3, 4],
+            evergreen: true,
+            food: [],
+            scent: [],
+            features: 'evergreen bee',
+          },
+          {
+            id: 'aster',
+            z: 2,
+            name: 'White wood aster',
+            latin: 'Eurybia divaricata',
+            qty: 1,
+            start: 0,
+            phase: 2,
+            space: '30–36″',
+            tall: [18, 36],
+            tip: 'One colony starter at the outer woodland edge. It spreads, so keep it away from the crocus patches.',
+            bloom: [8, 9, 10],
+            color: ['white'],
+            texture: ['Leafy'],
+            leaf: [4, 5, 6, 7, 8, 9, 10],
+            height: ['Middle · 1–3 ft'],
+            forage: [8, 9, 10],
+            evergreen: false,
+            food: [],
+            scent: [],
+            features: 'bee',
+          },
+          {
+            id: 'roz',
+            z: 2,
+            name: 'Hardy geranium ‘Rozanne’',
+            latin: 'Geranium hybrid',
+            qty: 2,
+            start: 0,
+            phase: 2,
+            space: '36–42″',
+            tall: [12, 20],
+            tip: 'Two blue mounds on the lighter, watered rim. Leave rambling room. Expect fewer flowers in heavy shade.',
+            bloom: [6, 7, 8, 9, 10],
+            color: ['blue'],
+            texture: ['Divided'],
+            leaf: [4, 5, 6, 7, 8, 9, 10],
+            height: ['Middle · 1–3 ft'],
+            forage: [6, 7, 8, 9, 10],
+            evergreen: false,
+            food: [],
+            scent: [],
+            features: 'bee',
+          },
+          {
+            id: 'iris',
+            z: 7,
+            name: 'Pacific Coast iris ‘Canyon Snow’',
+            latin: 'Iris douglasiana hybrid',
+            qty: 1,
+            start: 0,
+            phase: 2,
+            space: '24–30″',
+            tall: [14, 18],
+            tip: 'One rooted pot only, in filtered light with excellent drainage. Keep its root ball intact and the crown at pot level.',
+            bloom: [4, 5],
+            color: ['white'],
+            texture: ['Fine'],
+            leaf: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            height: ['Middle · 1–3 ft'],
+            forage: [],
+            evergreen: true,
+            food: [],
+            scent: [],
+            features: 'evergreen',
+          },
+          {
+            id: 'straw',
+            z: 10,
+            name: 'Alpine strawberry ‘Alexandria’',
+            latin: 'Fragaria vesca',
+            qty: 5,
+            start: 0,
+            phase: 2,
+            space: '12–15″',
+            tall: [6, 10],
+            tip: 'Choose food-grade plants. Use only on a clean, inward, sunny watered edge. Move to a separate patio planter if roadside soil is doubtful.',
+            bloom: [5, 6, 7, 8],
+            color: ['white'],
+            texture: ['Leafy'],
+            leaf: [3, 4, 5, 6, 7, 8, 9, 10],
+            height: ['Low · under 1 ft'],
+            forage: [5, 6, 7, 8],
+            evergreen: false,
+            food: [6, 7, 8, 9],
+            scent: [],
+            features: 'fruit bee',
+          },
+          {
+            id: 'coneflower',
+            z: 1,
+            name: 'White coneflower ‘White Swan’',
+            latin: 'Echinacea purpurea',
+            qty: 3,
+            start: 0,
+            phase: 2,
+            space: '22–24″',
+            tall: [24, 36],
+            tip: 'Back half of the sunny border with air around the crowns. Wait for spring growth and good drainage.',
+            bloom: [7, 8, 9],
+            color: ['white'],
+            texture: ['Leafy'],
+            leaf: [4, 5, 6, 7, 8, 9, 10],
+            height: ['Middle · 1–3 ft'],
+            forage: [7, 8, 9],
+            evergreen: false,
+            food: [],
+            scent: [],
+            features: 'bee',
+          },
+          {
+            id: 'bell',
+            z: 3,
+            name: 'Dalmatian bellflower',
+            latin: 'Campanula portenschlagiana',
+            qty: 2,
+            start: 0,
+            phase: 2,
+            space: '15–18″',
+            tall: [4, 8],
+            tip: 'After the violas, use a separate 3 ft of bright, draining trough or two pots. Let the edge spill toward the garden.',
+            bloom: [6, 7, 8],
+            color: ['blue'],
+            texture: ['Leafy'],
+            leaf: [3, 4, 5, 6, 7, 8, 9, 10, 11],
+            height: ['Low · under 1 ft'],
+            forage: [6, 7, 8],
+            evergreen: false,
+            food: [],
+            scent: [],
+            features: 'bee',
+          },
+          {
+            id: 'thyme',
+            z: 3,
+            name: 'Common thyme',
+            latin: 'Thymus vulgaris',
+            qty: 1,
+            start: 0,
+            phase: 2,
+            space: '12–16″',
+            tall: [6, 12],
+            tip: 'A dedicated clean herb pot on a sunny house-side end, well away from exhaust. Move to #5 if light or air quality is poor.',
+            bloom: [5, 6, 7],
+            color: ['violet'],
+            texture: ['Fine'],
+            leaf: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            height: ['Low · under 1 ft'],
+            forage: [5, 6, 7],
+            evergreen: true,
+            food: [4, 5, 6, 7, 8, 9, 10],
+            scent: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            features: 'aroma herb bee evergreen',
+          },
+          {
+            id: 'lowaster',
+            z: 1,
+            name: 'Heath aster ‘Snow Flurry’',
+            latin: 'Symphyotrichum ericoides f. prostratum',
+            qty: 1,
+            start: 0,
+            phase: 2,
+            space: '48″',
+            tall: [4, 8],
+            tip: 'Optional. One 4 ft mat in its own sunny gap at the end of the bed. Keep it off the bulbs and the lawn.',
+            bloom: [9, 10],
+            color: ['white'],
+            texture: ['Fine'],
+            leaf: [4, 5, 6, 7, 8, 9, 10],
+            height: ['Low · under 1 ft'],
+            forage: [9, 10],
+            evergreen: false,
+            food: [],
+            scent: [],
+            features: 'bee',
+          },
+          {
+            id: 'blueaster',
+            z: 2,
+            name: 'Blue wood aster · tall form',
+            latin: 'Symphyotrichum cordifolium',
+            qty: 1,
+            start: 0,
+            phase: 2,
+            space: '24–30″',
+            tall: [36, 48],
+            tip: 'Optional. Buy a selection labeled 3–4 ft. One separate airy partly shaded pocket behind the coral bells. Deadhead before seed.',
+            bloom: [9, 10],
+            color: ['blue'],
+            texture: ['Leafy'],
+            leaf: [4, 5, 6, 7, 8, 9, 10],
+            height: ['Upper · 3–8 ft'],
+            forage: [9, 10],
+            evergreen: false,
+            food: [],
+            scent: [],
+            features: 'bee',
+          },
+          {
+            id: 'krink',
+            z: 1,
+            name: 'Peony ‘Krinkled White’',
+            latin: 'Paeonia lactiflora',
+            qty: 2,
+            start: 0,
+            phase: 3,
+            space: '42″',
+            tall: [30, 36],
+            tip: 'Two airy singles, one at either end of the trio. Open yellow centers offer pollen.',
+            bloom: [5, 6],
+            color: ['white'],
+            texture: ['Divided'],
+            leaf: [4, 5, 6, 7, 8, 9, 10],
+            height: ['Middle · 1–3 ft'],
+            forage: [5, 6],
+            evergreen: false,
+            food: [],
+            scent: [],
+            features: 'bee',
+          },
+          {
+            id: 'fest',
+            z: 1,
+            name: 'Peony ‘Festiva Maxima’',
+            latin: 'Paeonia lactiflora',
+            qty: 1,
+            start: 0,
+            phase: 3,
+            space: '42″',
+            tall: [32, 38],
+            tip: 'Fragrant white double with tiny crimson flecks. Place at center and support early.',
+            bloom: [5, 6],
+            color: ['white'],
+            texture: ['Divided'],
+            leaf: [4, 5, 6, 7, 8, 9, 10],
+            height: ['Middle · 1–3 ft'],
+            forage: [],
+            evergreen: false,
+            food: [],
+            scent: [5, 6],
+            features: 'perfume',
+          },
+          {
+            id: 'bluecamas',
+            z: 1,
+            name: 'Blue great camas',
+            latin: 'Camassia leichtlinii subsp. suksdorfii',
+            qty: 30,
+            start: 0,
+            phase: 4,
+            space: '6″',
+            tall: [24, 36],
+            tip: '3 drifts of 10 in a separate, spring-moist shoulder. Use nursery bulbs only, about 5–6″ deep per supplier.',
+            bloom: [5, 6],
+            color: ['blue'],
+            texture: ['Fine'],
+            leaf: [3, 4, 5, 6],
+            height: ['Middle · 1–3 ft'],
+            forage: [5, 6],
+            evergreen: false,
+            food: [],
+            scent: [],
+            features: 'bee',
+          },
+          {
+            id: 'whitecamas',
+            z: 2,
+            name: 'Great camas ‘Alba’',
+            latin: 'Camassia leichtlinii',
+            qty: 30,
+            start: 0,
+            phase: 4,
+            space: '5–6″',
+            tall: [24, 36],
+            tip: '3 drifts of 10 at a bright, spring-moist outer edge with clear soil. About 5″ deep. Skip roots and irrigation.',
+            bloom: [5, 6],
+            color: ['white'],
+            texture: ['Fine'],
+            leaf: [3, 4, 5, 6],
+            height: ['Middle · 1–3 ft'],
+            forage: [5, 6],
+            evergreen: false,
+            food: [],
+            scent: [],
+            features: 'bee',
+          },
+          {
+            id: 'trit',
+            z: 1,
+            name: 'Triteleia ‘Queen Fabiola’',
+            latin: 'Triteleia laxa',
+            qty: 45,
+            start: 0,
+            phase: 4,
+            space: '3–4″',
+            tall: [12, 24],
+            tip: '3 drifts of 15 in a sunny pocket that dries in summer. About 3″ deep. Separate from the peony watering line.',
+            bloom: [6, 7],
+            color: ['blue'],
+            texture: ['Fine'],
+            leaf: [2, 3, 4, 5, 6],
+            height: ['Middle · 1–3 ft'],
+            forage: [6, 7],
+            evergreen: false,
+            food: [],
+            scent: [],
+            features: 'bee',
+          },
+        ],
+      };
+      const $ = (id) => document.getElementById(id);
+      const { base, adds } = garden;
+      const months = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+      const phases = [
+        '',
+        'Now through February 25 · outdoor-hardened pots',
+        'March–May · after the ground warms',
+        'Peonies · May pots OR September–October roots',
+        'Autumn · bulbs and corms for 2028',
+      ];
+      const areas = {
+        0: 'Five front areas',
+        1: 'Lawn and curve',
+        2: 'Cherry border',
+        3: 'Carport',
+        7: 'Dry shade',
+        10: 'Roadside',
+      };
+      const key = 'Simmer-front-borders-2027-v1';
+      const fmt = (a) =>
+        a.length
+          ? months[a[0] - 1] + (a.length > 1 ? '–' + months[a[a.length - 1] - 1] : '')
+          : 'Foliage';
+      const qty = adds.map((p) => p.qty);
+      try {
+        const saved = JSON.parse(localStorage.getItem(key));
+        if (saved)
+          adds.forEach((p, i) => {
+            const n = saved[p.id];
+            if (Number.isInteger(n) && n >= 0 && n <= 999) qty[i] = n;
+          });
+      } catch {}
+      const selected = () => adds.filter((p, i) => qty[i] > 0);
+      const sum = (phase) => adds.reduce((t, p, i) => (p.phase === phase ? t + qty[i] : t), 0);
+      const choices = ['Starter 11', 'By Feb 25', 'Through May¹', 'With peonies', 'Full plan'];
+      function setStage(i) {
+        adds.forEach((p, j) => {
+          qty[j] = i === 0 ? p.start : p.phase <= i ? p.qty : 0;
+          $('n' + j).value = qty[j];
+        });
+        refresh(true);
+      }
+      $('presets').innerHTML =
+        '<div>' +
+        choices.map((x, i) => `<button data-stage="${i}">${x}</button>`).join('') +
+        '</div><p>Choose a preset or edit the counts. Use 0 to skip a plant. ¹ Through May excludes the three peonies in case you prefer autumn roots.</p>';
+      $('presets').onclick = (e) => {
+        if (e.target.dataset.stage !== undefined) setStage(+e.target.dataset.stage);
+      };
+      $('restore').onclick = () => setStage(4);
+      $('cart').innerHTML =
+        '<div class="buy labels"><span>Qty</span><span>Bed</span><span>Plant · tap for notes</span><span>Centers</span><span>Height</span><span>Bloom</span></div>' +
+        adds
+          .map(
+            (p, i) => `
+${i === 0 || p.phase !== adds[i - 1].phase ? '<h4>' + phases[p.phase] + '</h4>' : ''}
+<div class="buy" id="row${i}">
+<input id="n${i}" type="number" inputmode="numeric" min="0" max="999" step="1" value="${qty[i]}" aria-label="Quantity for ${p.name}">
+<span>#${p.z}</span><details><summary>${p.name}</summary><p><i>${p.latin}</i> · ${p.tip}</p></details>
+<span>${p.space}</span><span>${p.tall.join('–')}″</span><span>${fmt(p.bloom)}</span></div>`,
+          )
+          .join('');
+      adds.forEach((p, i) => {
+        const el = $('n' + i);
+        el.oninput = () => {
+          qty[i] = Math.max(0, Math.min(999, Math.trunc(Number(el.value) || 0)));
+          refresh(true);
+        };
+        el.onchange = () => {
+          el.value = qty[i];
+        };
+      });
+      $('csv').onclick = () => {
+        const data = [
+          [
+            'Buy or plant',
+            'Atlas',
+            'Plant',
+            'Botanical name',
+            'Qty',
+            'Centers',
+            'Height (in)',
+            'Flower window',
+            'Notes',
+          ],
+          ...adds.flatMap((p, i) =>
+            qty[i]
+              ? [
+                  [
+                    phases[p.phase],
+                    p.z,
+                    p.name,
+                    p.latin,
+                    qty[i],
+                    p.space,
+                    p.tall.join('–'),
+                    fmt(p.bloom),
+                    p.tip,
+                  ],
+                ]
+              : [],
+          ),
+        ];
+        const csv = data
+          .map((row) => row.map((v) => '"' + String(v).replaceAll('"', '""') + '"').join(','))
+          .join('\r\n');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' }));
+        a.download = 'Simmer-garden-shopping.csv';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      };
+      $('month').innerHTML = months.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('');
+      $('month').value = '9';
+      $('month').onchange = $('zone').onchange = compare;
+      function refresh(save) {
+        $('totals').innerHTML = [
+          ['by Feb 25', sum(1)],
+          ['spring additions', sum(2)],
+          ['peonies', sum(3)],
+          ['fall bulbs / corms', sum(4)],
+        ]
+          .map(([t, n]) => `<div><b>${n}</b> ${t}</div>`)
+          .join('');
+        document.querySelectorAll('[data-stage]').forEach((b) => {
+          const s = +b.dataset.stage;
+          b.setAttribute(
+            'aria-pressed',
+            adds.every((p, i) => qty[i] === (s === 0 ? p.start : p.phase <= s ? p.qty : 0)),
+          );
+        });
+        qty.forEach((n, i) => $('row' + i).classList.toggle('off', !n));
+        if (save)
+          try {
+            localStorage.setItem(
+              key,
+              JSON.stringify(Object.fromEntries(adds.map((p, i) => [p.id, qty[i]]))),
+            );
+            $('saving').textContent = 'Saved in this browser';
+          } catch {
+            $('saving').textContent = 'Use CSV to keep changes';
+          }
+        compare();
+      }
+      const labels = [
+        'Bloom',
+        'Color',
+        'Height',
+        'Fragrance',
+        'Harvest',
+        'Texture',
+        'Pollinators',
+        'Evergreen',
+      ];
+      const units = [
+        'Profiles in flower',
+        'Color families',
+        'Flowering layers',
+        'Scented profiles',
+        'Edible profiles',
+        'Leaf shapes',
+        'Possible forage',
+        'Persistent profiles',
+      ];
+      const unique = (arr) => [...new Set(arr)];
+      function scores(list, m) {
+        const flowering = list.filter((p) => p.bloom.includes(m));
+        return [
+          flowering,
+          unique(flowering.flatMap((p) => p.color)),
+          unique(flowering.flatMap((p) => p.height)),
+          list.filter((p) => p.scent.includes(m)),
+          list.filter((p) => p.food.includes(m)),
+          unique(list.filter((p) => p.leaf.includes(m)).flatMap((p) => p.texture)),
+          list.filter((p) => p.forage.includes(m)),
+          list.filter((p) => p.evergreen),
+        ];
+      }
+      function compare() {
+        const z = +$('zone').value,
+          m = +$('month').value;
+        const here = (p) => !z || p.z === z;
+        const current = [...new Map(base.filter(here).map((p) => [p.id, p])).values()];
+        const extra = selected().filter(here);
+        const plan = [...current, ...extra];
+        const year = months.map((nm, i) => [current, plan].map((set) => scores(set, i + 1)[0].length));
+        const peak = Math.max(...year.map((r) => r[1]), 1);
+        const run = (k) => year.filter((r) => r[k]).length;
+        const before = scores(current, m),
+          after = scores(plan, m);
+        $('compareText').innerHTML =
+          `<div class="report"><b>${areas[z]} &nbsp; · &nbsp; ${months[m - 1]}</b><span>${run(0)} → ${run(1)} months with a bloom estimate</span></div>`;
+        $('year').innerHTML = year
+          .map(
+            ([a, b], i) =>
+              `<button aria-label="${months[i]} · ${a} existing to ${b} planned" aria-pressed="${m === i + 1}" data-m="${i + 1}"><strong>${b || '–'}</strong><span><i style="height:${(100 * (b - a)) / peak}%"></i><i style="height:${(100 * a) / peak}%"></i></span>${months[i]}</button>`,
+          )
+          .join('');
+        $('detail').innerHTML =
+          `<p><b>Already recorded · </b>${before[0].map((p) => p.name + (p.uncertain ? ' (tentative)' : '')).join(', ') || 'No bloom window on file'}.</p><p><b>Possible additions · </b>${
+            extra
+              .filter((p) => p.bloom.includes(m))
+              .map((p) => p.name)
+              .join(', ') || 'No new flowering profiles selected for this month'
+          }.</p>`;
+        const display = (items) =>
+          items
+            .map((x) => (typeof x === 'string' ? x : x.name + (x.uncertain ? ' (tentative)' : '')))
+            .join(' · ') || 'No matching estimate';
+        $('metricTable').innerHTML = labels
+          .map(
+            (l, i) =>
+              `<div><small>${l}</small><strong>${before[i].length} <em>→</em> ${after[i].length}</strong><p>${units[i]}</p></div>`,
+          )
+          .join('');
+        $('names').innerHTML =
+          labels.map((l, i) => `<p><b>${l}</b> · ${display(after[i])}</p>`).join('') +
+          '<p><b>Existing profiles</b> · ' +
+          display(current) +
+          '</p>';
+      }
+      $('year').onclick = (e) => {
+        const btn = e.target.closest('button');
+        if (btn) {
+          $('month').value = btn.dataset.m;
+          compare();
+          $('year').querySelector('[aria-pressed=true]').focus({ preventScroll: true });
+        }
+      };
+      function gardenBed() {
+        // Three bands in a 12 x 7 ft illustrative bed. Scale = 40 drawing units/ft.
+        const positions = [
+          [2.5, 1.75, 'K'],
+          [6, 1.75, 'F'],
+          [9.5, 1.75, 'K'],
+          [1.1, 4.25, 'S'],
+          [2.95, 4.25, 'S'],
+          [4.8, 4.25, 'S'],
+          [6.8, 4.25, 'E'],
+          [8.8, 4.25, 'E'],
+          [10.8, 4.25, 'E'],
+          [1.8, 6.2, 'C'],
+          [3.9, 6.2, 'C'],
+          [6, 6.2, 'C'],
+          [8.1, 6.2, 'C'],
+          [10.2, 6.2, 'C'],
+        ];
+        const keys = {
+          K: ['#397057', 62, 'Krinkled White', '2 plants'],
+          F: ['#255342', 64, 'Festiva Maxima', '1 plant'],
+          S: ['#706099', 34, 'Caradonna', '3 plants'],
+          E: ['#739267', 36, 'White Swan', '3 plants'],
+          C: ['#a9bf88', 29, 'Candytuft', '5 cushions'],
+        };
+        const dot = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+        const mounds = positions
+          .map(([x, y, k]) => {
+            const [color, r] = keys[k];
+            const parts = Array.from({ length: 12 }, (_, i) => {
+              const a = (i * Math.PI) / 6;
+              const xx = r * 0.68 * Math.cos(a),
+                yy = r * 0.68 * Math.sin(a);
+              return (
+                dot(xx, yy, r * 0.32, color) +
+                (i % 2 === 0
+                  ? dot(xx, yy, r * 0.125, k === 'S' ? '#d7caff' : '#fffdf2') +
+                    dot(xx, yy, r * 0.05, k === 'S' ? '#8672b2' : k === 'F' ? '#bb6b70' : '#dbac5b')
+                  : '')
+              );
+            }).join('');
+            return `<g transform="translate(${x * 40 + 10} ${y * 40 + 10})">${dot(0, 0, r * 0.91, color)}${parts}${dot(0, 0, 14, '#173c30')}<text fill="white" font-size="16" y="5">${k}</text></g>`;
+          })
+          .join('');
+        $('bed').innerHTML =
+          `<div><small>Back of bed &nbsp; · &nbsp; 12 ft across</small><svg viewBox="0 0 500 300" role="img" aria-label="Peonies across the back, sage and coneflower in the middle, candytuft in front"><rect x="10" y="10" width="480" height="280" rx="19" fill="#e2ead8"/>${mounds}</svg><small>Facing the lawn &nbsp; · &nbsp; 7 ft deep</small></div>
+ <div><h3>One sunny curve</h3>${Object.entries(keys)
+   .map(
+     ([k, [c, r, title, num]]) =>
+       `<p><b style="background:${c}">${k}</b><span>${title}<br><small>${num}</small></span></p>`,
+   )
+   .join('')}<p>Full design · 14 plants. Leave the bulb pockets outside this footprint.</p></div>`;
+      }
+      gardenBed();
+      refresh(false);
+    </script>
+  </body>
+</html>

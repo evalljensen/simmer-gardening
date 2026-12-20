@@ -21,6 +21,17 @@ import { library, sections, inspiration, journal, profile, credit, noteForm } fr
 import { loadEncyclopediaPhotos, loadIdeaImages, loadCultivarPhotos } from './photos.js';
 const packed = document.getElementById('simmer-bundle');
 const bundle = packed ? JSON.parse(packed.textContent) : null;
+// In the portable edition, create each attachment URL once, on the first Journal visit.
+const planUrls = new Map();
+function planUrl(path) {
+  const file = bundle?.plans?.[path];
+  if (!file) return path;
+  if (!planUrls.has(path)) {
+    const bytes = Uint8Array.from(atob(file.content), (c) => c.charCodeAt(0));
+    planUrls.set(path, URL.createObjectURL(new Blob([bytes], { type: file.type })));
+  }
+  return planUrls.get(path);
+}
 const assets = (html) =>
   bundle
     ? html.replace(/(?:images|walks|yard)\/[\w-]+\.jpg/g, (path) => bundle.images[path] || path)
@@ -38,7 +49,7 @@ const routes = {
   'Garden Sections': ['Map', 'Sections', sections],
   'Plant Encyclopedia': ['Leaf', 'Encyclopedia', library],
   Inspiration: ['Images', 'Inspiration', inspiration],
-  Journal: ['BookOpen', 'Journal', journal],
+  Journal: ['BookOpen', 'Journal', () => journal(planUrl)],
 };
 const compactNav = {
   Atlas: 'Atlas',
@@ -61,6 +72,8 @@ function save(message) {
   }
 }
 function render(top = false) {
+  if (S.page !== 'Journal' && isJournalLink())
+    history.replaceState(history.state, '', location.href.split('#')[0]);
   const saved = document.activeElement;
   const pos = saved?.type === 'search' ? saved.selectionStart : null;
   const active = $('nav [aria-current]');
@@ -527,6 +540,15 @@ document.addEventListener('change', async (e) => {
   S[id] = typeof S[id] === 'number' ? Number(value) : value;
   render();
 });
+function isJournalLink() {
+  return location.hash === '#journal' || location.hash.startsWith('#journal/');
+}
+function openJournalLink() {
+  if (!isJournalLink() || !D.garden) return;
+  if (S.page !== 'Journal') go('Journal');
+  document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+window.addEventListener('hashchange', openJournalLink);
 let refreshing = false,
   fingerprint = '',
   registration;
@@ -554,7 +576,8 @@ async function load() {
           toast('Local notes unavailable');
         }
       }
-      render();
+      if (!fingerprint && isJournalLink()) openJournalLink();
+      else render();
       fingerprint = fresh;
     }
     $('#freshness').textContent = bundle

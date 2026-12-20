@@ -19,6 +19,18 @@ const images = Object.fromEntries(
     return [f, 'data:image/jpeg;base64,' + inline(f)];
   }),
 );
+const plans = {};
+for (const { id } of data.garden.journal_plans || []) {
+  if (!/^[a-z0-9-]+$/.test(id)) throw Error('Unexpected plan id');
+  const path = 'plans/' + id;
+  const html = read(path + '.html').replace(/\.\.\/(yard\/[\w-]+\.jpg)/g, (_, file) => {
+    if (!images[file]) throw Error('Missing plan photo ' + file);
+    return images[file];
+  });
+  plans[path + '.html'] = { type: 'text/html;charset=utf-8', content: encode(html) };
+  plans[path + '.pdf'] = { type: 'application/pdf', content: inline(path + '.pdf') };
+  plans[path + '.csv'] = { type: 'text/csv;charset=utf-8', content: inline(path + '.csv') };
+}
 const imports = Object.fromEntries(
   fs
     .readdirSync('.')
@@ -32,7 +44,7 @@ const imports = Object.fromEntries(
 );
 const json = (x) => JSON.stringify(x).replaceAll('<', '\\u003c');
 const scripts = [
-  '<script id="simmer-bundle" type="application/json">' + json({ data, images }) + '</script>',
+  '<script id="simmer-bundle" type="application/json">' + json({ data, images, plans }) + '</script>',
   '<script type="importmap">' + json({ imports }) + '</script>',
   '<script type="module">import "app.js"</script>',
 ].join('\n');

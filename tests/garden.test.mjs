@@ -264,7 +264,35 @@ test('camera plans are proposals linked to named viewpoints and valid source fra
 import { layerFor, simultaneous } from '../balance.js';
 import { analysis } from '../analysis.js';
 import { D, local, state } from '../ui.js';
+import { journal } from '../library.js';
 import { openAlbum, inspirationAlbum } from '../vision.js';
+
+test('the December journal plan links to all three public files without recording a survey', () => {
+  Object.assign(D, d);
+  const before = JSON.stringify([D.observations, local, D.plantings]);
+  const html = journal();
+  const id = 'after-the-crocuses';
+  assert.ok(html.includes(`href="#journal/${id}"`));
+  assert.match(html, /<time datetime="2026-12-19">December 19, 2026<\/time> · Planting proposal/);
+  const cache = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+  for (const ext of ['html', 'pdf', 'csv']) {
+    const path = `plans/${id}.${ext}`;
+    assert.ok(html.includes(`href="${path}"`));
+    assert.ok(cache.includes(`'${path}'`));
+    const file = readFileSync(new URL('../' + path, import.meta.url));
+    if (ext === 'pdf') assert.equal(file.subarray(0, 5).toString(), '%PDF-');
+    if (ext === 'csv') assert.equal(file.toString().trim().split('\n').slice(1).length, 23);
+    if (ext === 'html') {
+      const plan = file.toString();
+      assert.ok(plan.includes(`href="../#journal/${id}"`));
+      const photos = [...plan.matchAll(/<img\s+src="\.\.\/(yard\/[^"]+)"/g)];
+      assert.equal(photos.length, 5);
+      for (const [, path] of photos) assert.ok(d.media.some((f) => f.path === path));
+    }
+  }
+  assert.ok(journal((file) => 'blob:portable/' + file).includes(`href="blob:portable/plans/${id}.html"`));
+  assert.equal(JSON.stringify([D.observations, local, D.plantings]), before);
+});
 
 test('the retired placeholder is absent and its notes survive as unassigned history', () => {
   const old = 'Full-sun garden';
