@@ -3,6 +3,7 @@
     "plant": "Apple",
     "quantity": 1,
     "details": "Crabapple",
+    "harvest_hold": "Crabapple · fruit use unverified",
     "status": "existing",
     "location": "Cherry tree border",
     "plant_id": "apple",

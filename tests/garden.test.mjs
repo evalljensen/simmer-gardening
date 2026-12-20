@@ -600,3 +600,167 @@ test('former reading tasks become private notes and saved ideas stay in vision',
     local.reading = saved;
   }
 });
+
+import { calendarMetrics, metrics, observationsFor, summary } from '../metrics.js';
+import { traits } from '../traits.js';
+
+test('all eight monthly rows follow the selected inventory and area, including empty beds', () => {
+  Object.assign(D, d);
+  const plans = { 'daphne-odora': 'Patio', bergenia: 'Backyard', salvia: 'Lower rose garden' };
+  for (const a of ['all', ...names]) {
+    for (const mode of ['planted', 'purchased', 'planned']) {
+      const v = inventory(d, a, mode, plans);
+      const year = calendarMetrics(v, a);
+      assert.equal(year.length, 12);
+      year.forEach((rows, i) => {
+        assert.equal(Object.keys(rows).length, 8);
+        assert.deepEqual([...rows.bloom.profiles], v.blooms[i]);
+        assert.deepEqual([...rows.food.profiles], v.harvest[i]);
+        for (const [key, row] of Object.entries(rows)) {
+          assert.equal(row.count, metrics[key].diversity ? row.groups.size : row.profiles.size);
+          for (const p of row.profiles) {
+            assert.ok(v.plants.includes(p));
+            if (mode === 'planted') assert.ok(v.base.has(p.id));
+          }
+        }
+        for (const p of rows.forage.profiles) assert.ok(rows.bloom.profiles.has(p));
+        assert.ok(rows.texture.count <= 4 && rows.height.count <= 4);
+      });
+    }
+  }
+  const year = calendarMetrics(inventory(d), 'all');
+  assert.deepEqual(summary(year, 'bloom').peak, [4]);
+  assert.deepEqual(summary(year, 'food').peak, [8]);
+  assert.equal(year[7].food.count, 12);
+  assert.equal(year[0].evergreen.count, 10);
+  assert.ok(year.every((month) => month.evergreen.count === year[0].evergreen.count));
+  assert.ok(
+    established(d).every((e) => traits(d.encyclopedia.find((p) => p.id === e.plant_id)).texture),
+  );
+  assert.ok(!inventory(d, cherry).harvest[7].some((p) => p.id === 'apple'));
+  assert.ok(inventory(d, 'Hillside').harvest[7].some((p) => p.id === 'apple'));
+});
+
+test('scent separates seasonal blossom, foliage, uncertain roses and opt-in daphne', () => {
+  Object.assign(D, d);
+  const area = 'Full-shade side yard';
+  const trials = { 'daphne-odora': area };
+  const cal = (mode) => calendarMetrics(inventory(d, area, mode, trials), area);
+  for (const mode of ['planted', 'purchased']) {
+    const year = cal(mode);
+    assert.deepEqual(summary(year, 'scent').covered, [1, 2, 3]);
+    assert.deepEqual(
+      [...year[1].scent.profiles].map((p) => p.id),
+      ['sweet-box'],
+    );
+  }
+  assert.deepEqual(summary(cal('planned'), 'scent').peak, [2, 3]);
+  assert.ok(!inventory(d, area, 'planned').plants.some((p) => p.id === 'daphne-odora'));
+  assert.equal(
+    calendarMetrics(inventory(d, 'Lower rose garden'), 'Lower rose garden')[6].scent.count,
+    0,
+  );
+  const herbs = calendarMetrics(inventory(d, 'Back herb garden'), 'Back herb garden');
+  assert.equal(herbs[0].scent.groups.get('Aromatic leaves')[0].id, 'rosemary');
+  assert.equal(herbs[6].scent.count, 2);
+  const all = calendarMetrics(inventory(d), 'all');
+  assert.equal(all[0].scent.count, 2);
+  assert.equal(all[0].scent.groups.get('Aromatic leaves').length, 1);
+  assert.ok(!tasks(d, 2027).some((t) => t.plant_id === 'daphne-odora'));
+});
+
+test('backyard layers, forage and texture keep conditional evidence separate', () => {
+  Object.assign(D, d);
+  const year = calendarMetrics(inventory(d, 'Backyard'), 'Backyard');
+  const april = year[3];
+  assert.equal(april.color.count, 2);
+  assert.deepEqual(
+    april.color.groups
+      .get('pink')
+      .map((p) => p.id)
+      .sort(),
+    ['azalea', 'dogwood'],
+  );
+  assert.ok(april.height.groups.get('Upper · 3–8 ft').some((p) => p.id === 'azalea'));
+  assert.equal(year[6].forage.count, 0);
+  assert.ok(year[6].forage.other.get('Depends on flower form').some((p) => p.id === 'hydrangea'));
+  assert.ok(year[6].forage.other.has('Woody cover'));
+  assert.ok(year[11].evergreen.other.has('evergreen or deciduous'));
+  const wall = 'Raised retaining wall';
+  const maple = calendarMetrics(inventory(d, wall), wall);
+  assert.equal(maple[0].texture.count, 0);
+  assert.equal(maple[6].texture.groups.get('Divided')[0].id, 'japanese-maple');
+  const saffron = traits(d.encyclopedia.find((p) => p.id === 'saffron-crocus'));
+  assert.equal(saffron.inLeaf(1), true);
+  assert.equal(saffron.inLeaf(8), false);
+});
+
+test('sensory and harvest notes round-trip without altering estimates or blending years', () => {
+  Object.assign(D, d);
+  const sample = {
+    area: 'Back herb garden',
+    note: 'By the window',
+    date: '2026-06-12',
+    plant: 'rosemary',
+  };
+  const notes = [
+    { ...sample, kind: 'Fragrance', strength: 'Across the path' },
+    { ...sample, kind: 'Harvest', ounces: 3.25 },
+    { ...sample, kind: 'Harvest', ounces: 0.75 },
+    { ...sample, kind: 'Harvest', date: '2025-06-04', ounces: 2 },
+    { ...sample, kind: 'Pollinator visit' },
+  ];
+  const saved = notebook(d, { notes, trials: {}, methods: {}, checks: {} });
+  assert.deepEqual(saved.notes, notes);
+  assert.deepEqual(observationsFor(notes, 'Backyard', 6, 'Harvest'), []);
+  assert.deepEqual(observationsFor(notes, 'all', 2, 'Fragrance'), []);
+  const prev = { ...state };
+  const oldNotes = local.notes;
+  try {
+    local.notes = notes;
+    Object.assign(state, {
+      area: sample.area,
+      tab: 'seasons',
+      metric: 'food',
+      focus: 6,
+      mode: 'planted',
+    });
+    const html = analysis();
+    assert.match(html, /2026 · 4 oz/);
+    assert.match(html, /2025 · 2 oz/);
+    assert.doesNotMatch(html, /2026 · 6 oz/);
+    state.metric = 'scent';
+    assert.match(analysis(), /Across the path/);
+    state.metric = 'forage';
+    assert.match(analysis(), /By the window/);
+    assert.equal(inventory(d, sample.area).harvest[5].length, 2);
+  } finally {
+    Object.assign(state, prev);
+    local.notes = oldNotes;
+  }
+});
+
+test('a pink repeat changes the monthly plan even when the number of colors stays level', () => {
+  Object.assign(D, d);
+  const prev = { ...state };
+  const oldTrials = local.trials;
+  try {
+    Object.assign(state, {
+      area: 'Backyard',
+      tab: 'plan',
+      metric: 'color',
+      focus: 4,
+      mode: 'planned',
+    });
+    local.trials = { bergenia: 'Backyard' };
+    const html = analysis();
+    assert.match(html, /2 existing → 2 projected/);
+    assert.match(html, /pink · 2 → 3 profiles/);
+    assert.match(html, /data-metric="color" data-period="4" class="density-\d gain"/);
+    state.tab = 'seasons';
+    assert.doesNotMatch(analysis(), /2 → 3 profiles|Bergenia|added profile/);
+  } finally {
+    Object.assign(state, prev);
+    local.trials = oldTrials;
+  }
+});

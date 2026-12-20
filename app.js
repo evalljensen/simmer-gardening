@@ -112,9 +112,15 @@ function area(name, m, tab = 'overview') {
   S.page = 'Analysis';
   S.tab = tab;
   S.spot = '';
-  S.mode = tab === 'plan' ? 'planned' : 'planted';
+  if (tab !== 'plan') S.mode = 'planted';
   const counts = view(name, 'planted').blooms.map((a) => a.length);
-  S.focus = m || (Math.max(...counts) ? counts.indexOf(Math.max(...counts)) + 1 : now().month);
+  S.focus =
+    m ||
+    (['seasons', 'plan'].includes(tab)
+      ? S.focus
+      : Math.max(...counts)
+        ? counts.indexOf(Math.max(...counts)) + 1
+        : now().month);
   render(true);
 }
 function trial(id, remove) {
@@ -276,6 +282,20 @@ document.addEventListener('click', async (e) => {
     main.querySelector('[data-survey-month="' + S.walkMonth + '"]').focus({ preventScroll: true });
     return;
   }
+  if (d.compareArea) return area(d.compareArea, S.focus, S.tab);
+  if (d.metric || d.column || d.monthStep) {
+    if (d.metric) S.metric = d.metric;
+    if (d.column || d.period) S.focus = Number(d.column || d.period);
+    if (d.monthStep) S.focus = ((S.focus + Number(d.monthStep) + 11) % 12) + 1;
+    const target = d.column
+      ? '[data-column="' + S.focus + '"]'
+      : d.monthStep
+        ? '[data-month-step="' + d.monthStep + '"]'
+        : '[data-metric="' + S.metric + '"]' + (d.period ? '[data-period="' + S.focus + '"]' : '');
+    render();
+    main.querySelector(target)?.focus({ preventScroll: true });
+    return;
+  }
   if (d.area) return area(d.area, Number(d.cell));
   if (d.move) {
     const list = ['all', ...Object.keys(D.design.areas)];
@@ -416,6 +436,11 @@ document.addEventListener('submit', (e) => {
       if (S.page === 'Analysis' && (S.area === 'all' || S.area === data.area))
         S.focus = Number(data.date.slice(5, 7));
     } else delete data.peak;
+    if (data.kind !== 'Fragrance' || !data.strength) delete data.strength;
+    if (data.kind === 'Harvest' && data.ounces) data.ounces = Number(data.ounces);
+    else delete data.ounces;
+    if (S.page === 'Analysis' && S.tab === 'seasons' && (S.area === 'all' || data.area === S.area))
+      S.focus = Number(data.date.slice(5, 7));
     if (!isCareNote(data.kind) || !data.specimen?.trim()) delete data.specimen;
     else data.specimen = data.specimen.trim();
     delete data.flowerColor;
@@ -443,6 +468,9 @@ document.addEventListener('input', (e) => {
 document.addEventListener('change', async (e) => {
   const { id, value, dataset, checked } = e.target;
   if (e.target.name === 'kind' && e.target.form?.id === 'note') {
+    $('#scent-fields').hidden = value !== 'Fragrance';
+    $('#weight-fields').hidden = value !== 'Harvest';
+    e.target.form.elements.ounces.disabled = value !== 'Harvest';
     $('#flower-fields').hidden = value !== 'Flowering';
     $('#care-fields').hidden = !isCareNote(value);
     return;

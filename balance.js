@@ -14,7 +14,7 @@ import {
   dimensions,
 } from './ui.js';
 
-const layers = [
+export const layers = [
   'Low · under 1 ft',
   'Middle · 1–3 ft',
   'Upper · 3–8 ft',
@@ -27,9 +27,14 @@ export function layerFor(feet) {
 }
 const record = (p) => established(D).find((e) => e.plant_id === p.id && plantedHere(e, S.area));
 const measure = (p) => record(p)?.measured_ft;
-function level(p) {
+export function level(p, area = S.area) {
+  const measured = D.plantings.find(
+    (e) => e.measured_ft && e.plant_id === p.id && plantedHere(e, area),
+  );
   const bounds = dimensions(p, 'height');
-  return layerFor(measure(p)?.height ?? (bounds ? (bounds[0] + bounds[1]) / 60.96 : null));
+  return layerFor(
+    measured?.measured_ft.height ?? (bounds ? (bounds[0] + bounds[1]) / 60.96 : null),
+  );
 }
 const height = (p) =>
   measure(p)
@@ -246,6 +251,7 @@ export function balance(v) {
     `<div class="balance-grid"><section class="year-column"><div class="calendar-block">${rule('Bloom calendar', `<span class="count">${v.plants.length} profiles</span>`)}
  <p>Select a month to compare flower colors and heights.</p>
  ${seasonBands(v, notes)}<div class="b-key"><span>${petal('#f196b6')}Estimated flowers</span><span>${petal('#c2c9c5')}Unknown color</span><span><i class="visit-dot seen"></i>Observed bloom</span></div></div>
+ <button class="metric-lead" data-tab="seasons"><span>${icon('ChartNoAxesColumn', 22)}</span><span><b>Explore all eight analytics</b><small>Fragrance, harvest, texture, pollinators & more</small></span>${icon('ArrowRight', 18)}</button>
  ${S.area === 'Backyard' ? azaleaCheck(notes) : ''}
  <div class="dated-block">${dated(notes)}</div></section>
  <section class="month-column"><div class="palette-block" aria-live="polite">${monthly(v)}</div><div class="height-block">${layerChart(v)}</div></section></div>

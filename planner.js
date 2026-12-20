@@ -201,7 +201,7 @@ export function calendar() {
         ? '<p class="muted">Stripes mark projected additions. Unallocated purchases and wishes appear in Unassigned.</p>'
         : '<p class="muted">Estimated windows for existing plants. Dated sightings appear in Analysis and Journal.</p>');
     body = v.plants
-      .filter((p) => active(p.calendar[k]))
+      .filter((p) => active(p.calendar[k]) && (k !== 'harvest' || !v.harvestHolds.has(p.id)))
       .sort((p, q) => p.calendar[k][0] - q.calendar[k][0])
       .map((p) =>
         track(

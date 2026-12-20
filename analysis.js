@@ -1,3 +1,4 @@
+import { analytics } from './analytics.js';
 import { balance, inventoryList } from './balance.js';
 import { vision } from './vision.js';
 import { repeatViews, cameraPlan } from './timeline.js';
@@ -85,8 +86,8 @@ function hero(v) {
          'tab',
          [
            ['overview', 'Balance'],
+           ['seasons', 'Analytics'],
            ['height', 'Height & layers'],
-           ['seasons', 'Seasons'],
            ['inventory', 'Plants'],
            ['areaMap', 'All areas'],
            ['walk', 'Through time'],
@@ -363,7 +364,7 @@ function seasonal(v) {
 }
 function timeline(v, phase) {
   const rows = v.plants
-    .filter((p) => p.calendar[phase]?.length)
+    .filter((p) => p.calendar[phase]?.length && (phase !== 'harvest' || !v.harvestHolds.has(p.id)))
     .sort((a, b) => a.calendar[phase][0] - b.calendar[phase][0]);
   return rows.length
     ? calendarHead() +
@@ -426,8 +427,9 @@ function planning(v, whole) {
     S.mode,
   )}</div></div>
  <p class="muted">${S.mode === 'planted' ? 'Existing plants only.' : (S.mode === 'planned' ? 'Includes purchases, definite wishes and trial placements.' : 'Includes purchases and their trial placements.') + ' ' + v.unplaced.length + ' unplaced items count only in the whole garden.'} Suggestions below stay outside the inventory.</p>
- ${chart(v)}
- <details class="panel"><summary>Projected height and seasonal profile</summary>${heights(v)}${seasonal(v)}</details>
+ ${analytics(v)}
+ <div class="plan-blooms">${chart(v)}</div>
+ <details class="panel"><summary>Height and seasonal profile</summary>${heights(v)}${seasonal(v)}</details>
  ${instructions}`;
 }
 export function analysis() {
@@ -437,7 +439,11 @@ export function analysis() {
   const content = {
     overview: () => balance(v) + springSummary(S.area) + site(),
     height: () => heights(v),
-    seasons: () => seasonal(v),
+    seasons: () =>
+      analytics(v) +
+      '<details class="panel"><summary>Seasons, plant calendars & color palette</summary>' +
+      seasonal(v) +
+      '</details>',
     areaMap: heatmap,
     inventory: () =>
       site() +
