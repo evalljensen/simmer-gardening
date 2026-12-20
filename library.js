@@ -231,12 +231,34 @@ export function noteForm(kind, id = '', area = S.area) {
  <label>${isCareNote(kind) ? 'What did you do or skip, and how much did you cut or apply?' : 'What did you notice?'}<textarea name="note" maxlength="1600" required rows="3"></textarea></label>
  <small>For a whole-bed check, leave Plant on General note. Select the actual visit date. Saved in this browser only.</small><button class="primary">Save observation</button></form>`;
 }
-export function journal() {
+function journalPlan(plan, fileUrl) {
+  const photo = D.media.find((f) => f.id === plan.photo);
+  const path = 'plans/' + plan.id;
+  const date = new Date(plan.date + 'T00:00:00Z').toLocaleDateString('en-US', {
+    dateStyle: 'long', timeZone: 'UTC',
+  });
+  return `<article class="journal-plan" id="journal/${esc(plan.id)}" aria-labelledby="title-${esc(plan.id)}">
+    ${photo?.path ? `<img src="${esc(photo.path)}" alt="${esc(photo.title)}">` : ''}
+    <div>
+      <small><time datetime="${esc(plan.date)}">${date}</time> · Planting proposal</small>
+      <h2 id="title-${esc(plan.id)}"><a href="#journal/${esc(plan.id)}" title="Link to this journal entry">${esc(plan.title)}</a></h2>
+      <b>${esc(plan.area)}</b>
+      <p>${esc(plan.note)}</p>
+      <div class="controls">
+        <a class="primary" href="${esc(fileUrl(path + '.html'))}" target="_blank" rel="noopener">Interactive plan ${icon('ArrowUpRight', 16)}</a>
+        <a class="outline" href="${esc(fileUrl(path + '.pdf'))}" target="_blank" rel="noopener">Printable guide (PDF) ${icon('ArrowUpRight', 16)}</a>
+        <a class="outline" href="${esc(fileUrl(path + '.csv'))}" download="${esc(plan.id)}-shopping.csv">Shopping list (CSV) ${icon('Download', 16)}</a>
+      </div>
+    </div>
+  </article>`;
+}
+export function journal(fileUrl = (path) => path) {
   const all = [...D.observations, ...local.notes].sort((a, b) => b.date.localeCompare(a.date));
   return (
     heading('Garden journal') +
     `<div class="controls"><button class="primary" data-observe="Site note">${icon('Plus', 16)} Add observation</button><button class="outline" data-export>${icon('Download', 16)} Export my data</button><button class="outline" data-import>Import data</button><input hidden type="file" id="notebook" accept=".json,application/json"></div>
- <p>Journal entries, reading notes, trials, task checks and growing methods stay in this browser. Export a copy before clearing site data or moving to another device.</p>
+ ${(D.garden.journal_plans || []).map((plan) => journalPlan(plan, fileUrl)).join('')}
+ <p class="muted">Published plans are available on the website. Your own notes, trials, task checks and growing methods stay in this browser. Export a copy before moving devices or clearing site data.</p>
  ${readingNotes()}
  ${rule('Survey coverage')}${[...new Set(all.map((n) => n.date.slice(0, 4)))].map((y) => `<h4>${y}</h4><div class="survey">${months.map((m, i) => `<span class="${all.some((n) => n.kind.toLowerCase() === 'survey' && n.date.startsWith(y) && Number(n.date.slice(5, 7)) === i + 1) ? 'recorded' : ''}">${m}</span>`).join('')}</div>`).join('')}
  <p class="muted">Green indicates a survey. A survey alone says nothing about flowering.</p>

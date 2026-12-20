@@ -789,6 +789,48 @@ nav button:focus-visible {
   font-size: 13px;
   margin: 4px 0 0;
 }
+.journal-plan {
+  display: grid;
+  grid-template-columns: minmax(150px, 29%) 1fr;
+  align-items: center;
+  gap: 24px;
+  background: var(--wash);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-block: 20px;
+  scroll-margin-top: 16px;
+}
+.journal-plan img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.journal-plan > div {
+  padding: 22px 22px 22px 0;
+}
+.journal-plan h2 {
+  margin: 6px 0;
+  font: 30px/1.12 Georgia, serif;
+}
+.journal-plan .controls {
+  margin: 16px 0 0;
+}
+@media (max-width: 680px) {
+  .journal-plan {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .journal-plan img {
+    height: 142px;
+  }
+  .journal-plan > div {
+    padding: 17px;
+  }
+  .journal-plan .controls a {
+    flex: 1 1 176px;
+    min-height: 44px;
+  }
+}
 .task input:checked + span b {
   text-decoration: line-through;
   color: var(--muted);

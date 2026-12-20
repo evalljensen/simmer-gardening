@@ -262,6 +262,16 @@
     "Journal"
   ],
   "source": "Planting reports and June, July and December surveys. Check provisional identifications and placements in the garden.",
+  "journal_plans": [
+    {
+      "id": "after-the-crocuses",
+      "date": "2026-12-19",
+      "title": "After the crocuses",
+      "photo": "front-33",
+      "area": "Front garden · #1, #2, #3, #7 and #10",
+      "note": "The crocuses are in. I want the edges to stay full after they fade. Start with ferns beside the drive, coral bells under the cherries and a striped sedge at the carport. Save the sunniest curve for three white peonies."
+    }
+  ],
   "spring_planting": {
     "summary": "All remaining spring crocuses are in the ground. A few hundred corms were given away. Original order quantities are shown separately because the number planted per variety is unknown.",
     "areas": {
