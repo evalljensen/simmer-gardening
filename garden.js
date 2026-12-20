@@ -98,8 +98,26 @@ export function inventory(d, area = 'all', mode = 'planted', trials = {}) {
   const additions = extras.filter((e) => matches(area, assigned(e)));
   const added = new Set(additions.map((e) => e.plant_id));
   const plants = d.encyclopedia.filter((p) => base.has(p.id) || added.has(p.id));
+  // Keep a local harvest hold out of other beds sharing the same profile.
+  const harvestHolds = new Map(
+    existing
+      .filter(
+        (e) =>
+          e.harvest_hold &&
+          plantedHere(e, area) &&
+          !existing.some(
+            (other) =>
+              other.plant_id === e.plant_id && !other.harvest_hold && plantedHere(other, area),
+          ),
+      )
+      .map((e) => [e.plant_id, e.harvest_hold]),
+  );
   const series = (key) =>
-    months.map((_, i) => plants.filter((p) => p.calendar?.[key]?.includes(i + 1)));
+    months.map((_, i) =>
+      plants.filter(
+        (p) => p.calendar?.[key]?.includes(i + 1) && (key !== 'harvest' || !harvestHolds.has(p.id)),
+      ),
+    );
   const blooms = series('flowering'),
     harvest = series('harvest');
   return {
@@ -107,6 +125,7 @@ export function inventory(d, area = 'all', mode = 'planted', trials = {}) {
     base,
     blooms,
     harvest,
+    harvestHolds,
     unplaced: extras.filter((e) => !assigned(e)),
     added: plants.filter((p) => !base.has(p.id)),
     unknown: plants.filter((p) => !p.calendar?.flowering?.length),
@@ -253,6 +272,7 @@ export function comparison(d, area, trials) {
 }
 
 export const isCareNote = (kind) => kind === 'Pruning' || kind === 'Feeding';
+export const scentStrengths = ['Only up close', 'At arm’s length', 'Across the path'];
 // Keep imports portable without trusting HTML, arbitrary keys or stale area names.
 export function notebook(d, raw) {
   const object = (x) => x && typeof x === 'object' && !Array.isArray(x);
@@ -295,33 +315,46 @@ export function notebook(d, raw) {
         : [],
     ),
   );
-  const notes = raw.notes.map(({ area, kind, date, plant, note, colors, peak, specimen }) => {
-    if (area === 'Full-sun garden' && typeof note === 'string') {
-      note = '[Archived area] ' + note;
-      area = 'all';
-    }
-    area = currentArea(area);
-    if (
-      (area !== 'all' && !known.has(area)) ||
-      (!isCareNote(kind) &&
-        !['Harvest', 'Flowering', 'No bloom seen', 'Site note', 'Survey'].includes(kind)) ||
-      typeof note !== 'string' ||
-      typeof date !== 'string' ||
-      !/^\d{4}-\d\d-\d\d$/.test(date) ||
-      typeof plant !== 'string' ||
-      (plant && !byId(d, plant))
-    )
-      throw Error('Observation');
-    const record = { area, kind, date, plant, note };
-    if (isCareNote(kind) && typeof specimen === 'string' && specimen.trim())
-      record.specimen = specimen.trim().slice(0, 80);
-    if (kind === 'Flowering') {
-      const valid = Array.isArray(colors) ? colors.filter((c) => petals.includes(c)) : [];
-      if (valid.length) record.colors = [...new Set(valid)];
-      if (peak === true && plant) record.peak = true;
-    }
-    return record;
-  });
+  const notes = raw.notes.map(
+    ({ area, kind, date, plant, note, colors, peak, specimen, strength, ounces }) => {
+      if (area === 'Full-sun garden' && typeof note === 'string') {
+        note = '[Archived area] ' + note;
+        area = 'all';
+      }
+      area = currentArea(area);
+      if (
+        (area !== 'all' && !known.has(area)) ||
+        (!isCareNote(kind) &&
+          ![
+            'Fragrance',
+            'Pollinator visit',
+            'Harvest',
+            'Flowering',
+            'No bloom seen',
+            'Site note',
+            'Survey',
+          ].includes(kind)) ||
+        typeof note !== 'string' ||
+        typeof date !== 'string' ||
+        !/^\d{4}-\d\d-\d\d$/.test(date) ||
+        typeof plant !== 'string' ||
+        (plant && !byId(d, plant))
+      )
+        throw Error('Observation');
+      const record = { area, kind, date, plant, note };
+      if (kind === 'Fragrance' && scentStrengths.includes(strength)) record.strength = strength;
+      if (kind === 'Harvest' && Number.isFinite(ounces) && ounces > 0 && ounces <= 100000)
+        record.ounces = ounces;
+      if (isCareNote(kind) && typeof specimen === 'string' && specimen.trim())
+        record.specimen = specimen.trim().slice(0, 80);
+      if (kind === 'Flowering') {
+        const valid = Array.isArray(colors) ? colors.filter((c) => petals.includes(c)) : [];
+        if (valid.length) record.colors = [...new Set(valid)];
+        if (peak === true && plant) record.peak = true;
+      }
+      return record;
+    },
+  );
   // Reading notes are plans or reflections. Keep them outside survey evidence.
   if (raw.reading !== undefined && !object(raw.reading)) throw Error('Reading notes');
   const reading = Object.fromEntries(

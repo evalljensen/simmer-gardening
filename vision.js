@@ -132,12 +132,21 @@ function springStudy() {
   );
 }
 
+function scentIdeas() {
+  return `<section class="panel"><small class="eyebrow">Saved for later</small>
+    <h3>Winter fragrance along the paths</h3>
+    <p><b>Christmas box</b> is another name for ${link(plant('sweet-box'))}. The garden record suggests the shady side yard, though its exact position is uncertain.</p>
+    <p><b>Winter daphne</b> (<i>Daphne odora</i>) could carry the scent into early spring in a sheltered, well-drained spot with morning sun. All parts are poisonous if eaten, so any future spot should be out of reach of children and pets.</p>
+    <p>For a future scent map, compare which fragrances reach the doors and paths through the seasons.</p></section>`;
+}
+
 export function vision() {
-  if (S.area === 'all') return rule('Garden vision') + readingNotes(S.area) + inspirationAlbum();
+  if (S.area === 'all') return rule('Garden vision') + scentIdeas() + readingNotes(S.area) + inspirationAlbum();
   const g = D.design.areas[S.area],
     groups = D.design.inspiration.filter((group) => group.areas.includes(S.area));
   return `<section class="vision-summary"><small class="eyebrow">${g.vision ? 'My vision' : 'Suggested direction'} · ${esc(S.area)}</small>
  <h2>${esc(g.aim)}</h2>${g.vision ? `<p>${esc(g.vision)}</p>` : ''}</section>
+ ${S.area === 'Full-shade side yard' ? scentIdeas() : ''}
  ${readingNotes(S.area)}
  ${S.area === 'Patio' ? patioStudy() : S.area === 'Backyard' ? springStudy() : ''}
  <div class="bar"><button class="primary" data-tab="plan">Explore planting options ${icon('ArrowRight', 15)}</button><button class="text" data-page="Inspiration">All inspiration ${icon('ArrowUpRight', 14)}</button></div>

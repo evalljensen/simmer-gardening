@@ -98,6 +98,7 @@ export const state = {
   mode: 'planted',
   tab: 'overview',
   focus: 4,
+  metric: 'bloom',
   month: today.month,
   year: today.year,
   calendar: 'acquire',
