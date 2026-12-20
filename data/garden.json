@@ -41,6 +41,7 @@
       "name": "Cherry tree border",
       "status": "working_inventory",
       "sunlight": "Partial sun beneath deciduous canopy",
+      "irrigation": "Drip lines reach much of the garden. Check coverage under the cherries and add a separate zone for moisture-loving plants if needed.",
       "viewpoints": [
         {
           "name": "Under the cherries",
@@ -60,6 +61,8 @@
       "name": "Full-shade side yard",
       "status": "working_inventory",
       "sunlight": "Shade",
+      "dimensions_note": "Roughly 1½ car widths by two car lengths. Measure open planting pockets separately.",
+      "irrigation": "Irrigated but still dry. Soil feels brittle. Check moisture at root depth along the driveway and fence before adding more plants.",
       "viewpoints": [
         {
           "name": "Driveway bed",
@@ -263,6 +266,241 @@
   ],
   "source": "Planting reports and June, July and December surveys. Check provisional identifications and placements in the garden.",
   "journal_plans": [
+    {
+      "id": "nursery-guides",
+      "date": "2026-12-20",
+      "title": "What to buy and when",
+      "note": "Four shopping windows for the front garden, plus a February expansion. Open a sheet to zoom in or save it for the nursery.",
+      "related": "after-the-crocuses",
+      "sheets": [
+        {
+          "id": "winter",
+          "title": "Winter planting",
+          "timing": "Through Feb 25, 2027",
+          "quantity": "28 plants",
+          "tip": "Start with 11 plants if time is short. Pick one fern, three bigroot geraniums, three coral bells, one sedge and three violas. Wait for workable soil.",
+          "plants": [
+            {
+              "label": "2 × Western sword fern",
+              "botanical": "Polystichum munitum",
+              "site": "#7 Driveway shade · Shade",
+              "season": "Foliage · 24–48″ tall · 36–48″ apart"
+            },
+            {
+              "label": "5 × Bigroot geranium ‘White-Ness’",
+              "botanical": "Geranium macrorrhizum",
+              "site": "#7 Driveway shade · Dry shade",
+              "season": "May–Jun · 10–16″ tall · 18–24″ apart"
+            },
+            {
+              "label": "3 × Coral bells ‘Autumn Bride’",
+              "botanical": "Heuchera villosa",
+              "site": "#2 Cherry border · Moist part shade",
+              "season": "Aug–Oct · 24–36″ tall · 24–30″ apart"
+            },
+            {
+              "label": "1 × Sedge ‘Evergold’",
+              "botanical": "Carex oshimensis",
+              "site": "#3 Carport · Part shade",
+              "season": "Foliage · 10–14″ tall · 18–24″ apart"
+            },
+            {
+              "label": "3 × Blue and white violas",
+              "botanical": "Viola hybrids · seasonal",
+              "site": "#3 Carport · Bright trough",
+              "season": "Mar–May · 5–8″ tall · 8″ apart"
+            },
+            {
+              "label": "3 × Clumping lilyturf ‘Big Blue’",
+              "botanical": "Liriope muscari",
+              "site": "#7 Driveway shade · Filtered light",
+              "season": "Aug–Sep · 12–18″ tall · 15–18″ apart"
+            },
+            {
+              "label": "5 × Evergreen candytuft",
+              "botanical": "Iberis sempervirens",
+              "site": "#1 Lawn curve · Sun, free drainage",
+              "season": "Apr–May · 8–12″ tall · 22–26″ apart"
+            },
+            {
+              "label": "3 × Woodland sage ‘Caradonna’",
+              "botanical": "Salvia nemorosa",
+              "site": "#1 Lawn curve · Full sun",
+              "season": "Jun–Jul · 18–24″ tall · 18–24″ apart"
+            },
+            {
+              "label": "3 × Winter heath ‘Springwood White’",
+              "botanical": "Erica carnea",
+              "site": "#10 Roadside · Sunny acidic pocket",
+              "season": "Jan–Apr · 6–10″ tall · 22–24″ apart"
+            }
+          ]
+        },
+        {
+          "id": "february",
+          "title": "More for February",
+          "timing": "February 2027 · extra",
+          "quantity": "+30 in #7 · +10 in #2",
+          "tip": "Quantities here are additional. With the winter sheet, the maximum for February is 68. Buy only outdoor-hardened, well-rooted pots. Defer bare roots, forced growth and plants unavailable in February until spring.",
+          "plants": [
+            {
+              "label": "+2 × Western sword fern",
+              "botanical": "Polystichum munitum",
+              "site": "#7 Back row in shade",
+              "season": "Evergreen · 24–48″ tall · 48″ apart"
+            },
+            {
+              "label": "+7 × Bigroot geranium ‘White-Ness’",
+              "botanical": "Geranium macrorrhizum",
+              "site": "#7 Brighter edge",
+              "season": "May–Jun · 10–16″ tall · 18–24″ apart"
+            },
+            {
+              "label": "+12 × Snowy barrenwort ‘Niveum’",
+              "botanical": "Epimedium × youngianum",
+              "site": "#7 Filtered shade",
+              "season": "Apr–May · 6–8″ tall · 18″ apart"
+            },
+            {
+              "label": "+9 × Inside-out flower",
+              "botanical": "Vancouveria hexandra",
+              "site": "#7 Cooler woodland gaps",
+              "season": "May–Jun · 8–12″ tall · 18–24″ apart"
+            },
+            {
+              "label": "+3 × White peach-leaved bellflower ‘Alba’",
+              "botanical": "Campanula persicifolia",
+              "site": "#2 Bright outer rim",
+              "season": "Jun–Jul · 18–36″ tall · 18–24″ apart"
+            },
+            {
+              "label": "+4 × Blue balloon flower",
+              "botanical": "Platycodon grandiflorus",
+              "site": "#2 Morning sun, good drainage",
+              "season": "Jul–Aug · 12–24″ tall · 18″ apart"
+            },
+            {
+              "label": "+3 × Chinese astilbe ‘Vision in White’",
+              "botanical": "Astilbe chinensis",
+              "site": "#2 Moist dappled shade",
+              "season": "Jul–Aug · 12–24″ tall · 20–24″ apart"
+            }
+          ]
+        },
+        {
+          "id": "spring",
+          "title": "Spring planting",
+          "timing": "March–May 2027",
+          "quantity": "15 plants + 2 optional",
+          "tip": "The low heath aster and tall blue wood aster are optional. Plant the Pacific Coast iris with its roots intact. Move edibles into clean pots if soil or road spray is a concern.",
+          "plants": [
+            {
+              "label": "1 × White wood aster",
+              "botanical": "Eurybia divaricata",
+              "site": "#2 Cherry border · Light shade",
+              "season": "Aug–Oct · 18–36″ tall · 30–36″ apart"
+            },
+            {
+              "label": "2 × Hardy geranium ‘Rozanne’",
+              "botanical": "Geranium hybrid",
+              "site": "#2 Cherry border · Part sun, summer water",
+              "season": "Jun–Oct · 12–20″ tall · 36–42″ apart"
+            },
+            {
+              "label": "1 × Pacific Coast iris ‘Canyon Snow’",
+              "botanical": "Iris douglasiana hybrid",
+              "site": "#7 Driveway shade · Filtered light, free drainage",
+              "season": "Apr–May · 14–18″ tall · 24–30″ apart"
+            },
+            {
+              "label": "5 × Alpine strawberry ‘Alexandria’",
+              "botanical": "Fragaria vesca",
+              "site": "#10 Roadside · Clean sunny inner edge",
+              "season": "May–Aug · 6–10″ tall · 12–15″ apart"
+            },
+            {
+              "label": "3 × White coneflower ‘White Swan’",
+              "botanical": "Echinacea purpurea",
+              "site": "#1 Lawn curve · Sunny, airy border",
+              "season": "Jul–Sep · 24–36″ tall · 22–24″ apart"
+            },
+            {
+              "label": "2 × Dalmatian bellflower",
+              "botanical": "Campanula portenschlagiana",
+              "site": "#3 Carport · Bright trough or pot",
+              "season": "Jun–Aug · 4–8″ tall · 15–18″ apart"
+            },
+            {
+              "label": "1 × Common thyme",
+              "botanical": "Thymus vulgaris",
+              "site": "#3 Carport · Sunny pot away from exhaust",
+              "season": "May–Jul · 6–12″ tall · 12–16″ apart"
+            },
+            {
+              "label": "1 × Heath aster ‘Snow Flurry’",
+              "botanical": "Symphyotrichum ericoides f. prostratum",
+              "site": "#1 Lawn curve · Full sun, 4 ft of spread",
+              "season": "Sep–Oct · 4–8″ tall · 48″ apart"
+            },
+            {
+              "label": "1 × Blue wood aster · tall form",
+              "botanical": "Symphyotrichum cordifolium",
+              "site": "#2 Cherry border · Airy part shade",
+              "season": "Sep–Oct · 36–48″ tall · 24–30″ apart"
+            }
+          ]
+        },
+        {
+          "id": "peonies",
+          "title": "White peonies",
+          "timing": "May or Sep–Oct 2027",
+          "quantity": "3 plants · buy once",
+          "tip": "Check for six hours of direct sun after leaf-out. Choose May pots or fall bare roots. Put the double between the two singles and keep peonies and iris out of reach of pets.",
+          "plants": [
+            {
+              "label": "2 × Peony ‘Krinkled White’",
+              "botanical": "Paeonia lactiflora",
+              "site": "#1 Lawn curve · Full sun",
+              "season": "May–Jun · 30–36″ tall · 42″ apart"
+            },
+            {
+              "label": "1 × Peony ‘Festiva Maxima’",
+              "botanical": "Paeonia lactiflora",
+              "site": "#1 Lawn curve · Full sun, support early",
+              "season": "May–Jun · 32–38″ tall · 42″ apart"
+            }
+          ]
+        },
+        {
+          "id": "autumn",
+          "title": "Autumn bulbs",
+          "timing": "Order Jun–Aug 2027",
+          "quantity": "Up to 105 bulbs & corms",
+          "tip": "Check the earlier white camas order first. Plant in October or November for 2028 blooms. Choose separate drifts clear of existing bulbs and food crops.",
+          "plants": [
+            {
+              "label": "30 × Blue great camas",
+              "botanical": "Camassia leichtlinii subsp. suksdorfii",
+              "site": "#1 Lawn curve · Sun, moist spring soil",
+              "season": "May–Jun · 24–36″ tall · 6″ apart"
+            },
+            {
+              "label": "30 × Great camas ‘Alba’",
+              "botanical": "Camassia leichtlinii",
+              "site": "#2 Cherry border · Bright edge, moist spring soil",
+              "season": "May–Jun · 24–36″ tall · 5–6″ apart"
+            },
+            {
+              "label": "45 × Triteleia ‘Queen Fabiola’",
+              "botanical": "Triteleia laxa",
+              "site": "#1 Lawn curve · Full sun, dry summers",
+              "season": "Jun–Jul · 12–24″ tall · 3–4″ apart"
+            }
+          ]
+        }
+      ],
+      "order": "february-order"
+    },
     {
       "id": "after-the-crocuses",
       "date": "2026-12-19",

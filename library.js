@@ -231,12 +231,74 @@ export function noteForm(kind, id = '', area = S.area) {
  <label>${isCareNote(kind) ? 'What did you do or skip, and how much did you cut or apply?' : 'What did you notice?'}<textarea name="note" maxlength="1600" required rows="3"></textarea></label>
  <small>For a whole-bed check, leave Plant on General note. Select the actual visit date. Saved in this browser only.</small><button class="primary">Save observation</button></form>`;
 }
+function februaryNotes() {
+  return `<details><summary>February layout and soil check · #7 and #2</summary>
+    <h3>#7 · Right of the drive when facing the house</h3>
+    <p>Start with three sections along the driveway. A strip about 9 × 30 ft is a rough interpretation of the car lengths. Check the actual open ground after allowing for roots, bulbs, sweet box, the two irises and car doors. The full planting needs roughly 170–190 sq ft of clear pockets. Leave space for the optional spring iris in brighter light.</p>
+    <p><b>Check the brittle soil first.</b> On a dry day run the drip line as usual. After an hour, check several places a few inches down beside and between emitters. Soil that crumbles while damp may be fine. If the surface is wet and the root ball is dry, check for clogs, move an emitter beside each new pot and try shorter watering cycles with pauses. Recheck before planting the next group. Skip hard, root-bound or waterlogged spots.</p>
+    <p><b>Try one section first.</b> In roughly 9 × 10 ft of open ground, set one sword fern toward the fence, four ‘White-Ness’ on the brighter edge, four ‘Niveum’ in filtered shade and three inside-out flowers in the coolest watered gaps. These 12 include plants from both sheets. Keep the two low groundcovers in separate patches. Repeat twice only where the first group fits.</p>
+    <p><b>Full side yard · 40 plants.</b> Three groups of 12, one more fern in a clear 4 ft pocket and the three original lilyturfs at the lightest end. In the darkest stretch, expect mostly foliage. Spread a thin layer of leaf compost on bare soil and mulch lightly, keeping stems, crowns and bulb tips clear. Check root balls through the first two summers.</p>
+    <h3>#2 · Summer flowers beneath the cherries</h3>
+    <p>If the 3 × 7 ft opening gets morning sun after leaf-out, stagger three tall white bellflowers at the back with four blue balloon flowers toward the front. Flag the balloon flowers so their late spring shoots stay undisturbed. Use a separate damp, airy pocket for three white astilbes with their own drip. In deep shade, skip the sunny row. Keep the original coral bells where they have space and moisture.</p>
+    <p>Keep the existing groundcover. Make small clear openings and keep regrowth off new crowns. Work by hand, stay away from trunk flares and move the plant if you hit a woody root. Avoid tilling or adding soil over tree roots.</p>
+    <p><b>By February 25</b> plant hardy, outdoor-grown pots only if the ground drains freely and no hard freeze is forecast. Mark the remaining spots for March or April. Astilbes prefer spring or autumn and can wait.</p>
+    <small>Growing references · ${external('https://www.savingwater.org/lawn-garden/watering-irrigation/', 'Seattle watering')}
+    · ${external('https://www.rhs.org.uk/plants/types/perennials/planting', 'Perennial timing')}
+    · ${external('https://plants.ces.ncsu.edu/plants/epimedium-x-youngianum-niveum/', 'Niveum')}
+    · ${external('https://xeraplants.com/genus/vancouveria/', 'Inside-out flower')}
+    · ${external('https://plants.ces.ncsu.edu/plants/campanula-persicifolia/', 'Bellflower')}
+    · ${external('https://plants.ces.ncsu.edu/plants/platycodon-grandiflorus/', 'Balloon flower')}
+    · ${external('https://www.rhs.org.uk/plants/astilbe/growing-guide', 'Astilbe')}</small>
+  </details>`;
+}
+function illustratedGuides(plan, date, fileUrl) {
+  const related = D.garden.journal_plans.find((entry) => entry.id === plan.related);
+  const sheets = plan.sheets.map((sheet) => {
+    const url = esc(fileUrl('plans/nursery/' + sheet.id + '.png'));
+    return `<figure>
+      <a href="${url}" target="_blank" rel="noopener" aria-label="Open ${esc(sheet.title)} at full size">
+        <img src="${url}" alt="${esc(sheet.title)} botanical guide" width="1024" height="1536">
+        <b>${esc(sheet.title)} ${icon('ArrowUpRight', 14)}</b>
+      </a>
+      <figcaption>${esc(sheet.timing)}<small>${esc(sheet.quantity)}</small>
+        <a href="${url}" download="Simmer-${esc(sheet.id)}-2027.png" aria-label="Save ${esc(sheet.title)} image">${icon('Download', 15)} Save image</a>
+      </figcaption>
+    </figure>`;
+  }).join('');
+  const lists = plan.sheets.map((sheet) => `<section>
+    <h3>${esc(sheet.title)} · ${esc(sheet.timing)}</h3>
+    <p>${esc(sheet.tip)}</p>
+    <ul>${sheet.plants.map((p) => `<li><b>${esc(p.label)}</b><i>${esc(p.botanical)}</i>
+      ${esc(p.site)}<small>${esc(p.season)}</small></li>`).join('')}</ul>
+  </section>`).join('');
+  return `<article class="nursery" id="journal/${esc(plan.id)}" aria-labelledby="title-${esc(plan.id)}">
+    <div>
+      <small><time datetime="${esc(plan.date)}">${date}</time> · Shopping guides</small>
+      <h2 id="title-${esc(plan.id)}"><a href="#journal/${esc(plan.id)}" title="Link to this journal entry">${esc(plan.title)}</a></h2>
+      <p>${esc(plan.note)}</p>
+    </div>
+    <div class="nursery-sheets">${sheets}</div>
+    <div>
+      <small>AI illustrations show mature plants. Check the cultivar on the nursery label. Bloom dates are estimates for Seattle.</small>
+      <div class="controls">
+        <a class="primary" href="${esc(fileUrl('plans/nursery/' + plan.order + '.csv'))}" download="Simmer-February-2027.csv">${icon('Download', 15)} February order (CSV)</a>
+        <button class="outline" data-print-guides>Print all ${plan.sheets.length} sheets</button>
+        ${related ? `<a href="#journal/${esc(related.id)}">View the plan · ${esc(related.title)} ↓</a>` : ''}
+      </div>
+      <p><b>February · 28 plants + up to 40 extras.</b> The order combines both sheets. Start with one group of 12 in #7 and check the drip coverage before repeating it. The extras stay separate from the December 19 plan.</p>
+      ${februaryNotes()}
+      <details class="plant-list"><summary>Plant names, placements and spacing</summary>${lists}</details>
+    </div>
+  </article>`;
+}
 function journalPlan(plan, fileUrl) {
   const photo = D.media.find((f) => f.id === plan.photo);
   const path = 'plans/' + plan.id;
   const date = new Date(plan.date + 'T00:00:00Z').toLocaleDateString('en-US', {
-    dateStyle: 'long', timeZone: 'UTC',
+    dateStyle: 'long',
+    timeZone: 'UTC',
   });
+  if (plan.sheets) return illustratedGuides(plan, date, fileUrl);
   return `<article class="journal-plan" id="journal/${esc(plan.id)}" aria-labelledby="title-${esc(plan.id)}">
     ${photo?.path ? `<img src="${esc(photo.path)}" alt="${esc(photo.title)}">` : ''}
     <div>

@@ -267,6 +267,60 @@ import { D, local, state } from '../ui.js';
 import { journal } from '../library.js';
 import { openAlbum, inspirationAlbum } from '../vision.js';
 
+test('the December 20 nursery sheets match the original shopping list and remain available offline', () => {
+  Object.assign(D, d);
+  const guides = D.garden.journal_plans.find((entry) => entry.id === 'nursery-guides');
+  const plan = D.garden.journal_plans.find((entry) => entry.id === 'after-the-crocuses');
+  assert.equal(guides.date, '2026-12-20');
+  assert.equal(guides.related, plan.id);
+  const html = journal();
+  assert.ok(html.includes('href="#journal/nursery-guides"'));
+  assert.ok(html.includes('<time datetime="2026-12-20">December 20, 2026</time>'));
+  assert.ok(html.indexOf(guides.title) < html.indexOf(plan.title));
+  const cache = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+  const sheets = guides.sheets;
+  assert.deepEqual(sheets.map((s) => s.id), ['winter', 'february', 'spring', 'peonies', 'autumn']);
+  const csv = readFileSync(new URL('../plans/after-the-crocuses.csv', import.meta.url), 'utf8');
+  const rows = csv.trim().split('\n').slice(1);
+  const plants = sheets.filter((s) => s.id !== 'february').flatMap((s) => s.plants);
+  assert.equal(plants.length, rows.length);
+  for (const [i, row] of rows.entries()) {
+    const [, zone, name, latin, count] = row.split('","');
+    assert.equal(plants[i].label, count + ' × ' + name);
+    assert.equal(plants[i].botanical, latin);
+    assert.ok(plants[i].site.startsWith('#' + zone + ' '));
+  }
+  const order = 'plans/nursery/' + guides.order + '.csv';
+  assert.ok(cache.includes(order));
+  assert.ok(html.includes(`href="${order}" download=`));
+  const lines = readFileSync(new URL('../' + order, import.meta.url), 'utf8').trim().split('\n').slice(1);
+  const extras = sheets.find((s) => s.id === 'february').plants;
+  const totals = [0, 0, 0];
+  const byArea = {};
+  for (const row of lines) {
+    const [zone, name, , original, extra, total] = row.slice(1, -1).split('","');
+    assert.equal(+original + +extra, +total);
+    if (+extra) assert.ok(extras.some((plant) => plant.label === `+${extra} × ${name}`));
+    totals[0] += +original;
+    totals[1] += +extra;
+    totals[2] += +total;
+    byArea[zone] = (byArea[zone] || 0) + +extra;
+  }
+  assert.deepEqual(totals, [28, 40, 68]);
+  assert.equal(byArea[7], 30);
+  assert.equal(byArea[2], 10);
+  for (const sheet of sheets) {
+    const path = 'plans/nursery/' + sheet.id + '.png';
+    assert.ok(cache.includes(`'${path}'`));
+    assert.ok(html.includes(`href="${path}" download=`));
+    assert.ok(html.includes(`src="${path}"`));
+    const png = readFileSync(new URL('../' + path, import.meta.url));
+    assert.equal(png.readUInt32BE(0), 0x89504e47);
+    assert.equal(png.readUInt32BE(16), 1024);
+    assert.equal(png.readUInt32BE(20), 1536);
+  }
+});
+
 test('the December journal plan links to all three public files without recording a survey', () => {
   Object.assign(D, d);
   const before = JSON.stringify([D.observations, local, D.plantings]);

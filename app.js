@@ -182,6 +182,18 @@ document.addEventListener('click', async (e) => {
   const b = e.target.closest('button');
   if (!b) return;
   const d = b.dataset;
+  if (d.printGuides !== undefined) {
+    const article = b.closest('.nursery');
+    try {
+      await Promise.all([...article.querySelectorAll('img')].map((img) => img.decode()));
+    } catch {
+      return toast('Wait for all four images to load, then try printing again.');
+    }
+    article.classList.add('print-guides');
+    window.addEventListener('afterprint', () => article.classList.remove('print-guides'), { once: true });
+    window.print();
+    return;
+  }
   if (b.id === 'close') {
     dialog.close();
     return;

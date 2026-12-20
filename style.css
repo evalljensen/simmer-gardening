@@ -789,6 +789,97 @@ nav button:focus-visible {
   font-size: 13px;
   margin: 4px 0 0;
 }
+.nursery {
+  margin-block: 22px 32px;
+  scroll-margin-top: 16px;
+}
+.nursery-sheets {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin-block: 16px 6px;
+}
+.nursery-sheets img {
+  width: 100%;
+  height: auto;
+  background: #fcf9f0;
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  margin-bottom: 10px;
+}
+.nursery-sheets b {
+  font-size: 16px;
+}
+.nursery-sheets figcaption {
+  color: var(--text);
+  font-size: 13px;
+}
+.nursery-sheets figcaption a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+.nursery .controls {
+  margin-block: 13px;
+  gap: 12px 20px;
+}
+.nursery details {
+  border-block: 1px solid var(--rule);
+  padding-block: 12px;
+}
+.nursery ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 12px;
+}
+.nursery li {
+  padding: 12px;
+  border-radius: 7px;
+  background: var(--wash);
+}
+.nursery li i {
+  display: block;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.nursery details + details {
+  border-top: none;
+}
+@media (max-width: 860px), (min-width: 921px) and (max-width: 1130px) {
+  .nursery-sheets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 14px;
+  }
+  .nursery-sheets b {
+    font-size: 14px;
+  }
+}
+@media print {
+  body:has(.print-guides) > :not(main),
+  main:has(.print-guides) > :not(.print-guides),
+  .print-guides > :not(.nursery-sheets),
+  .print-guides :is(figcaption, b) {
+    display: none;
+  }
+  main:has(.print-guides), .print-guides, .print-guides .nursery-sheets {
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+  .print-guides figure + figure {
+    break-before: page;
+  }
+  .print-guides img {
+    height: 97vh;
+    object-fit: contain;
+    border: none;
+    margin: 0;
+    background: none;
+  }
+}
 .journal-plan {
   display: grid;
   grid-template-columns: minmax(150px, 29%) 1fr;
@@ -808,7 +899,8 @@ nav button:focus-visible {
 .journal-plan > div {
   padding: 22px 22px 22px 0;
 }
-.journal-plan h2 {
+.journal-plan h2,
+.nursery h2 {
   margin: 6px 0;
   font: 30px/1.12 Georgia, serif;
 }

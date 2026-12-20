@@ -20,8 +20,19 @@ const images = Object.fromEntries(
   }),
 );
 const plans = {};
-for (const { id } of data.garden.journal_plans || []) {
+for (const { id, sheets, order } of data.garden.journal_plans || []) {
   if (!/^[a-z0-9-]+$/.test(id)) throw Error('Unexpected plan id');
+  if (sheets) {
+    if (!/^[a-z0-9-]+$/.test(order)) throw Error('Unexpected order id');
+    const csv = 'plans/nursery/' + order + '.csv';
+    plans[csv] = { type: 'text/csv;charset=utf-8', content: inline(csv) };
+    for (const sheet of sheets) {
+      if (!/^[a-z0-9-]+$/.test(sheet.id)) throw Error('Unexpected sheet id');
+      const image = 'plans/nursery/' + sheet.id + '.png';
+      plans[image] = { type: 'image/png', content: inline(image) };
+    }
+    continue;
+  }
   const path = 'plans/' + id;
   const html = read(path + '.html').replace(/\.\.\/(yard\/[\w-]+\.jpg)/g, (_, file) => {
     if (!images[file]) throw Error('Missing plan photo ' + file);
