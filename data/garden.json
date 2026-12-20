@@ -270,33 +270,76 @@
       "id": "nursery-guides",
       "date": "2026-12-20",
       "title": "What to buy and when",
-      "note": "Four shopping windows for the front garden, plus a February expansion. Open a sheet to zoom in or save it for the nursery.",
+      "note": "One illustrated sheet for each buying season. Tap to zoom or save a copy for the nursery.",
       "related": "after-the-crocuses",
       "sheets": [
         {
           "id": "winter",
-          "title": "Winter planting",
+          "title": "Winter shopping",
           "timing": "Through Feb 25, 2027",
-          "quantity": "28 plants",
-          "tip": "Start with 11 plants if time is short. Pick one fern, three bigroot geraniums, three coral bells, one sedge and three violas. Wait for workable soil.",
+          "quantity": "28 plants + 40 optional",
+          "tip": "The picture shows the maximum for each plant. Start with 11 if time is short. Choose one fern, three bigroot geraniums, three coral bells, one sedge and three violas. Use outdoor-grown pots only in workable soil. Leave bare roots, tender growth and any unavailable plants for spring.",
           "plants": [
             {
-              "label": "2 × Western sword fern",
+              "label": "4 × Western sword fern",
               "botanical": "Polystichum munitum",
-              "site": "#7 Driveway shade · Shade",
-              "season": "Foliage · 24–48″ tall · 36–48″ apart"
+              "site": "#7 Side yard · Shaded back row",
+              "season": "Evergreen · 24–48″ tall · 48″ apart",
+              "portion": "2 planned + 2 optional"
             },
             {
-              "label": "5 × Bigroot geranium ‘White-Ness’",
+              "label": "12 × Bigroot geranium ‘White-Ness’",
               "botanical": "Geranium macrorrhizum",
-              "site": "#7 Driveway shade · Dry shade",
-              "season": "May–Jun · 10–16″ tall · 18–24″ apart"
+              "site": "#7 Side yard · Brighter edge",
+              "season": "May–Jun · 10–16″ tall · 18–24″ apart",
+              "portion": "5 planned + 7 optional"
+            },
+            {
+              "label": "3 × Clumping lilyturf ‘Big Blue’",
+              "botanical": "Liriope muscari",
+              "site": "#7 Driveway shade · Filtered light",
+              "season": "Aug–Sep · 12–18″ tall · 15–18″ apart"
+            },
+            {
+              "label": "12 × Snowy barrenwort ‘Niveum’",
+              "botanical": "Epimedium × youngianum",
+              "site": "#7 Filtered shade",
+              "season": "Apr–May · 6–8″ tall · 18″ apart",
+              "portion": "12 optional"
+            },
+            {
+              "label": "9 × Inside-out flower",
+              "botanical": "Vancouveria hexandra",
+              "site": "#7 Cooler woodland gaps",
+              "season": "May–Jun · 8–12″ tall · 18–24″ apart",
+              "portion": "9 optional"
             },
             {
               "label": "3 × Coral bells ‘Autumn Bride’",
               "botanical": "Heuchera villosa",
               "site": "#2 Cherry border · Moist part shade",
               "season": "Aug–Oct · 24–36″ tall · 24–30″ apart"
+            },
+            {
+              "label": "3 × White peach-leaved bellflower ‘Alba’",
+              "botanical": "Campanula persicifolia",
+              "site": "#2 Bright outer rim",
+              "season": "Jun–Jul · 18–36″ tall · 18–24″ apart",
+              "portion": "3 optional"
+            },
+            {
+              "label": "4 × Blue balloon flower",
+              "botanical": "Platycodon grandiflorus",
+              "site": "#2 Morning sun, good drainage",
+              "season": "Jul–Aug · 12–24″ tall · 18″ apart",
+              "portion": "4 optional"
+            },
+            {
+              "label": "3 × Chinese astilbe ‘Vision in White’",
+              "botanical": "Astilbe chinensis",
+              "site": "#2 Moist dappled shade",
+              "season": "Jul–Aug · 12–24″ tall · 20–24″ apart",
+              "portion": "3 optional"
             },
             {
               "label": "1 × Sedge ‘Evergold’",
@@ -309,12 +352,6 @@
               "botanical": "Viola hybrids · seasonal",
               "site": "#3 Carport · Bright trough",
               "season": "Mar–May · 5–8″ tall · 8″ apart"
-            },
-            {
-              "label": "3 × Clumping lilyturf ‘Big Blue’",
-              "botanical": "Liriope muscari",
-              "site": "#7 Driveway shade · Filtered light",
-              "season": "Aug–Sep · 12–18″ tall · 15–18″ apart"
             },
             {
               "label": "5 × Evergreen candytuft",
@@ -337,62 +374,11 @@
           ]
         },
         {
-          "id": "february",
-          "title": "More for February",
-          "timing": "February 2027 · extra",
-          "quantity": "+30 in #7 · +10 in #2",
-          "tip": "Quantities here are additional. With the winter sheet, the maximum for February is 68. Buy only outdoor-hardened, well-rooted pots. Defer bare roots, forced growth and plants unavailable in February until spring.",
-          "plants": [
-            {
-              "label": "+2 × Western sword fern",
-              "botanical": "Polystichum munitum",
-              "site": "#7 Back row in shade",
-              "season": "Evergreen · 24–48″ tall · 48″ apart"
-            },
-            {
-              "label": "+7 × Bigroot geranium ‘White-Ness’",
-              "botanical": "Geranium macrorrhizum",
-              "site": "#7 Brighter edge",
-              "season": "May–Jun · 10–16″ tall · 18–24″ apart"
-            },
-            {
-              "label": "+12 × Snowy barrenwort ‘Niveum’",
-              "botanical": "Epimedium × youngianum",
-              "site": "#7 Filtered shade",
-              "season": "Apr–May · 6–8″ tall · 18″ apart"
-            },
-            {
-              "label": "+9 × Inside-out flower",
-              "botanical": "Vancouveria hexandra",
-              "site": "#7 Cooler woodland gaps",
-              "season": "May–Jun · 8–12″ tall · 18–24″ apart"
-            },
-            {
-              "label": "+3 × White peach-leaved bellflower ‘Alba’",
-              "botanical": "Campanula persicifolia",
-              "site": "#2 Bright outer rim",
-              "season": "Jun–Jul · 18–36″ tall · 18–24″ apart"
-            },
-            {
-              "label": "+4 × Blue balloon flower",
-              "botanical": "Platycodon grandiflorus",
-              "site": "#2 Morning sun, good drainage",
-              "season": "Jul–Aug · 12–24″ tall · 18″ apart"
-            },
-            {
-              "label": "+3 × Chinese astilbe ‘Vision in White’",
-              "botanical": "Astilbe chinensis",
-              "site": "#2 Moist dappled shade",
-              "season": "Jul–Aug · 12–24″ tall · 20–24″ apart"
-            }
-          ]
-        },
-        {
           "id": "spring",
-          "title": "Spring planting",
+          "title": "Spring shopping",
           "timing": "March–May 2027",
-          "quantity": "15 plants + 2 optional",
-          "tip": "The low heath aster and tall blue wood aster are optional. Plant the Pacific Coast iris with its roots intact. Move edibles into clean pots if soil or road spray is a concern.",
+          "quantity": "18 plants + 2 optional asters",
+          "tip": "Buy the three potted peonies in May after checking for six hours of sun with the trees in leaf. Place the fragrant double between the two singles. If you skip May, choose bare roots in September or October instead. Keep peonies and iris away from pets. Leave the Pacific Coast iris root ball intact. Grow edibles in clean pots if road spray is a concern.",
           "plants": [
             {
               "label": "1 × White wood aster",
@@ -440,23 +426,16 @@
               "label": "1 × Heath aster ‘Snow Flurry’",
               "botanical": "Symphyotrichum ericoides f. prostratum",
               "site": "#1 Lawn curve · Full sun, 4 ft of spread",
-              "season": "Sep–Oct · 4–8″ tall · 48″ apart"
+              "season": "Sep–Oct · 4–8″ tall · 48″ apart",
+              "portion": "Optional"
             },
             {
               "label": "1 × Blue wood aster · tall form",
               "botanical": "Symphyotrichum cordifolium",
               "site": "#2 Cherry border · Airy part shade",
-              "season": "Sep–Oct · 36–48″ tall · 24–30″ apart"
-            }
-          ]
-        },
-        {
-          "id": "peonies",
-          "title": "White peonies",
-          "timing": "May or Sep–Oct 2027",
-          "quantity": "3 plants · buy once",
-          "tip": "Check for six hours of direct sun after leaf-out. Choose May pots or fall bare roots. Put the double between the two singles and keep peonies and iris out of reach of pets.",
-          "plants": [
+              "season": "Sep–Oct · 36–48″ tall · 24–30″ apart",
+              "portion": "Optional"
+            },
             {
               "label": "2 × Peony ‘Krinkled White’",
               "botanical": "Paeonia lactiflora",
@@ -472,11 +451,11 @@
           ]
         },
         {
-          "id": "autumn",
-          "title": "Autumn bulbs",
+          "id": "summer",
+          "title": "Summer orders",
           "timing": "Order Jun–Aug 2027",
           "quantity": "Up to 105 bulbs & corms",
-          "tip": "Check the earlier white camas order first. Plant in October or November for 2028 blooms. Choose separate drifts clear of existing bulbs and food crops.",
+          "tip": "Check the earlier white camas order before buying. Plant in October or November for spring and summer blooms in 2028. Keep these drifts separate from existing bulbs and food crops.",
           "plants": [
             {
               "label": "30 × Blue great camas",

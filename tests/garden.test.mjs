@@ -279,28 +279,28 @@ test('the December 20 nursery sheets match the original shopping list and remain
   assert.ok(html.indexOf(guides.title) < html.indexOf(plan.title));
   const cache = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
   const sheets = guides.sheets;
-  assert.deepEqual(sheets.map((s) => s.id), ['winter', 'february', 'spring', 'peonies', 'autumn']);
+  assert.deepEqual(sheets.map((s) => s.id), ['winter', 'spring', 'summer']);
+  assert.equal((html.match(/<img src="plans\/nursery\//g) || []).length, 3);
+  assert.ok(html.indexOf('Open planting plan') < html.indexOf('class="nursery-sheets"'));
+  assert.match(html, /Print all 3 sheets/);
+  const [winter, spring, summer] = sheets;
   const csv = readFileSync(new URL('../plans/after-the-crocuses.csv', import.meta.url), 'utf8');
-  const rows = csv.trim().split('\n').slice(1);
-  const plants = sheets.filter((s) => s.id !== 'february').flatMap((s) => s.plants);
-  assert.equal(plants.length, rows.length);
-  for (const [i, row] of rows.entries()) {
-    const [, zone, name, latin, count] = row.split('","');
-    assert.equal(plants[i].label, count + ' × ' + name);
-    assert.equal(plants[i].botanical, latin);
-    assert.ok(plants[i].site.startsWith('#' + zone + ' '));
-  }
+  const rows = csv.trim().split('\n').slice(1).map((line) => line.slice(1, -1).split('","'));
   const order = 'plans/nursery/' + guides.order + '.csv';
   assert.ok(cache.includes(order));
   assert.ok(html.includes(`href="${order}" download=`));
   const lines = readFileSync(new URL('../' + order, import.meta.url), 'utf8').trim().split('\n').slice(1);
-  const extras = sheets.find((s) => s.id === 'february').plants;
+  assert.equal(winter.plants.length, lines.length);
   const totals = [0, 0, 0];
   const byArea = {};
-  for (const row of lines) {
-    const [zone, name, , original, extra, total] = row.slice(1, -1).split('","');
+  for (const [i, row] of lines.entries()) {
+    const [zone, name, latin, original, extra, total] = row.slice(1, -1).split('","');
+    const plant = winter.plants[i];
     assert.equal(+original + +extra, +total);
-    if (+extra) assert.ok(extras.some((plant) => plant.label === `+${extra} × ${name}`));
+    assert.equal(plant.label, `${total} × ${name}`);
+    assert.equal(plant.botanical, latin);
+    assert.ok(plant.site.startsWith('#' + zone + ' '));
+    if (+extra) assert.ok(plant.portion.endsWith(extra + ' optional'));
     totals[0] += +original;
     totals[1] += +extra;
     totals[2] += +total;
@@ -309,6 +309,19 @@ test('the December 20 nursery sheets match the original shopping list and remain
   assert.deepEqual(totals, [28, 40, 68]);
   assert.equal(byArea[7], 30);
   assert.equal(byArea[2], 10);
+  const allPlants = sheets.flatMap((s) => s.plants);
+  assert.equal(new Set(allPlants.map((p) => p.label.split(' × ')[1])).size, 28);
+  assert.equal(allPlants.length, 28);
+  for (const [phase, zone, name, latin, qty] of rows) {
+    const sheet = phase.startsWith('Now') ? winter : phase.startsWith('Autumn') ? summer : spring;
+    const plant = sheet.plants.find((p) => p.label.endsWith(' × ' + name));
+    assert.ok(plant?.site.startsWith('#' + zone + ' '), name);
+    assert.equal(plant.botanical, latin);
+    if (sheet !== winter) assert.equal(plant.label, qty + ' × ' + name);
+  }
+  assert.equal(spring.plants.filter((p) => p.label.includes('Peony')).length, 2);
+  assert.match(spring.tip, /potted peonies in May/);
+  assert.match(summer.tip, /October or November/);
   for (const sheet of sheets) {
     const path = 'plans/nursery/' + sheet.id + '.png';
     assert.ok(cache.includes(`'${path}'`));

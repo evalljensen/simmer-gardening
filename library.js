@@ -236,7 +236,7 @@ function februaryNotes() {
     <h3>#7 · Right of the drive when facing the house</h3>
     <p>Start with three sections along the driveway. A strip about 9 × 30 ft is a rough interpretation of the car lengths. Check the actual open ground after allowing for roots, bulbs, sweet box, the two irises and car doors. The full planting needs roughly 170–190 sq ft of clear pockets. Leave space for the optional spring iris in brighter light.</p>
     <p><b>Check the brittle soil first.</b> On a dry day run the drip line as usual. After an hour, check several places a few inches down beside and between emitters. Soil that crumbles while damp may be fine. If the surface is wet and the root ball is dry, check for clogs, move an emitter beside each new pot and try shorter watering cycles with pauses. Recheck before planting the next group. Skip hard, root-bound or waterlogged spots.</p>
-    <p><b>Try one section first.</b> In roughly 9 × 10 ft of open ground, set one sword fern toward the fence, four ‘White-Ness’ on the brighter edge, four ‘Niveum’ in filtered shade and three inside-out flowers in the coolest watered gaps. These 12 include plants from both sheets. Keep the two low groundcovers in separate patches. Repeat twice only where the first group fits.</p>
+    <p><b>Try one section first.</b> In roughly 9 × 10 ft of open ground, set one sword fern toward the fence, four ‘White-Ness’ on the brighter edge, four ‘Niveum’ in filtered shade and three inside-out flowers in the coolest watered gaps. These 12 count toward the winter total. Keep the two low groundcovers in separate patches. Repeat twice only where the first group fits.</p>
     <p><b>Full side yard · 40 plants.</b> Three groups of 12, one more fern in a clear 4 ft pocket and the three original lilyturfs at the lightest end. In the darkest stretch, expect mostly foliage. Spread a thin layer of leaf compost on bare soil and mulch lightly, keeping stems, crowns and bulb tips clear. Check root balls through the first two summers.</p>
     <h3>#2 · Summer flowers beneath the cherries</h3>
     <p>If the 3 × 7 ft opening gets morning sun after leaf-out, stagger three tall white bellflowers at the back with four blue balloon flowers toward the front. Flag the balloon flowers so their late spring shoots stay undisturbed. Use a separate damp, airy pocket for three white astilbes with their own drip. In deep shade, skip the sunny row. Keep the original coral bells where they have space and moisture.</p>
@@ -268,7 +268,7 @@ function illustratedGuides(plan, date, fileUrl) {
   const lists = plan.sheets.map((sheet) => `<section>
     <h3>${esc(sheet.title)} · ${esc(sheet.timing)}</h3>
     <p>${esc(sheet.tip)}</p>
-    <ul>${sheet.plants.map((p) => `<li><b>${esc(p.label)}</b><i>${esc(p.botanical)}</i>
+    <ul>${sheet.plants.map((p) => `<li><b>${esc(p.label)}</b>${p.portion ? `<small>${esc(p.portion)}</small>` : ''}<i>${esc(p.botanical)}</i>
       ${esc(p.site)}<small>${esc(p.season)}</small></li>`).join('')}</ul>
   </section>`).join('');
   return `<article class="nursery" id="journal/${esc(plan.id)}" aria-labelledby="title-${esc(plan.id)}">
@@ -276,6 +276,10 @@ function illustratedGuides(plan, date, fileUrl) {
       <small><time datetime="${esc(plan.date)}">${date}</time> · Shopping guides</small>
       <h2 id="title-${esc(plan.id)}"><a href="#journal/${esc(plan.id)}" title="Link to this journal entry">${esc(plan.title)}</a></h2>
       <p>${esc(plan.note)}</p>
+      ${related ? `<div class="controls">
+        <a class="primary" href="${esc(fileUrl('plans/' + related.id + '.html'))}" target="_blank" rel="noopener">Open planting plan ${icon('ArrowUpRight', 16)}</a>
+        <a href="#journal/${esc(related.id)}">${esc(related.title)} · Journal entry ↓</a>
+      </div>` : ''}
     </div>
     <div class="nursery-sheets">${sheets}</div>
     <div>
@@ -283,9 +287,8 @@ function illustratedGuides(plan, date, fileUrl) {
       <div class="controls">
         <a class="primary" href="${esc(fileUrl('plans/nursery/' + plan.order + '.csv'))}" download="Simmer-February-2027.csv">${icon('Download', 15)} February order (CSV)</a>
         <button class="outline" data-print-guides>Print all ${plan.sheets.length} sheets</button>
-        ${related ? `<a href="#journal/${esc(related.id)}">View the plan · ${esc(related.title)} ↓</a>` : ''}
       </div>
-      <p><b>February · 28 plants + up to 40 extras.</b> The order combines both sheets. Start with one group of 12 in #7 and check the drip coverage before repeating it. The extras stay separate from the December 19 plan.</p>
+      <p><b>Winter quantities include the optional plants.</b> The CSV separates the original 28 from the extra 30 in #7 and 10 in #2. Check the drip coverage before repeating a group. The December 19 plan keeps its original quantities.</p>
       ${februaryNotes()}
       <details class="plant-list"><summary>Plant names, placements and spacing</summary>${lists}</details>
     </div>

@@ -795,7 +795,7 @@ nav button:focus-visible {
 }
 .nursery-sheets {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   margin-block: 16px 6px;
 }
@@ -848,13 +848,17 @@ nav button:focus-visible {
 .nursery details + details {
   border-top: none;
 }
-@media (max-width: 860px), (min-width: 921px) and (max-width: 1130px) {
+@media (max-width: 620px) {
   .nursery-sheets {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px 14px;
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
-  .nursery-sheets b {
-    font-size: 14px;
+  .nursery-sheets figcaption a {
+    display: flex;
+    justify-content: center;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    margin-top: 8px;
   }
 }
 @media print {
