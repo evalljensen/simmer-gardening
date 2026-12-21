@@ -21,7 +21,7 @@ const images = Object.fromEntries(
 );
 const plans = {};
 const guides = (data.garden.journal_notes || []).filter((entry) => entry.guide || entry.pdfPages);
-for (const { id, sheets, order, pdfPages } of [...(data.garden.journal_plans || []), ...guides]) {
+for (const { id, sheets, order, pdfPages, workbook } of [...(data.garden.journal_plans || []), ...guides]) {
   if (!/^[a-z0-9-]+$/.test(id)) throw Error('Unexpected plan id');
   if (sheets) {
     if (!/^[a-z0-9-]+$/.test(order)) throw Error('Unexpected order id');
@@ -36,6 +36,12 @@ for (const { id, sheets, order, pdfPages } of [...(data.garden.journal_plans || 
   }
   const path = 'plans/' + id;
   if (pdfPages) {
+    if (workbook) {
+      plans[path + '.xlsx'] = {
+        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        content: inline(path + '.xlsx'),
+      };
+    }
     plans[path + '.pdf'] = { type: 'application/pdf', content: inline(path + '.pdf') };
     continue;
   }

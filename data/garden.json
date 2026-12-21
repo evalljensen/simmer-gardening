@@ -267,8 +267,17 @@
   "source": "Planting reports and June, July and December surveys. Check provisional identifications and placements in the garden.",
   "journal_notes": [
     {
-      "id": "winter-by-area",
+      "id": "mail-order-2027",
       "date": "2026-12-21",
+      "kind": "Planting guide",
+      "title": "A year of bulbs and bare roots",
+      "note": "I want to try a year of small mail-order bulbs, corms, rhizomes, tubers and bare roots across the same five areas. This separate 2027 plan maps 236 planting spots for $300.16 before tax and shipping, or $268.50 if the sales and pack discounts hold. The calendar shows when to order and plant, including fall bulbs for spring 2028.",
+      "pdfPages": 5,
+      "workbook": true
+    },
+    {
+      "id": "winter-by-area",
+      "date": "2026-12-20",
       "kind": "Planting guide",
       "title": "All 68 plants, one garden area at a time",
       "note": "I want to keep the full planting plan and see where I can save on the same quantities. Each page pairs a photo of my yard with a planting map, an itemized shopping list and lower-cost options. The five areas total $1,017.64 before tax and delivery. The $859.06 estimate depends on restocks and confirming the astilbe variety.",

@@ -296,6 +296,19 @@ test('dated wishes and personal notes stay out of the evidence and survive noteb
   }
 });
 
+test('mail-order calendar and PDF share the December 21 entry above the December 20 area plan', () => {
+  Object.assign(D, d);
+  const html = journal((file) => 'bundle/' + file);
+  assert.match(html, /id="journal\/mail-order-2027"[\s\S]*?datetime="2026-12-21"[\s\S]*?id="journal\/winter-by-area"[\s\S]*?datetime="2026-12-20"/);
+  const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+  for (const ext of ['pdf', 'xlsx']) {
+    const path = 'plans/mail-order-2027.' + ext;
+    assert.ok(html.includes('href="bundle/' + path + '"'));
+    assert.ok(sw.includes(path));
+    assert.ok(readFileSync(new URL('../' + path, import.meta.url)).length > 0);
+  }
+});
+
 test('area guide links directly to the cached PDF in site and portable journals', () => {
   Object.assign(D, d);
   const path = 'plans/winter-by-area.pdf';
