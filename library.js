@@ -308,6 +308,15 @@ function illustratedGuides(plan, date, fileUrl) {
     </div>
   </article>`;
 }
+function pdfCover(entry, fileUrl) {
+  const path = fileUrl('plans/' + entry.id + '.pdf');
+  const image = fileUrl('plans/covers/' + entry.id + '.jpg');
+  return `<a class="pdf-cover" href="${esc(path)}" target="_blank" rel="noopener"
+    aria-label="Open ${esc(entry.title || 'journal guide')} (PDF)">
+    <img src="${esc(image)}" alt="">
+    <span>PDF ${icon('ArrowUpRight', 12)}</span>
+  </a>`;
+}
 function journalPlan(plan, fileUrl) {
   const photo = D.media.find((f) => f.id === plan.photo);
   const path = 'plans/' + plan.id;
@@ -320,6 +329,7 @@ function journalPlan(plan, fileUrl) {
   return `<article class="journal-plan" id="journal/${esc(plan.id)}" aria-labelledby="title-${esc(plan.id)}">
     ${photo?.path ? `<img src="${esc(photo.path)}" alt="${esc(photo.title)}">` : ''}
     <div>
+      ${pdfCover(plan, fileUrl)}
       <small><time datetime="${esc(plan.date)}">${date}</time> · Planting proposal</small>
       <h2 id="title-${esc(plan.id)}"><a href="#journal/${esc(plan.id)}" title="Link to this journal entry">${esc(plan.title)}</a></h2>
       <b>${esc(plan.area)}</b>
@@ -344,7 +354,8 @@ function journalNotes(fileUrl) {
     return `<article ${n.id ? `id="journal/${esc(n.id)}"` : ''}>
       <div>${n.id ? `<a href="#journal/${esc(n.id)}">${time}</a>` : time}
         <small>${esc(n.kind)} · ${index === -1 ? 'Published' : 'This browser'}${n.area && n.area !== 'all' ? ' · ' + esc(areaName(n.area)) : ''}</small></div>
-      <div>${n.title ? `<h3>${esc(n.title)}</h3>` : ''}<p>${esc(n.note)}</p>
+      <div>${index === -1 && (n.pdfPages || n.guide) ? pdfCover(n, fileUrl) : ''}
+        ${n.title ? `<h3>${esc(n.title)}</h3>` : ''}<p>${esc(n.note)}</p>
         ${n.pdfPages ? `<div class="controls">
           <a class="primary" target="_blank" rel="noopener" href="${esc(fileUrl('plans/' + n.id + '.pdf'))}">Open ${esc(n.pdfPages)}-page PDF ${icon('ArrowUpRight', 15)}</a>
           ${D.guide_orders.guides[n.id] ? `<button type="button" class="outline" data-guide-plan="${esc(n.id)}">Buying by zone</button>` : ''}

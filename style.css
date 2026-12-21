@@ -768,6 +768,51 @@ nav button:focus-visible {
   font-size: 13px;
   margin: 4px 0 0;
 }
+/* A complete first page stays visible even without a browser PDF viewer. */
+.pdf-cover {
+  float: right;
+  display: block;
+  width: clamp(90px, 19%, 138px);
+  margin: 2px 2px 14px 18px;
+  background: white;
+  border: 1px solid #d6dfd8;
+  border-radius: 6px;
+  box-shadow: 0 3px 10px #142d2112;
+  overflow: hidden;
+}
+.pdf-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 17 / 22;
+  object-fit: contain;
+}
+.pdf-cover span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  padding-block: 4px;
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--green);
+  background: var(--wash);
+  border-top: 1px solid var(--rule);
+}
+.pdf-cover:hover,
+.pdf-cover:focus-visible {
+  border-color: var(--green);
+}
+.journal-notes article .controls,
+.journal-plan .controls {
+  clear: both;
+}
+@media (max-width: 480px) {
+  .pdf-cover {
+    width: 26%;
+    margin-left: 12px;
+  }
+}
 .journal-notes article {
   display: grid;
   grid-template-columns: 185px minmax(0, 1fr);
@@ -1010,7 +1055,7 @@ nav button:focus-visible {
   margin-block: 20px;
   scroll-margin-top: 16px;
 }
-.journal-plan img {
+.journal-plan > img {
   width: 100%;
   height: 100%;
   min-height: 0;
@@ -1031,7 +1076,7 @@ nav button:focus-visible {
     grid-template-columns: 1fr;
     gap: 0;
   }
-  .journal-plan img {
+  .journal-plan > img {
     height: 142px;
   }
   .journal-plan > div {

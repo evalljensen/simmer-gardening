@@ -34,6 +34,8 @@ for (const { id, sheets, order, pdfPages, workbook } of [...(data.garden.journal
     }
     continue;
   }
+  const cover = 'plans/covers/' + id + '.jpg';
+  plans[cover] = { type: 'image/jpeg', content: inline(cover) };
   const path = 'plans/' + id;
   if (pdfPages) {
     if (workbook) {

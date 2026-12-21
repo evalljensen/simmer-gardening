@@ -1,4 +1,4 @@
-const CACHE = 'simmer-gardens-v21';
+const CACHE = 'simmer-gardens-v22';
 const files = [
   './',
   'index.html',
@@ -44,6 +44,9 @@ const files = [
   'plans/nursery/spring.png',
   'plans/nursery/summer.png',
 ];
+const covers = files
+  .filter((file) => file.endsWith('.pdf'))
+  .map((file) => file.replace('plans/', 'plans/covers/').replace(/\.pdf$/, '.jpg'));
 const data = [
   'garden',
   'guide_orders',
@@ -69,7 +72,7 @@ self.addEventListener('install', (event) =>
     (async () => {
       const c = await caches.open(CACHE);
       await c.addAll(
-        [...files, ...data.map((f) => 'data/' + f + '.json')].map(
+        [...files, ...covers, ...data.map((f) => 'data/' + f + '.json')].map(
           (f) => new Request(new URL(f, self.registration.scope), { cache: 'reload' }),
         ),
       );

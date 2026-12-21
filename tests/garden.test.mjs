@@ -1119,3 +1119,23 @@ test('Atlas covers every section once, including the four shared numbers and are
     selectArea('Backyard');
   }
 });
+
+test('every Journal PDF has an always-visible first page linked to its own file', () => {
+  Object.assign(D, d);
+  const entries = [
+    ...d.garden.journal_notes.filter((n) => n.pdfPages || n.guide),
+    ...d.garden.journal_plans.filter((p) => !p.sheets),
+  ];
+  for (const prefix of ['', 'bundle/']) {
+    const html = journal((file) => prefix + file);
+    assert.equal(html.match(/class="pdf-cover"/g).length, entries.length);
+    for (const { id } of entries) {
+      const article = html.split(`id="journal/${id}"`)[1].split('</article>')[0];
+      const cover = article.split('class="pdf-cover"')[1].split('</a>')[0];
+      assert.ok(cover.includes(`href="${prefix}plans/${id}.pdf"`));
+      const image = 'plans/covers/' + id + '.jpg';
+      assert.ok(cover.includes(`src="${prefix}${image}"`));
+      assert.equal(readFileSync(new URL('../' + image, import.meta.url)).readUInt16BE(), 0xffd8);
+    }
+  }
+});

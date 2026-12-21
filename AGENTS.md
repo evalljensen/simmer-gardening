@@ -14,7 +14,7 @@ Use [the 68-plant area guide](plans/winter-by-area.pdf) as the visual reference 
 4. Repeat area and whole-garden counts, original cost, lower estimate and savings in the same position. Compare identical quantities and varieties. Preserve the full requested planting density when asked to save money. Keep smaller orders, deferrals, unconfirmed substitutions, seeds and potential propagation separate from like-for-like savings. State price assumptions and exclusions. Keep separate seasonal orders outside the current total.
 5. Before delivery, count map markers against each line, reconcile the sums across areas, render every page and check text, photos and links. Keep plans separate from actual purchases and plantings.
 
-For an approved PDF-only Journal entry, use a dated note with a stable ID and numeric `pdfPages`, place the file at `plans/<id>.pdf`, and update the service worker cache and file list. Verify the Journal deep link, PDF and portable build. Preserve prior guides and dates.
+For an approved PDF-only Journal entry, use a dated note with a stable ID and numeric `pdfPages`, place the file at `plans/<id>.pdf`, and update the service worker cache and file list. Always show the PDF’s first page beside its entry. Run `node scripts/pdf-covers.mjs` with Poppler installed whenever a PDF changes, include the resulting `plans/covers/<id>.jpg`, and bump the service worker cache. Verify the Journal deep link, clickable cover, PDF and portable build. Preserve prior guides and dates.
 
 ## A different gardener's first setup
 
