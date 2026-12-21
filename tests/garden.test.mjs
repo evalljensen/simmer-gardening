@@ -980,9 +980,9 @@ test('a pink repeat changes the monthly plan even when the number of colors stay
   }
 });
 
-import { guideRows, guideShopping, guidePreview } from '../orders.js';
-import { calendar, shopping } from '../planner.js';
-import { places } from '../atlas.js';
+import { guideRows, buyingRows, zoneFor } from '../orders.js';
+import { calendar, shopping, dashboard } from '../planner.js';
+import { places, selectArea, atlas } from '../atlas.js';
 
 test('the 2027 guide orders reconcile to each journal plan and every atlas number', () => {
   Object.assign(D, d);
@@ -1026,27 +1026,96 @@ test('calendar and shopping share one notebook check for a split pack and leave 
   const before = JSON.stringify([d.plantings, d.bulb_inventory]);
   try {
     local.checks = {};
-    Object.assign(state, { calendar: 'guides', shop: 'guides', guideMonth: 4,
-      guideZone: 'dog', guidePlan: 'edibles-2027', guideStatus: 'all' });
+    Object.assign(state, { calendar: 'buying', shop: 'buying', calendarMonth: 4, calendarYear: 2027,
+      buyZone: 'dog', buySource: 'edibles-2027', buyStatus: 'all' });
     const [cucumber] = guideRows({ zone: 'dog', month: 4 });
     assert.deepEqual(cucumber.zones, { 6: 1, dog: 2 });
     for (const html of [calendar(), shopping()]) {
-      assert.ok(html.includes(guideShopping()));
+      assert.match(html, /All PDF guides/);
+      assert.doesNotMatch(html, /PDF shopping|Buy &amp; plant|Buy & plant/);
       assert.match(html, /Dog pen × 2/);
       assert.match(html, /#6 Patio × 1/);
-      assert.doesNotMatch(html, /Little Finger/);
+      assert.doesNotMatch(html, /data-check="guide-2027-edibles-2027-T"/);
+      assert.match(html, /Little Finger/); // Plant carrots in April. The purchase belongs to February.
     }
     local.checks[cucumber.key] = true;
     assert.equal(guideRows({ zone: '6', month: 4, status: 'purchased' }).length, 1);
     assert.equal(guideRows({ zone: 'dog', month: 4, status: 'needed' }).length, 0);
     assert.equal(notebook(d, local).checks[cucumber.key], true);
-    Object.assign(state, { calendar: 'acquire', year: 2027, calendarMonth: 4, calendarArea: 'Patio' });
+    Object.assign(state, { buySource: 'all', buyZone: '6', buyStatus: 'purchased' });
     assert.match(calendar(), /Spacemaster 80/);
-    state.year = 2026;
-    assert.doesNotMatch(guidePreview('calendar'), /Spacemaster 80/);
+    state.calendarYear = 2026;
+    assert.doesNotMatch(calendar(), /Spacemaster 80/);
     assert.equal(JSON.stringify([d.plantings, d.bulb_inventory]), before);
   } finally {
     local.checks = checks;
     Object.assign(state, saved);
+  }
+});
+
+test('Buying combines calendar and PDF orders before filtering and preserves separate trial placements', () => {
+  Object.assign(D, d);
+  const saved = { ...state }, checks = local.checks, trials = local.trials;
+  try {
+    local.checks = {};
+    local.trials = {};
+    Object.assign(state, { calendar: 'buying', shop: 'buying', calendarMonth: 0, buyZone: 'all',
+      buySource: 'all', calendarYear: 2027, buyStatus: 'all' });
+    const all = buyingRows([]).rows;
+    assert.equal(all.filter((r) => r.guide).length, 62);
+    assert.equal(all.filter((r) => r.plant_id === 'peas').length, 1);
+    assert.ok(all.some((r) => !r.guide && r.plant_id === 'edible-flowering-onions'));
+    assert.equal(new Set(all.map((r) => r.key)).size, all.length);
+    const [pea] = all.filter((r) => r.plant_id === 'peas');
+    local.checks[pea.key] = true;
+    assert.ok(!buyingRows([], { status: 'needed' }).rows.some((r) => r.plant_id === 'peas'));
+    assert.equal(buyingRows([], { source: 'calendar', status: 'purchased' }).rows[0].linked[0].key, pea.key);
+    assert.equal(buyingRows([], { source: 'pdf' }).rows.length, 62);
+    assert.equal(buyingRows([], { source: 'edibles-2027' }).rows.length, 20);
+    assert.equal(buyingRows([], { year: 2026 }).rows.filter((r) => r.guide).length, 0);
+    assert.equal(buyingRows([], { month: 2, zone: 'dog' }).rows.length, 2);
+    assert.equal(buyingRows([], { month: 3, zone: 'dog' }).rows.length, 0);
+    local.trials.peas = 'Patio';
+    assert.ok(buyingRows(['peas'], { zone: '6', status: 'needed' }).rows.some((r) => r.plant_id === 'peas'));
+    assert.match(calendar(), /Choose growing methods/);
+    assert.match(shopping(), /Compare a bulk price/);
+    state.year = 2027;
+    state.month = 4;
+    assert.match(dashboard(), /data-buy-period="4"/);
+    for (const r of guideRows()) {
+      assert.ok(r.plantMonths.every((m) => Number.isInteger(m) && m >= 1 && m <= 12));
+      if (r.plant_id) assert.ok(D.encyclopedia.some((p) => p.id === r.plant_id));
+    }
+  } finally {
+    Object.assign(state, saved);
+    local.checks = checks;
+    local.trials = trials;
+  }
+});
+
+test('Atlas covers every section once, including the four shared numbers and area-specific actions', () => {
+  Object.assign(D, d);
+  const names = places.flatMap((p) => p.slice(2));
+  assert.deepEqual(names.slice().sort(), D.garden.sections.map((s) => s.name).sort());
+  assert.ok(D.garden.navigation.includes('Atlas'));
+  assert.ok(!D.garden.navigation.includes('Garden Sections'));
+  try {
+    for (const name of names) {
+      selectArea(name);
+      const html = atlas();
+      const zone = zoneFor(name);
+      assert.ok(html.includes(`value="${name}" selected`));
+      assert.ok(html.includes(`data-buy-zone="${zone}"`));
+      assert.ok(html.includes(`data-copy="${name}"`));
+      assert.ok(html.includes(`data-note-area="${name}"`));
+      assert.equal((html.match(/data-place="/g) || []).length, 12);
+      assert.equal((html.match(/class="atlas-card"/g) || []).length, names.length);
+      assert.equal((html.match(/class="atlas-plan"/g) || []).length, 1);
+      assert.ok(html.includes('Garden-wide & unassigned records'));
+    }
+    assert.equal(zoneFor('Carport baskets'), '3');
+    assert.equal(zoneFor('Hillside'), '8');
+  } finally {
+    selectArea('Backyard');
   }
 });

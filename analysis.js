@@ -464,7 +464,7 @@ export function analysis() {
     content[S.tab]() +
     (S.tab === 'vision'
       ? ''
-      : `<p class="footnote">${est} Missing windows do not establish absence. ${whole ? '' : 'Area assignments may be provisional.'} <button class="text" data-page="Garden Sections">See inventory</button></p>`)
+      : `<p class="footnote">${est} Missing windows do not establish absence. ${whole ? '' : 'Area assignments may be provisional.'} <button class="text" data-atlas-area="${esc(S.area)}">See inventory in Atlas</button></p>`)
   );
 }
 export function previewPlan() {

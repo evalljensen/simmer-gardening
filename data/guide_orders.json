@@ -7,12 +7,16 @@
         {
           "id": "A",
           "name": "Artichoke · Green Globe Improved",
+          "plant_id": "artichokes",
           "month": 1,
           "zones": {
             "1": 1
           },
           "buy": "1 pack · ~18 seeds",
           "plant": "Sow Jan inside",
+          "plantMonths": [
+            1
+          ],
           "cents": 299,
           "supplier": "Botanical Interests",
           "url": "https://www.botanicalinterests.com/products/green-globe-improved-artichoke-seeds",
@@ -21,6 +25,7 @@
         {
           "id": "B",
           "name": "Thyme · English",
+          "plant_id": "thyme",
           "month": 1,
           "zones": {
             "1": 3,
@@ -29,6 +34,9 @@
           },
           "buy": "1 pack · ~1,400 seeds",
           "plant": "Sow Feb inside",
+          "plantMonths": [
+            2
+          ],
           "cents": 349,
           "supplier": "Botanical Interests",
           "url": "https://www.botanicalinterests.com/products/english-thyme-seeds",
@@ -45,6 +53,9 @@
           },
           "buy": "1 pack · ~19 seeds",
           "plant": "Sow May outside",
+          "plantMonths": [
+            5
+          ],
           "cents": 299,
           "supplier": "Botanical Interests",
           "url": "https://www.botanicalinterests.com/products/cherry-rose-jewel-nasturtium-seeds"
@@ -59,6 +70,9 @@
           },
           "buy": "1 pack · 20 seeds",
           "plant": "Sow Jan inside",
+          "plantMonths": [
+            1
+          ],
           "cents": 245,
           "supplier": "Pinetree Garden Seeds",
           "url": "https://www.superseeds.com/products/alexandria-alpine-strawberry-100-120-days",
@@ -74,6 +88,9 @@
           },
           "buy": "1 pack · ~220 seeds",
           "plant": "Sow Mar outside",
+          "plantMonths": [
+            3
+          ],
           "cents": 349,
           "supplier": "Botanical Interests",
           "url": "https://www.botanicalinterests.com/products/bloomsdale-spinach-seeds"
@@ -88,6 +105,10 @@
           },
           "buy": "1 pack · ~390 seeds",
           "plant": "Sow Aug–Sep",
+          "plantMonths": [
+            8,
+            9
+          ],
           "cents": 269,
           "supplier": "Botanical Interests",
           "url": "https://www.botanicalinterests.com/products/big-seeded-mache-corn-salad-seeds"
@@ -102,6 +123,9 @@
           },
           "buy": "1 pack · ~300 seeds",
           "plant": "Sow Mar outside",
+          "plantMonths": [
+            3
+          ],
           "cents": 349,
           "supplier": "Botanical Interests",
           "url": "https://www.botanicalinterests.com/products/astro-arugula-rocket-seeds"
@@ -116,6 +140,10 @@
           },
           "buy": "1 pack · ~210 seeds",
           "plant": "Sow Mar–Apr",
+          "plantMonths": [
+            3,
+            4
+          ],
           "cents": 349,
           "supplier": "Botanical Interests",
           "url": "https://www.botanicalinterests.com/products/french-breakfast-radish-seeds"
@@ -123,6 +151,7 @@
         {
           "id": "I",
           "name": "Snap pea · Sugar Snap",
+          "plant_id": "peas",
           "month": 2,
           "zones": {
             "4": 12,
@@ -130,6 +159,9 @@
           },
           "buy": "1 pack · ~55 seeds",
           "plant": "Sow Mar outside",
+          "plantMonths": [
+            3
+          ],
           "cents": 349,
           "supplier": "Botanical Interests",
           "url": "https://www.botanicalinterests.com/products/sugar-snap-snap-pea-seeds",
@@ -138,12 +170,16 @@
         {
           "id": "J",
           "name": "Pole bean · Blue Lake FM-1K",
+          "plant_id": "climbing-beans",
           "month": 4,
           "zones": {
             "4": 6
           },
           "buy": "1 pack · ~48 seeds",
           "plant": "Sow Jun outside",
+          "plantMonths": [
+            6
+          ],
           "cents": 449,
           "supplier": "Botanical Interests",
           "url": "https://www.botanicalinterests.com/products/blue-lake-fm-1k-pole-bean-seeds"
@@ -151,12 +187,16 @@
         {
           "id": "K",
           "name": "Garlic · Inchelium Red",
+          "plant_id": "garlic",
           "month": 7,
           "zones": {
             "4": 6
           },
           "buy": "1 seed bulb · 6+ cloves",
           "plant": "Plant Oct outside",
+          "plantMonths": [
+            10
+          ],
           "cents": 695,
           "supplier": "Botanical Interests",
           "url": "https://www.botanicalinterests.com/products/inchelium-red-softneck-garlic",
@@ -165,6 +205,7 @@
         {
           "id": "L",
           "name": "Sage · Broadleaf",
+          "plant_id": "sage",
           "month": 1,
           "zones": {
             "5": 1,
@@ -172,6 +213,9 @@
           },
           "buy": "1 pack · ~25 seeds",
           "plant": "Sow Feb inside",
+          "plantMonths": [
+            2
+          ],
           "cents": 299,
           "supplier": "Botanical Interests",
           "url": "https://www.botanicalinterests.com/products/broadleaf-sage-seeds"
@@ -185,6 +229,10 @@
           },
           "buy": "1 pack · ~470 seeds",
           "plant": "Sow Mar–Apr",
+          "plantMonths": [
+            3,
+            4
+          ],
           "cents": 269,
           "supplier": "Botanical Interests",
           "url": "https://www.botanicalinterests.com/products/common-chives-seeds"
@@ -192,12 +240,16 @@
         {
           "id": "N",
           "name": "Cherry tomato · Gardener’s Delight",
+          "plant_id": "tomatoes",
           "month": 2,
           "zones": {
             "6": 2
           },
           "buy": "1 pack · ~25 seeds",
           "plant": "Sow Mar inside",
+          "plantMonths": [
+            3
+          ],
           "cents": 269,
           "supplier": "Botanical Interests",
           "url": "https://www.botanicalinterests.com/products/gardener-s-delight-cherry-tomato-seeds",
@@ -206,12 +258,16 @@
         {
           "id": "O",
           "name": "Basil · Italian Genovese",
+          "plant_id": "basil",
           "month": 4,
           "zones": {
             "6": 3
           },
           "buy": "1 pack · ~700 seeds",
           "plant": "Sow Apr inside",
+          "plantMonths": [
+            4
+          ],
           "cents": 299,
           "supplier": "Botanical Interests",
           "url": "https://www.botanicalinterests.com/products/italian-genovese-basil-seeds",
@@ -220,6 +276,7 @@
         {
           "id": "P",
           "name": "Cucumber · Spacemaster 80",
+          "plant_id": "cucumbers",
           "month": 4,
           "zones": {
             "6": 1,
@@ -227,6 +284,9 @@
           },
           "buy": "1 pack · ~45 seeds",
           "plant": "Sow Jun outside",
+          "plantMonths": [
+            6
+          ],
           "cents": 269,
           "supplier": "Botanical Interests",
           "url": "https://www.botanicalinterests.com/products/spacemaster-cucumber-seeds",
@@ -242,6 +302,10 @@
           },
           "buy": "1 pack · ¼ g seed",
           "plant": "Sow Aug–Sep",
+          "plantMonths": [
+            8,
+            9
+          ],
           "cents": 445,
           "supplier": "Territorial Seed",
           "url": "https://territorialseed.com/products/miners-lettuce-miners"
@@ -256,6 +320,9 @@
           },
           "buy": "1 pack · ~43 seeds",
           "plant": "Sow Apr outside",
+          "plantMonths": [
+            4
+          ],
           "cents": 499,
           "supplier": "Botanical Interests",
           "url": "https://www.botanicalinterests.com/products/celebration-swiss-chard-seeds"
@@ -269,6 +336,9 @@
           },
           "buy": "1 pack · ~190 seeds",
           "plant": "Sow Jul outside",
+          "plantMonths": [
+            7
+          ],
           "cents": 299,
           "supplier": "Botanical Interests",
           "url": "https://www.botanicalinterests.com/products/red-russian-kale-seeds"
@@ -283,6 +353,9 @@
           },
           "buy": "1 pack · ~380 seeds",
           "plant": "Sow Apr outside",
+          "plantMonths": [
+            4
+          ],
           "cents": 269,
           "supplier": "Botanical Interests",
           "url": "https://www.botanicalinterests.com/products/little-finger-carrot-seeds",
@@ -302,6 +375,10 @@
           },
           "buy": "2 × 3",
           "plant": "Plant Mar–Apr",
+          "plantMonths": [
+            3,
+            4
+          ],
           "cents": 4396,
           "supplier": "American Meadows",
           "url": "https://www.americanmeadows.com/products/perennial-solomons-seal-variegatum",
@@ -311,12 +388,17 @@
         {
           "id": "R",
           "name": "Blue hosta ‘Halcyon’",
+          "plant_id": "hostas",
           "month": 1,
           "zones": {
             "7": 3
           },
           "buy": "3 × 1",
           "plant": "Plant Mar–Apr",
+          "plantMonths": [
+            3,
+            4
+          ],
           "cents": 2697,
           "supplier": "American Meadows",
           "url": "https://www.americanmeadows.com/products/perennial-hosta-halcyon",
@@ -332,6 +414,10 @@
           },
           "buy": "1 × 50",
           "plant": "Plant Oct–Nov",
+          "plantMonths": [
+            10,
+            11
+          ],
           "cents": 1100,
           "supplier": "John Scheepers",
           "url": "https://www.johnscheepers.com/anemone-blanda-blue-shades.html",
@@ -348,6 +434,10 @@
           },
           "buy": "1 × 25",
           "plant": "Plant Sep–Oct",
+          "plantMonths": [
+            9,
+            10
+          ],
           "cents": 1975,
           "supplier": "John Scheepers",
           "url": "https://www.johnscheepers.com/galanthus-elwesii.html",
@@ -363,6 +453,10 @@
           },
           "buy": "1 × 1",
           "plant": "Plant Mar–Apr",
+          "plantMonths": [
+            3,
+            4
+          ],
           "cents": 999,
           "supplier": "American Meadows",
           "url": "https://www.americanmeadows.com/products/perennial-bleeding-heart-white",
@@ -377,6 +471,10 @@
           },
           "buy": "1 × 3",
           "plant": "Plant Mar–Apr",
+          "plantMonths": [
+            3,
+            4
+          ],
           "cents": 1299,
           "supplier": "American Meadows",
           "url": "https://www.americanmeadows.com/products/perennial-astilbe-deutschland",
@@ -391,6 +489,10 @@
           },
           "buy": "1 × 10",
           "plant": "Plant Oct–Nov",
+          "plantMonths": [
+            10,
+            11
+          ],
           "cents": 1875,
           "supplier": "John Scheepers",
           "url": "https://www.johnscheepers.com/camassia-leichtlinii-alba.html",
@@ -407,6 +509,10 @@
           },
           "buy": "3 × 1",
           "plant": "Plant Jul–Aug",
+          "plantMonths": [
+            7,
+            8
+          ],
           "cents": 3996,
           "supplier": "American Meadows",
           "url": "https://www.americanmeadows.com/products/bearded-iris-reblooming-immortality",
@@ -422,6 +528,10 @@
           },
           "buy": "1 × 25",
           "plant": "Plant Apr–May",
+          "plantMonths": [
+            4,
+            5
+          ],
           "cents": 1299,
           "supplier": "American Meadows",
           "url": "https://www.americanmeadows.com/products/perennial-blazing-star-liatris-violet",
@@ -430,12 +540,17 @@
         {
           "id": "I",
           "name": "Saffron crocus Crocus sativus",
+          "plant_id": "saffron-crocus",
           "month": 3,
           "zones": {
             "1": 12
           },
           "buy": "1 × 12",
           "plant": "Plant Aug–Sep",
+          "plantMonths": [
+            8,
+            9
+          ],
           "cents": 1465,
           "supplier": "Nichols",
           "url": "https://nicholsgardennursery.com/products/saffron-bulbs-will-ship-early-to-mid-sept",
@@ -453,6 +568,10 @@
           },
           "buy": "1 × 50",
           "plant": "Plant Oct–Nov",
+          "plantMonths": [
+            10,
+            11
+          ],
           "cents": 1150,
           "supplier": "John Scheepers",
           "url": "https://www.johnscheepers.com/flower-bulbs-index/triteleia/triteleia-queen-fabiola.html",
@@ -469,6 +588,9 @@
           },
           "buy": "1 × 3",
           "plant": "Plant May",
+          "plantMonths": [
+            5
+          ],
           "cents": 1999,
           "supplier": "American Meadows",
           "url": "https://www.americanmeadows.com/products/spring-cascading-begonia-flower-bulbs-pink-delight",
@@ -484,6 +606,10 @@
           },
           "buy": "1 × 25",
           "plant": "Plant Oct–Nov",
+          "plantMonths": [
+            10,
+            11
+          ],
           "cents": 1275,
           "supplier": "John Scheepers",
           "url": "https://www.johnscheepers.com/iris-reticulata-harmony.html",
@@ -500,6 +626,10 @@
           },
           "buy": "1 × 20",
           "plant": "Plant Oct–Nov",
+          "plantMonths": [
+            10,
+            11
+          ],
           "cents": 1325,
           "supplier": "John Scheepers",
           "url": "https://www.johnscheepers.com/narcissus-tete-a-tete.html",
@@ -520,6 +650,10 @@
           },
           "buy": "4 × ½ qt pot",
           "plant": "Plant Jan–Feb",
+          "plantMonths": [
+            1,
+            2
+          ],
           "cents": 5800,
           "supplier": "Dancing Oaks",
           "url": "https://dancingoaks.com/products/polystichum_munitum",
@@ -535,6 +669,7 @@
           },
           "buy": "9 × ½ qt pot",
           "plant": "Plant after drip test",
+          "plantMonths": [],
           "cents": 12150,
           "supplier": "Dancing Oaks",
           "url": "https://dancingoaks.com/products/vancouveria_hexandra",
@@ -550,6 +685,10 @@
           },
           "buy": "12 × Soil-free by mail",
           "plant": "Plant Feb–Mar",
+          "plantMonths": [
+            2,
+            3
+          ],
           "cents": 20400,
           "supplier": "Sebright Gardens",
           "url": "https://www.sebrightgardens.com/shop/niveum-4413",
@@ -565,6 +704,10 @@
           },
           "buy": "12 × 4″ pot",
           "plant": "Plant Feb–Mar",
+          "plantMonths": [
+            2,
+            3
+          ],
           "cents": 21600,
           "supplier": "Far Reaches Farm",
           "url": "https://farreachesfarm.com/products/geranium-macrorrhizum-white-ness",
@@ -580,6 +723,11 @@
           },
           "buy": "3 × 3″ pot",
           "plant": "Plant Feb–Apr",
+          "plantMonths": [
+            2,
+            3,
+            4
+          ],
           "cents": 2397,
           "supplier": "American Meadows",
           "url": "https://www.americanmeadows.com/products/perennial-ornamental-liriope-grass-big-blue",
@@ -595,6 +743,10 @@
           },
           "buy": "3 × 1 pint pot",
           "plant": "Plant Feb or Apr delivery",
+          "plantMonths": [
+            2,
+            4
+          ],
           "cents": 6000,
           "supplier": "White Flower Farm",
           "url": "https://www.whiteflowerfarm.com/products/heuchera-villosa-autumn-bride",
@@ -610,6 +762,10 @@
           },
           "buy": "3 × 1 gallon pot",
           "plant": "Plant Mar–Apr",
+          "plantMonths": [
+            3,
+            4
+          ],
           "cents": 8985,
           "supplier": "Garden Goods Direct",
           "url": "https://gardengoodsdirect.com/products/astilbe-visions-in-white-plants",
@@ -625,6 +781,10 @@
           },
           "buy": "3 × 1 pint comparison",
           "plant": "Plant Mar–Apr",
+          "plantMonths": [
+            3,
+            4
+          ],
           "cents": 5100,
           "supplier": "White Flower Farm",
           "url": "https://www.whiteflowerfarm.com/products/campanula-persicifolia-grandiflora-alba",
@@ -640,6 +800,10 @@
           },
           "buy": "4 × 1 quart comparison",
           "plant": "Plant Apr–May",
+          "plantMonths": [
+            4,
+            5
+          ],
           "cents": 5996,
           "supplier": "Great Garden Plants",
           "url": "https://www.greatgardenplants.com/products/semi-double-blue-balloon-flower",
@@ -655,6 +819,11 @@
           },
           "buy": "3 × 3″ pot",
           "plant": "Plant Feb–Apr",
+          "plantMonths": [
+            2,
+            3,
+            4
+          ],
           "cents": 1797,
           "supplier": "American Meadows",
           "url": "https://www.americanmeadows.com/products/perennial-salvia-caradonna",
@@ -670,6 +839,10 @@
           },
           "buy": "5 × 4″ pot",
           "plant": "Plant Jan–Feb",
+          "plantMonths": [
+            1,
+            2
+          ],
           "cents": 3995,
           "supplier": "The Garden Corner",
           "url": "https://www.thegardencorner.com/products/iberis-sempervirens-purity",
@@ -685,6 +858,10 @@
           },
           "buy": "1 × ½ qt pot",
           "plant": "Plant Jan–Feb",
+          "plantMonths": [
+            1,
+            2
+          ],
           "cents": 1250,
           "supplier": "Dancing Oaks",
           "url": "https://dancingoaks.com/products/carex_oshimensis_evergold",
@@ -700,6 +877,10 @@
           },
           "buy": "3 × 4″ pansy comparison",
           "plant": "Plant Jan–Feb",
+          "plantMonths": [
+            1,
+            2
+          ],
           "cents": 897,
           "supplier": "The Garden Corner",
           "url": "https://www.thegardencorner.com/products/pansy",
@@ -715,6 +896,10 @@
           },
           "buy": "3 × 1 gallon pot",
           "plant": "Plant Jan–Feb",
+          "plantMonths": [
+            1,
+            2
+          ],
           "cents": 5397,
           "supplier": "The Garden Corner",
           "url": "https://www.thegardencorner.com/products/erica-carnea-springwood-white",
@@ -734,7 +919,12 @@
             "2": 1
           },
           "buy": "1 starts",
-          "plant": "Plant Mar–May"
+          "plant": "Plant Mar–May",
+          "plantMonths": [
+            3,
+            4,
+            5
+          ]
         },
         {
           "id": "2",
@@ -744,7 +934,12 @@
             "2": 2
           },
           "buy": "2 starts",
-          "plant": "Plant Mar–May"
+          "plant": "Plant Mar–May",
+          "plantMonths": [
+            3,
+            4,
+            5
+          ]
         },
         {
           "id": "3",
@@ -754,7 +949,12 @@
             "7": 1
           },
           "buy": "1 starts",
-          "plant": "Plant Mar–May"
+          "plant": "Plant Mar–May",
+          "plantMonths": [
+            3,
+            4,
+            5
+          ]
         },
         {
           "id": "4",
@@ -765,6 +965,11 @@
           },
           "buy": "5 starts",
           "plant": "Plant Mar–May",
+          "plantMonths": [
+            3,
+            4,
+            5
+          ],
           "note": "Only in clean, protected space away from traffic. Otherwise use #6."
         },
         {
@@ -775,7 +980,12 @@
             "1": 3
           },
           "buy": "3 starts",
-          "plant": "Plant Mar–May"
+          "plant": "Plant Mar–May",
+          "plantMonths": [
+            3,
+            4,
+            5
+          ]
         },
         {
           "id": "6",
@@ -785,17 +995,28 @@
             "3": 2
           },
           "buy": "2 starts",
-          "plant": "Plant Mar–May"
+          "plant": "Plant Mar–May",
+          "plantMonths": [
+            3,
+            4,
+            5
+          ]
         },
         {
           "id": "7",
           "name": "Common thyme",
+          "plant_id": "thyme",
           "month": 3,
           "zones": {
             "3": 1
           },
           "buy": "1 starts",
-          "plant": "Plant Mar–May"
+          "plant": "Plant Mar–May",
+          "plantMonths": [
+            3,
+            4,
+            5
+          ]
         },
         {
           "id": "8",
@@ -805,7 +1026,12 @@
             "1": 1
           },
           "buy": "1 starts",
-          "plant": "Plant Mar–May"
+          "plant": "Plant Mar–May",
+          "plantMonths": [
+            3,
+            4,
+            5
+          ]
         },
         {
           "id": "9",
@@ -815,28 +1041,41 @@
             "2": 1
           },
           "buy": "1 starts",
-          "plant": "Plant Mar–May"
+          "plant": "Plant Mar–May",
+          "plantMonths": [
+            3,
+            4,
+            5
+          ]
         },
         {
           "id": "10",
           "name": "Peony ‘Krinkled White’",
+          "plant_id": "peonies",
           "month": 5,
           "zones": {
             "1": 2
           },
           "buy": "2 potted",
           "plant": "Plant May",
+          "plantMonths": [
+            5
+          ],
           "note": "Or choose bare roots in Sep–Oct instead of May pots."
         },
         {
           "id": "11",
           "name": "Peony ‘Festiva Maxima’",
+          "plant_id": "peonies",
           "month": 5,
           "zones": {
             "1": 1
           },
           "buy": "1 potted",
           "plant": "Plant May",
+          "plantMonths": [
+            5
+          ],
           "note": "Or choose bare roots in Sep–Oct instead of May pots."
         },
         {
@@ -848,6 +1087,10 @@
           },
           "buy": "30 bulbs or corms",
           "plant": "Plant Oct–Nov",
+          "plantMonths": [
+            10,
+            11
+          ],
           "note": "Order Jun–Aug."
         },
         {
@@ -859,6 +1102,10 @@
           },
           "buy": "30 bulbs or corms",
           "plant": "Plant Oct–Nov",
+          "plantMonths": [
+            10,
+            11
+          ],
           "note": "Order Jun–Aug. Overlaps the mail-order guide. Compare counts before buying."
         },
         {
@@ -870,6 +1117,10 @@
           },
           "buy": "45 bulbs or corms",
           "plant": "Plant Oct–Nov",
+          "plantMonths": [
+            10,
+            11
+          ],
           "note": "Order Jun–Aug. Overlaps the mail-order guide. Compare counts before buying."
         }
       ]

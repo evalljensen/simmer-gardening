@@ -1,7 +1,7 @@
 import { readingNotes } from './reading.js';
 import { careLink } from './care.js';
 import { inspirationAlbum } from './vision.js';
-import { areaPhoto, album, plantFrame, frameLink } from './survey.js';
+import { album, plantFrame, frameLink } from './survey.js';
 import { traits } from './traits.js';
 import {
   isCareNote,
@@ -37,54 +37,9 @@ import {
   safety,
 } from './ui.js';
 import { suppliers, ideas } from './planner.js';
-import { springSummary, quantity, cover, plantPhoto, photoKey, empty } from './analysis.js';
+import { quantity, plantPhoto, photoKey, empty } from './analysis.js';
 import { encyclopediaPhotos } from './photos.js';
 
-export function sections() {
-  return (
-    heading(
-      'Garden sections',
-      'Location notes include approximate and provisional assignments. Open an area to see current plants.',
-    ) +
-    `<div class="cards regions">${D.garden.sections
-      .map((s) => {
-        const v = view(s.name, 'planted'),
-          frame = areaPhoto(s.name);
-        return `<article><button data-area="${s.name}" class="cardphoto"><img src="${frame ? esc(frame.path) : 'images/' + cover(s.name) + '.jpg'}" loading="lazy" alt="">${frame ? '<span>Garden walk</span>' : '<span>Illustration</span>'}</button><h3><button class="text" data-area="${s.name}">${s.name} ${icon('ArrowUpRight', 15)}</button></h3><p>${s.sunlight || 'Light to confirm'} · ${v.plants.length} profiles</p>
- <details><summary>Inventory & site notes</summary><p>${esc(D.design.areas[s.name]?.field)}</p>${springSummary(s.name)}<p>${
-   v.plants
-     .map((p) => {
-       const record = D.plantings.find((e) => e.location === s.name && e.plant_id === p.id);
-       return link(p) + (record?.quantity ? ' × ' + record.quantity : '');
-     })
-     .join(', ') || 'No assigned plants yet.'
- }</p>
- ${[
-   s.dimensions_note,
-   s.irrigation,
-   s.grass_health && 'Grass · ' + s.grass_health,
-
-   s.research_constraint,
- ]
-   .filter(Boolean)
-   .map((v) => '<p>' + esc(v) + '</p>')
-   .join(
-     '',
-   )}<button class="inline" data-copy="${s.name}">Copy interview prompt</button></details></article>`;
-      })
-      .join('')}</div>` +
-    springSummary('all') +
-    rule('Garden-wide & unassigned records') +
-    established(D)
-      .filter((x) => !located(x))
-      .map(
-        (e) =>
-          `<div class="item"><div>${link(plant(e.plant_id))}<p>${esc(e.details)}</p></div></div>`,
-      )
-      .join('') +
-    `<p class="footnote">Images without a Garden walk label are illustrative references. ${esc(D.garden.source)}</p>`
-  );
-}
 export function library() {
   const included = new Set(view('all', S.scope).plants.map((p) => p.id));
   const list = D.encyclopedia.filter(
@@ -373,6 +328,7 @@ function journalPlan(plan, fileUrl) {
       <div class="controls">
         <a class="primary" href="${esc(fileUrl(path + '.html'))}" target="_blank" rel="noopener">Interactive plan ${icon('ArrowUpRight', 16)}</a>
         <a class="outline" href="${esc(fileUrl(path + '.pdf'))}" target="_blank" rel="noopener">Printable guide (PDF) ${icon('ArrowUpRight', 16)}</a>
+        ${D.guide_orders.guides[plan.id] ? `<button class="outline" data-guide-plan="${esc(plan.id)}">Buying by zone</button>` : ''}
         <a class="outline" href="${esc(fileUrl(path + '.csv'))}" download="${esc(plan.id)}-shopping.csv">Shopping list (CSV) ${icon('Download', 16)}</a>
       </div>
     </div>
@@ -391,7 +347,7 @@ function journalNotes(fileUrl) {
       <div>${n.title ? `<h3>${esc(n.title)}</h3>` : ''}<p>${esc(n.note)}</p>
         ${n.pdfPages ? `<div class="controls">
           <a class="primary" target="_blank" rel="noopener" href="${esc(fileUrl('plans/' + n.id + '.pdf'))}">Open ${esc(n.pdfPages)}-page PDF ${icon('ArrowUpRight', 15)}</a>
-          ${D.guide_orders.guides[n.id] ? `<button type="button" class="outline" data-guide-plan="${esc(n.id)}">Shopping by zone</button>` : ''}
+          ${D.guide_orders.guides[n.id] ? `<button type="button" class="outline" data-guide-plan="${esc(n.id)}">Buying by zone</button>` : ''}
           ${n.workbook ? `<a class="outline" download="${esc(n.id)}.xlsx" href="${esc(fileUrl('plans/' + n.id + '.xlsx'))}">${icon('Download', 15)} Orders &amp; calendar (Excel)</a>` : ''}
         </div>` : ''}
         ${n.guide ? `<div class="controls">

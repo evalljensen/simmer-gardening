@@ -1,7 +1,8 @@
+import { zoneFor, primaryArea } from './orders.js';
 import { illustration } from './readingFigures.js';
 import { bookNoteForm } from './reading.js';
 import { gardenCare, careGuide } from './care.js';
-import { atlas, selectPlace, loadGuide, mountGuide } from './atlas.js';
+import { atlas, selectPlace, selectArea, loadGuide, mountGuide } from './atlas.js';
 import { referenceView, openAlbum } from './vision.js';
 import { lightbox } from './survey.js';
 import {
@@ -17,7 +18,7 @@ import {
 import { D, local, state as S, storageKey, icon, now, plant, view } from './ui.js';
 import { analysis, previewPlan } from './analysis.js';
 import { dashboard, calendar, shopping } from './planner.js';
-import { library, sections, inspiration, journal, profile, credit, noteForm, journalNoteForm } from './library.js';
+import { library, inspiration, journal, profile, credit, noteForm, journalNoteForm } from './library.js';
 import { loadEncyclopediaPhotos, loadIdeaImages, loadCultivarPhotos } from './photos.js';
 const packed = document.getElementById('simmer-bundle');
 const bundle = packed ? JSON.parse(packed.textContent) : null;
@@ -46,16 +47,9 @@ const routes = {
   Care: ['Sprout', 'Garden care', gardenCare],
   Atlas: ['Trees', 'Garden atlas', atlas],
   Analysis: ['ChartNoAxesColumn', 'Analysis', analysis],
-  'Garden Sections': ['Map', 'Sections', sections],
   'Plant Encyclopedia': ['Leaf', 'Encyclopedia', library],
   Inspiration: ['Images', 'Inspiration', inspiration],
   Journal: ['BookOpen', 'Journal', () => journal(planUrl)],
-};
-const compactNav = {
-  Atlas: 'Atlas',
-  'Plant Encyclopedia': 'Plants',
-  'Garden Sections': 'Areas',
-  Inspiration: 'Ideas',
 };
 let timer;
 function toast(message) {
@@ -72,7 +66,9 @@ function save(message) {
   }
 }
 function render(top = false) {
-  if (S.page !== 'Journal' && isJournalLink())
+  if ((S.page !== 'Journal' && isJournalLink()) ||
+      (location.hash === '#buying' && (S.page !== 'Shopping List' || S.shop !== 'buying')) ||
+      (location.hash === '#atlas' && S.page !== 'Atlas'))
     history.replaceState(history.state, '', location.href.split('#')[0]);
   const saved = document.activeElement;
   const pos = saved?.type === 'search' ? saved.selectionStart : null;
@@ -81,7 +77,7 @@ function render(top = false) {
     $('nav').innerHTML = Object.entries(routes)
       .map(
         ([key, [i, title]]) =>
-          `<button data-page="${key}" ${S.page === key ? 'aria-current="page"' : ''}>${icon(i)}${compactNav[key] ? `<span class="nav-long">${title}</span><span class="nav-short">${compactNav[key]}</span>` : title}</button>`,
+          `<button data-page="${key}" ${S.page === key ? 'aria-current="page"' : ''}>${icon(i)}${title}</button>`,
       )
       .join('');
 
@@ -224,11 +220,19 @@ document.addEventListener('click', async (e) => {
     await loadGuide(null);
     return render();
   }
+  if (d.atlasArea) {
+    await loadGuide(null);
+    selectArea(d.atlasArea);
+    go('Atlas');
+    const target = main.querySelector(d.atlasArea === 'all' ? '.atlas-directory' : '.atlas-detail');
+    target?.scrollIntoView({ block: 'start' });
+    return;
+  }
   if (d.place !== undefined) {
     selectPlace(d.place);
     render();
     main.querySelector('[data-place][aria-pressed=true]').focus({ preventScroll: true });
-    if (innerWidth <= 720) main.querySelector('.atlas-photo').scrollIntoView({ block: 'start' });
+    if (innerWidth <= 720) main.querySelector('.atlas-detail').scrollIntoView({ block: 'start' });
     return;
   }
   if (d.bookNote) return modal(bookNoteForm(d.bookNote));
@@ -287,11 +291,19 @@ document.addEventListener('click', async (e) => {
     if (dialog.open) dialog.close();
     return go('Care');
   }
-  if (d.guidePlan && Object.hasOwn(D.guide_orders.guides, d.guidePlan)) {
-    S.guidePlan = d.guidePlan;
-    S.guideZone = S.guideStatus = 'all';
-    S.guideMonth = 0;
-    S.shop = 'guides';
+  if (d.buyYear) {
+    S.calendarYear = Number(d.buyYear);
+    return render();
+  }
+  if (d.resetBuying !== undefined || d.buyZone || d.guidePlan || d.buyPeriod) {
+    S.buySource = Object.hasOwn(D.guide_orders.guides, d.guidePlan) ? d.guidePlan : 'all';
+    S.buyZone = d.buyZone || 'all';
+    S.calendarArea = primaryArea(S.buyZone);
+    S.buyStatus = d.buyPeriod ? 'needed' : 'all';
+    S.calendarYear = d.buyPeriod ? S.year : D.guide_orders.year;
+    S.calendarMonth = Number(d.buyPeriod || 0);
+    if (d.resetBuying !== undefined) return render();
+    S.shop = 'buying';
     return go('Shopping List');
   }
   if (d.page) {
@@ -542,15 +554,7 @@ document.addEventListener('change', async (e) => {
     local.checks[dataset.check] = checked;
     save();
     if (dataset.check.startsWith('care-')) render();
-    if (dataset.check.startsWith('guide-')) {
-      // Keep an open shopping list in place while checking off a batch.
-      const preview = e.target.closest('.order-preview');
-      if (preview && S.page === 'Shopping List' && S.shop !== 'all') {
-        render();
-        const detail = $('.order-preview details');
-        if (detail) detail.open = true;
-      } else if (!preview && S.guideStatus !== 'all') render();
-    }
+    if (/^(guide|buy)-/.test(dataset.check) && S.buyStatus !== 'all') render();
     return;
   }
   if (dataset.method) {
@@ -561,15 +565,21 @@ document.addEventListener('change', async (e) => {
     save('This month updated');
     return;
   }
+  if (id === 'atlasArea') {
+    selectArea(value);
+    render();
+    return;
+  }
   if (id === 'area') return area(value, 0, S.tab === 'areaMap' ? 'overview' : S.tab);
   if (
     ![
       'focus',
       'calendarArea',
-      'guidePlan',
-      'guideZone',
-      'guideMonth',
-      'guideStatus',
+      'buySource',
+      'buyZone',
+      'calendarYear',
+      'calendarMonth',
+      'buyStatus',
       'careArea',
       'careKind',
       'nurseryArea',
@@ -577,7 +587,6 @@ document.addEventListener('change', async (e) => {
       'reviewArea',
       'albumChapter',
       'flowerFilter',
-      'calendarMonth',
       'year',
       'scope',
       'spot',
@@ -587,18 +596,27 @@ document.addEventListener('change', async (e) => {
     ].includes(id)
   )
     return;
+  if (id === 'buyZone') S.calendarArea = primaryArea(value);
+  if (id === 'calendarArea') S.buyZone = value === 'all' ? 'all' : zoneFor(value);
+  if (id === 'buySource' && !['all', 'calendar'].includes(value)) S.calendarYear = D.guide_orders.year;
   S[id] = typeof S[id] === 'number' ? Number(value) : value;
   render();
 });
 function isJournalLink() {
   return location.hash === '#journal' || location.hash.startsWith('#journal/');
 }
-function openJournalLink() {
-  if (!isJournalLink() || !D.garden) return;
+function openAppLink() {
+  if (!D.garden) return;
+  if (location.hash === '#buying') {
+    S.shop = 'buying';
+    return go('Shopping List');
+  }
+  if (location.hash === '#atlas') return go('Atlas');
+  if (!isJournalLink()) return;
   if (S.page !== 'Journal') go('Journal');
   document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
-window.addEventListener('hashchange', openJournalLink);
+window.addEventListener('hashchange', openAppLink);
 let refreshing = false,
   fingerprint = '',
   registration;
@@ -626,7 +644,7 @@ async function load() {
           toast('Local notes unavailable');
         }
       }
-      if (!fingerprint && isJournalLink()) openJournalLink();
+      if (!fingerprint && (isJournalLink() || ['#atlas', '#buying'].includes(location.hash))) openAppLink();
       else render();
       fingerprint = fresh;
     }

@@ -1,9 +1,20 @@
 import { places } from './atlas.js';
-import { monthName } from './garden.js';
-import { D, state as S, local, esc, options, monthOptions, external, actionCheck, rule } from './ui.js';
+import { monthName, range, needsReview, wishlist } from './garden.js';
+import {
+  D, state as S, local, esc, options, monthOptions, external, actionCheck, rule,
+  now, plant, safety, buy, link,
+} from './ui.js';
 
 const zoneName = (id) => id === 'dog' ? 'Dog pen' : '#' + id + ' ' + places[id - 1][2];
 const dollars = (cents) => '$' + (cents / 100).toFixed(2);
+export const calendarYear = () => S.calendarYear || Math.max(now().year, D.guide_orders.year);
+export const zoneFor = (area) => {
+  const i = places.findIndex((p) => p.slice(2).includes(area));
+  return i < 0 ? 'unassigned' : String(i + 1);
+};
+// The dog pen has a buying plan but no confirmed inventory area.
+export const primaryArea = (zone) => zone === 'unassigned' ? zone : places[Number(zone) - 1]?.[2] || 'all';
+const visible = (checked, status) => status === 'all' || checked === (status === 'purchased');
 
 // One check per order, including orders split across multiple atlas areas.
 export function guideRows({ plan = 'all', zone = 'all', month = 0, status = 'all' } = {}) {
@@ -16,73 +27,123 @@ export function guideRows({ plan = 'all', zone = 'all', month = 0, status = 'all
       if (zone !== 'all' && !item.zones[zone]) continue;
       const key = `guide-${year}-${id}-${item.id}`;
       const checked = !!local.checks[key];
-      if ((status === 'needed' && checked) || (status === 'purchased' && !checked)) continue;
-      rows.push({ ...item, key, checked, guide: id, title: guide.title });
+      if (visible(checked, status)) rows.push({ ...item, key, checked, guide: id, title: guide.title });
     }
   }
   return rows.sort((a, b) => a.month - b.month);
 }
 
-function orderRow(row, zone) {
+export function buyingRows(trials, {
+  source = S.buySource, month = S.calendarMonth, zone = S.buyZone, status = S.buyStatus, year = calendarYear(),
+} = {}) {
+  const guides = year === D.guide_orders.year ? guideRows() : [];
+  const includeCalendar = source === 'all' || source === 'calendar';
+  const plans = guides.filter((r) =>
+    (source === 'all' || source === 'pdf' || source === r.guide) &&
+    (zone === 'all' || r.zones[zone]) && visible(r.checked, status));
+  const rows = plans.filter((r) => !month || r.month === month);
+  if (includeCalendar) {
+    const wants = wishlist(D);
+    for (const id of trials)
+      if (!wants.some((e) => e.plant_id === id)) wants.push({ plant_id: id, plant: plant(id).name });
+    for (const entry of wants) {
+      const id = entry.plant_id, area = local.trials[id] || entry.location;
+      // Match before month and status filters so a checked or out-of-month packet
+      // never comes back as a second, generic purchase. Keep independent trials.
+      const matches = guides.filter((r) => r.plant_id === id && (!area || r.zones[zoneFor(area)]));
+      if (source === 'all' && matches.length) continue;
+      const linked = matches.filter((r) =>
+        (zone === 'all' || r.zones[zone]) && visible(r.checked, status));
+      if (matches.length ? !linked.length : zone !== 'all' && zone !== zoneFor(area)) continue;
+      const window = buy(id) || [];
+      if (month && !window.includes(month)) continue;
+      const key = 'buy-' + year + '-' + id;
+      const checked = linked.length ? linked.every((r) => r.checked) : !!local.checks[key];
+      if (!visible(checked, status) || (status !== 'all' && needsReview(entry) && !area)) continue;
+      rows.push({
+        key, checked, plant_id: id, name: entry.plant, area, linked, window,
+        review: needsReview(entry) && !area,
+        month: month || window[0] || 13,
+      });
+    }
+  }
+  rows.sort((a, b) => Number(!!a.review) - Number(!!b.review) || a.month - b.month);
+  return { rows, plans, includeCalendar };
+}
+
+function sourceLink(row) {
+  return `<a href="#journal/${esc(row.guide)}">PDF · ${esc(row.title)}</a>`;
+}
+
+function calendarRow(row) {
+  const id = row.plant_id, p = plant(id);
+  const note = D.monthly_plan.shopping.find((t) => t.plant_id === id)?.note;
+  const timing = (row.review ? 'Review ' : 'Buy ') + range(row.window) + ' · Plant ' + range(p.calendar.planting);
+  const supplier = D.suppliers.nurseries.find((n) => n.products?.[id]);
+  const info = [row.area, note, safety(id)].filter(Boolean).join(' · ');
+  const title = row.review || row.linked.length
+    ? `<div class="order-title"><b>${esc(row.name)}</b><small>${esc(timing)}</small></div>`
+    : actionCheck(row.key, row.name, timing);
+  return `<article class="guide-order calendar-order">${title}
+    ${info ? `<p>${esc(info)}</p>` : ''}
+    ${row.linked.map((r) => actionCheck(r.key, r.name, r.title + ' · Order in ' + monthName(r.month))).join('')}
+    <div class="order-links">${link(p, 'Garden calendar')}
+      ${supplier ? external(supplier.products[id], supplier.name) : ''}
+    </div></article>`;
+}
+
+function orderRow(row) {
   const split = Object.entries(row.zones).map(([id, n]) =>
-    `<span class="${id === zone ? 'selected' : ''}">${esc(zoneName(id))} × ${n}</span>`).join('');
+    `<span class="${id === S.buyZone ? 'selected' : ''}">${esc(zoneName(id))} × ${n}</span>`).join('');
   const cost = row.cents == null ? 'Price open' : dollars(row.cents);
-  return `<article class="guide-order">
+  const p = row.plant_id && plant(row.plant_id);
+  const detail = [row.note, p && safety(p.id)].filter(Boolean).join(' · ');
+  return `<article class="guide-order pdf-order">
     ${actionCheck(row.key, row.name, row.buy + ' · ' + cost + ' · ' + row.plant)}
     <div class="order-zones">${split}</div>
-    ${row.note ? `<p>${esc(row.note)}</p>` : ''}
+    ${detail ? `<p>${esc(detail)}</p>` : ''}
     <div class="order-links">
-      <a href="#journal/${esc(row.guide)}">${esc(row.title)}</a>
+      ${sourceLink(row)}
       ${row.url ? external(row.url, row.supplier) : ''}
       ${row.alternative ? external(row.alternative, 'Brent & Becky’s') : ''}
+      ${p ? link(p, 'Plant profile') : ''}
       ${row.status ? `<small>${esc(row.status)}</small>` : ''}
     </div></article>`;
 }
 
-function list(rows, zone) {
-  let previous = 0;
-  return rows.map((row) => {
-    const start = previous !== row.month;
-    previous = row.month;
-    return (start ? rule(monthName(row.month) + ' ' + D.guide_orders.year) : '') + orderRow(row, zone);
-  }).join('');
+export function calendarHeader(title) {
+  const current = now().year;
+  const years = [...new Set([current - 1, current, current + 1, D.guide_orders.year, calendarYear()])].sort();
+  return `<div class="buy-head"><h1>${title}</h1><label>Year<select id="calendarYear">${options(years.map((y) => [y, y]), calendarYear())}</select></label></div>`;
 }
 
-export function guideShopping() {
+export function buyingFilters(rows) {
   const { guides, year } = D.guide_orders;
   const zones = places.map((p, i) => [i + 1, zoneName(String(i + 1))]);
-  const rows = guideRows({
-    plan: S.guidePlan, month: S.guideMonth, zone: S.guideZone, status: S.guideStatus,
-  });
   const priced = rows.length && rows.every((r) => r.cents != null && r.guide === rows[0].guide);
   const total = priced ? dollars(rows.reduce((sum, r) => sum + r.cents, 0)) : '';
+  const sources = [['all', 'All sources'], ['calendar', 'Garden calendar'], ['pdf', 'All PDF guides']];
+  const filter = (key, label, html) =>
+    `<label>${label}<select id="${key}">${html}</select></label>`;
   return `<div class="controls order-filters">
-    <select aria-label="Guide" id="guidePlan">${options([['all', 'All guides'],
-      ...Object.entries(guides).map(([id, g]) => [id, g.title])], S.guidePlan)}</select>
-    <select aria-label="Order month" id="guideMonth">${monthOptions(S.guideMonth)}</select>
-    <select aria-label="Atlas zone" id="guideZone">${options([['all', 'All zones'], ...zones, ['dog', 'Dog pen']], S.guideZone)}</select>
-    <select aria-label="Order status" id="guideStatus">${options([['all','All orders'], ['needed','Still needed'], ['purchased','Purchased']], S.guideStatus)}</select>
+    ${filter('buySource', 'Source', options(sources, S.buySource) +
+      `<optgroup label="PDF guides · ${year}">${options(Object.entries(guides).map(([id, g]) => [id, 'PDF · ' + g.title]), S.buySource)}</optgroup>`)}
+    ${filter('calendarMonth', 'Order month', monthOptions(S.calendarMonth))}
+    ${filter('buyZone', 'Zone', options([['all', 'All zones'], ...zones, ['dog', 'Dog pen'], ['unassigned', 'Unassigned']], S.buyZone))}
+    ${filter('buyStatus', 'Status', options([['all','All items'], ['needed','Still needed'], ['purchased','Purchased']], S.buyStatus))}
     </div>
-    <div class="order-info"><strong>${year} · ${rows.length} order${rows.length === 1 ? '' : 's'}${total ? ' · ' + total + ' for full packs' : ''}</strong>
-    <details><summary>How to read this list</summary>
-    <p>Shop or check stock in the month shown. The quantities by zone are planting spots. Check a shared order once to mark it purchased across all its zones. Checks stay in your notebook and leave planted counts unchanged.</p>
-    <p>Catalog estimates exclude tax and delivery. Edibles share packets. Bulbs use the lower price where available. The winter list includes all 68 plants once at full price. Compare overlapping camas and triteleia before combining plans.</p></details></div>
-    ${rows.length ? list(rows, S.guideZone) : '<p>No orders match these filters. Try All year or All zones.</p>'}`;
+    <div class="buy-summary"><strong>${rows.length} item${rows.length === 1 ? '' : 's'}${total ? ' · ' + total + ' for full packs' : ''}</strong>
+      <button class="text" data-reset-buying>Reset filters</button></div>
+    ${calendarYear() !== year && S.buySource !== 'calendar' ? `<button class="text" data-buy-year="${year}">PDF guides are for ${year} · Show ${year} →</button>` : ''}`;
 }
 
-export function guidePreview(context) {
-  const { year } = D.guide_orders;
-  const calendar = context === 'calendar';
-  const zone = !calendar || S.calendarArea === 'all' ? 'all'
-    : String(places.findIndex((p) => p.slice(2).includes(S.calendarArea)) + 1);
-  const rows = calendar && S.year !== year ? [] : guideRows({
-    month: calendar ? S.calendarMonth : 0, zone, status: calendar ? 'all' : S.shop,
-  });
-  const button = `<button class="text" data-${context}="guides">PDF shopping · ${year} →</button>`;
-  if (!rows.length) return calendar ? button : '';
-  const label = calendar ? 'Scheduled guide orders' :
-    S.shop === 'needed' ? 'Guide orders still needed' : S.shop === 'purchased' ? 'Purchased from guides' : 'Guide orders';
-  return `<div class="order-preview">${button}<details ${calendar && rows.length <= 5 ? 'open' : ''}>
-    <summary>${label} (${rows.length})</summary>
-    ${list(rows, zone)}</details></div>`;
+export function buyingList(rows) {
+  let previous = '';
+  const items = rows.map((r) => {
+    const heading = r.review ? 'Research before buying' : r.month === 13 ? 'Check timing' : monthName(r.month);
+    const start = previous !== heading;
+    previous = heading;
+    return (start ? rule(heading) : '') + (r.guide ? orderRow(r) : calendarRow(r));
+  }).join('');
+  return items || '<p class="muted">No purchases match these filters. Check the planting schedule or reset the filters.</p>';
 }
