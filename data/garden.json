@@ -267,6 +267,14 @@
   "source": "Planting reports and June, July and December surveys. Check provisional identifications and placements in the garden.",
   "journal_notes": [
     {
+      "id": "winter-by-area",
+      "date": "2026-12-21",
+      "kind": "Planting guide",
+      "title": "All 68 plants, one garden area at a time",
+      "note": "I want to keep the full planting plan and see where I can save on the same quantities. Each page pairs a photo of my yard with a planting map, an itemized shopping list and lower-cost options. The five areas total $1,017.64 before tax and delivery. The $859.06 estimate depends on restocks and confirming the astilbe variety.",
+      "pdfPages": 5
+    },
+    {
       "id": "winter-buying",
       "date": "2026-12-20",
       "kind": "Buying guide",

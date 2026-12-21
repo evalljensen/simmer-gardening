@@ -20,8 +20,8 @@ const images = Object.fromEntries(
   }),
 );
 const plans = {};
-const guides = (data.garden.journal_notes || []).filter((entry) => entry.guide);
-for (const { id, sheets, order } of [...(data.garden.journal_plans || []), ...guides]) {
+const guides = (data.garden.journal_notes || []).filter((entry) => entry.guide || entry.pdfPages);
+for (const { id, sheets, order, pdfPages } of [...(data.garden.journal_plans || []), ...guides]) {
   if (!/^[a-z0-9-]+$/.test(id)) throw Error('Unexpected plan id');
   if (sheets) {
     if (!/^[a-z0-9-]+$/.test(order)) throw Error('Unexpected order id');
@@ -35,6 +35,10 @@ for (const { id, sheets, order } of [...(data.garden.journal_plans || []), ...gu
     continue;
   }
   const path = 'plans/' + id;
+  if (pdfPages) {
+    plans[path + '.pdf'] = { type: 'application/pdf', content: inline(path + '.pdf') };
+    continue;
+  }
   const html = read(path + '.html').replace(/\.\.\/((?:images|yard)\/[\w-]+\.jpg)/g, (_, file) => {
     if (!images[file]) throw Error('Missing plan photo ' + file);
     return images[file];

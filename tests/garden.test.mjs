@@ -296,6 +296,18 @@ test('dated wishes and personal notes stay out of the evidence and survive noteb
   }
 });
 
+test('area guide links directly to the cached PDF in site and portable journals', () => {
+  Object.assign(D, d);
+  const path = 'plans/winter-by-area.pdf';
+  const html = journal((file) => 'bundle/' + file);
+  assert.ok(html.includes('id="journal/winter-by-area"'));
+  assert.ok(html.includes('href="bundle/' + path + '"'));
+  assert.ok(html.includes('Open 5-page PDF'));
+  assert.ok(!html.includes('winter-by-area.html') && !html.includes('winter-by-area.csv'));
+  assert.ok(readFileSync(new URL('../sw.js', import.meta.url), 'utf8').includes(path));
+  assert.equal(readFileSync(new URL('../' + path, import.meta.url)).toString('ascii', 0, 5), '%PDF-');
+});
+
 test('winter buying guide covers every map letter and its three price scenarios agree', () => {
   Object.assign(D, d);
   const winter = d.garden.journal_plans.find((p) => p.id === 'nursery-guides').sheets[0];
