@@ -1,6 +1,7 @@
 // The source inventory is read-only. Trial placements can create reminders but never change planted stock.
 export const files = [
   'garden',
+  'guide_orders',
   'encyclopedia',
   'plantings',
   'bulb_inventory',

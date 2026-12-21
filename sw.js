@@ -1,4 +1,4 @@
-const CACHE = 'simmer-gardens-v19';
+const CACHE = 'simmer-gardens-v20';
 const files = [
   './',
   'index.html',
@@ -21,6 +21,7 @@ const files = [
   'readingFigures.js',
   'garden.js',
   'planner.js',
+  'orders.js',
   'photos.js',
   'library.js',
   'elevation.js',
@@ -30,6 +31,7 @@ const files = [
   'plans/after-the-crocuses.html',
   'plans/after-the-crocuses.pdf',
   'plans/after-the-crocuses.csv',
+  'plans/edibles-2027.pdf',
   'plans/mail-order-2027.pdf',
   'plans/mail-order-2027.xlsx',
   'plans/winter-by-area.pdf',
@@ -44,6 +46,7 @@ const files = [
 ];
 const data = [
   'garden',
+  'guide_orders',
   'encyclopedia',
   'plantings',
   'bulb_inventory',

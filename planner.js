@@ -1,3 +1,4 @@
+import { guideShopping, guidePreview } from './orders.js';
 import { readingPreview } from './reading.js';
 import { pruningReminders, pruningCalendar, careSummary, generalCalendar } from './care.js';
 import {
@@ -126,11 +127,12 @@ export function calendar() {
     k = S.calendar,
     active = (ms) => ms?.length && (!m || ms.includes(m));
   let h =
-    heading('Calendar', 'Seattle · ' + S.year) +
+    heading('Calendar', 'Seattle · ' + (k === 'guides' ? D.guide_orders.year : S.year)) +
     tabs(
       'calendar',
       [
         ['acquire', 'Buy & plant'],
+        ['guides', 'PDF shopping'],
         ['harvest', 'Harvest'],
         ['flowering', 'Flowering'],
         ['pruning', 'Pruning'],
@@ -138,8 +140,9 @@ export function calendar() {
         ['ideas', 'Shopping ideas'],
       ],
       k,
-    ) +
-    `<div class="controls"><select aria-label="Month" id="calendarMonth">${monthOptions(m)}</select><select aria-label="Area" id="calendarArea">${areas(a, true)}</select><select aria-label="Year" id="year">${options(
+    );
+  if (k === 'guides') return h + guideShopping();
+  h += `<div class="controls"><select aria-label="Month" id="calendarMonth">${monthOptions(m)}</select><select aria-label="Area" id="calendarArea">${areas(a, true)}</select><select aria-label="Year" id="year">${options(
       [now().year - 1, now().year, now().year + 1].map((y) => [y, y]),
       S.year,
     )}</select></div>`;
@@ -151,6 +154,7 @@ export function calendar() {
     const paths = D.growing_methods.pathways;
     if (k === 'acquire')
       h +=
+        guidePreview('calendar') +
         methodsPanel() +
         '<p class="muted">Seed and starter routes are alternatives. A check marks selected activities.</p>';
     const lines = new Map();
@@ -330,6 +334,7 @@ export function shopping() {
       'shop',
       [
         ['needed', 'Needed'],
+        ['guides', 'PDF shopping'],
         ['purchased', 'Purchased'],
         ['all', 'All'],
         ['ideas', 'Ideas'],
@@ -337,6 +342,7 @@ export function shopping() {
       ],
       S.shop,
     );
+  if (S.shop === 'guides') return h + guideShopping();
   if (S.shop === 'ideas') return h + ideas('shop');
   if (S.shop === 'nurseries')
     return (
@@ -349,7 +355,7 @@ export function shopping() {
         )
         .join('')
     );
-  h += priceForm();
+  h += guidePreview('shop') + priceForm();
   const month = now().month;
   if (S.shop !== 'needed') h += springSummary('all');
   if (S.shop !== 'purchased') {

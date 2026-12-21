@@ -287,6 +287,13 @@ document.addEventListener('click', async (e) => {
     if (dialog.open) dialog.close();
     return go('Care');
   }
+  if (d.guidePlan && Object.hasOwn(D.guide_orders.guides, d.guidePlan)) {
+    S.guidePlan = d.guidePlan;
+    S.guideZone = S.guideStatus = 'all';
+    S.guideMonth = 0;
+    S.shop = 'guides';
+    return go('Shopping List');
+  }
   if (d.page) {
     if (d.page === 'Analysis') {
       S.mode = 'planted';
@@ -535,6 +542,15 @@ document.addEventListener('change', async (e) => {
     local.checks[dataset.check] = checked;
     save();
     if (dataset.check.startsWith('care-')) render();
+    if (dataset.check.startsWith('guide-')) {
+      // Keep an open shopping list in place while checking off a batch.
+      const preview = e.target.closest('.order-preview');
+      if (preview && S.page === 'Shopping List' && S.shop !== 'all') {
+        render();
+        const detail = $('.order-preview details');
+        if (detail) detail.open = true;
+      } else if (!preview && S.guideStatus !== 'all') render();
+    }
     return;
   }
   if (dataset.method) {
@@ -550,6 +566,10 @@ document.addEventListener('change', async (e) => {
     ![
       'focus',
       'calendarArea',
+      'guidePlan',
+      'guideZone',
+      'guideMonth',
+      'guideStatus',
       'careArea',
       'careKind',
       'nurseryArea',

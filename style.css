@@ -4096,3 +4096,73 @@ dialog h2 {
 .metric-repeats:first-letter {
   text-transform: uppercase;
 }
+
+/* One order can supply several areas. */
+.order-info,
+.order-preview {
+  background: var(--wash);
+  border-radius: 10px;
+  margin: 16px 0;
+  padding: 15px 18px;
+}
+.order-info p,
+.guide-order p {
+  color: var(--text);
+  font-size: 13px;
+  margin: 6px 0 0;
+}
+.order-info summary,
+.order-preview summary {
+  cursor: pointer;
+  margin-top: 6px;
+}
+.guide-order {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+.guide-order .task {
+  padding-bottom: 7px;
+  border: 0;
+}
+.guide-order small {
+  display: block;
+}
+.order-zones,
+.order-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: center;
+  font-size: 13px;
+}
+.order-zones span {
+  background: var(--pale);
+  color: var(--green);
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+.order-zones .selected {
+  background: var(--green);
+  color: white;
+}
+.order-links {
+  margin-top: 8px;
+}
+.order-links small {
+  font-size: 12px;
+  color: var(--text);
+}
+
+@media (max-width: 620px) {
+  .order-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 8px;
+  }
+  .order-filters select {
+    width: 100%;
+    min-width: 0;
+    padding-inline: 8px;
+    text-overflow: ellipsis;
+  }
+}

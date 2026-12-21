@@ -979,3 +979,74 @@ test('a pink repeat changes the monthly plan even when the number of colors stay
     local.trials = oldTrials;
   }
 });
+
+import { guideRows, guideShopping, guidePreview } from '../orders.js';
+import { calendar, shopping } from '../planner.js';
+import { places } from '../atlas.js';
+
+test('the 2027 guide orders reconcile to each journal plan and every atlas number', () => {
+  Object.assign(D, d);
+  const expected = {
+    'edibles-2027': [20, 173, 6918],
+    'mail-order-2027': [14, 236, 26850],
+    'winter-by-area': [14, 68, 101764],
+    'after-the-crocuses': [14, 125, 0],
+  };
+  const ids = [...d.garden.journal_notes, ...d.garden.journal_plans].map((n) => n.id);
+  assert.deepEqual(Object.keys(d.guide_orders.guides), Object.keys(expected));
+  const zones = [...places.map((p, i) => String(i + 1)), 'dog'];
+  for (const [plan, totals] of Object.entries(expected)) {
+    assert.ok(ids.includes(plan));
+    const rows = guideRows({ plan });
+    assert.deepEqual([rows.length,
+      rows.reduce((s, r) => s + Object.values(r.zones).reduce((n, q) => n + q, 0), 0),
+      rows.reduce((s, r) => s + (r.cents ?? 0), 0)], totals);
+    for (const row of rows) {
+      assert.ok(row.month >= 1 && row.month <= 12 && row.buy && row.plant);
+      for (const [key, qty] of Object.entries(row.zones))
+        assert.ok(zones.includes(key) && Number.isInteger(qty) && qty > 0);
+      if (row.url) assert.equal(new URL(row.url).protocol, 'https:');
+    }
+  }
+  for (const zone of zones) assert.ok(guideRows({ plan: 'edibles-2027', zone }).length);
+  assert.equal(new Set(guideRows().map((row) => row.key)).size, 62);
+  const path = 'plans/edibles-2027.pdf';
+  const html = journal((name) => 'bundle/' + name);
+  assert.match(html, /id="journal\/edibles-2027"[\s\S]*?datetime="2026-12-21"/);
+  assert.ok(html.includes('href="bundle/' + path + '"'));
+  assert.ok(html.includes('data-guide-plan="edibles-2027"'));
+  assert.equal(readFileSync(new URL('../' + path, import.meta.url)).toString('ascii', 0, 5), '%PDF-');
+  const worker = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+  for (const asset of [path, 'orders.js', 'guide_orders']) assert.ok(worker.includes(asset));
+});
+
+test('calendar and shopping share one notebook check for a split pack and leave inventory intact', () => {
+  Object.assign(D, d);
+  const saved = { ...state }, checks = local.checks;
+  const before = JSON.stringify([d.plantings, d.bulb_inventory]);
+  try {
+    local.checks = {};
+    Object.assign(state, { calendar: 'guides', shop: 'guides', guideMonth: 4,
+      guideZone: 'dog', guidePlan: 'edibles-2027', guideStatus: 'all' });
+    const [cucumber] = guideRows({ zone: 'dog', month: 4 });
+    assert.deepEqual(cucumber.zones, { 6: 1, dog: 2 });
+    for (const html of [calendar(), shopping()]) {
+      assert.ok(html.includes(guideShopping()));
+      assert.match(html, /Dog pen × 2/);
+      assert.match(html, /#6 Patio × 1/);
+      assert.doesNotMatch(html, /Little Finger/);
+    }
+    local.checks[cucumber.key] = true;
+    assert.equal(guideRows({ zone: '6', month: 4, status: 'purchased' }).length, 1);
+    assert.equal(guideRows({ zone: 'dog', month: 4, status: 'needed' }).length, 0);
+    assert.equal(notebook(d, local).checks[cucumber.key], true);
+    Object.assign(state, { calendar: 'acquire', year: 2027, calendarMonth: 4, calendarArea: 'Patio' });
+    assert.match(calendar(), /Spacemaster 80/);
+    state.year = 2026;
+    assert.doesNotMatch(guidePreview('calendar'), /Spacemaster 80/);
+    assert.equal(JSON.stringify([d.plantings, d.bulb_inventory]), before);
+  } finally {
+    local.checks = checks;
+    Object.assign(state, saved);
+  }
+});

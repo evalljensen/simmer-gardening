@@ -391,6 +391,7 @@ function journalNotes(fileUrl) {
       <div>${n.title ? `<h3>${esc(n.title)}</h3>` : ''}<p>${esc(n.note)}</p>
         ${n.pdfPages ? `<div class="controls">
           <a class="primary" target="_blank" rel="noopener" href="${esc(fileUrl('plans/' + n.id + '.pdf'))}">Open ${esc(n.pdfPages)}-page PDF ${icon('ArrowUpRight', 15)}</a>
+          ${D.guide_orders.guides[n.id] ? `<button type="button" class="outline" data-guide-plan="${esc(n.id)}">Shopping by zone</button>` : ''}
           ${n.workbook ? `<a class="outline" download="${esc(n.id)}.xlsx" href="${esc(fileUrl('plans/' + n.id + '.xlsx'))}">${icon('Download', 15)} Orders &amp; calendar (Excel)</a>` : ''}
         </div>` : ''}
         ${n.guide ? `<div class="controls">

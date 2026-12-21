@@ -15,3 +15,11 @@ Use [the 68-plant area guide](plans/winter-by-area.pdf) as the visual reference 
 5. Before delivery, count map markers against each line, reconcile the sums across areas, render every page and check text, photos and links. Keep plans separate from actual purchases and plantings.
 
 For an approved PDF-only Journal entry, use a dated note with a stable ID and numeric `pdfPages`, place the file at `plans/<id>.pdf`, and update the service worker cache and file list. Verify the Journal deep link, PDF and portable build. Preserve prior guides and dates.
+
+## A different gardener's first setup
+
+When someone asks to start their own garden from this repository, follow [ONBOARDING.md](ONBOARDING.md) in a separate private copy. Accept a garden brief from [the optional worksheet](onboarding/index.html) or use a short conversation. Existing locations, calendar assumptions, dated notes, photos, plans, suppliers and permissions belong to the example garden. Use the new gardener’s own evidence and publication choices. Ordinary updates to Simmer Gardens stay in this project.
+
+## Shopping from guides
+
+When adding a buying PDF, include its proposed order lines in `data/guide_orders.json` under the journal ID. Use stable item IDs, order month (1–12), planting window, pack size, full order cost in cents when known, supplier links where available and a count per atlas zone. A shared pack has one order and a split across zones. Superseded quantities belong in the earlier guide only. Flag alternatives, restocks and estimates. Reconcile counts and prices against the guide, test both PDF shopping tabs and preserve the distinction between proposed, purchased and planted.

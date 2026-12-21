@@ -1,7 +1,7 @@
 import { areaPhoto } from './survey.js';
 import { D, esc, view, link, icon } from './ui.js';
 
-const places = [
+export const places = [
   [52, 26, 'Flowering lawn', 'Opposite curved border'],
   [71, 32, 'Cherry tree border'],
   [29, 36, 'Carport trough', 'Carport baskets'],

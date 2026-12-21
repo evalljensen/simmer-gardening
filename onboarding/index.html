@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>My garden · A worksheet for Astra</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5ec;color:#173f34;font:16px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:clamp(18px,5vw,44px) 18px 64px}
+header{border-top:3px solid #245344;padding-top:24px}
+small{font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#476453}
+h1,h2,legend{font:normal clamp(36px,7vw,56px)/1.1 Georgia,serif;margin:12px 0}
+h2,legend{font-size:28px}
+p{margin:8px 0 16px;color:#42584e}
+fieldset,section{border:1px solid #d6dfd1;border-radius:12px;background:white;padding:20px;margin:22px 0;min-width:0}
+legend{background:#f5f5ec;padding:3px 10px;border-radius:8px;margin:0}
+label{display:block;font-weight:600;margin:13px 0 0}
+input,textarea,button{color:inherit;font:inherit;border:1px solid #9aaf9f;border-radius:7px;background:white;padding:10px 12px;max-width:100%}
+input,textarea{display:block;width:100%;margin-top:5px;font-weight:400}
+textarea{resize:vertical;min-height:86px}
+button{font-weight:650;cursor:pointer}
+button:hover{background:#dae9db}
+button.primary{background:#18543f;color:white}
+:focus-visible{outline:3px solid #bd6a37;outline-offset:3px}
+#brief{font-size:14px;min-height:200px}
+output{display:block;margin:10px 0}
+</style>
+<main>
+<header><small>Garden worksheet &nbsp; / &nbsp; Astra</small>
+<h1>Tell me about your garden</h1>
+<p>Start with one bed. A few words are enough, and you can leave blanks. This page keeps your answers in the open tab. Download them before closing or refreshing. Nothing is submitted.</p></header>
+<section><h2>Where you grow</h2>
+<label>Garden name<input id="garden" placeholder="My balcony"></label>
+<label>Region, climate and units<input id="region" placeholder="Nearest town or region, time zone, feet or meters"></label>
+<label>What matters most to you?<textarea id="goals" placeholder="Favorite colors, harvests, time, budget, pets, access or care routines"></textarea></label>
+</section>
+<template id="bed">
+<fieldset><legend></legend>
+<label>What do you call this area?<input placeholder="Kitchen steps"></label>
+<label>Location, size, light, soil and water<textarea placeholder="Looking out the door, on the left. Morning sun. Two large pots."></textarea></label>
+<label>What’s growing here now?<textarea placeholder="Names, counts, dates and anything you’re unsure of"></textarea></label>
+<label>Bought and waiting to plant<textarea placeholder="What you have on hand, including quantities"></textarea></label>
+<label>Ideas and wishes<textarea placeholder="Future plants, layout, scents or seasonal gaps"></textarea></label>
+</fieldset>
+</template>
+<div id="beds"></div>
+<button id="add">+ Add another area</button>
+<section><h2>Take your notes to Astra</h2>
+<p>Download your answers and attach the file in your private Astra workspace with a copy of the repository. You can also select the text below and paste it into chat.</p>
+<button class="primary" id="save">Download my garden brief</button>
+<output id="status"></output>
+<details><summary>Preview or copy my brief</summary><textarea id="brief" readonly aria-label="Garden brief"></textarea></details>
+</section>
+</main>
+<script>
+const get = id => document.getElementById(id);
+function summary() {
+  const lines = ['# My garden', '', 'Read AGENTS.md and ONBOARDING.md. Use my notes below to set up my garden in a separate private copy. Ask about missing information one area at a time. Keep the original project unchanged and my garden private.', ''];
+  for (const group of document.querySelectorAll('section:first-of-type, fieldset')) {
+    const answers = Array.from(group.querySelectorAll('label')).filter(label => label.control.value.trim());
+    if (!answers.length) continue;
+    lines.push('## ' + group.firstElementChild.textContent, '');
+    for (const label of answers) lines.push('### ' + label.firstChild.textContent, label.control.value.trim(), '');
+  }
+  get('brief').value = lines.join('\n');
+  get('status').textContent = '';
+  return lines.length > 4;
+}
+function addArea() {
+  const area = get('bed').content.cloneNode(true);
+  area.querySelector('legend').textContent = 'Area ' + (get('beds').childElementCount + 1);
+  get('beds').append(area);
+}
+addArea();
+summary();
+get('add').onclick = () => {
+  addArea();
+  get('beds').lastElementChild.querySelector('input').focus();
+};
+document.addEventListener('input', summary);
+get('save').onclick = () => {
+  if (!summary()) {
+    get('status').textContent = 'Add a little about your garden first. One answer is enough.';
+    return;
+  }
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([get('brief').value], {type: 'text/markdown;charset=utf-8'}));
+  link.download = 'my-garden.md';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  get('status').textContent = 'Keep my-garden.md private. Attach it to your Astra conversation when ready.';
+};
+</script>
+</html>

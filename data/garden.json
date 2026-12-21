@@ -267,6 +267,14 @@
   "source": "Planting reports and June, July and December surveys. Check provisional identifications and placements in the garden.",
   "journal_notes": [
     {
+      "id": "edibles-2027",
+      "date": "2026-12-21",
+      "kind": "Planting guide",
+      "title": "A year of edibles, from the lawn to the dog pen",
+      "note": "I want to grow food across all 12 atlas areas and just three Costco planters in the dog pen. This 2027 plan maps 173 planting spots, including a box of snap peas, a box of cucumbers and a box of carrots. The occupied beds stay as they are. Sharing 19 seed packets and buying one garlic bulb comes to an estimated $69.18, compared with $119.05 for separate orders by area. Check the garlic restock and light before buying. Soil, containers, supports, delivery and tax are extra.",
+      "pdfPages": 13
+    },
+    {
       "id": "mail-order-2027",
       "date": "2026-12-21",
       "kind": "Planting guide",

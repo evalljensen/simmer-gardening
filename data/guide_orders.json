@@ -1,0 +1,878 @@
+{
+  "year": 2027,
+  "guides": {
+    "edibles-2027": {
+      "title": "Edibles",
+      "orders": [
+        {
+          "id": "A",
+          "name": "Artichoke · Green Globe Improved",
+          "month": 1,
+          "zones": {
+            "1": 1
+          },
+          "buy": "1 pack · ~18 seeds",
+          "plant": "Sow Jan inside",
+          "cents": 299,
+          "supplier": "Botanical Interests",
+          "url": "https://www.botanicalinterests.com/products/green-globe-improved-artichoke-seeds",
+          "note": "Harden off in April. Allow 4 ft."
+        },
+        {
+          "id": "B",
+          "name": "Thyme · English",
+          "month": 1,
+          "zones": {
+            "1": 3,
+            "5": 3,
+            "9": 3
+          },
+          "buy": "1 pack · ~1,400 seeds",
+          "plant": "Sow Feb inside",
+          "cents": 349,
+          "supplier": "Botanical Interests",
+          "url": "https://www.botanicalinterests.com/products/english-thyme-seeds",
+          "note": "Set out in May, 12″ apart."
+        },
+        {
+          "id": "C",
+          "name": "Nasturtium · Cherry Rose Jewel",
+          "month": 4,
+          "zones": {
+            "1": 2,
+            "3": 2,
+            "9": 2
+          },
+          "buy": "1 pack · ~19 seeds",
+          "plant": "Sow May outside",
+          "cents": 299,
+          "supplier": "Botanical Interests",
+          "url": "https://www.botanicalinterests.com/products/cherry-rose-jewel-nasturtium-seeds"
+        },
+        {
+          "id": "D",
+          "name": "Alpine strawberry · Alexandria",
+          "month": 1,
+          "zones": {
+            "2": 4,
+            "8": 3
+          },
+          "buy": "1 pack · 20 seeds",
+          "plant": "Sow Jan inside",
+          "cents": 245,
+          "supplier": "Pinetree Garden Seeds",
+          "url": "https://www.superseeds.com/products/alexandria-alpine-strawberry-100-120-days",
+          "note": "Chill 2–3 weeks. Set out in May."
+        },
+        {
+          "id": "E",
+          "name": "Spinach · Bloomsdale",
+          "month": 2,
+          "zones": {
+            "2": 6,
+            "12": 6
+          },
+          "buy": "1 pack · ~220 seeds",
+          "plant": "Sow Mar outside",
+          "cents": 349,
+          "supplier": "Botanical Interests",
+          "url": "https://www.botanicalinterests.com/products/bloomsdale-spinach-seeds"
+        },
+        {
+          "id": "F",
+          "name": "Mâche · Big Seeded",
+          "month": 7,
+          "zones": {
+            "2": 8,
+            "7": 10
+          },
+          "buy": "1 pack · ~390 seeds",
+          "plant": "Sow Aug–Sep",
+          "cents": 269,
+          "supplier": "Botanical Interests",
+          "url": "https://www.botanicalinterests.com/products/big-seeded-mache-corn-salad-seeds"
+        },
+        {
+          "id": "G",
+          "name": "Arugula · Astro",
+          "month": 2,
+          "zones": {
+            "3": 5,
+            "11": 5
+          },
+          "buy": "1 pack · ~300 seeds",
+          "plant": "Sow Mar outside",
+          "cents": 349,
+          "supplier": "Botanical Interests",
+          "url": "https://www.botanicalinterests.com/products/astro-arugula-rocket-seeds"
+        },
+        {
+          "id": "H",
+          "name": "Radish · French Breakfast",
+          "month": 2,
+          "zones": {
+            "3": 8,
+            "12": 8
+          },
+          "buy": "1 pack · ~210 seeds",
+          "plant": "Sow Mar–Apr",
+          "cents": 349,
+          "supplier": "Botanical Interests",
+          "url": "https://www.botanicalinterests.com/products/french-breakfast-radish-seeds"
+        },
+        {
+          "id": "I",
+          "name": "Snap pea · Sugar Snap",
+          "month": 2,
+          "zones": {
+            "4": 12,
+            "dog": 8
+          },
+          "buy": "1 pack · ~55 seeds",
+          "plant": "Sow Mar outside",
+          "cents": 349,
+          "supplier": "Botanical Interests",
+          "url": "https://www.botanicalinterests.com/products/sugar-snap-snap-pea-seeds",
+          "note": "Dog pen · Keep dogs and runoff away. Planter 1 · eight along a support."
+        },
+        {
+          "id": "J",
+          "name": "Pole bean · Blue Lake FM-1K",
+          "month": 4,
+          "zones": {
+            "4": 6
+          },
+          "buy": "1 pack · ~48 seeds",
+          "plant": "Sow Jun outside",
+          "cents": 449,
+          "supplier": "Botanical Interests",
+          "url": "https://www.botanicalinterests.com/products/blue-lake-fm-1k-pole-bean-seeds"
+        },
+        {
+          "id": "K",
+          "name": "Garlic · Inchelium Red",
+          "month": 7,
+          "zones": {
+            "4": 6
+          },
+          "buy": "1 seed bulb · 6+ cloves",
+          "plant": "Plant Oct outside",
+          "cents": 695,
+          "supplier": "Botanical Interests",
+          "url": "https://www.botanicalinterests.com/products/inchelium-red-softneck-garlic",
+          "status": "Sold out · check summer release and clove count"
+        },
+        {
+          "id": "L",
+          "name": "Sage · Broadleaf",
+          "month": 1,
+          "zones": {
+            "5": 1,
+            "9": 1
+          },
+          "buy": "1 pack · ~25 seeds",
+          "plant": "Sow Feb inside",
+          "cents": 299,
+          "supplier": "Botanical Interests",
+          "url": "https://www.botanicalinterests.com/products/broadleaf-sage-seeds"
+        },
+        {
+          "id": "M",
+          "name": "Chives · Common",
+          "month": 2,
+          "zones": {
+            "5": 3
+          },
+          "buy": "1 pack · ~470 seeds",
+          "plant": "Sow Mar–Apr",
+          "cents": 269,
+          "supplier": "Botanical Interests",
+          "url": "https://www.botanicalinterests.com/products/common-chives-seeds"
+        },
+        {
+          "id": "N",
+          "name": "Cherry tomato · Gardener’s Delight",
+          "month": 2,
+          "zones": {
+            "6": 2
+          },
+          "buy": "1 pack · ~25 seeds",
+          "plant": "Sow Mar inside",
+          "cents": 269,
+          "supplier": "Botanical Interests",
+          "url": "https://www.botanicalinterests.com/products/gardener-s-delight-cherry-tomato-seeds",
+          "note": "Move out in late May or June above 50°F nights."
+        },
+        {
+          "id": "O",
+          "name": "Basil · Italian Genovese",
+          "month": 4,
+          "zones": {
+            "6": 3
+          },
+          "buy": "1 pack · ~700 seeds",
+          "plant": "Sow Apr inside",
+          "cents": 299,
+          "supplier": "Botanical Interests",
+          "url": "https://www.botanicalinterests.com/products/italian-genovese-basil-seeds",
+          "note": "Move out in June above 55°F nights."
+        },
+        {
+          "id": "P",
+          "name": "Cucumber · Spacemaster 80",
+          "month": 4,
+          "zones": {
+            "6": 1,
+            "dog": 2
+          },
+          "buy": "1 pack · ~45 seeds",
+          "plant": "Sow Jun outside",
+          "cents": 269,
+          "supplier": "Botanical Interests",
+          "url": "https://www.botanicalinterests.com/products/spacemaster-cucumber-seeds",
+          "note": "Wait for 65°F soil. Dog pen · Keep dogs and runoff away. Planter 2 · two, 24″ apart."
+        },
+        {
+          "id": "Q",
+          "name": "Miner’s lettuce · Claytonia perfoliata",
+          "month": 7,
+          "zones": {
+            "7": 8,
+            "11": 8
+          },
+          "buy": "1 pack · ¼ g seed",
+          "plant": "Sow Aug–Sep",
+          "cents": 445,
+          "supplier": "Territorial Seed",
+          "url": "https://territorialseed.com/products/miners-lettuce-miners"
+        },
+        {
+          "id": "R",
+          "name": "Swiss chard · Celebration",
+          "month": 2,
+          "zones": {
+            "8": 3,
+            "12": 4
+          },
+          "buy": "1 pack · ~43 seeds",
+          "plant": "Sow Apr outside",
+          "cents": 499,
+          "supplier": "Botanical Interests",
+          "url": "https://www.botanicalinterests.com/products/celebration-swiss-chard-seeds"
+        },
+        {
+          "id": "S",
+          "name": "Kale · Red Russian",
+          "month": 6,
+          "zones": {
+            "10": 2
+          },
+          "buy": "1 pack · ~190 seeds",
+          "plant": "Sow Jul outside",
+          "cents": 299,
+          "supplier": "Botanical Interests",
+          "url": "https://www.botanicalinterests.com/products/red-russian-kale-seeds"
+        },
+        {
+          "id": "T",
+          "name": "Carrot · Little Finger",
+          "month": 2,
+          "zones": {
+            "10": 12,
+            "dog": 12
+          },
+          "buy": "1 pack · ~380 seeds",
+          "plant": "Sow Apr outside",
+          "cents": 269,
+          "supplier": "Botanical Interests",
+          "url": "https://www.botanicalinterests.com/products/little-finger-carrot-seeds",
+          "note": "Dog pen · Keep dogs and runoff away. Planter 3 · two rows of six."
+        }
+      ]
+    },
+    "mail-order-2027": {
+      "title": "Bulbs & bare roots",
+      "orders": [
+        {
+          "id": "B",
+          "name": "Solomon’s seal ‘Variegatum’",
+          "month": 1,
+          "zones": {
+            "7": 6
+          },
+          "buy": "2 × 3",
+          "plant": "Plant Mar–Apr",
+          "cents": 4396,
+          "supplier": "American Meadows",
+          "url": "https://www.americanmeadows.com/products/perennial-solomons-seal-variegatum",
+          "status": "Out of stock",
+          "alternative": "https://brentandbeckysbulbs.com/product/polygonatum-odoratum-variegatum/"
+        },
+        {
+          "id": "R",
+          "name": "Blue hosta ‘Halcyon’",
+          "month": 1,
+          "zones": {
+            "7": 3
+          },
+          "buy": "3 × 1",
+          "plant": "Plant Mar–Apr",
+          "cents": 2697,
+          "supplier": "American Meadows",
+          "url": "https://www.americanmeadows.com/products/perennial-hosta-halcyon",
+          "status": "Sale"
+        },
+        {
+          "id": "T",
+          "name": "Windflower ‘Blue Shades’",
+          "month": 3,
+          "zones": {
+            "7": 30,
+            "2": 20
+          },
+          "buy": "1 × 50",
+          "plant": "Plant Oct–Nov",
+          "cents": 1100,
+          "supplier": "John Scheepers",
+          "url": "https://www.johnscheepers.com/anemone-blanda-blue-shades.html",
+          "status": "Sold out",
+          "alternative": "https://brentandbeckysbulbs.com/product/blanda-blue-shades-2/"
+        },
+        {
+          "id": "P",
+          "name": "Giant snowdrop Galanthus elwesii",
+          "month": 3,
+          "zones": {
+            "7": 15,
+            "2": 10
+          },
+          "buy": "1 × 25",
+          "plant": "Plant Sep–Oct",
+          "cents": 1975,
+          "supplier": "John Scheepers",
+          "url": "https://www.johnscheepers.com/galanthus-elwesii.html",
+          "status": "Sold out",
+          "alternative": "https://brentandbeckysbulbs.com/product/elwesii/"
+        },
+        {
+          "id": "E",
+          "name": "Bleeding heart ‘Alba’",
+          "month": 1,
+          "zones": {
+            "2": 1
+          },
+          "buy": "1 × 1",
+          "plant": "Plant Mar–Apr",
+          "cents": 999,
+          "supplier": "American Meadows",
+          "url": "https://www.americanmeadows.com/products/perennial-bleeding-heart-white",
+          "status": "Sale"
+        },
+        {
+          "id": "Z",
+          "name": "Astilbe ‘Deutschland’",
+          "month": 1,
+          "zones": {
+            "2": 3
+          },
+          "buy": "1 × 3",
+          "plant": "Plant Mar–Apr",
+          "cents": 1299,
+          "supplier": "American Meadows",
+          "url": "https://www.americanmeadows.com/products/perennial-astilbe-deutschland",
+          "status": "Sale"
+        },
+        {
+          "id": "F",
+          "name": "Great camas ‘Alba’",
+          "month": 3,
+          "zones": {
+            "2": 10
+          },
+          "buy": "1 × 10",
+          "plant": "Plant Oct–Nov",
+          "cents": 1875,
+          "supplier": "John Scheepers",
+          "url": "https://www.johnscheepers.com/camassia-leichtlinii-alba.html",
+          "status": "Sold out",
+          "alternative": "https://brentandbeckysbulbs.com/product/leichtlinii-alba/",
+          "note": "Compare the 30 in the seasonal plan before ordering."
+        },
+        {
+          "id": "G",
+          "name": "Bearded iris ‘Immortality’",
+          "month": 1,
+          "zones": {
+            "1": 3
+          },
+          "buy": "3 × 1",
+          "plant": "Plant Jul–Aug",
+          "cents": 3996,
+          "supplier": "American Meadows",
+          "url": "https://www.americanmeadows.com/products/bearded-iris-reblooming-immortality",
+          "status": "Sold out",
+          "alternative": "https://brentandbeckysbulbs.com/product/iris-germanica-immortality/"
+        },
+        {
+          "id": "H",
+          "name": "Blazing star ‘Floristan Violet’",
+          "month": 1,
+          "zones": {
+            "1": 25
+          },
+          "buy": "1 × 25",
+          "plant": "Plant Apr–May",
+          "cents": 1299,
+          "supplier": "American Meadows",
+          "url": "https://www.americanmeadows.com/products/perennial-blazing-star-liatris-violet",
+          "status": "Sale"
+        },
+        {
+          "id": "I",
+          "name": "Saffron crocus Crocus sativus",
+          "month": 3,
+          "zones": {
+            "1": 12
+          },
+          "buy": "1 × 12",
+          "plant": "Plant Aug–Sep",
+          "cents": 1465,
+          "supplier": "Nichols",
+          "url": "https://nicholsgardennursery.com/products/saffron-bulbs-will-ship-early-to-mid-sept",
+          "status": "2026 price, sold out",
+          "alternative": "https://brentandbeckysbulbs.com/product/sativus/",
+          "note": "Dedicated labeled pot. Compare Nichols’ 12-pack."
+        },
+        {
+          "id": "J",
+          "name": "Triteleia ‘Queen Fabiola’",
+          "month": 3,
+          "zones": {
+            "1": 25,
+            "10": 25
+          },
+          "buy": "1 × 50",
+          "plant": "Plant Oct–Nov",
+          "cents": 1150,
+          "supplier": "John Scheepers",
+          "url": "https://www.johnscheepers.com/flower-bulbs-index/triteleia/triteleia-queen-fabiola.html",
+          "status": "Pack quote",
+          "alternative": "https://brentandbeckysbulbs.com/product/queen-fabiola/",
+          "note": "The seasonal plan also has 45 for #1. Check how much space is free."
+        },
+        {
+          "id": "K",
+          "name": "Scented begonia ‘Pink Delight’",
+          "month": 1,
+          "zones": {
+            "3": 3
+          },
+          "buy": "1 × 3",
+          "plant": "Plant May",
+          "cents": 1999,
+          "supplier": "American Meadows",
+          "url": "https://www.americanmeadows.com/products/spring-cascading-begonia-flower-bulbs-pink-delight",
+          "status": "Sold out"
+        },
+        {
+          "id": "L",
+          "name": "Dwarf iris ‘Harmony’",
+          "month": 3,
+          "zones": {
+            "3": 10,
+            "10": 15
+          },
+          "buy": "1 × 25",
+          "plant": "Plant Oct–Nov",
+          "cents": 1275,
+          "supplier": "John Scheepers",
+          "url": "https://www.johnscheepers.com/iris-reticulata-harmony.html",
+          "status": "Sold out",
+          "alternative": "https://brentandbeckysbulbs.com/product/reticulata-harmony-2/"
+        },
+        {
+          "id": "N",
+          "name": "Mini daffodil ‘Tête-à-Tête’",
+          "month": 3,
+          "zones": {
+            "3": 10,
+            "10": 10
+          },
+          "buy": "1 × 20",
+          "plant": "Plant Oct–Nov",
+          "cents": 1325,
+          "supplier": "John Scheepers",
+          "url": "https://www.johnscheepers.com/narcissus-tete-a-tete.html",
+          "status": "Sold out",
+          "alternative": "https://brentandbeckysbulbs.com/product/tete-a-tete-2/"
+        }
+      ]
+    },
+    "winter-by-area": {
+      "title": "Winter perennials",
+      "orders": [
+        {
+          "id": "A",
+          "name": "Western sword fern",
+          "month": 1,
+          "zones": {
+            "7": 4
+          },
+          "buy": "4 × ½ qt pot",
+          "plant": "Plant Jan–Feb",
+          "cents": 5800,
+          "supplier": "Dancing Oaks",
+          "url": "https://dancingoaks.com/products/polystichum_munitum",
+          "status": "Listed online",
+          "note": "Choose first. Includes 2 optional."
+        },
+        {
+          "id": "B",
+          "name": "Inside-out flower",
+          "month": 2,
+          "zones": {
+            "7": 9
+          },
+          "buy": "9 × ½ qt pot",
+          "plant": "Plant after drip test",
+          "cents": 12150,
+          "supplier": "Dancing Oaks",
+          "url": "https://dancingoaks.com/products/vancouveria_hexandra",
+          "status": "Sold out",
+          "note": "Wait for drip test. Includes 9 optional."
+        },
+        {
+          "id": "C",
+          "name": "Snowy barrenwort ‘Niveum’",
+          "month": 2,
+          "zones": {
+            "7": 12
+          },
+          "buy": "12 × Soil-free by mail",
+          "plant": "Plant Feb–Mar",
+          "cents": 20400,
+          "supplier": "Sebright Gardens",
+          "url": "https://www.sebrightgardens.com/shop/niveum-4413",
+          "status": "Confirm stock",
+          "note": "Test four first. Includes 12 optional."
+        },
+        {
+          "id": "D",
+          "name": "Bigroot geranium ‘White-Ness’",
+          "month": 1,
+          "zones": {
+            "7": 12
+          },
+          "buy": "12 × 4″ pot",
+          "plant": "Plant Feb–Mar",
+          "cents": 21600,
+          "supplier": "Far Reaches Farm",
+          "url": "https://farreachesfarm.com/products/geranium-macrorrhizum-white-ness",
+          "status": "Sold out",
+          "note": "Request now. Includes 7 optional."
+        },
+        {
+          "id": "E",
+          "name": "Lilyturf ‘Big Blue’",
+          "month": 2,
+          "zones": {
+            "7": 3
+          },
+          "buy": "3 × 3″ pot",
+          "plant": "Plant Feb–Apr",
+          "cents": 2397,
+          "supplier": "American Meadows",
+          "url": "https://www.americanmeadows.com/products/perennial-ornamental-liriope-grass-big-blue",
+          "status": "Spring listing",
+          "note": "Buy locally or defer."
+        },
+        {
+          "id": "F",
+          "name": "Coral bells ‘Autumn Bride’",
+          "month": 1,
+          "zones": {
+            "2": 3
+          },
+          "buy": "3 × 1 pint pot",
+          "plant": "Plant Feb or Apr delivery",
+          "cents": 6000,
+          "supplier": "White Flower Farm",
+          "url": "https://www.whiteflowerfarm.com/products/heuchera-villosa-autumn-bride",
+          "status": "April preorder",
+          "note": "Prioritize locally."
+        },
+        {
+          "id": "G",
+          "name": "Chinese astilbe ‘Vision in White’",
+          "month": 3,
+          "zones": {
+            "2": 3
+          },
+          "buy": "3 × 1 gallon pot",
+          "plant": "Plant Mar–Apr",
+          "cents": 8985,
+          "supplier": "Garden Goods Direct",
+          "url": "https://gardengoodsdirect.com/products/astilbe-visions-in-white-plants",
+          "status": "Sold out",
+          "note": "Wait for spring. Includes 3 optional."
+        },
+        {
+          "id": "H",
+          "name": "White peach-leaved bellflower",
+          "month": 2,
+          "zones": {
+            "2": 3
+          },
+          "buy": "3 × 1 pint comparison",
+          "plant": "Plant Mar–Apr",
+          "cents": 5100,
+          "supplier": "White Flower Farm",
+          "url": "https://www.whiteflowerfarm.com/products/campanula-persicifolia-grandiflora-alba",
+          "status": "Comparison only",
+          "note": "Reserve for spring. Includes 3 optional."
+        },
+        {
+          "id": "I",
+          "name": "Blue balloon flower",
+          "month": 4,
+          "zones": {
+            "2": 4
+          },
+          "buy": "4 × 1 quart comparison",
+          "plant": "Plant Apr–May",
+          "cents": 5996,
+          "supplier": "Great Garden Plants",
+          "url": "https://www.greatgardenplants.com/products/semi-double-blue-balloon-flower",
+          "status": "Sold out",
+          "note": "Wait for shoots. Includes 4 optional."
+        },
+        {
+          "id": "J",
+          "name": "Woodland sage ‘Caradonna’",
+          "month": 2,
+          "zones": {
+            "1": 3
+          },
+          "buy": "3 × 3″ pot",
+          "plant": "Plant Feb–Apr",
+          "cents": 1797,
+          "supplier": "American Meadows",
+          "url": "https://www.americanmeadows.com/products/perennial-salvia-caradonna",
+          "status": "Spring listing",
+          "note": "Prove the sun."
+        },
+        {
+          "id": "K",
+          "name": "Evergreen candytuft",
+          "month": 1,
+          "zones": {
+            "1": 5
+          },
+          "buy": "5 × 4″ pot",
+          "plant": "Plant Jan–Feb",
+          "cents": 3995,
+          "supplier": "The Garden Corner",
+          "url": "https://www.thegardencorner.com/products/iberis-sempervirens-purity",
+          "status": "Sold out",
+          "note": "Buy if drained."
+        },
+        {
+          "id": "L",
+          "name": "Sedge ‘Evergold’",
+          "month": 1,
+          "zones": {
+            "3": 1
+          },
+          "buy": "1 × ½ qt pot",
+          "plant": "Plant Jan–Feb",
+          "cents": 1250,
+          "supplier": "Dancing Oaks",
+          "url": "https://dancingoaks.com/products/carex_oshimensis_evergold",
+          "status": "Listed online",
+          "note": "Choose first."
+        },
+        {
+          "id": "M",
+          "name": "Blue and white violas",
+          "month": 1,
+          "zones": {
+            "3": 3
+          },
+          "buy": "3 × 4″ pansy comparison",
+          "plant": "Plant Jan–Feb",
+          "cents": 897,
+          "supplier": "The Garden Corner",
+          "url": "https://www.thegardencorner.com/products/pansy",
+          "status": "Comparison only",
+          "note": "Choose first."
+        },
+        {
+          "id": "N",
+          "name": "Winter heath ‘Springwood White’",
+          "month": 1,
+          "zones": {
+            "10": 3
+          },
+          "buy": "3 × 1 gallon pot",
+          "plant": "Plant Jan–Feb",
+          "cents": 5397,
+          "supplier": "The Garden Corner",
+          "url": "https://www.thegardencorner.com/products/erica-carnea-springwood-white",
+          "status": "Sold out",
+          "note": "Look in flower."
+        }
+      ]
+    },
+    "after-the-crocuses": {
+      "title": "Seasonal extras",
+      "orders": [
+        {
+          "id": "1",
+          "name": "White wood aster",
+          "month": 3,
+          "zones": {
+            "2": 1
+          },
+          "buy": "1 starts",
+          "plant": "Plant Mar–May"
+        },
+        {
+          "id": "2",
+          "name": "Hardy geranium ‘Rozanne’",
+          "month": 3,
+          "zones": {
+            "2": 2
+          },
+          "buy": "2 starts",
+          "plant": "Plant Mar–May"
+        },
+        {
+          "id": "3",
+          "name": "Pacific Coast iris ‘Canyon Snow’",
+          "month": 3,
+          "zones": {
+            "7": 1
+          },
+          "buy": "1 starts",
+          "plant": "Plant Mar–May"
+        },
+        {
+          "id": "4",
+          "name": "Alpine strawberry ‘Alexandria’",
+          "month": 3,
+          "zones": {
+            "10": 5
+          },
+          "buy": "5 starts",
+          "plant": "Plant Mar–May",
+          "note": "Only in clean, protected space away from traffic. Otherwise use #6."
+        },
+        {
+          "id": "5",
+          "name": "White coneflower ‘White Swan’",
+          "month": 3,
+          "zones": {
+            "1": 3
+          },
+          "buy": "3 starts",
+          "plant": "Plant Mar–May"
+        },
+        {
+          "id": "6",
+          "name": "Dalmatian bellflower",
+          "month": 3,
+          "zones": {
+            "3": 2
+          },
+          "buy": "2 starts",
+          "plant": "Plant Mar–May"
+        },
+        {
+          "id": "7",
+          "name": "Common thyme",
+          "month": 3,
+          "zones": {
+            "3": 1
+          },
+          "buy": "1 starts",
+          "plant": "Plant Mar–May"
+        },
+        {
+          "id": "8",
+          "name": "Heath aster ‘Snow Flurry’",
+          "month": 3,
+          "zones": {
+            "1": 1
+          },
+          "buy": "1 starts",
+          "plant": "Plant Mar–May"
+        },
+        {
+          "id": "9",
+          "name": "Blue wood aster · tall form",
+          "month": 3,
+          "zones": {
+            "2": 1
+          },
+          "buy": "1 starts",
+          "plant": "Plant Mar–May"
+        },
+        {
+          "id": "10",
+          "name": "Peony ‘Krinkled White’",
+          "month": 5,
+          "zones": {
+            "1": 2
+          },
+          "buy": "2 potted",
+          "plant": "Plant May",
+          "note": "Or choose bare roots in Sep–Oct instead of May pots."
+        },
+        {
+          "id": "11",
+          "name": "Peony ‘Festiva Maxima’",
+          "month": 5,
+          "zones": {
+            "1": 1
+          },
+          "buy": "1 potted",
+          "plant": "Plant May",
+          "note": "Or choose bare roots in Sep–Oct instead of May pots."
+        },
+        {
+          "id": "12",
+          "name": "Blue great camas",
+          "month": 6,
+          "zones": {
+            "1": 30
+          },
+          "buy": "30 bulbs or corms",
+          "plant": "Plant Oct–Nov",
+          "note": "Order Jun–Aug."
+        },
+        {
+          "id": "13",
+          "name": "Great camas ‘Alba’",
+          "month": 6,
+          "zones": {
+            "2": 30
+          },
+          "buy": "30 bulbs or corms",
+          "plant": "Plant Oct–Nov",
+          "note": "Order Jun–Aug. Overlaps the mail-order guide. Compare counts before buying."
+        },
+        {
+          "id": "14",
+          "name": "Triteleia ‘Queen Fabiola’",
+          "month": 6,
+          "zones": {
+            "1": 45
+          },
+          "buy": "45 bulbs or corms",
+          "plant": "Plant Oct–Nov",
+          "note": "Order Jun–Aug. Overlaps the mail-order guide. Compare counts before buying."
+        }
+      ]
+    }
+  }
+}

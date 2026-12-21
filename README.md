@@ -2,6 +2,10 @@
 
 A Seattle garden planner for a working plant inventory. Open **Analysis** and choose an area. Select any month for the flowering list, or **All areas** to compare a month across the garden. Under **Planting plan**, **Compare a combination** shows only the proposed changes to the planted baseline. Use **Try in full plan** to save those placements in this browser.
 
+## Make your own garden
+
+Start with [the Astra onboarding guide](ONBOARDING.md). Use [the optional garden worksheet](https://evalljensen.github.io/simmer-gardening/onboarding/) to describe a site, its beds and the plants already there. The worksheet runs in your browser and downloads a private brief you can give Astra.
+
 ## Run locally
 
 Serve the project directory with a static server.
@@ -37,6 +41,8 @@ Open the resulting HTML in a current browser that supports import maps. The file
 - **Garden care → Library** contains twelve original illustrated essays about the plants and places in this garden. April’s bloom dates and August’s shade geometry are illustrative. The bookshelf credits the known March–May page numbers in Christine Allison’s 1995 edition. Earlier reading notes remain in Journal, including former reading tasks. Saved ideas remain in My vision.
 - **Feeding** suggests a single review per profile each year. A review can record a decision to skip. Check off the profile once you have considered all its plants. For split applications, follow the product label. Keep the amounts and dates in Journal.
 - **Calendar** includes seeds, starts, planting and care. Choose growing methods for monthly reminders. **Shopping** orders reminders by the next purchase window. A nursery listing is a lead. Stock and discounts are unverified. The bulk calculator uses entered totals.
+- **Calendar or Shopping → PDF shopping** shows the 2027 orders by month, guide, atlas zone and purchase status. A shared order has one check across all its zones. Order checks are saved in the browser notebook. The seasonal extras omit the earlier winter subset and flag overlapping bulb options.
+- **Journal → [A year of edibles](https://evalljensen.github.io/simmer-gardening/#journal/edibles-2027)** links to the [13-page edible plan](plans/edibles-2027.pdf) for all twelve numbered areas and three dog pen planters. Includes shared packet costs, harvest estimates and planting sketches.
 - **Journal → [Notes](https://evalljensen.github.io/simmer-gardening/#journal/notes)** shows dated notes and wishes first. Write a note using the original date, which defaults to today in Seattle. Entries written in the app stay in the current browser alongside observations, placements, growing methods and task checks. Export and import JSON to transfer these choices. Import replaces the local notebook after confirmation. Published notes are stored separately in `data/garden.json`. Wishes never change the planted inventory, survey evidence or shopping tasks.
 - **Journal → [All 68 plants by area](https://evalljensen.github.io/simmer-gardening/#journal/winter-by-area)** links to the [five-page PDF](plans/winter-by-area.pdf) with yard photos, proposed layouts, itemized costs and savings at full quantities.
 - **Journal → [Winter buying guide](https://evalljensen.github.io/simmer-gardening/#journal/winter-buying)** compares the first 11, original 28 and maximum 68 plants, with price sources, depth, light, space and buying advice for each map letter. Change the calculator’s quantities and prices for local quotes. Changes last until reload. The PDF and CSV keep the original estimates.
