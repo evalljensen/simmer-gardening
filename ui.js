@@ -121,7 +121,7 @@ export const state = {
   ideaSearch: '',
   kind: 'all',
 };
-export const local = { reading: {}, trials: {}, checks: {}, methods: {}, notes: [] };
+export const local = { reading: {}, trials: {}, checks: {}, methods: {}, notes: [], journalNotes: [] };
 export const storageKey = 'simmer-gardens-v1';
 export const view = (area = state.area, mode = state.mode) =>
   inventory(D, area, mode, local.trials);

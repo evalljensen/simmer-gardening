@@ -198,9 +198,25 @@ export function inspiration() {
     (S.ideasView === 'album' ? inspirationAlbum() : ideas('all'))
   );
 }
+function seattleDate() {
+  const { month, day, year } = now();
+  return [year, month, day].map((n) => String(n).padStart(2, '0')).join('-');
+}
+export function journalNoteForm(index = '') {
+  const today = seattleDate();
+  const entry = local.journalNotes[index];
+  return `<h2>${entry ? 'Edit note' : 'Write a note'}</h2>
+    <form id="journal-note" data-index="${esc(index)}">
+      <label>What’s on your mind?<textarea name="note" maxlength="3200" rows="5" required autofocus>${esc(entry?.note)}</textarea></label>
+      <label>Date of the thought<input type="date" name="date" required max="${today}" value="${esc(entry?.date || today)}"></label>
+      <label>Type<select name="kind">${options([['Note', 'Note'], ['Wish', 'Wish']], entry?.kind || 'Note')}</select></label>
+      <label>Area<select name="area">${areas(entry?.area || 'all')}</select></label>
+      <small>Saved in this browser only. Export your data to keep a copy.</small>
+      <button class="primary">Save note</button>
+    </form>`;
+}
 export function noteForm(kind, id = '', area = S.area) {
-  const { month, day, year } = now(),
-    today = [year, month, day].map((n) => String(n).padStart(2, '0')).join('-');
+  const today = seattleDate();
   return `<h2>${isCareNote(kind) ? 'Log ' + kind.toLowerCase() : 'New observation'}</h2><form id="note"><label>Observed on<input name="date" type="date" value="${today}" max="${today}" required></label>
  <label>Area<select name="area">${areas(area)}</select></label>
  <label>Type<select name="kind">${options(
@@ -362,11 +378,35 @@ function journalPlan(plan, fileUrl) {
     </div>
   </article>`;
 }
+function journalNotes(fileUrl) {
+  const notes = [...local.journalNotes, ...(D.garden.journal_notes || [])]
+    .sort((a, b) => b.date.localeCompare(a.date));
+  return `<section class="journal-notes" id="journal/notes" aria-label="Journal notes">${notes.map((n) => {
+    const index = local.journalNotes.indexOf(n);
+    const date = new Date(n.date + 'T00:00:00Z').toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+    const time = `<time datetime="${esc(n.date)}">${date}</time>`;
+    return `<article ${n.id ? `id="journal/${esc(n.id)}"` : ''}>
+      <div>${n.id ? `<a href="#journal/${esc(n.id)}">${time}</a>` : time}
+        <small>${esc(n.kind)} · ${index === -1 ? 'Published' : 'This browser'}${n.area && n.area !== 'all' ? ' · ' + esc(areaName(n.area)) : ''}</small></div>
+      <div>${n.title ? `<h3>${esc(n.title)}</h3>` : ''}<p>${esc(n.note)}</p>
+        ${n.guide ? `<div class="controls">
+          <a class="primary" target="_blank" rel="noopener" href="${esc(fileUrl('plans/' + n.id + '.html'))}">Guide &amp; calculator ${icon('ArrowUpRight', 15)}</a>
+          <a class="outline" target="_blank" rel="noopener" href="${esc(fileUrl('plans/' + n.id + '.pdf'))}">14-page PDF ${icon('ArrowUpRight', 15)}</a>
+          <a class="outline" download="Simmer-winter-prices.csv" href="${esc(fileUrl('plans/' + n.id + '.csv'))}">${icon('Download', 15)} Price list</a>
+        </div>` : ''}
+        ${n.plants?.map((id) => link(plant(id))).join(' · ') || ''}
+        ${index === -1 ? '' : `<button class="text" data-journal-note="${index}">Edit</button>
+          <button class="text" data-remove-note="${index}">Delete</button>`}
+      </div>
+    </article>`;
+  }).join('')}</section>`;
+}
 export function journal(fileUrl = (path) => path) {
   const all = [...D.observations, ...local.notes].sort((a, b) => b.date.localeCompare(a.date));
   return (
     heading('Garden journal') +
-    `<div class="controls"><button class="primary" data-observe="Site note">${icon('Plus', 16)} Add observation</button><button class="outline" data-export>${icon('Download', 16)} Export my data</button><button class="outline" data-import>Import data</button><input hidden type="file" id="notebook" accept=".json,application/json"></div>
+    `<div class="controls"><button class="primary" data-journal-note>${icon('Plus', 16)} Write a note</button><button class="outline" data-observe="Site note">Add observation</button><button class="outline" data-export>${icon('Download', 16)} Export my data</button><button class="outline" data-import>Import data</button><input hidden type="file" id="notebook" accept=".json,application/json"></div>
+ ${journalNotes(fileUrl)}
  ${(D.garden.journal_plans || []).map((plan) => journalPlan(plan, fileUrl)).join('')}
  <p class="muted">Published plans are available on the website. Your own notes, trials, task checks and growing methods stay in this browser. Export a copy before moving devices or clearing site data.</p>
  ${readingNotes()}

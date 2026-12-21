@@ -17,7 +17,7 @@ import {
 import { D, local, state as S, storageKey, icon, now, plant, view } from './ui.js';
 import { analysis, previewPlan } from './analysis.js';
 import { dashboard, calendar, shopping } from './planner.js';
-import { library, sections, inspiration, journal, profile, credit, noteForm } from './library.js';
+import { library, sections, inspiration, journal, profile, credit, noteForm, journalNoteForm } from './library.js';
 import { loadEncyclopediaPhotos, loadIdeaImages, loadCultivarPhotos } from './photos.js';
 const packed = document.getElementById('simmer-bundle');
 const bundle = packed ? JSON.parse(packed.textContent) : null;
@@ -182,6 +182,13 @@ document.addEventListener('click', async (e) => {
   const b = e.target.closest('button');
   if (!b) return;
   const d = b.dataset;
+  if (d.journalNote !== undefined) return modal(journalNoteForm(d.journalNote));
+  if (d.removeNote !== undefined) {
+    if (!confirm('Delete this journal note from this browser?')) return;
+    local.journalNotes.splice(Number(d.removeNote), 1);
+    save('Note deleted');
+    return render();
+  }
   if (d.printGuides !== undefined) {
     const article = b.closest('.nursery');
     try {
@@ -430,6 +437,16 @@ document.addEventListener('click', async (e) => {
 document.addEventListener('submit', (e) => {
   e.preventDefault();
   const data = Object.fromEntries(new FormData(e.target));
+  if (e.target.id === 'journal-note') {
+    data.note = data.note.trim();
+    if (!data.note) return toast('Write a note before saving.');
+    const { index } = e.target.dataset;
+    if (index === '') local.journalNotes.unshift(data);
+    else local.journalNotes[Number(index)] = data;
+    dialog.close();
+    save('Note saved in Journal');
+    return render();
+  }
   if (e.target.id === 'book-note') {
     const { area, note, target, key } = data;
     if (!note.trim()) return toast('Write a note before saving.');

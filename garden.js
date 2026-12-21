@@ -355,6 +355,25 @@ export function notebook(d, raw) {
       return record;
     },
   );
+  // An idea written down in the garden isn't evidence of a plant or a bloom.
+  if (raw.journalNotes !== undefined && !Array.isArray(raw.journalNotes))
+    throw Error('Journal notes');
+  const journalNotes = (raw.journalNotes ?? []).map(({ date, kind, area, note }) => {
+    const day = new Date(date + 'T00:00:00Z');
+    if (
+      typeof date !== 'string' ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+      !Number.isFinite(day.getTime()) ||
+      day.toISOString().slice(0, 10) !== date ||
+      !['Note', 'Wish'].includes(kind) ||
+      (area !== 'all' && !known.has(area)) ||
+      typeof note !== 'string' ||
+      !note.trim() ||
+      note.length > 3200
+    )
+      throw Error('Journal note');
+    return { date, kind, area, note: note.trim() };
+  });
   // Reading notes are plans or reflections. Keep them outside survey evidence.
   if (raw.reading !== undefined && !object(raw.reading)) throw Error('Reading notes');
   const reading = Object.fromEntries(
@@ -374,7 +393,7 @@ export function notebook(d, raw) {
       return [key, { area: entry.area, note: entry.note.trim(), target }];
     }),
   );
-  return { checks, trials, methods, notes, reading };
+  return { checks, trials, methods, notes, reading, journalNotes };
 }
 
 // Compare equal grades using equivalent totals, including delivery.

@@ -265,6 +265,29 @@
     "Journal"
   ],
   "source": "Planting reports and June, July and December surveys. Check provisional identifications and placements in the garden.",
+  "journal_notes": [
+    {
+      "id": "winter-buying",
+      "date": "2026-12-20",
+      "kind": "Buying guide",
+      "title": "What to bring home before February 25",
+      "note": "The first 11 plants for the side yard, cherries and carport come to about $150. Compare all 14 varieties, check which ones can arrive in February and price the rest with local quotes.",
+      "guide": true
+    },
+    {
+      "id": "brent-beckys-quality",
+      "date": "2026-12-20",
+      "kind": "Note",
+      "note": "I liked the quality of the bulbs from Brent & Becky’s much more than the others. I want to check there first next time I buy bulbs."
+    },
+    {
+      "id": "winter-fragrance",
+      "date": "2026-12-19",
+      "kind": "Wish",
+      "note": "I want the yard to smell wonderful. I’d love to explore winter daphne (Daphne odora) and Christmas box.",
+      "plants": ["daphne-odora", "sweet-box"]
+    }
+  ],
   "journal_plans": [
     {
       "id": "nursery-guides",

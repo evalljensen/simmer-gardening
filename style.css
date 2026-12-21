@@ -789,6 +789,48 @@ nav button:focus-visible {
   font-size: 13px;
   margin: 4px 0 0;
 }
+.journal-notes article {
+  display: grid;
+  grid-template-columns: 185px minmax(0, 1fr);
+  gap: 20px;
+  border-top: 1px solid var(--rule);
+  padding: 21px 0;
+  scroll-margin-top: 18px;
+}
+.journal-notes time {
+  display: block;
+  font-weight: 600;
+  color: var(--green);
+}
+.journal-notes h3 {
+  margin: 0 0 6px;
+}
+.journal-notes .controls {
+  margin: 12px 0 0;
+}
+.journal-notes article:target {
+  border-top-color: var(--green);
+}
+.journal-notes p {
+  font: 19px/1.45 Georgia, serif;
+  color: var(--ink);
+  max-width: 66ch;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.journal-notes button {
+  min-height: 36px;
+}
+.journal-notes button + button {
+  margin-left: 10px;
+}
+@media (max-width: 680px) {
+  .journal-notes article {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}
 .nursery {
   margin-block: 22px 32px;
   scroll-margin-top: 16px;
@@ -3330,16 +3372,20 @@ dialog h2 {
   font-weight: 600;
 }
 #book-note,
-#book-note label {
+#book-note label,
+#journal-note,
+#journal-note label {
   display: grid;
   gap: 6px;
   min-width: 0;
 }
-#book-note {
+#book-note,
+#journal-note {
   gap: 16px;
   margin-top: 14px;
 }
-#book-note textarea {
+#book-note textarea,
+#journal-note textarea {
   resize: vertical;
 }
 .book-entry p {

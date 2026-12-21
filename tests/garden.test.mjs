@@ -264,8 +264,66 @@ test('camera plans are proposals linked to named viewpoints and valid source fra
 import { layerFor, simultaneous } from '../balance.js';
 import { analysis } from '../analysis.js';
 import { D, local, state } from '../ui.js';
-import { journal } from '../library.js';
+import { journal, journalNoteForm } from '../library.js';
 import { openAlbum, inspirationAlbum } from '../vision.js';
+
+test('dated wishes and personal notes stay out of the evidence and survive notebook exports', () => {
+  Object.assign(D, d);
+  const legacy = { checks: {}, notes: [], trials: {}, methods: {} };
+  const draft = { date: '2026-12-18', kind: 'Wish', area: 'all', note: 'I want <white> flowers.' };
+  assert.deepEqual(notebook(d, legacy).journalNotes, []);
+  const restored = notebook(d, { ...legacy, journalNotes: [{ ...draft, guide: true }] });
+  assert.deepEqual(restored.journalNotes, [draft]);
+  assert.deepEqual(restored.notes, []);
+  assert.deepEqual(notebook(d, restored), restored);
+  for (const invalid of [{ date: '2026-02-29' }, { kind: 'Flowering' }, { note: ' ' }, { area: 'elsewhere' }])
+    assert.throws(() => notebook(d, { ...legacy, journalNotes: [{ ...draft, ...invalid }] }));
+  const previous = local.journalNotes;
+  const evidence = JSON.stringify([D.observations, D.plantings, local.notes, local.trials]);
+  try {
+    local.journalNotes = restored.journalNotes;
+    const html = journal();
+    assert.match(html, /I want &lt;white&gt; flowers/);
+    assert.match(html, /id="journal\/winter-fragrance"[\s\S]*?datetime="2026-12-19"/);
+    assert.match(html, /id="journal\/brent-beckys-quality"[\s\S]*?datetime="2026-12-20"/);
+    assert.ok(html.indexOf('brent-beckys-quality') < html.indexOf('winter-fragrance'));
+    assert.ok(html.indexOf('winter-fragrance') < html.indexOf('I want &lt;white&gt;'));
+    assert.ok(html.indexOf('I want &lt;white&gt;') < html.indexOf('id="journal/nursery-guides"'));
+    assert.match(journalNoteForm('0'), /value="2026-12-18"/);
+    assert.equal(JSON.stringify([D.observations, D.plantings, local.notes, local.trials]), evidence);
+  } finally {
+    local.journalNotes = previous;
+  }
+});
+
+test('winter buying guide covers every map letter and its three price scenarios agree', () => {
+  Object.assign(D, d);
+  const winter = d.garden.journal_plans.find((p) => p.id === 'nursery-guides').sheets[0];
+  const cache = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+  const guide = readFileSync(new URL('../plans/winter-buying.html', import.meta.url), 'utf8');
+  const site = journal();
+  for (const ext of ['html', 'pdf', 'csv']) {
+    const path = 'plans/winter-buying.' + ext;
+    assert.ok(site.includes(`href="${path}"`) && cache.includes(path));
+  }
+  const rows = readFileSync(new URL('../plans/winter-buying.csv', import.meta.url), 'utf8')
+    .trim().split(/\r?\n/).slice(1).map((row) => row.slice(1, -1).split('","'));
+  assert.equal(rows.length, 14);
+  assert.equal(new Set(rows.map((r) => r[0])).size, rows.length);
+  for (const [key, area, , , , base, extra, full, cost, subtotal, max] of rows) {
+    const plant = winter.plants.find((p) => p.key === key);
+    assert.equal(plant.area, +area);
+    assert.equal(parseInt(plant.label), +full);
+    assert.equal(+base + +extra, +full);
+    assert.equal((cost * base).toFixed(2), subtotal);
+    assert.equal((cost * full).toFixed(2), max);
+    assert.ok(guide.includes(`id="plant-${key}"`));
+  }
+  for (const [index, count, budget] of [[4, 11, 14997], [5, 28, 33633], [7, 68, 101764]]) {
+    assert.equal(rows.reduce((sum, r) => sum + Number(r[index]), 0), count);
+    assert.equal(rows.reduce((sum, r) => sum + Math.round(r[8] * 100) * r[index], 0), budget);
+  }
+});
 
 test('the December 20 nursery sheets match the original shopping list and remain available offline', () => {
   Object.assign(D, d);

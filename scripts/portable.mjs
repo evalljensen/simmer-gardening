@@ -20,7 +20,8 @@ const images = Object.fromEntries(
   }),
 );
 const plans = {};
-for (const { id, sheets, order } of data.garden.journal_plans || []) {
+const guides = (data.garden.journal_notes || []).filter((entry) => entry.guide);
+for (const { id, sheets, order } of [...(data.garden.journal_plans || []), ...guides]) {
   if (!/^[a-z0-9-]+$/.test(id)) throw Error('Unexpected plan id');
   if (sheets) {
     if (!/^[a-z0-9-]+$/.test(order)) throw Error('Unexpected order id');
@@ -34,10 +35,11 @@ for (const { id, sheets, order } of data.garden.journal_plans || []) {
     continue;
   }
   const path = 'plans/' + id;
-  const html = read(path + '.html').replace(/\.\.\/(yard\/[\w-]+\.jpg)/g, (_, file) => {
+  const html = read(path + '.html').replace(/\.\.\/((?:images|yard)\/[\w-]+\.jpg)/g, (_, file) => {
     if (!images[file]) throw Error('Missing plan photo ' + file);
     return images[file];
-  });
+  }).replace(/src="(winter\/[A-N]\.jpg|nursery\/winter\.png)"/g, (_, file) =>
+    `src="data:image/${file.endsWith('.png') ? 'png' : 'jpeg'};base64,${inline('plans/' + file)}"`);
   plans[path + '.html'] = { type: 'text/html;charset=utf-8', content: encode(html) };
   plans[path + '.pdf'] = { type: 'application/pdf', content: inline(path + '.pdf') };
   plans[path + '.csv'] = { type: 'text/csv;charset=utf-8', content: inline(path + '.csv') };

@@ -1,4 +1,4 @@
-const CACHE = 'simmer-gardens-v16';
+const CACHE = 'simmer-gardens-v17';
 const files = [
   './',
   'index.html',
@@ -30,6 +30,10 @@ const files = [
   'plans/after-the-crocuses.html',
   'plans/after-the-crocuses.pdf',
   'plans/after-the-crocuses.csv',
+  'plans/winter-buying.html',
+  'plans/winter-buying.pdf',
+  'plans/winter-buying.csv',
+  ...[...'BCDEFGHIKLMN'].map((key) => 'plans/winter/' + key + '.jpg'),
   'plans/nursery/winter.png',
   'plans/nursery/february-order.csv',
   'plans/nursery/spring.png',
