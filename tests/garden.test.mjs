@@ -616,6 +616,9 @@ import {
   monthlyPruning,
   careGuide,
   feedingRows,
+  mulchRows,
+  gardenCare,
+  careLink,
   careSummary,
   pruningCalendar,
   generalCalendar,
@@ -650,7 +653,7 @@ test('every established profile has a single care guide and feeding review, incl
     }
   }
   for (const f of feedingRows(d)) {
-    assert.ok(f.when && f.skip && f.food && sources[f.source]?.url);
+    assert.ok(f.when && f.skip && f.food && f.summary && sources[f.source]?.url);
     assert.ok(Number.isInteger(f.month) && f.month >= 1 && f.month <= 12);
   }
   assert.match(careGuide('hydrangea'), /Type unknown/);
@@ -677,6 +680,7 @@ test('month, group, area, work and variety filters retain only matching establis
   for (const area of names) {
     assert.deepEqual(ids({ area }), inventory(d, area).base, area);
     assert.deepEqual(new Set(feedingRows(d, area).flatMap((f) => f.plants)), ids({ area }));
+    assert.deepEqual(new Set(mulchRows(d, area).flatMap((m) => m.plants)), ids({ area }));
   }
   assert.match(pruningCalendar(3, 'Backyard'), /data-guide="hydrangea"/);
   assert.doesNotMatch(generalCalendar(4, 'Backyard'), /Camellia/);
@@ -720,7 +724,7 @@ test('annual feeding decisions clear the prompt, seasonal care stays independent
   }
 });
 test('care history keeps plant tags, preserves old completions and permits unchecking', () => {
-  const notes = ['Pruning', 'Feeding'].map((kind) => ({
+  const notes = ['Pruning', 'Feeding', 'Mulching'].map((kind) => ({
     area: 'Backyard',
     kind,
     date: '2027-04-01',
@@ -1565,8 +1569,58 @@ test('last known currant is visible for identification but excluded from forecas
   assert.match(atlas(), /To confirm here[\s\S]*?data-plant="currant"[\s\S]*?Japanese maple/);
   assert.match(profile('currant'), /Presence unconfirmed/);
   assert.match(careGuide('currant'), /How much/);
-  assert.doesNotMatch(careGuide('currant'), /Remind me|Log pruning|Log feeding|data-check=/);
+  assert.doesNotMatch(careGuide('currant'), /Remind me|Log pruning|Log feeding|Log mulching|data-check=/);
   const restored = { ...d, plantings: d.plantings.map(r => r === row ? { ...r, status: 'existing' } : r) };
   assert.ok(inventory(restored, row.location).base.has('currant'));
   assert.ok(careRows(restored, { area: row.location }).some(r => r.guide.plants.includes('currant')));
+});
+
+test('mulch advice covers each established profile once and separates exclusions from seasonal work', () => {
+  Object.assign(D, d);
+  const profiles = [...new Set(established(d).map(r => r.plant_id))].sort();
+  const mulch = mulchRows(d);
+  assert.deepEqual(mulch.flatMap(m => m.plants).sort(), profiles);
+  for (const item of mulch) {
+    assert.ok(item.material && item.when && item.skip && d.care.sources[item.source]?.url);
+    assert.ok(item.months.every(m => Number.isInteger(m) && m >= 1 && m <= 12));
+  }
+  for (const id of profiles) {
+    assert.match(careGuide(id), /Fertilizer · .*Mulch · .*Log mulching/s);
+    assert.match(careLink(id), /Fertilizer.*Mulch/s);
+  }
+  const active = m => mulchRows(d, 'all', m).flatMap(r => r.plants);
+  assert.ok(active(4).includes('hydrangea') && active(10).includes('hydrangea'));
+  assert.ok(!active(7).includes('hydrangea'));
+  assert.ok(active(5).includes('strawberry') && !active(3).includes('strawberry'));
+  assert.deepEqual(mulchRows(d, 'all', 10, 'Blue Marlin')[0].plants, ['crocus-blue-marlin']);
+  assert.match(careGuide('crocus-blue-marlin'), /flowering lawn unmulched/);
+  for (const id of ['iris','moss','rosemary','ceanothus']) {
+    assert.match(careGuide(id), /Leave clear/);
+    assert.ok(!mulch.some(m => m.plants.includes(id) && m.months.length));
+  }
+});
+
+test('care icons expose filtered schedules, review year and links from calendar and month', () => {
+  Object.assign(D, d);
+  const old = { ...state };
+  try {
+    Object.assign(state, { page:'Care', careSearch:'hydrangea', reviewMonth:4, reviewArea:'Backyard', reviewYear:2028, year:2027 });
+    for (const pane of ['prune','food','mulch','season','library']) {
+      state.carePane = pane;
+      const html = gardenCare();
+      assert.equal((html.match(/data-care-view=/g) || []).length, 5);
+      assert.ok(html.includes('data-care-view="' + pane + '" aria-pressed="true"'));
+      assert.doesNotMatch(html, /id="carePane"|undefined|NaN/);
+      if (pane === 'food' || pane === 'mulch') {
+        assert.match(html, /Hydrangea/);
+        assert.doesNotMatch(html, /data-for-plant="camellia"/);
+      }
+      if (pane === 'food') assert.match(html, /care-reviewed-2028-hydrangea/);
+      if (pane === 'mulch') assert.match(html, /Apr–May, Oct–Nov.*2 in.*data-observe="Mulching"/s);
+    }
+    assert.equal(state.year, 2027);
+    assert.match(generalCalendar(4, 'Backyard'), /data-review="mulch" data-period="4" data-review-area="Backyard"/);
+    state.month = 4;
+    assert.match(dashboard(), /data-review="mulch" data-period="4"/);
+  } finally { Object.assign(state, old); }
 });

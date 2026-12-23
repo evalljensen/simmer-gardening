@@ -210,6 +210,7 @@ export function noteForm(kind, id = '', area = S.area) {
      'Survey',
      'Pruning',
      'Feeding',
+     'Mulching',
    ].map((n) => [n, n]),
    kind,
  )}</select></label>

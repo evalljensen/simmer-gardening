@@ -37,7 +37,8 @@
         }
       ],
       "group": "woody",
-      "feed": "hydrangea"
+      "feed": "hydrangea",
+      "mulch": "hydrangea"
     },
     {
       "plants": [
@@ -79,7 +80,8 @@
         }
       ],
       "group": "woody",
-      "feed": "roses"
+      "feed": "roses",
+      "mulch": "roses"
     },
     {
       "plants": [
@@ -105,7 +107,8 @@
         }
       ],
       "group": "woody",
-      "feed": "native"
+      "feed": "native",
+      "mulch": "roses"
     },
     {
       "plants": [
@@ -133,7 +136,8 @@
         }
       ],
       "group": "woody",
-      "feed": "acid"
+      "feed": "acid",
+      "mulch": "acid"
     },
     {
       "plants": [
@@ -174,7 +178,8 @@
         }
       ],
       "group": "woody",
-      "feed": "acid"
+      "feed": "acid",
+      "mulch": "acid"
     },
     {
       "plants": [
@@ -199,7 +204,8 @@
         }
       ],
       "group": "woody",
-      "feed": "ornamental"
+      "feed": "ornamental",
+      "mulch": "trees"
     },
     {
       "plants": [
@@ -224,7 +230,8 @@
         }
       ],
       "group": "woody",
-      "feed": "ornamental"
+      "feed": "ornamental",
+      "mulch": "trees"
     },
     {
       "plants": [
@@ -252,7 +259,8 @@
         }
       ],
       "group": "woody",
-      "feed": "acid"
+      "feed": "acid",
+      "mulch": "acid"
     },
     {
       "plants": [
@@ -278,7 +286,8 @@
         }
       ],
       "group": "woody",
-      "feed": "ornamental"
+      "feed": "ornamental",
+      "mulch": "trees"
     },
     {
       "plants": [
@@ -314,7 +323,8 @@
         }
       ],
       "group": "woody",
-      "feed": "ornamental"
+      "feed": "ornamental",
+      "mulch": "trees"
     },
     {
       "plants": [
@@ -340,7 +350,8 @@
         }
       ],
       "group": "woody",
-      "feed": "acid"
+      "feed": "acid",
+      "mulch": "acid"
     },
     {
       "plants": [
@@ -365,7 +376,8 @@
         }
       ],
       "group": "woody",
-      "feed": "ornamental"
+      "feed": "ornamental",
+      "mulch": "trees"
     },
     {
       "plants": [
@@ -391,7 +403,8 @@
         }
       ],
       "group": "woody",
-      "feed": "ornamental"
+      "feed": "ornamental",
+      "mulch": "dry"
     },
     {
       "plants": [
@@ -418,7 +431,8 @@
         }
       ],
       "group": "woody",
-      "feed": "conifers"
+      "feed": "conifers",
+      "mulch": "conifers"
     },
     {
       "plants": [
@@ -445,7 +459,8 @@
         }
       ],
       "group": "woody",
-      "feed": "conifers"
+      "feed": "conifers",
+      "mulch": "conifers"
     },
     {
       "plants": [
@@ -471,7 +486,8 @@
         }
       ],
       "group": "woody",
-      "feed": "conifers"
+      "feed": "conifers",
+      "mulch": "conifers"
     },
     {
       "plants": [
@@ -510,7 +526,8 @@
         }
       ],
       "group": "fruit",
-      "feed": "orchard"
+      "feed": "orchard",
+      "mulch": "orchard"
     },
     {
       "plants": [
@@ -538,7 +555,8 @@
         }
       ],
       "group": "fruit",
-      "feed": "orchard"
+      "feed": "orchard",
+      "mulch": "orchard"
     },
     {
       "plants": [
@@ -565,7 +583,8 @@
         }
       ],
       "group": "fruit",
-      "feed": "orchard"
+      "feed": "orchard",
+      "mulch": "orchard"
     },
     {
       "plants": [
@@ -592,7 +611,8 @@
         }
       ],
       "group": "fruit",
-      "feed": "orchard"
+      "feed": "orchard",
+      "mulch": "orchard"
     },
     {
       "plants": [
@@ -619,7 +639,8 @@
         }
       ],
       "group": "fruit",
-      "feed": "orchard"
+      "feed": "orchard",
+      "mulch": "orchard"
     },
     {
       "plants": [
@@ -645,7 +666,8 @@
         }
       ],
       "group": "fruit",
-      "feed": "blueberries"
+      "feed": "blueberries",
+      "mulch": "blueberries"
     },
     {
       "plants": [
@@ -684,7 +706,8 @@
         }
       ],
       "group": "fruit",
-      "feed": "canes"
+      "feed": "canes",
+      "mulch": "canes"
     },
     {
       "plants": [
@@ -711,7 +734,8 @@
         }
       ],
       "group": "fruit",
-      "feed": "canes"
+      "feed": "canes",
+      "mulch": "canes"
     },
     {
       "plants": [
@@ -740,7 +764,8 @@
         }
       ],
       "group": "fruit",
-      "feed": "strawberries"
+      "feed": "strawberries",
+      "mulch": "strawberries"
     },
     {
       "plants": [
@@ -777,7 +802,8 @@
         }
       ],
       "group": "fruit",
-      "feed": "vines"
+      "feed": "vines",
+      "mulch": "vines"
     },
     {
       "plants": [
@@ -814,7 +840,8 @@
         }
       ],
       "group": "fruit",
-      "feed": "vines"
+      "feed": "vines",
+      "mulch": "vines"
     },
     {
       "plants": [
@@ -840,7 +867,8 @@
         }
       ],
       "group": "fruit",
-      "feed": "vines"
+      "feed": "vines",
+      "mulch": "vines"
     },
     {
       "plants": [
@@ -865,7 +893,8 @@
         }
       ],
       "group": "fruit",
-      "feed": "native"
+      "feed": "native",
+      "mulch": "acid"
     },
     {
       "plants": [
@@ -892,7 +921,8 @@
         }
       ],
       "group": "soft",
-      "feed": "herbs"
+      "feed": "herbs",
+      "mulch": "dry"
     },
     {
       "plants": [
@@ -931,7 +961,8 @@
         }
       ],
       "group": "soft",
-      "feed": "herbs"
+      "feed": "herbs",
+      "mulch": "mint"
     },
     {
       "plants": [
@@ -971,7 +1002,8 @@
         }
       ],
       "group": "soft",
-      "feed": "foliage"
+      "feed": "foliage",
+      "mulch": "shade"
     },
     {
       "plants": [
@@ -997,7 +1029,8 @@
         }
       ],
       "group": "soft",
-      "feed": "foliage"
+      "feed": "foliage",
+      "mulch": "shade"
     },
     {
       "plants": [
@@ -1032,7 +1065,8 @@
         }
       ],
       "group": "soft",
-      "feed": "moss"
+      "feed": "moss",
+      "mulch": "moss"
     },
     {
       "plants": [
@@ -1070,7 +1104,8 @@
         }
       ],
       "group": "soft",
-      "feed": "foliage"
+      "feed": "foliage",
+      "mulch": "shade"
     },
     {
       "plants": [
@@ -1110,7 +1145,8 @@
         }
       ],
       "group": "soft",
-      "feed": "bulbs"
+      "feed": "bulbs",
+      "mulch": "iris"
     },
     {
       "plants": [
@@ -1144,7 +1180,8 @@
       ],
       "name": "Spring crocuses",
       "group": "soft",
-      "feed": "bulbs"
+      "feed": "bulbs",
+      "mulch": "bulbs"
     },
     {
       "plants": [
@@ -1173,7 +1210,8 @@
       ],
       "name": "Squill, Muscari & Jessie",
       "group": "soft",
-      "feed": "bulbs"
+      "feed": "bulbs",
+      "mulch": "bulbs"
     },
     {
       "plants": [
@@ -1211,7 +1249,8 @@
         }
       ],
       "group": "soft",
-      "feed": "bulbs"
+      "feed": "bulbs",
+      "mulch": "bulbs"
     }
   ],
   "sources": {
@@ -1358,6 +1397,10 @@
     "moss": {
       "label": "RHS · Moss on paths and steps",
       "url": "https://www.rhs.org.uk/biodiversity/algae-lichens-liverworts-moss-hard-surfaces"
+    },
+    "mulch": {
+      "label": "RHS · Mulches and mulching",
+      "url": "https://www.rhs.org.uk/soil-composts-mulches/mulch"
     }
   },
   "fruit_estimate": 40,
@@ -1370,7 +1413,8 @@
       "when": "Check as the 13 bushes leaf out after winter pruning. If growth was weak and soil nutrients are low, use one label-rate feed on moist soil around the roots. Keep granules off the canes and water in.",
       "skip": "Skip vigorous bushes or ground already enriched with enough compost. No automatic feed after every flush. Check water, light and disease first if flowering disappoints.",
       "source": "rosesfood",
-      "remind": true
+      "remind": true,
+      "summary": "At leaf-out after pruning, if growth was weak."
     },
     {
       "id": "acid",
@@ -1380,7 +1424,8 @@
       "when": "Look at new growth in spring. Check the pH first if leaves are yellow with green veins. For a confirmed need, apply once to moist soil under the outer branches, away from shallow stems.",
       "skip": "Healthy plants in suitable soil usually need none. Rule out poor drainage and high pH before feeding. Avoid lime and heavy summer nitrogen.",
       "source": "rhody",
-      "remind": true
+      "remind": true,
+      "summary": "Check new growth and soil pH before feeding."
     },
     {
       "id": "hydrangea",
@@ -1390,7 +1435,8 @@
       "when": "Assess at leaf-out. If the soil is deficient and growth was weak, feed once in spring. Keep mulch and fertilizer away from the central stems.",
       "skip": "Skip when leaves are lush. Missing flowers can follow bud loss or deep shade. Extra nitrogen can favor leaves. Leave bloom color alone until the type and pH are known.",
       "source": "soil",
-      "remind": true
+      "remind": true,
+      "summary": "At leaf-out, only for a confirmed shortage."
     },
     {
       "id": "orchard",
@@ -1400,7 +1446,8 @@
       "when": "Check last year’s shoot growth and fruiting at bud break. If the tree needs feeding, use the product rate for its size once around the root zone. Count the entire grafted tree as one plant.",
       "skip": "Skip trees making long vigorous shoots. Count nearby lawn fertilizer too. For trees in planters, check the potting mix and use only a container rate. Poor pollination is a separate issue.",
       "source": "treefruit",
-      "remind": true
+      "remind": true,
+      "summary": "At bud break, check last year’s shoot growth."
     },
     {
       "id": "blueberries",
@@ -1410,7 +1457,8 @@
       "when": "Check at spring bud break for all five bushes, including the three by the road. Aim for acid soil around pH 4.5–5.5. Use a single spring release only if the label covers the season that way.",
       "skip": "These roots are sensitive to salts. A soluble or quick-release program may need small split applications. Never combine those doses into one. Skip new feed if the current product is still active.",
       "source": "bluefeed",
-      "remind": true
+      "remind": true,
+      "summary": "At bud break, check soil acidity and the last feed."
     },
     {
       "id": "canes",
@@ -1420,7 +1468,8 @@
       "when": "Check new shoots as they start extending. If needed, use a spring application appropriate for the row length and plant age. Spread along the root zone rather than against the canes.",
       "skip": "Skip excess nitrogen on lush, sprawling plants. Follow split directions for soluble feeds or heavily cropped container plants only when needed. Never repeat the full annual dose.",
       "source": "rasp",
-      "remind": true
+      "remind": true,
+      "summary": "When new canes start to grow."
     },
     {
       "id": "strawberries",
@@ -1430,7 +1479,8 @@
       "when": "For an established June-bearing patch, check after harvest and renovation. For day-neutral containers, check at active growth and follow the potting mix and label. Keep fertilizer off crowns and fruit.",
       "skip": "Confirm the type first. Never apply a whole season of soluble feed at once. Only split the seasonal amount when the crop or label needs it. Healthy wild patches can be left alone.",
       "source": "strawfeed",
-      "remind": true
+      "remind": true,
+      "summary": "After the June crop. Check day-neutral pots at spring growth."
     },
     {
       "id": "vines",
@@ -1440,7 +1490,8 @@
       "when": "Review at bud break. Where growth is weak and the soil is poor, choose one amendment. Keep compost off the trunks. Do not spread material on unstable ground.",
       "skip": "Skip if shoots are already vigorous. Check light, pollination and training first if fruiting is poor.",
       "source": "soil",
-      "remind": true
+      "remind": true,
+      "summary": "At bud break, only if growth and soil tests warrant it."
     },
     {
       "id": "native",
@@ -1450,7 +1501,8 @@
       "when": "Check moisture, soil and mulch before considering nutrients in spring.",
       "skip": "Leave healthy plants alone. Extra growth on the thorny fence line can create clearance problems.",
       "source": "soil",
-      "remind": false
+      "remind": false,
+      "summary": "Check moisture and soil before adding nutrients."
     },
     {
       "id": "ornamental",
@@ -1460,7 +1512,8 @@
       "when": "Check leaf-out and soil moisture. If a deficiency is confirmed, address that nutrient only. Use container-specific advice for a potted maple.",
       "skip": "Healthy in-ground maples and ceanothus need no routine feed. Do not force soft growth on a stressed tree.",
       "source": "soil",
-      "remind": false
+      "remind": false,
+      "summary": "Healthy trees and shrubs usually need none."
     },
     {
       "id": "conifers",
@@ -1470,7 +1523,8 @@
       "when": "Check the roots, drainage and moisture first if older needles discolor.",
       "skip": "Avoid blanket lawn fertilizer around the screen. Brown interiors and bare wood cannot be repaired with more fertilizer.",
       "source": "trees",
-      "remind": false
+      "remind": false,
+      "summary": "Check moisture and roots before considering fertilizer."
     },
     {
       "id": "herbs",
@@ -1480,7 +1534,8 @@
       "when": "Check new leaves in spring. Use separate treatments at the two ends of the wall. Confirm the mint’s identity before harvest.",
       "skip": "Avoid rich feeding for established rosemary, or adding more to a pre-fertilized mix.",
       "source": "rosemary",
-      "remind": false
+      "remind": false,
+      "summary": "Check the potting mix. Rosemary rarely needs feeding."
     },
     {
       "id": "foliage",
@@ -1490,7 +1545,8 @@
       "when": "Check new shoots as they unfurl. Keep crowns clear. Leave stable natural leaf litter under the canopy.",
       "skip": "Skip fertile soil and avoid disturbing the fern bank. Do not apply fertilizer to steps or watercourses.",
       "source": "hostas",
-      "remind": false
+      "remind": false,
+      "summary": "Keep natural leaf litter. Only enrich poor soil."
     },
     {
       "id": "moss",
@@ -1500,7 +1556,8 @@
       "when": "Check shade, moisture and foot traffic instead.",
       "skip": "Keep lawn products off the rocks and moss.",
       "source": "moss",
-      "remind": false
+      "remind": false,
+      "summary": "Keep all fertilizers off moss."
     },
     {
       "id": "bulbs",
@@ -1510,7 +1567,8 @@
       "when": "Review at leaf emergence. Keep any granules off foliage and rhizomes. Leave green leaves to recharge the bulbs.",
       "skip": "Do not add bone meal or phosphorus by default. Check what the flowering lawn already received.",
       "source": "bulbs",
-      "remind": false
+      "remind": false,
+      "summary": "At leaf emergence, only for a confirmed deficiency."
     }
   ],
   "seasonal": [
@@ -1552,6 +1610,205 @@
         11
       ],
       "action": "Pick up fallen fruit and infected rose leaves. Keep drains and the walking line clear, leaving healthy leaf litter on beds. Mark suspect branches for diagnosis before cutting."
+    }
+  ],
+  "mulching": [
+    {
+      "id": "roses",
+      "title": "English shrub roses & wild rose",
+      "months": [
+        4,
+        5
+      ],
+      "material": "2 in of aged bark or coarse wood chips.",
+      "when": "After pruning, remove spotted leaves. Once the soil is moist and warming, spread a loose layer under the canopy. Leave 3 in clear around the canes and a hollow around each strawberry crown.",
+      "skip": "Leave the wild rose alone where leaf litter already covers the soil. Avoid piling material on the steep bank.",
+      "source": "mulch"
+    },
+    {
+      "id": "hydrangea",
+      "title": "Hydrangea",
+      "months": [
+        4,
+        5,
+        10,
+        11
+      ],
+      "material": "2 in of shredded leaves or aged bark.",
+      "when": "Check under the backyard shrub as buds open. Cover bare soil out to the outer branches, leaving 3 in around the stems. In fall, fill gaps only after the rains return.",
+      "skip": "If the ground is still soggy or the old layer is intact, leave it. Check moisture underneath in summer.",
+      "source": "mulch"
+    },
+    {
+      "id": "acid",
+      "title": "Azalea, rhododendrons, camellia, pieris & huckleberry",
+      "months": [
+        4,
+        5,
+        10,
+        11
+      ],
+      "material": "2 in of pine bark or loose conifer needles.",
+      "when": "Check once spring soil warms or after the first fall rains. Remove blighted flowers, then spread by hand over shallow roots. Leave 3 in clear around stems. Keep needles and bark on the surface.",
+      "skip": "Count the loose litter already under the canopy. Avoid digging, matted leaves and extra cover over saturated soil.",
+      "source": "rhody"
+    },
+    {
+      "id": "trees",
+      "title": "Japanese maple, dogwood, viburnum, willow & sweet box",
+      "months": [
+        4,
+        5,
+        10,
+        11
+      ],
+      "material": "2–3 in of coarse arborist chips on open ground.",
+      "when": "Check before summer heat, then look for bare spots after leaf fall. Spread outward under the canopy. Keep the trunk flare visible and 6 in around trunks clear. Leave a few inches around shrub stems.",
+      "skip": "Keep container rims and grafts clear. Skip wet pots and do not load the retaining wall or bury exposed maple roots under a mound.",
+      "source": "mulch"
+    },
+    {
+      "id": "conifers",
+      "title": "Juniper, spruce & screening conifers",
+      "months": [
+        4,
+        5,
+        10,
+        11
+      ],
+      "material": "2–3 in of coarse chips, counting fallen needles.",
+      "when": "Check under the outer branches on moist soil in spring or fall. Leave 6 in around trunks, the root flare and low branches clear.",
+      "skip": "Leave a natural needle layer in place. Skip where branches already cover damp soil.",
+      "source": "mulch"
+    },
+    {
+      "id": "orchard",
+      "title": "Apples, pear, cherries & plum",
+      "months": [
+        4,
+        5,
+        10,
+        11
+      ],
+      "material": "2–3 in of wood chips in a wide, flat ring.",
+      "when": "Check before dry weather. Pull weeds first, then cover the root zone, keeping the graft visible and at least 6 in around the trunk bare. In fall remove dropped fruit and check for rodents before topping up.",
+      "skip": "Leave the ring thin near the trunk. Skip waterlogged ground and full planters. Never cover the graft or tree ties.",
+      "source": "treefruit"
+    },
+    {
+      "id": "blueberries",
+      "title": "Blueberries",
+      "months": [
+        4,
+        5,
+        10,
+        11
+      ],
+      "material": "2–3 in of aged conifer bark or pine chips.",
+      "when": "Check all five bushes as buds open and after the first fall rains. Spread across the shallow root zone, leaving 3 in around the stems. Keep drip emitters in contact with soil.",
+      "skip": "Skip if the layer is intact. Avoid manure, alkaline amendments and mixing fresh sawdust into the soil. Use a thinner surface cover in pots.",
+      "source": "bluefeed"
+    },
+    {
+      "id": "canes",
+      "title": "Raspberries & blackberries",
+      "months": [
+        4,
+        5
+      ],
+      "material": "2 in of clean straw or aged chips between rows.",
+      "when": "Wait until new shoots are visible and the ground has warmed. Leave openings for new canes and a few inches around existing ones. Keep the path clear.",
+      "skip": "Skip wet or poorly drained rows, especially if roots have been rotting.",
+      "source": "rasp"
+    },
+    {
+      "id": "strawberries",
+      "title": "Strawberries",
+      "months": [
+        5,
+        6
+      ],
+      "material": "1–2 in of clean, weed-free straw under the fruit.",
+      "when": "As flowers set fruit, tuck loose straw between plants to keep berries off wet soil. Leave the point where the leaves meet the roots uncovered. Remove spoiled fruit and matted straw after harvest.",
+      "skip": "Skip in raised pots where berries already hang clear. Thin the straw if slugs are hiding beneath it.",
+      "source": "strawberry"
+    },
+    {
+      "id": "vines",
+      "title": "Grapes, kiwi & currants",
+      "months": [
+        4,
+        5
+      ],
+      "material": "2 in of aged chips on exposed, well-drained soil.",
+      "when": "After bud break, weed by hand and check the drip line. Cover bare roots lightly, keeping mulch 6 in from vine trunks and clear of currant stems.",
+      "skip": "Favor a cool root zone for kiwi. Skip damp grape rows and any unstable bank.",
+      "source": "mulch"
+    },
+    {
+      "id": "shade",
+      "title": "Sword ferns, hostas & bear’s breeches",
+      "months": [
+        4,
+        5,
+        10,
+        11
+      ],
+      "material": "1–2 in of loose leaf mold between clumps.",
+      "when": "Check as shoots emerge or after fall dieback. Leave healthy litter where it lies. Keep the center of each fern and the growing tips of hostas and acanthus uncovered.",
+      "skip": "Skip slug-prone wet pockets. Keep mulch off moss and steps.",
+      "source": "hostas"
+    },
+    {
+      "id": "mint",
+      "title": "Mint",
+      "months": [
+        4,
+        5
+      ],
+      "material": "Up to 1 in of leaf mold in a pot that dries quickly.",
+      "when": "Once shoots are visible, check the planter beside the patio. Leave the stems clear and room for water below the rim.",
+      "skip": "Skip if the pot stays damp or has little headroom. Keep mulch away from the rosemary.",
+      "source": "mulch"
+    },
+    {
+      "id": "bulbs",
+      "title": "Crocuses, squill, muscari, Jessie & narcissus",
+      "months": [
+        10,
+        11
+      ],
+      "material": "In beds only, up to 1 in of loose shredded leaves.",
+      "when": "After fall rain, lightly cover bare bed soil between marked patches. Keep shoots and new muscari leaves free. Let green leaves recharge the bulbs.",
+      "skip": "Leave the flowering lawn unmulched. Skip poorly drained patches and established drifts under a natural leaf layer.",
+      "source": "bulbs"
+    },
+    {
+      "id": "dry",
+      "title": "Rosemary & ceanothus",
+      "months": [],
+      "material": "Leave the woody base open and dry.",
+      "when": "Check drainage before winter rain. Pull wet leaves away from the stems. On freely draining soil, a little gravel between plants can limit splash.",
+      "skip": "Skip the annual bark layer around the crown, especially beside the herb wall.",
+      "source": "mulch"
+    },
+    {
+      "id": "iris",
+      "title": "Iris",
+      "months": [],
+      "material": "Keep exposed rhizomes clear.",
+      "when": "Identify the two side-yard irises first. Bearded iris needs light and air on the rhizome surface. Leave bulbous or moisture-loving irises at their existing depth until identified.",
+      "skip": "Skip a blanket of bark. Never uncover a buried bulb to imitate a bearded iris.",
+      "source": "iris"
+    },
+    {
+      "id": "moss",
+      "title": "Moss",
+      "months": [],
+      "material": "Keep the living moss exposed.",
+      "when": "Gently lift smothering leaves by hand after fall leaf drop. Work from stable ground.",
+      "skip": "Skip bark, chips and compost on the green mat. Keep steps clear.",
+      "source": "mulch"
     }
   ]
 }

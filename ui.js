@@ -121,6 +121,7 @@ export const state = {
   carePane: 'prune',
   reviewArea: 'all',
   reviewMonth: 0,
+  reviewYear: 0,
   careMonth: today.month,
   careArea: 'all',
   careGroup: 'all',

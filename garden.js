@@ -284,7 +284,7 @@ export function comparison(d, area, trials) {
   return { ids, changes, phase };
 }
 
-export const isCareNote = (kind) => kind === 'Pruning' || kind === 'Feeding';
+export const isCareNote = (kind) => kind === 'Pruning' || kind === 'Feeding' || kind === 'Mulching';
 export const scentStrengths = ['Only up close', 'At arm’s length', 'Across the path'];
 export const shoppingLists = { will: 'Will buy', maybe: 'Maybe', cool: 'Sounds cool' };
 

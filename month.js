@@ -238,7 +238,7 @@ function monthActions(v, year) {
     <section class="month-links">
       <h2>What can I do?</h2>
       ${pruning.length ? `<button data-guide="${pruning[0].profiles[0].p.id}">${icon('Scissors')}<span>${esc(pruning[0].name)} · pruning guide<small>${esc(pruning[0].w.remind || pruning[0].w.title)}</small></span>${icon('ChevronRight', 16)}</button>` : ''}
-      ${pending.length ? `<button data-review="food" data-review-area="${esc(S.area)}" data-period="${S.focus}">${icon('Droplets')}Review feeding · ${pending.length}${icon('ChevronRight', 16)}</button>` : ''}
+      ${pending.length ? `<button data-review="food" data-review-area="${esc(S.area)}" data-period="${S.focus}">${icon('Sprout')}Fertilizer check · ${pending.length}${icon('ChevronRight', 16)}</button>` : ''}
       <button data-page="Dashboard">${icon('ListChecks')}Garden checklist ${icon('ChevronRight', 16)}</button>
       <button data-tab="seasons">${icon('ChartColumnIncreasing')}Compare the year ${icon('ChevronRight', 16)}</button>
       <button data-tab="plan">${icon('Shovel')}Try a planting plan ${icon('ChevronRight', 16)}</button>

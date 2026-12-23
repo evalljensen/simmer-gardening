@@ -64,7 +64,7 @@ const routes = {
     'buying',
     'Buy from your lists and PDF guides',
   ],
-  Care: ['Sprout', 'Garden care', gardenCare, 'care', 'Check how to prune, feed or water'],
+  Care: ['Sprout', 'Garden care', gardenCare, 'care', 'Pruning, fertilizer, mulch and seasonal advice'],
   Atlas: ['Map', 'Garden atlas', atlas, 'atlas', 'Find a bed and see what grows there'],
   'Plant Encyclopedia': ['Leaf', 'Encyclopedia', library, 'plants', 'Look up a plant'],
   Inspiration: [
@@ -565,18 +565,32 @@ document.addEventListener('click', async (e) => {
       .focus({ preventScroll: true });
     return;
   }
+  if (d.careView) {
+    if (d.careView === S.carePane) return;
+    if (S.carePane === 'prune') {
+      S.reviewArea = S.careArea;
+      S.reviewMonth = 0;
+    }
+    if (d.careView === 'prune') S.careArea = S.reviewArea;
+    if (d.careView === 'library') S.readingMonth = S.month;
+    S.carePane = d.careView;
+    render();
+    main.querySelector(`[data-care-view="${S.carePane}"]`)?.focus({ preventScroll: true });
+    return;
+  }
   if (d.review) {
-    if (S.page === 'Calendar' && d.review === 'food' && $('#calendarYear')) S.year = Number($('#calendarYear').value);
+    if (S.page !== 'Care') S.reviewYear = Number($('#calendarYear')?.value || S.year);
     S.carePane = d.review;
     if (d.review === 'library') {
       S.readingMonth = Number(d.period || S.readingMonth);
     } else if (d.review !== 'prune') {
       S.reviewMonth = Number(d.period ?? S.month);
       S.reviewArea = d.reviewArea || 'all';
+      if (S.page !== 'Care' || d.resetCare !== undefined) S.careSearch = '';
     }
     if (S.page !== 'Care') return go('Care');
     render();
-    $('#carePane')?.focus({ preventScroll: true });
+    main.querySelector(`[data-care-view="${S.carePane}"]`)?.focus({ preventScroll: true });
     return;
   }
   if (d.careGroup) {
@@ -600,6 +614,7 @@ document.addEventListener('click', async (e) => {
     return;
   }
   if (d.pruning || d.clearPruning !== undefined) {
+    if (S.page !== 'Care') S.reviewYear = S.year;
     S.carePane = 'prune';
     S.careMonth = Number(d.period ?? now().month);
     S.careArea = d.pruning || 'all';
@@ -976,14 +991,12 @@ document.addEventListener('change', async (e) => {
     S.calendarMode = checked ? 'planned' : 'planted';
     return render();
   }
-  if (['calendar', 'shop', 'carePane', 'ideasView'].includes(id)) {
+  if (['calendar', 'shop', 'ideasView'].includes(id)) {
     S[id] = value;
     if (id === 'calendar' && value === 'buying') Object.assign(S, { buyPane: 'month', buyTiming: 'buy' });
     if (id === 'shop' && value === 'tools') {
       S.buyZone = S.buySource = S.buyStatus = S.calendarArea = 'all';
     }
-    if (id === 'carePane' && value === 'library') S.readingMonth = S.month;
-    if (id === 'carePane') S.reviewMonth = S.month;
     return render();
   }
   if (id === 'atlasArea') {
@@ -1017,7 +1030,7 @@ document.addEventListener('change', async (e) => {
       'reviewArea',
       'albumChapter',
       'flowerFilter',
-      'year',
+      'reviewYear',
       'scope',
       'trait',
       'facet',

@@ -16,7 +16,7 @@ body {
   margin: 0;
   color: var(--ink);
   font:
-    14px/1.5 'Helvetica Neue',
+    13.5px/1.5 'Helvetica Neue',
     Arial,
     sans-serif;
   background: white;
@@ -115,15 +115,15 @@ h4,
   text-wrap: balance;
 }
 h1 {
-  font-size: clamp(30px, 3vw, 44px);
+  font-size: clamp(27px, 2.7vw, 39px);
   letter-spacing: -0.045em;
 }
 h2 {
-  font-size: 21px;
+  font-size: 19px;
   letter-spacing: -0.036em;
 }
 h3 {
-  font-size: 17px;
+  font-size: 16px;
   letter-spacing: -0.024em;
   margin: 12px 0 6px;
 }
@@ -1457,7 +1457,7 @@ figcaption {
     font-size: 16px;
   }
   h2 {
-    font-size: 19px;
+    font-size: 18px;
   }
   .seasons,
   .facts {
@@ -2592,7 +2592,7 @@ dialog h2 {
   background: #eff4ea;
   border-radius: 11px;
   margin: 14px 0;
-  font-size: 15px;
+  font-size: 14px;
   color: #204534;
 }
 .trim-previous {
@@ -2602,7 +2602,7 @@ dialog h2 {
   overflow-wrap: anywhere;
 }
 .care-guide h3 {
-  font-size: 20px;
+  font-size: 18px;
   margin: 10px 0 6px;
 }
 .hydrangea-types {
@@ -2756,9 +2756,6 @@ dialog h2 {
   }
 }
 
-.pruning > .tabs {
-  margin-bottom: 18px;
-}
 .trim-groups,
 .trim-index,
 .trim-general,
@@ -2821,7 +2818,7 @@ dialog h2 {
 }
 .trim-general input,
 .trim-opt input,
-.food-row input {
+.food-actions input {
   flex: 0 0 auto;
   cursor: pointer;
 }
@@ -2836,30 +2833,8 @@ dialog h2 {
   border-bottom: 1px solid var(--rule);
   padding-bottom: 9px;
 }
-.food-row {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 30px;
-  padding: 22px 0;
-  border-bottom: 1px solid var(--rule);
-}
-.food-row details {
-  margin-top: 12px;
-}
-.food-row details small {
-  margin: 8px 0;
-}
-.food-row p:first-child {
-  margin-top: 0;
-}
-.food-row h3,
-.trim-preview > h3 {
-  margin-top: 10px;
-}
-.food-row .choice {
-  font-size: 14px;
-  min-height: 32px;
-}
+.trim-preview > h3 { margin-top: 10px; }
+.trim-preview > button + button { margin-left: 12px; }
 @media (max-width: 720px) {
   .trim-groups {
     display: grid;
@@ -2883,13 +2858,7 @@ dialog h2 {
   .trim-preview .text {
     font-size: 13px;
   }
-  .food-row {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-  .food-row h3 {
-    margin: 6px 0 0;
-  }
+
 }
 
 .food-actions {
@@ -2902,9 +2871,11 @@ dialog h2 {
 }
 .food-actions .choice {
   margin: 0;
+  min-height: 40px;
 }
 .food-actions .text {
   min-width: max-content;
+  min-height: 40px;
   font-size: 13px;
 }
 .food-last {
@@ -3024,7 +2995,7 @@ dialog h2 {
   margin: 12px 0 16px;
 }
 .essay-intro p {
-  font-size: clamp(16px, 1.3vw, 19px);
+  font-size: clamp(15px, 1.2vw, 18px);
   line-height: 1.5;
   color: #354337;
   margin: 0;
@@ -3214,13 +3185,7 @@ dialog h2 {
   .reading-preview strong {
     font-size: 19px;
   }
-  .pruning > .tabs:has([data-review='library']) {
-    gap: 4px;
-    justify-content: space-between;
-  }
-  .pruning > .tabs:has([data-review='library']) button:nth-child(n) {
-    font-size: clamp(11px, 3.45vw, 14px);
-  }
+
 }
 @media (max-width: 620px) {
   .essay-intro {
@@ -3232,7 +3197,7 @@ dialog h2 {
     padding: 20px;
   }
   .essay-intro h2 {
-    font-size: clamp(29px, 8.5vw, 38px);
+    font-size: clamp(27px, 7.8vw, 35px);
     margin: 8px 0 12px;
   }
   .essay-photo {
@@ -3302,7 +3267,7 @@ dialog h2 {
   margin-bottom: 5px;
 }
 .metrics-heading h2 {
-  font-size: clamp(23px, 2.1vw, 30px);
+  font-size: clamp(21px, 2vw, 27px);
 }
 .metrics-heading .text {
   flex: none;
@@ -3670,7 +3635,7 @@ html { scrollbar-gutter: stable; scroll-padding-top: calc(var(--mast) + 12px); }
   margin: auto;
   gap: 12px;
 }
-.brand { gap: 9px; letter-spacing: -.7px; font-size: 19px; white-space: nowrap; }
+.brand { gap: 9px; letter-spacing: -.7px; font-size: 18px; white-space: nowrap; }
 #open-menu, #close-menu {
   display: grid;
   place-items: center;
@@ -3739,7 +3704,7 @@ nav small { font-weight: 400; color: var(--text); }
 @media (max-width: 680px) {
   :root { --mast: 100px; }
   .mast-inner { display: grid; grid-template-columns: 36px minmax(0,1fr) 40px auto; gap: 0 5px; grid-template-rows: 56px 44px; }
-  .brand { font-size: 17px; gap: 7px; }
+  .brand { font-size: 16px; gap: 7px; }
   .brand img { width: 32px; height: 32px; }
   #quick-note { min-height: 36px; padding: 0 12px; gap: 5px; font-size: 13px; }
   #shortcuts { grid-row: 2; grid-column: 1 / -1; gap: 0; margin: 0; }
@@ -3762,7 +3727,7 @@ nav small { font-weight: 400; color: var(--text); }
 .month-bar, .study-head, .list-heading { justify-content: space-between; gap: 8px; }
 .month-bar, .study-head { min-height: 52px; margin-block: 2px 22px; }
 .month-bar h1 {
-  font: 500 clamp(32px, 3.5vw, 42px)/1.1 Georgia, serif;
+  font: 500 clamp(29px, 3.1vw, 38px)/1.1 Georgia, serif;
   letter-spacing: -.045em;
   color: #173e2e;
   white-space: nowrap;
@@ -3796,7 +3761,7 @@ nav small { font-weight: 400; color: var(--text); }
 .job-label { gap: 12px; }
 .job-label span { font-weight: 500; letter-spacing: 0; text-transform: none; font-size: 12px; border-left: 1px solid #9eb5a6; padding-left: 12px; }
 .next-job h2, .field-check h2 {
-  font: 500 clamp(26px, 2.5vw, 33px)/1.08 Georgia, serif;
+  font: 500 clamp(24px, 2.3vw, 30px)/1.08 Georgia, serif;
   letter-spacing: -.034em;
   color: #173e2e;
 }
@@ -3829,7 +3794,7 @@ nav small { font-weight: 400; color: var(--text); }
 .job-group summary:hover, .decision:hover, .signal:hover, .month-links button:hover { background: #f8faf6; }
 .measures details[open] > summary > svg:last-child,
 .job-group[open] summary > svg:last-child { transform: rotate(90deg); }
-.job-group summary b, .decision b, .signal b { letter-spacing: -.02em; font-size: 15px; color: var(--ink); font-weight: 600; }
+.job-group summary b, .decision b, .signal b { letter-spacing: -.02em; font-size: 14px; color: var(--ink); font-weight: 600; }
 .job-group summary small, .decision small, .signal-info small {
   white-space: nowrap;
   overflow: hidden;
@@ -3907,7 +3872,7 @@ nav small { font-weight: 400; color: var(--text); }
 .month-links button small { font-weight: 400; }
 .month-links button .icon:last-child { margin-left: auto; }
 .field-check { background: var(--wash); }
-.field-check h2 { font-size: 26px; }
+.field-check h2 { font-size: 24px; }
 .walk-thumb { position: relative; width: 100%; display: block; }
 .walk-thumb img { width: 100%; height: 158px; }
 .walk-thumb span { position: absolute; bottom: 10px; left: 12px; color: white; font-size: 12px; border-radius: 16px; padding: 4px 10px; background: #15291dd9; }
@@ -3930,31 +3895,31 @@ nav small { font-weight: 400; color: var(--text); }
   .field-check p { margin-top: 0; }
   .field-check .text { margin-top: auto; }
   .month-links { margin-top: 0; }
-  .field-check h2 { font-size: 22px; }
+  .field-check h2 { font-size: 20px; }
   .walk-thumb img { height: 114px; }
 }
 @media (max-width: 540px) {
   .month-bar, .study-head { min-height: 46px; margin: 4px 0 13px; }
-  .month-bar h1 { font-size: clamp(21px, 6.6vw, 31px); }
+  .month-bar h1 { font-size: clamp(20px, 6vw, 28px); }
   .month-switch button { width: 42px; min-height: 42px; }
   .month-switch [data-today] { width: 50px; }
   .next-job { padding: 18px; gap: 8px; min-height: 179px; }
   .job-copy { min-height: 119px; max-width: 73%; }
-  .next-job h2 { font-size: 25px; }
+  .next-job h2 { font-size: 23px; }
   .job-copy p { font-size: 13px; }
   .season-art { width: 32%; right: -2%; bottom: 20%; }
   .job-buttons { gap: 14px; }
   .job-buttons button { font-size: 13px; }
   .job-buttons .primary { padding-inline: 12px; }
   .job-group summary, .decision { gap: 8px; min-height: 70px; }
-  .month-layout h2:not(.next-job h2, .field-check h2) { font-size: 20px; }
+  .month-layout h2:not(.next-job h2, .field-check h2) { font-size: 18px; }
   .signal-info small { font-size: 12px; }
   .signal { gap: 9px; }
-  .study-head h1 { font-size: 25px; }
+  .study-head h1 { font-size: 23px; }
 }
 @media (max-width: 355px) {
   .monthly, .analysis-header, .snapshot-layout { margin-inline: -4px; }
-  .next-job h2 { font-size: 22px; }
+  .next-job h2 { font-size: 20px; }
   .season-art { bottom: 30%; }
   .month-switch button { width: 40px; }
   .month-switch [data-today] { width: 48px; }
@@ -3991,7 +3956,7 @@ nav small { font-weight: 400; color: var(--text); }
   :root.secondary-page { --mast: 56px; }
   .secondary-page .mast-inner { grid-template-rows: 56px; }
   .mast-inner #page-back { max-width: 100%; }
-  .secondary-page main h1 { font-size: clamp(23px, 6vw, 27px); }
+  .secondary-page main h1 { font-size: clamp(21px, 5.5vw, 24px); }
   .section-head { margin-block: 5px 14px; }
   .section-head select { padding-inline: 8px; }
   .plan-fields:has(#calendarYear) { gap: 6px; }
@@ -4079,7 +4044,7 @@ nav small { font-weight: 400; color: var(--text); }
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
 }
 .book-head { margin-block: 5px 10px; }
-.book-head h1 { font-size: clamp(21px, 3vw, 30px); }
+.book-head h1 { font-size: clamp(20px, 2.7vw, 27px); }
 .book-head a { font-size: 13px; flex-shrink: 0; padding-block: 10px; }
 .book-controls { gap: 5px; position: sticky; top: var(--mast); z-index: 3; background: white; padding-block: 6px 10px; }
 .book-controls button { display: grid; place-items: center; flex: 0 0 42px; height: 42px; border-radius: 12px; color: var(--green); background: var(--wash); font-weight: 600; }
@@ -4162,7 +4127,7 @@ nav small { font-weight: 400; color: var(--text); }
 }
 .period-choice:focus-within, .list-picker:focus-within { outline: 2px solid var(--green); outline-offset: 2px; }
 .order-period { justify-content: space-between; margin: 16px 0 8px; }
-.order-period .period-choice { color: var(--ink); font: 23px/1.2 Georgia,serif; letter-spacing: -.6px; }
+.order-period .period-choice { color: var(--ink); font: 21px/1.2 Georgia,serif; letter-spacing: -.6px; }
 .order-period button { justify-content: center; width: 44px; height: 44px; border-radius: 50%; color: var(--green); }
 .order-period button:hover { background: var(--wash); }
 .month-tools {
@@ -4192,7 +4157,7 @@ nav small { font-weight: 400; color: var(--text); }
 .guide-order summary::-webkit-details-marker, .priority-group > summary::-webkit-details-marker { display: none; }
 .guide-order summary > svg, .priority-group > summary > svg { color: var(--green); }
 .guide-order details[open] summary svg, .priority-group[open] > summary > svg { transform: rotate(90deg); }
-.order-title { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 16px; font-weight: 500; line-height: 1.3; letter-spacing: -.25px; }
+.order-title { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 15px; font-weight: 500; line-height: 1.3; letter-spacing: -.25px; }
 .order-title small { display: block; margin-top: 4px; color: var(--text); font-weight: 400; font-size: 13px; letter-spacing: 0; }
 .guide-order summary strong, .priority-group strong { font-size: 14px; font-variant-numeric: tabular-nums; }
 .order-actions { justify-content: space-between; gap: 12px; margin-top: 8px; }
@@ -4235,7 +4200,7 @@ nav small { font-weight: 400; color: var(--text); }
   .shelf-entry a { grid-template-columns: 65px 1fr auto; gap: 9px; }
   .shelf-caption b { font-size: 16px; }
   .shelf-caption > span { font-size: 13px; }
-  .order-title { font-size: 15px; }
+  .order-title { font-size: 14px; }
   .order-actions { gap: 5px; }
   .list-picker { padding-inline: 8px; }
 }
@@ -4264,3 +4229,84 @@ nav small { font-weight: 400; color: var(--text); }
 .start-link { display: flex; align-items: center; min-height: 44px; }
 .brand:has(.garden-name) { min-width: 0; max-width: 320px; }
 .first-atlas [hidden] { display:none; }
+
+/* Keep the five care views visible together, including on narrow phones. */
+.care-views {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  margin: 15px 0 20px;
+  background: var(--wash);
+  border-radius: 14px;
+}
+.care-views button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  color: var(--text);
+  border-radius: 10px;
+  font-weight: 550;
+}
+.care-views button:hover { background: #e3ebe2; }
+.care-views [aria-pressed="true"], .care-views [aria-pressed="true"]:hover {
+  color: white;
+  background: var(--green);
+}
+.care-links { display: flex; gap: 4px 20px; flex-wrap: wrap; }
+.care-links button { min-height: 40px; }
+.soil-filters { display: flex; gap: 8px; }
+.soil-filters input, .soil-filters #reviewArea { flex: 1; min-width: 0; }
+.soil-filters select { text-overflow: ellipsis; }
+.soil-help, .plant-soil {
+  background: var(--wash);
+  color: #284e3c;
+  padding: 13px 16px;
+  margin: 16px 0 6px;
+  border-radius: 12px;
+}
+.soil-help p { margin: 3px 0 0; }
+.soil-help summary { margin-top: 4px; font-weight: 500; }
+.soil-row { border-bottom: 1px solid var(--rule); }
+.soil-row > summary {
+  display: grid;
+  grid-template-columns: 175px minmax(0, 1fr) auto;
+  gap: 4px 14px;
+  padding: 17px 0;
+  align-items: center;
+  color: var(--text);
+  font-weight: 400;
+  list-style: none;
+}
+.soil-row > summary::-webkit-details-marker { display: none; }
+.soil-row > summary b { display: block; color: var(--ink); font-size: 15px; line-height: 1.3; margin-bottom: 3px; }
+.soil-date { color: var(--green); font-size: 13px; font-weight: 600; }
+.soil-row > summary .icon { color: var(--green); }
+.soil-row[open] > summary .icon { transform: rotate(90deg); }
+.soil-row > div { margin: -6px 28px 15px 189px; }
+.soil-row a, .plant-soil a { display: inline-block; margin: 4px 0 12px; }
+.plant-soil { padding-block: 3px; margin: 12px 0 18px; }
+.plant-soil details + details { border-top: 1px solid #d8e2d6; }
+.plant-soil summary { padding-block: 12px; }
+.plant-soil summary .icon { vertical-align: middle; margin: 0 3px; }
+.soil-dates { background: var(--wash); padding: 9px 12px; border-radius: 8px; }
+@media (max-width: 720px) {
+  .care-views { gap: 1px; margin-block: 12px 16px; }
+  .care-views button { flex-direction: column; gap: 4px; min-height: 57px; font-size: clamp(11px, 3.1vw, 13px); }
+  .soil-filters { flex-wrap: wrap; gap: 7px; }
+  .soil-filters input { flex: 1 1 100%; font-size: 16px; }
+  .soil-filters select { padding-inline: 5px; font-size: 13px; min-height: 41px; }
+  .soil-row > summary { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; padding: 14px 0; }
+  .soil-row > summary .icon { grid-row: 1/3; grid-column: 2; }
+  .soil-row > div { margin: -5px 0 15px; }
+  .soil-help { padding: 12px; }
+}
+@media (max-width: 365px) {
+  .soil-filters { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .soil-filters #reviewYear { grid-area: 1/2; }
+  .soil-filters #reviewMonth { grid-area: 2/2; }
+  .soil-filters #reviewArea { grid-area: 2/1; }
+  .soil-filters:not(:has(#reviewYear)) input { grid-column: span 2; }
+}
