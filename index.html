@@ -11,13 +11,25 @@
   </head>
   <body>
     <a href="#main" class="skip">Skip to garden</a>
-    <aside>
-      <div class="brand"><img src="icon.svg" alt="" width="32" height="32" />Simmer Gardens</div>
+    <div class="masthead">
+      <div class="mast-inner">
+        <button id="open-menu" aria-controls="garden-menu" aria-expanded="false" aria-label="Open garden menu" aria-haspopup="dialog">
+          <svg class="icon" width="23" height="23" aria-hidden="true"><use href="icons.svg#Menu"/></svg>
+        </button>
+        <button class="brand" data-home aria-label="Simmer Gardens, back to this month"><img src="icon.svg" alt="" width="30" height="30" />Simmer Gardens</button>
+        <div id="shortcuts" role="navigation" aria-label="Quick access"></div>
+        <button id="quick-note" data-journal-note><svg class="icon" width="17" height="17" aria-hidden="true"><use href="icons.svg#NotebookPen"/></svg>Note</button>
+      </div>
+    </div>
+    <dialog id="garden-menu" aria-labelledby="menu-title">
+      <div class="menu-top"><h2 id="menu-title">Garden menu</h2>
+        <button id="close-menu" aria-label="Close garden menu" autofocus><svg class="icon" width="22" height="22" aria-hidden="true"><use href="icons.svg#X"/></svg></button>
+      </div>
       <nav aria-label="Garden"></nav>
       <footer></footer>
-    </aside>
+    </dialog>
     <main id="main" tabindex="-1">Loading garden…</main>
-    <dialog>
+    <dialog id="detail-dialog">
       <button id="close" aria-label="Close">×</button>
       <div id="modal"></div>
     </dialog>

@@ -74,6 +74,7 @@ const scripts = [
   '<script type="module">import "app.js"</script>',
 ].join('\n');
 const page = read('index.html')
+  .replaceAll('icons.svg#', '#')
   .replace(/<link[^>]*rel="manifest"[^>]*>/, '')
   .replaceAll('icon.svg', 'data:image/svg+xml;base64,' + inline('icon.svg'))
   .replace(/<link[^>]*rel="stylesheet"[^>]*>/, () => '<style>' + read('style.css') + '</style>')

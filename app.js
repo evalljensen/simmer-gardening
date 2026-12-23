@@ -17,7 +17,7 @@ import {
 } from './garden.js';
 import { D, local, state as S, storageKey, icon, now, plant, view } from './ui.js';
 import { analysis, previewPlan } from './analysis.js';
-import { dashboard, calendar, shopping } from './planner.js';
+import { dashboard, calendar, shopping, jobInfo } from './planner.js';
 import { library, inspiration, journal, profile, credit, noteForm, journalNoteForm } from './library.js';
 import { loadEncyclopediaPhotos, loadIdeaImages, loadCultivarPhotos } from './photos.js';
 const packed = document.getElementById('simmer-bundle');
@@ -39,18 +39,65 @@ const assets = (html) =>
     : html;
 const $ = (s) => document.querySelector(s),
   main = $('main'),
-  dialog = $('dialog');
+  dialog = $('#detail-dialog'),
+  menu = $('#garden-menu');
 const routes = {
-  Dashboard: ['House', 'This month', dashboard],
-  Calendar: ['CalendarDays', 'Calendar', calendar],
-  'Shopping List': ['ShoppingBasket', 'Shopping', shopping],
-  Care: ['Sprout', 'Garden care', gardenCare],
-  Atlas: ['Trees', 'Garden atlas', atlas],
-  Analysis: ['ChartNoAxesColumn', 'Analysis', analysis],
-  'Plant Encyclopedia': ['Leaf', 'Encyclopedia', library],
-  Inspiration: ['Images', 'Inspiration', inspiration],
-  Journal: ['BookOpen', 'Journal', () => journal(planUrl)],
+  Dashboard: ['House', 'This month', dashboard, 'month', 'Pick the next garden job'],
+  Analysis: [
+    'ChartNoAxesColumn',
+    'Analysis',
+    analysis,
+    'analysis',
+    'See what’s in season and where to look',
+  ],
+  Calendar: ['CalendarDays', 'Calendar', calendar, 'calendar', 'Plan the year by month or area'],
+  'Shopping List': [
+    'ShoppingBasket',
+    'Shopping',
+    shopping,
+    'buying',
+    'Buy from your lists and PDF guides',
+  ],
+  Care: ['Sprout', 'Garden care', gardenCare, 'care', 'Check how to prune, feed or water'],
+  Atlas: ['Map', 'Garden atlas', atlas, 'atlas', 'Find a bed and see what grows there'],
+  'Plant Encyclopedia': ['Leaf', 'Encyclopedia', library, 'plants', 'Look up a plant'],
+  Inspiration: [
+    'Images',
+    'Inspiration',
+    inspiration,
+    'inspiration',
+    'Explore ideas for the garden',
+  ],
+  Journal: [
+    'BookOpen',
+    'Journal',
+    () => journal(planUrl),
+    'journal',
+    'Read notes, observations and PDFs',
+  ],
 };
+const navigationButton = (key, hint = false) => {
+  const [symbol, title, , , description] = routes[key];
+  return `<button data-page="${key}">${icon(symbol, 19)}<span>${title}${hint ? '<small>' + description + '</small>' : ''}</span></button>`;
+};
+$('#shortcuts').innerHTML = ['Dashboard', 'Analysis', 'Calendar', 'Shopping List']
+  .map((page) => navigationButton(page))
+  .join('');
+$('nav').innerHTML = [
+  ['In the garden', ['Dashboard', 'Analysis', 'Care']],
+  ['Plan ahead', ['Calendar', 'Shopping List', 'Atlas']],
+  ['Explore & record', ['Plant Encyclopedia', 'Inspiration', 'Journal']],
+]
+  .map(
+    ([label, pages]) =>
+      `<div class="menu-label">${label}</div>${pages.map((p) => navigationButton(p, true)).join('')}`,
+  )
+  .join('');
+menu.addEventListener('close', () => $('#open-menu').setAttribute('aria-expanded', 'false'));
+menu.addEventListener('click', (e) => {
+  if (e.target === menu && e.clientX >= menu.getBoundingClientRect().right) menu.close();
+});
+
 let timer;
 function toast(message) {
   $('#toast').textContent = message;
@@ -66,25 +113,19 @@ function save(message) {
   }
 }
 function render(top = false) {
-  if ((S.page !== 'Journal' && isJournalLink()) ||
-      (location.hash === '#buying' && (S.page !== 'Shopping List' || S.shop !== 'buying')) ||
-      (location.hash === '#atlas' && S.page !== 'Atlas'))
-    history.replaceState(history.state, '', location.href.split('#')[0]);
   const saved = document.activeElement;
   const pos = saved?.type === 'search' ? saved.selectionStart : null;
-  const active = $('nav [aria-current]');
-  if (!active || active.dataset.page !== S.page) {
-    $('nav').innerHTML = Object.entries(routes)
-      .map(
-        ([key, [i, title]]) =>
-          `<button data-page="${key}" ${S.page === key ? 'aria-current="page"' : ''}>${icon(i)}${title}</button>`,
-      )
-      .join('');
-
-    $('nav [aria-current]').scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  const open = [...main.querySelectorAll('details[data-keep][open]')].map(el => el.dataset.keep);
+  for (const button of document.querySelectorAll('nav [data-page], #shortcuts [data-page]')) {
+    if (button.dataset.page === S.page) button.setAttribute('aria-current', 'page');
+    else button.removeAttribute('aria-current');
   }
   document.title = routes[S.page][1] + ' · Simmer Gardens';
   main.innerHTML = assets(routes[S.page][2]());
+  if (!top) {
+    for (const detail of main.querySelectorAll('details[data-keep]'))
+      if (open.includes(detail.dataset.keep)) detail.open = true;
+  }
   if (S.page === 'Atlas') mountGuide();
   if (!bundle) loadIdeaImages();
   if (top) {
@@ -94,6 +135,8 @@ function render(top = false) {
     const el = document.getElementById(saved.id);
     el.focus({ preventScroll: true });
     if (pos != null) el.setSelectionRange(pos, pos);
+  } else if (saved?.dataset.check) {
+    main.querySelector('[data-check="' + CSS.escape(saved.dataset.check) + '"]')?.focus({ preventScroll: true });
   }
 }
 function modal(html) {
@@ -101,7 +144,11 @@ function modal(html) {
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
 }
-function go(page) {
+function go(page, fromLink = false) {
+  if (menu.open) menu.close();
+  if (fromLink && dialog.open) dialog.close();
+  if (!fromLink && page !== S.page && location.hash !== '#' + routes[page][3])
+    history.pushState(null, '', '#' + routes[page][3]);
   S.page = page;
   if (page === 'Inspiration') {
     S.ideasView = 'album';
@@ -116,21 +163,13 @@ function go(page) {
   }
   render(true);
 }
-function area(name, m, tab = 'overview') {
+function area(name, m, tab = 'snapshot') {
   S.area = name;
-  S.page = 'Analysis';
   S.tab = tab;
   S.spot = '';
   if (tab !== 'plan') S.mode = 'planted';
-  const counts = view(name, 'planted').blooms.map((a) => a.length);
-  S.focus =
-    m ||
-    (['seasons', 'plan'].includes(tab)
-      ? S.focus
-      : Math.max(...counts)
-        ? counts.indexOf(Math.max(...counts)) + 1
-        : now().month);
-  render(true);
+  S.focus = S.month = m || S.month;
+  go('Analysis');
 }
 function trial(id, remove) {
   const old = local.trials[id];
@@ -178,6 +217,36 @@ document.addEventListener('click', async (e) => {
   const b = e.target.closest('button');
   if (!b) return;
   const d = b.dataset;
+  if (b.id === 'open-menu') {
+    b.setAttribute('aria-expanded', 'true');
+    menu.showModal();
+    menu.scrollTop = 0;
+    return;
+  }
+  if (b.id === 'close-menu') return menu.close();
+  if (!D.garden) return;
+  if (d.job) return modal(jobInfo(d.job));
+  if (d.complete) {
+    local.checks[d.complete] = true;
+    if (dialog.open) dialog.close();
+    save('Done · Uncheck in the monthly checklist to undo');
+    return render();
+  }
+  if (d.plantSchedule !== undefined) {
+    Object.assign(S, { buySource: 'all', buyZone: 'all', calendarArea: 'all', buyStatus: 'all',
+      calendarYear: S.year, calendarMonth: S.month, shop: 'buying' });
+    go('Shopping List');
+    const schedule = main.querySelector('.buy-schedule');
+    schedule.open = true;
+    schedule.querySelector('summary').focus({ preventScroll: true });
+    schedule.scrollIntoView({ block: 'start' });
+    return;
+  }
+  if (d.home !== undefined) {
+    S.focus = S.month = now().month;
+    S.year = now().year;
+    return go('Dashboard');
+  }
   if (d.journalNote !== undefined) return modal(journalNoteForm(d.journalNote));
   if (d.removeNote !== undefined) {
     if (!confirm('Delete this journal note from this browser?')) return;
@@ -253,11 +322,12 @@ document.addEventListener('click', async (e) => {
     return;
   }
   if (d.review) {
+    if (S.page === 'Calendar' && d.review === 'food') S.year = Number($('#calendarYear').value);
     S.carePane = d.review;
     if (d.review === 'library') {
       S.readingMonth = Number(d.period || S.readingMonth);
     } else if (d.review !== 'prune') {
-      S.reviewMonth = Number(d.period || 0);
+      S.reviewMonth = Number(d.period ?? S.month);
       S.reviewArea = d.reviewArea || 'all';
     }
     if (S.page !== 'Care') return go('Care');
@@ -307,11 +377,24 @@ document.addEventListener('click', async (e) => {
     return go('Shopping List');
   }
   if (d.page) {
-    if (d.page === 'Analysis') {
-      S.mode = 'planted';
-      S.tab = 'overview';
+    if (d.page === 'Analysis') return area(S.area);
+    if (d.page === 'Care') {
+      S.carePane = 'prune';
+      S.careMonth = S.month;
     }
+    if (d.page === 'Shopping List') S.shop = 'buying';
     return go(d.page);
+  }
+  if (d.snapshot) {
+    S.metric = d.snapshot;
+    area(d.site || 'all', S.month, d.lens || 'snapshot');
+    if (!d.lens) {
+      const detail = main.querySelector('[data-dimension="' + d.snapshot + '"]');
+      detail.open = true;
+      detail.querySelector('summary').focus({ preventScroll: true });
+      detail.scrollIntoView({ block: 'nearest' });
+    }
+    return;
   }
   if (d.vision) return area(d.vision, 0, 'vision');
   if (d.reference !== undefined) return modal(referenceView(Number(d.reference)));
@@ -334,28 +417,23 @@ document.addEventListener('click', async (e) => {
     return;
   }
   if (d.compareArea) return area(d.compareArea, S.focus, S.tab);
-  if (d.metric || d.column || d.monthStep) {
+  if (d.monthPick) {
+    S.metric = b.closest('[data-dimension]').dataset.dimension;
+    S.focus = S.month = Number(d.monthPick);
+    return render();
+  }
+  if (d.metric || d.column) {
     if (d.metric) S.metric = d.metric;
     if (d.column || d.period) S.focus = Number(d.column || d.period);
-    if (d.monthStep) S.focus = ((S.focus + Number(d.monthStep) + 11) % 12) + 1;
+    S.month = S.focus;
     const target = d.column
       ? '[data-column="' + S.focus + '"]'
-      : d.monthStep
-        ? '[data-month-step="' + d.monthStep + '"]'
-        : '[data-metric="' + S.metric + '"]' + (d.period ? '[data-period="' + S.focus + '"]' : '');
+      : '[data-metric="' + S.metric + '"]' + (d.period ? '[data-period="' + S.focus + '"]' : '');
     render();
     main.querySelector(target)?.focus({ preventScroll: true });
     return;
   }
   if (d.area) return area(d.area, Number(d.cell));
-  if (d.move) {
-    const list = ['all', ...Object.keys(D.design.areas)];
-    return area(
-      list[(list.indexOf(S.area) + Number(d.move) + list.length) % list.length],
-      0,
-      S.tab,
-    );
-  }
   if (d.plant) {
     modal(profile(d.plant));
     if (!bundle) {
@@ -381,7 +459,7 @@ document.addEventListener('click', async (e) => {
     S.mode = 'planned';
     S.tab = 'plan';
     const best = changes.sort((a, b) => b.after - b.before - (a.after - a.before))[0];
-    S.focus = months.indexOf(best.m) + 1;
+    S.focus = S.month = months.indexOf(best.m) + 1;
     dialog.close();
     save('Full plan updated. Remove individual trials below.');
     render(true);
@@ -421,20 +499,22 @@ document.addEventListener('click', async (e) => {
     save();
     return render();
   }
-  if (d.offset) {
-    const date = new Date(S.year, S.month - 1 + Number(d.offset), 1);
-    S.month = date.getMonth() + 1;
+  if (d.offset || d.monthStep) {
+    const date = new Date(S.year, S.month - 1 + Number(d.offset || d.monthStep), 1);
+    S.focus = S.month = date.getMonth() + 1;
     S.year = date.getFullYear();
-    return render();
+    render();
+    if (d.monthStep) main.querySelector('[data-month-step="' + d.monthStep + '"]')?.focus({ preventScroll: true });
+    return;
   }
   if (d.today !== undefined) {
-    S.month = now().month;
+    S.focus = S.month = now().month;
     S.year = now().year;
     return render();
   }
   if (d.focus) {
     const old = S.tab;
-    S.focus = Number(d.focus);
+    S.focus = S.month = Number(d.focus);
     S.tab = old === 'plan' ? 'plan' : 'overview';
     render(old !== S.tab);
     document.querySelector('[data-focus="' + S.focus + '"]')?.focus({ preventScroll: true });
@@ -495,13 +575,13 @@ document.addEventListener('submit', (e) => {
       if (data.peak && data.plant) data.peak = true;
       else delete data.peak;
       if (S.page === 'Analysis' && (S.area === 'all' || S.area === data.area))
-        S.focus = Number(data.date.slice(5, 7));
+        S.focus = S.month = Number(data.date.slice(5, 7));
     } else delete data.peak;
     if (data.kind !== 'Fragrance' || !data.strength) delete data.strength;
     if (data.kind === 'Harvest' && data.ounces) data.ounces = Number(data.ounces);
     else delete data.ounces;
     if (S.page === 'Analysis' && S.tab === 'seasons' && (S.area === 'all' || data.area === S.area))
-      S.focus = Number(data.date.slice(5, 7));
+      S.focus = S.month = Number(data.date.slice(5, 7));
     if (!isCareNote(data.kind) || !data.specimen?.trim()) delete data.specimen;
     else data.specimen = data.specimen.trim();
     delete data.flowerColor;
@@ -553,7 +633,7 @@ document.addEventListener('change', async (e) => {
   if (dataset.check) {
     local.checks[dataset.check] = checked;
     save();
-    if (dataset.check.startsWith('care-')) render();
+    if (S.page === 'Dashboard' || dataset.check.startsWith('care-')) return render();
     if (/^(guide|buy)-/.test(dataset.check) && S.buyStatus !== 'all') render();
     return;
   }
@@ -570,7 +650,17 @@ document.addEventListener('change', async (e) => {
     render();
     return;
   }
-  if (id === 'area') return area(value, 0, S.tab === 'areaMap' ? 'overview' : S.tab);
+  if (id === 'area') {
+    S.area = value;
+    S.spot = '';
+    if (S.tab === 'areaMap') S.tab = 'snapshot';
+    return render();
+  }
+  if (id === 'analysisView') {
+    S.tab = value;
+    S.mode = value === 'plan' ? 'planned' : 'planted';
+    return render();
+  }
   if (
     ![
       'focus',
@@ -600,6 +690,7 @@ document.addEventListener('change', async (e) => {
   if (id === 'calendarArea') S.buyZone = value === 'all' ? 'all' : zoneFor(value);
   if (id === 'buySource' && !['all', 'calendar'].includes(value)) S.calendarYear = D.guide_orders.year;
   S[id] = typeof S[id] === 'number' ? Number(value) : value;
+  if (id === 'focus') S.month = S.focus;
   render();
 });
 function isJournalLink() {
@@ -607,13 +698,14 @@ function isJournalLink() {
 }
 function openAppLink() {
   if (!D.garden) return;
-  if (location.hash === '#buying') {
-    S.shop = 'buying';
-    return go('Shopping List');
+  if (!isJournalLink()) {
+    const page = Object.keys(routes).find(k => routes[k][3] === (location.hash.slice(1) || 'month'));
+    if (!page) return;
+    if (page === 'Shopping List') S.shop = 'buying';
+    if (page === 'Analysis') Object.assign(S, { tab: 'snapshot', mode: 'planted', focus: S.month });
+    return go(page, true);
   }
-  if (location.hash === '#atlas') return go('Atlas');
-  if (!isJournalLink()) return;
-  if (S.page !== 'Journal') go('Journal');
+  if (S.page !== 'Journal' || location.hash === '#journal') go('Journal', true);
   document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 window.addEventListener('hashchange', openAppLink);
@@ -644,7 +736,7 @@ async function load() {
           toast('Local notes unavailable');
         }
       }
-      if (!fingerprint && (isJournalLink() || ['#atlas', '#buying'].includes(location.hash))) openAppLink();
+      if (!fingerprint && (isJournalLink() || Object.values(routes).some(r => '#' + r[3] === location.hash))) openAppLink();
       else render();
       fingerprint = fresh;
     }

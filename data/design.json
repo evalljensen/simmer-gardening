@@ -1,6 +1,7 @@
 {
   "areas": {
     "Flowering lawn": {
+      "fieldCue": "Mark bulb drifts before any lawn repair. Check where water collects and keep pets clear of the bulbs.",
       "image": "lawn",
       "aim": "A low blue-and-white meadow that returns to grass in summer.",
       "check": "Map the 400 Jessie and 100 Pueblo bulbs before any lawn repair. Measure the grass and test drainage where the summer sprinklers reach. Keep pets clear of bulbs.",
@@ -40,6 +41,7 @@
       "field": "The front photos show a rounded shrub, exposed stone and taller branches by the house. The precise bed boundary is still uncertain."
     },
     "Full-shade side yard": {
+      "fieldCue": "Facing the house, look right of the drive. Mark the two irises and check for squill, Muscari and possible Blue Marlin.",
       "image": "shade",
       "aim": "Let the spring bulbs show through below the evergreens.",
       "check": "Face the house from the street. This bed is on your right beside the driveway. Mark the two irises and watch for squill, Muscari and possible Blue Marlin.",
@@ -76,6 +78,7 @@
       "field": "Pink and orange roses were open below the rock wall on July 1. Strawberries share this narrow strip."
     },
     "Patio": {
+      "fieldCue": "Pull out the chairs and measure a clear route from the house to the lawn. Get a site review before digging.",
       "image": "patio",
       "aim": "A walnut for shade, a continuous fruit border and a smaller terrace for dining.",
       "check": "Measure the table with chairs pulled out, then mark a clear route from the house to the lawn. Locate utilities, drainage, retaining structures and existing roots. Check slope constraints with a site professional before removing paving or digging.",
@@ -132,6 +135,7 @@
       "field": "One raised window bed connects to the patio. Rosemary and mint also appear in the herb garden view of this same planting."
     },
     "Back herb garden": {
+      "fieldCue": "Label the herbs under the overhang. Check for mint runners and compare soil moisture at both ends of the bed.",
       "zone": "Back garden",
       "image": "rosemary",
       "focus": "harvest",
@@ -168,6 +172,7 @@
       ]
     },
     "Back path": {
+      "fieldCue": "From secure ground, look for slippery steps, low branches and runoff. Address hazards before using the route.",
       "zone": "Back garden",
       "image": "shade",
       "focus": "structure",

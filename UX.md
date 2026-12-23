@@ -1,0 +1,34 @@
+# Simmer Gardens UX review
+
+The first question on a garden walk is “What should I do now?” The next is “What in my garden suggests that?” The [common scenarios in the README](README.md#common-scenarios) are a short route finder.
+
+## Decisions by screen
+
+| Where | What made it difficult | Current behavior |
+| --- | --- | --- |
+| Navigation | Nine destinations occupied three rows on a phone. | This month and Analysis stay in view. The menu groups the other destinations by purpose. Calendar and Shopping also fit in the desktop header. The logo returns to the current month. |
+| This month | A previous planting milestone competed with current jobs. The order of entire sections changed by month. | One next job, three persistent checklist groups and two separate decisions. The completed bulb history lives in Inventory and Atlas. Checks can be reversed within their group. |
+| Analysis | Opening a bed could jump to its busiest month. Several layers of tabs obscured the plants behind each number. | Start with the selected month. Pick a bed and expand one measure. Its twelve bars change the month. The View selector keeps balance, year, layers, inventory, photo history, area comparisons and design options available. |
+| Garden care | A general calendar range could look like an instruction to cut or feed. | A rose reminder leads to the guide and its bud and frost cues. Mark it done once for the whole window. Feeding reviews are independent and may end with no fertilizer. |
+| Calendar and Shopping | Buying a packet and sowing it can be months apart. | Both screens share order checks. A guide purchase can appear once in Plant & sow in its planting window, with the split by zone. Checking off a job leaves the planted inventory unchanged. |
+| Garden atlas | Comparing areas is difficult if each area opens a different month. | Analyze area keeps the selected month. Tapping an individual flower bar overrides the month. Garden walk photos are dated separately from bloom estimates. |
+| Encyclopedia and Inspiration | A plausible addition can look like an existing plant. | Search the encyclopedia for profiles. Use Inspiration, My vision or Planting plan to explore an addition. Monthly estimates count existing inventory. |
+| Journal | A quick thought and a measured observation serve different purposes. | Note opens a dated thought or wish. Use an observation for flowers, fragrance, harvest weight or visits. The Journal retains clickable page previews for its PDF guides. |
+
+## Walk through the decisions
+
+1. **I have a few minutes outside.** Open This month. Follow the short cue, check Details or the pruning guide, then mark the job done. Open its checklist group and uncheck it to correct a mistake. Required work takes precedence, followed by on-hand planting and main pruning windows, then recurring checks. The order uses the saved calendar. It cannot detect today's weather.
+2. **I want to know if the backyard needs pink.** Select April and Backyard in Analysis. Expand Flower colors. Check the azalea and dogwood from one spot, log the plants separately with their actual dates, and mark the azalea’s peak. The plan can compare a lower pink layer. A shared month cannot establish simultaneous bloom.
+3. **I’m at the nursery.** Open Shopping from the month. Select a guide or zone. A single purchase covers all the zones on that line. For the 2027 cucumber order, April is for buying and June is the estimated sowing window. The task covers the patio and dog pen together. Check soil temperature before sowing.
+4. **I’m comparing months.** Use the arrows through December and January. The year should roll over while the arrows, job panel, group summaries and decisions stay in place. Switch to Analysis and confirm the same month. Today restores Seattle’s current month.
+5. **I want to learn or remember something.** Open the monthly reading, or Garden care → Library. Save a thought with Note. For an observation that should inform Analysis, use the relevant measure or Journal → Add observation. Export before switching devices.
+
+## Checks for future changes
+
+- Run `node tests/garden.test.mjs`. Check the website and a new build from `node scripts/portable.mjs`.
+- At 320, 390, 768 and 1280 pixels, verify the menu opens and closes by keyboard and touch, long names wrap or remain available on expansion, and no page scrolls sideways.
+- Test quiet and busy months with the checklist collapsed. Compare the positions of the date controls, next action, checklist and decisions. Opening a group should reveal its details in place. Marking a job should preserve the open group.
+- Check that a February rose completion persists in March, a feeding review can be skipped and an optional wish never counts as a required job. Check that a trial stays out of planted totals.
+- Follow links to the atlas, a specific journal PDF, a care guide and a filtered buying list. Check browser Back, reload, offline operation after installation, and local notebook persistence.
+
+These are interface and data checks. Actual bloom overlap, scent range, yields and safe pruning conditions still need observations in the garden.

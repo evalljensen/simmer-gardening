@@ -206,21 +206,6 @@ export function monthlyPruning(d, month, year, checks) {
     })
     .sort((a, b) => rank(a) - rank(b));
 }
-export function pruningReminders(month, year) {
-  const all = monthlyPruning(D, month, year, local.checks);
-  if (!all.length) return '';
-  const todo = all.filter((r) => !r.done),
-    done = all.filter((r) => r.done);
-  const item = ({ name, w, key, done, profiles }) => `<div class="trim-alert">
- <input type="checkbox" data-check="${key}" aria-label="Done for the season · ${esc(name)} · ${esc(w.title)}" ${done ? 'checked' : ''}>
- <div><button class="text" data-guide="${profiles[0].p.id}">${esc(name)} · ${esc(w.remind || w.title)} ${icon('ArrowUpRight', 13)}</button></div><small>${range(w.months)}</small></div>`;
-  return `<section class="trim-preview"><div class="bar"><h3>${icon('Scissors', 18)} Pruning · ${todo.length} to check</h3>
- <button class="text" data-pruning="all" data-period="${month}">Schedule ${icon('ArrowRight', 14)}</button></div>
- ${todo.slice(0, 3).map(item).join('')}
- ${todo.length > 3 ? `<details><summary>${todo.length - 3} more this month</summary>${todo.slice(3).map(item).join('')}</details>` : ''}
- ${done.length ? `<details><summary>Done for the season · ${done.length}</summary>${done.map(item).join('')}</details>` : ''}
- <small>Open a plant for the cut and amount. Check it off once all plants in that group are done for this window.</small></section>`;
-}
 export function pruningCalendar(month, area) {
   const rows = careRows(D, { area, month });
   return `<div class="bar"><h2>Pruning · ${month ? monthName(month) : 'All year'}</h2><button class="outline" data-pruning="${esc(area)}" data-period="${month}">Full schedule ${icon('ArrowRight', 15)}</button></div>
@@ -380,14 +365,19 @@ function plantFood(g, id, area) {
  <small>Check after reviewing all plants in this profile, even if you skipped feeding.</small>${logFood(id, area)}</section>`;
 }
 
-export function careSummary(month, year) {
-  const ids = feedingRows(D, 'all', month)
+export function careChecks(month, year, area = 'all') {
+  const ids = feedingRows(D, area, month)
     .filter((f) => f.remind)
     .flatMap((f) => f.plants);
   const pending = ids.filter((id) => !reviewDone(year, id));
   const seasonal = D.care.seasonal.filter((t) => t.months.includes(month));
+  return { pending, seasonal };
+}
+
+export function careSummary(month, year, area = 'all') {
+  const { pending, seasonal } = careChecks(month, year, area);
   if (!pending.length && !seasonal.length) return '';
-  return `<div class="trim-general">${pending.length ? `<button class="text" data-review="food" data-period="${month}">${icon('Sprout', 16)} Annual feeding check · ${pending.length} left ${icon('ArrowRight', 14)}</button>` : ''}
+  return `<div class="trim-general">${pending.length ? `<button class="text" data-review="food" data-review-area="${esc(area)}" data-period="${month}">${icon('Sprout', 16)} Annual feeding check · ${pending.length} left ${icon('ArrowRight', 14)}</button>` : ''}
  ${seasonal.map((t) => `<div><input type="checkbox" aria-label="${esc(t.title)}" data-check="season-${year}-${month}-${esc(t.title)}" ${local.checks['season-' + year + '-' + month + '-' + t.title] ? 'checked' : ''}><button class="text" data-review="season" data-period="${month}">${esc(t.title)} ${icon('ArrowRight', 14)}</button></div>`).join('')}</div>`;
 }
 function feeding(month, area) {
@@ -427,7 +417,11 @@ function seasonal(month) {
       .join('')
   );
 }
-export function generalCalendar(month, area) {
+export function generalCalendar(month, area, year = S.year) {
+  if (month) return `<div class="trim-preview"><h3>${monthName(month)} · ${year}</h3>
+    ${careSummary(month, year, area)}
+    <button class="text" data-review="food" data-period="${month}" data-review-area="${esc(area)}">Feeding guide ${icon('ArrowRight', 14)}</button>
+    <button class="text" data-review="season" data-period="${month}">Seasonal tasks ${icon('ArrowRight', 14)}</button></div>`;
   const checks = feedingRows(D, area, month).filter((f) => f.remind);
   const tasks = D.care.seasonal.filter((t) => !month || t.months.includes(month));
   return `<div class="trim-preview">${checks.length ? `<h3>Annual feeding checks</h3>${checks.map((f) => `<p>${months[f.month - 1]} · ${esc(f.title)}</p>`).join('')}` : ''}
@@ -441,7 +435,7 @@ function carePane() {
  ${
    food
      ? `<select aria-label="Feeding area" id="reviewArea">${areas(S.reviewArea, true)}</select><select aria-label="Review year" id="year">${options(
-         [now().year - 1, now().year, now().year + 1].map((y) => [y, y]),
+         [...new Set([now().year - 1, now().year, now().year + 1, S.year])].sort().map((y) => [y, y]),
          S.year,
        )}</select>`
      : ''

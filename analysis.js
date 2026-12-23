@@ -1,3 +1,4 @@
+import { monthBar, snapshot } from './month.js';
 import { analytics } from './analytics.js';
 import { balance, inventoryList } from './balance.js';
 import { vision } from './vision.js';
@@ -8,7 +9,6 @@ import {
   D,
   areaName,
   areas,
-  section,
   plant,
   esc,
   icon,
@@ -55,48 +55,38 @@ export const cover = (a) => {
         'Lower rose garden': 'english-shrub-roses',
       }[a] || 'cherry';
 };
-function hero(v) {
-  const a = S.area,
-    shot = areaPhoto(a);
-  const current = !['plan', 'vision'].includes(S.tab);
-  const label = current
-    ? 'Existing garden'
-    : S.tab === 'vision'
-      ? 'Design vision'
-      : 'Planning only';
-  return `<div class="bar"><div class="picker">${icon('Map', 17)}<select aria-label="Garden area" id="area">${areas(a)}</select></div>
- <div class="switch primary-view">${tabs(
-   'tab',
-   [
-     ['overview', 'What’s here'],
-     ['vision', 'My vision'],
-     ['plan', 'Planting plan'],
-   ],
-   current ? 'overview' : S.tab,
- )}</div></div>
- <section class="hero ${current ? '' : 'future'}" ${current && shot ? `style="--cover:url('${esc(shot.path)}')"` : ''}>
- <div class="cap">${icon(current ? 'MapPin' : 'Sprout', 16)} ${label} · ${a === 'all' ? 'Seattle, WA' : esc(section(a).sunlight || 'Light to confirm')}</div>
- <h1>${areaName(a)}</h1>
- <p>${current ? `${v.plants.length} recorded profiles · ${v.plants.length - v.unknown.length} bloom calendars` : S.tab === 'vision' ? 'Goals and inspiration for this space.' : 'Test future additions separately from existing plants.'}</p>
- <div class="cycle"><button data-move="-1" aria-label="Previous area">${icon('ChevronLeft')}</button><button data-move="1" aria-label="Next area">${icon('ChevronRight')}</button></div>
- ${current && shot ? `<button class="credit" data-frame="${D.media.indexOf(shot)}">Your garden ${icon('ArrowUpRight', 12)}</button>` : ''}</section>
- ${
-   current
-     ? tabs(
-         'tab',
-         [
-           ['overview', 'Balance'],
-           ['seasons', 'Analytics'],
-           ['height', 'Height & layers'],
-           ['inventory', 'Plants'],
-           ['areaMap', 'All areas'],
-           ['walk', 'Through time'],
-         ],
-         S.tab,
-       )
-     : ''
- }`;
+function analysisNav() {
+  const monthly = S.tab === 'snapshot';
+  const planted = [
+    ['snapshot', 'By month'],
+    ['seasons', 'Across the year'],
+    ['overview', 'Balance'],
+    ['height', 'Height & layers'],
+    ['inventory', 'Plants'],
+    ['areaMap', 'All areas'],
+    ['walk', 'Through time'],
+  ];
+  const plans = [
+    ['vision', 'My vision'],
+    ['plan', 'Planting plan'],
+  ];
+  return `<div class="analysis-header">
+    ${
+      monthly
+        ? monthBar()
+        : `<div class="study-head"><h1>${esc(areaName(S.area))}</h1>
+      <button class="text" data-tab="snapshot">${icon('ArrowLeft', 16)} By month</button></div>`
+    }
+    <div class="analysis-pickers">
+      <label>Area<select aria-label="Garden area" id="area">${areas(S.area)}</select></label>
+      <label>View<select id="analysisView" aria-label="Analysis view">
+        <optgroup label="In the garden">${options(planted, S.tab)}</optgroup>
+        <optgroup label="Future ideas">${options(plans, S.tab)}</optgroup>
+      </select></label>
+    </div>
+  </div>`;
 }
+
 function chart(v) {
   const counts = v.blooms.map((row) => row.length);
   const top = Math.max(...counts, goal() ? 6 : 3);
@@ -437,6 +427,7 @@ export function analysis() {
   const whole = S.area === 'all';
   const site = () => (whole ? '' : fieldNotes());
   const content = {
+    snapshot: () => snapshot(v),
     overview: () => balance(v) + springSummary(S.area) + site(),
     height: () => heights(v),
     seasons: () =>
@@ -460,7 +451,7 @@ export function analysis() {
     plan: () => planning(v, whole),
   };
   return (
-    hero(v) +
+    analysisNav() +
     content[S.tab]() +
     (S.tab === 'vision'
       ? ''

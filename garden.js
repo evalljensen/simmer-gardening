@@ -134,8 +134,8 @@ export function inventory(d, area = 'all', mode = 'planted', trials = {}) {
 }
 export function tasks(d, year, methods = {}) {
   const entries = [];
-  function add(title, group, ms, note = '', plant_id, section, phase = group) {
-    if (ms?.length) entries.push({ title, group, months: ms, note, plant_id, section, phase });
+  function add(title, group, ms, note = '', plant_id, section, phase = group, priority) {
+    if (ms?.length) entries.push({ title, group, months: ms, note, plant_id, section, phase, priority });
   }
   const owned = purchased(d);
   for (const t of d.monthly_plan.tasks) {
@@ -158,6 +158,8 @@ export function tasks(d, year, methods = {}) {
       t.note,
       sow ? 'english-daisy' : undefined,
       t.section || (/lawn|daisies/i.test(t.title) ? 'Flowering lawn' : undefined),
+      group,
+      t.priority,
     );
   }
   if (

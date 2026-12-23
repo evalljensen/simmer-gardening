@@ -981,7 +981,7 @@ test('a pink repeat changes the monthly plan even when the number of colors stay
 });
 
 import { guideRows, buyingRows, zoneFor } from '../orders.js';
-import { calendar, shopping, dashboard } from '../planner.js';
+import { calendar, shopping, dashboard, agenda } from '../planner.js';
 import { places, selectArea, atlas } from '../atlas.js';
 
 test('the 2027 guide orders reconcile to each journal plan and every atlas number', () => {
@@ -1137,5 +1137,87 @@ test('every Journal PDF has an always-visible first page linked to its own file'
       assert.ok(cover.includes(`src="${prefix}${image}"`));
       assert.equal(readFileSync(new URL('../' + image, import.meta.url)).readUInt16BE(), 0xffd8);
     }
+  }
+});
+
+test('monthly priorities, completions and optional proposals use separate records', () => {
+  Object.assign(D, d);
+  const saved = { ...local };
+  const previous = { ...state };
+  try {
+    Object.assign(local, { checks: {}, trials: {}, methods: {} });
+    const winter = agenda(12, 2026);
+    assert.equal(winter.todo[0].title, 'Repair sprinklers');
+    local.checks[winter.todo[0].key] = true;
+    assert.equal(agenda(12, 2026).todo[0].title, 'Repair drip irrigation');
+    assert.ok(!agenda(12, 2027).jobs.some(t => t.title === 'Repair sprinklers'));
+    const roses = agenda(2, 2027).todo[0];
+    assert.equal(roses.guide, 'english-shrub-roses');
+    local.checks[roses.key] = true;
+    assert.ok(!agenda(3, 2027).todo.some(t => t.key === roses.key));
+    assert.ok(agenda(3, 2027).pending.includes('english-shrub-roses'));
+    assert.ok(agenda(9, 2027).options.some(t => t.plant === 'peonies'));
+    for (let month = 1; month <= 12; month++) {
+      Object.assign(state, { year: 2027, month });
+      const a = agenda();
+      assert.equal(new Set(a.jobs.map(t => t.key)).size, a.jobs.length);
+      assert.ok(a.options.every(t => !a.jobs.includes(t)));
+      const html = dashboard();
+      assert.equal((html.match(/class="job-group"/g) || []).length, 3);
+      assert.equal((html.match(/class="decision"/g) || []).length, 2);
+      assert.doesNotMatch(html, /Spring planting complete|undefined|NaN/);
+      for (const job of a.todo) local.checks[job.key] = true;
+      assert.match(dashboard(), /Your checklist is clear|Review feeding needs/);
+    }
+  } finally {
+    Object.assign(local, saved);
+    Object.assign(state, previous);
+  }
+});
+
+test('a purchased multi-zone packet gives one planting job in the right month and year', () => {
+  Object.assign(D, d);
+  const checks = local.checks;
+  const row = guideRows({ plan: 'edibles-2027', zone: 'dog', month: 4 })[0];
+  try {
+    const inPlan = (m, y) => agenda(m, y).todo.filter(t => t.key === 'sow-' + row.key);
+    local.checks = {};
+    assert.equal(inPlan(6, 2027).length, 0);
+    const planted = inventory(d).plants.length;
+    local.checks[row.key] = true;
+    assert.equal(inPlan(4, 2027).length, 0);
+    assert.equal(inPlan(6, 2028).length, 0);
+    const jobs = inPlan(6, 2027);
+    assert.equal(jobs.length, 1);
+    assert.match(jobs[0].site, /#6 × 1 · Dog pen × 2/);
+    local.checks[jobs[0].key] = true;
+    assert.equal(inPlan(6, 2027).length, 0);
+    assert.equal(inventory(d).plants.length, planted);
+  } finally {
+    local.checks = checks;
+  }
+});
+
+test('month analysis keeps all eight planted measures, area and evidence separate from trials', () => {
+  Object.assign(D, d);
+  const prev = { ...state };
+  const trials = local.trials;
+  try {
+    local.trials = { bergenia: 'Backyard' };
+    Object.assign(state, { tab: 'snapshot', year: 2027, mode: 'planned' });
+    for (const area of ['all', ...names]) {
+      Object.assign(state, { area, focus: 4, month: 4 });
+      const html = analysis();
+      assert.match(html, /April <span>2027/);
+      assert.equal((html.match(/data-dimension=/g) || []).length, 8);
+      assert.equal((html.match(/data-month-pick=/g) || []).length, 8 * 12);
+      assert.doesNotMatch(html, /Bergenia|undefined|NaN/);
+      if (area === 'Backyard') assert.match(html, /exact overlap is still open/);
+    }
+    Object.assign(state, { area: 'all', month: 1, focus: 1 });
+    assert.match(analysis(), /data-note-area="Full-shade side yard" data-for-plant="sweet-box"/);
+  } finally {
+    Object.assign(state, prev);
+    local.trials = trials;
   }
 });

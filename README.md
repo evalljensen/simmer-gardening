@@ -1,6 +1,21 @@
 # Simmer Gardens
 
-A Seattle garden planner for a working plant inventory. Open **Analysis** and choose an area. Select any month for the flowering list, or **All areas** to compare a month across the garden. Under **Planting plan**, **Compare a combination** shows only the proposed changes to the planted baseline. Use **Try in full plan** to save those placements in this browser.
+Start at [This month](https://evalljensen.github.io/simmer-gardening/#month) for the next job in this Seattle garden. [Analysis](https://evalljensen.github.io/simmer-gardening/#analysis) explains what to look for in the same month. Open the three-line menu for the rest of the garden. **Today** returns to the current month in Seattle.
+
+## Common scenarios
+
+| I want to… | Where to start | What to expect |
+| --- | --- | --- |
+| Get one job done | This month → Start here | Required work comes first, followed by planting on hand, main pruning windows and routine checks. Done advances the list. Reopen the group to undo. |
+| See what’s happening next month | Next month arrow → Analysis | The date follows you. Pick a bed and open a row for its plants, a full year of estimates and any relevant observations. |
+| Decide if the azalea needs a companion | Analysis → Backyard → April or May → Flower colors | Look from the patio and record both plants on the same day. Choose Balance for evidence or Planting plan for possible changes. |
+| Check before cutting or feeding | This month → Pruning or Feeding | The pruning guide includes timing and limits. A feeding review can end with skipping fertilizer. |
+| Buy for a specific bed | This month → Shopping | Start with open items for the selected month. Filter by PDF and zone. Reset filters to see other months. |
+| Plant a packet bought earlier | This month → Plant & sow | A checked PDF order appears during its planting window in the guide year. The checklist and inventory stay separate. Optional ideas remain outside the count. |
+| Find a plant or a bed | Menu → Garden atlas or Encyclopedia | Choose an area to analyze, or search by plant name for care instructions. |
+| Remember a thought or record evidence | Note or Journal → Add observation | Use a note for a wish. Use an observation for a dated sighting, scent or harvest. Export the notebook to move personal records between browsers. |
+
+See [the UX review](UX.md) for the navigation decisions and repeatable checks.
 
 ## Make your own garden
 
@@ -32,7 +47,7 @@ Open the resulting HTML in a current browser that supports import maps. The file
 - **My vision** holds goals, suggested directions and album studies. In the patio concept, compare four and six trees. The drawing shows relationships only. Actual tree counts, walnut species and safe setbacks need a site check.
 - **Planting plan** is the place to test changes. **+ Purchased** adds unplanted purchases. **Full plan** also includes definite intentions and local trials. Unassigned plants count only in the whole garden. An area's planting plan can move a purchased group between eligible locations. Research holds and uncertain stock are excluded.
 - **Height & layers** uses mature ranges. Silhouette height represents the range midpoint. Width is illustrative. Look up the listed spread before choosing spacing.
-- **Analysis → Analytics** compares eight dimensions for a selected bed or the whole garden. Color, height and texture count distinct groups. Bloom, fragrance, harvest, pollinators and evergreen structure count matching plant profiles. Shading scales within each row. Select a month to see the plants, exclusions and other areas. The seasonal tables are below the chart.
+- **Analysis → Across the year** compares eight dimensions for a selected bed or the whole garden. Color, height and texture count distinct groups. Bloom, fragrance, harvest, pollinators and evergreen structure count matching plant profiles. Shading scales within each row. Select a month to see the plants, exclusions and other areas. The seasonal tables are below the chart.
 - **Compare plan** keeps the month and dimension selected. Gold corners identify additions, including a repeated pink flower in an existing color family. Dated flower observations provide evidence for actual overlap. Winter daphne is an optional trial with a toxicity warning. It stays outside the planted inventory.
 - **Estimates and evidence** come from separate sources. `traits.js` holds working horticultural estimates for scent, leaf shape, months in leaf, food groups, forage and shelter. `metrics.js` combines them with calendars, measured or estimated heights and foliage persistence. Conditional flower forms and unknowns stay outside the respective counts. These estimates cannot measure canopy cover, insect abundance, scent distance or yield.
 - **Journal** accepts pollinator visits, fragrance observations with an optional distance category and harvest weights in ounces. Analytics groups weights by year for the selected month and area. A blank weight leaves the yield unknown. These records never create tasks.

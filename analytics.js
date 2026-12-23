@@ -11,7 +11,7 @@ import {
 import { calendarMetrics, metrics, monthlyMetrics, observationsFor, summary } from './metrics.js';
 import { simultaneous } from './balance.js';
 
-const observationKinds = {
+export const observationKinds = {
   bloom: 'Flowering',
   height: 'Flowering',
   color: 'Flowering',
@@ -58,7 +58,7 @@ function matrix(year, base) {
     <p>Shading compares months within each row. A dash means no matching estimate.${year !== base ? ' Gold corners show added plants, including repeats of a color, layer or texture.' : ''}</p></div>`;
 }
 
-function gardenStory(row, year, key, notes) {
+export function gardenStory(row, year, key, notes) {
   const has = (id) => row.profiles.has(plant(id));
   const hasGroup = (name) => row.groups.has(name);
   const active = (test) => {
@@ -216,7 +216,7 @@ function mark(name) {
   return `<i style="--swatch:${flowerPaint[name] || 'var(--tone)'}"></i>`;
 }
 
-function groupRows(groups, v) {
+export function groupRows(groups, v) {
   const planted = established(D);
   return [...groups]
     .map(([name, members]) => {
@@ -234,7 +234,7 @@ function groupRows(groups, v) {
     .join('');
 }
 
-function recordPanel(kind, notes) {
+export function recordPanel(kind, notes) {
   if (!kind) return '';
   const sightings = notes
     .map(

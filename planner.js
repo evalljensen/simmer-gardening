@@ -1,6 +1,6 @@
-import { buyingList, buyingRows, buyingFilters, calendarHeader, calendarYear, zoneFor } from './orders.js';
+import { buyingList, buyingRows, guideRows, buyingFilters, calendarHeader, calendarYear, zoneFor } from './orders.js';
 import { readingPreview } from './reading.js';
-import { pruningReminders, pruningCalendar, careSummary, generalCalendar } from './care.js';
+import { monthlyPruning, pruningCalendar, careChecks, generalCalendar } from './care.js';
 import {
   monthName,
   range,
@@ -30,13 +30,13 @@ import {
   safety,
   buy,
   areaName,
-  actionCheck,
   calendarHead,
   track,
   colorInfo,
   est,
 } from './ui.js';
 import { empty, plantPhoto, quantity, springSummary } from './analysis.js';
+import { monthBar, seasonArt, gardenGlance } from './month.js';
 import { ideaThumb } from './photos.js';
 const inPlan = () => Object.keys(local.trials).filter((id) => !stock(id));
 const methods = (id) => local.methods[id] ?? D.growing_methods.selected[id] ?? [];
@@ -47,7 +47,6 @@ const groups = {
   maintenance: 'Seasonal care',
   propagation: 'Propagate & divide',
 };
-const current = () => now().month === S.month && now().year === S.year;
 function reminders(year = S.year) {
   const rows = tasks(D, year, local.methods);
   for (const id of inPlan()) {
@@ -61,62 +60,230 @@ function reminders(year = S.year) {
   }
   return rows.map((t) => ({ ...t, section: t.section || local.trials[t.plant_id] }));
 }
-export function dashboard() {
-  const rows = reminders().filter((t) => t.months?.includes(S.month));
+// Reuse the original notebook keys. Pruning is a single decision for the
+// whole window. Monthly maintenance and a shopping suggestion are independent.
+export function agenda(month = S.month, year = S.year) {
+  const { pending, seasonal } = careChecks(month, year);
+  const care = seasonal.map((t) => ({
+    key: `season-${year}-${month}-${t.title}`,
+    title: t.title,
+    note: t.action,
+    group: 'Seasonal care',
+    cue: t.action.split('. ')[0] + '.',
+    window: t.months,
+  }));
+  const pruning = monthlyPruning(D, month, year, local.checks).map((r) => ({
+    key: r.key,
+    title: r.name,
+    note: r.w.remind || r.w.title,
+    group: 'Pruning · ' + range(r.w.months),
+    guide: r.profiles[0].p.id,
+    main: r.w.kind === 'main',
+    site: r.sites.map((s) => (s.likely ? 'Likely · ' : '') + areaName(s.area)).join(' · '),
+  }));
+  const options = [];
+  const ordered = year === D.guide_orders.year ? guideRows({ status: 'purchased' }) : [];
+  for (const t of reminders(year)) {
+    if (!t.months?.includes(month)) continue;
+    if (t.group === 'shopping' && !methods(t.plant_id).length) continue;
+    const item = {
+      key: `${year}-${month}-${t.title}`,
+      title: t.title,
+      note: t.note,
+      group: groups[t.group],
+      site: t.section,
+      plant: t.plant_id,
+      required: t.priority === 'required',
+      planting: t.group === 'planting',
+      window: t.months,
+    };
+    const choice = t.plant_id && !stock(t.plant_id);
+    if (choice) {
+      if (!ordered.some((r) => r.plant_id === t.plant_id)) options.push(item);
+    } else care.push(item);
+  }
+  // Only an order the gardener checked off can contribute a guide planting job.
+  for (const r of ordered.filter((r) => r.plantMonths.includes(month))) {
+    care.push({
+      key: 'sow-' + r.key,
+      title: r.name,
+      group: 'Purchased · ' + r.title,
+      planting: true,
+      cue: r.plant,
+      site: Object.entries(r.zones)
+        .map(([id, n]) => (id === 'dog' ? 'Dog pen' : '#' + id) + ' × ' + n)
+        .join(' · '),
+      note: [r.plant, r.note].filter(Boolean).join(' · '),
+      plant: r.plant_id,
+      window: r.plantMonths,
+    });
+  }
   const purchases = buyingRows(inPlan(), {
-    source: 'all', month: S.month, year: S.year, zone: 'all', status: 'needed',
+    source: 'all',
+    month,
+    year,
+    zone: 'all',
+    status: 'needed',
   }).rows;
-  const v = view('all', 'planted');
-  const title = monthName(S.month) + ' ' + S.year;
-  return `<div class="bar">${heading(title)}<div class="controls"><button data-offset="-1" aria-label="Previous month">${icon('ChevronLeft')}</button><button data-today>This month</button><button data-offset="1" aria-label="Next month">${icon('ChevronRight')}</button></div></div>
- ${pruningReminders(S.month, S.year)}
- ${careSummary(S.month, S.year)}
- ${current() ? springSummary('all') : ''}
- <p>${current() ? 'Your garden this month' : 'Monthly preview'} · Seattle, WA</p><div class="columns"><div>
- ${
-   Object.entries(groups)
-     .map(([k, label]) => {
-       if (k === 'shopping') {
-         const preview = purchases.slice(0, 3).map((r) => esc(r.name)).join(' · ');
-         return purchases.length ? rule('Buying', `<button class="text" data-buy-period="${S.month}">View ${purchases.length} item${purchases.length === 1 ? '' : 's'} →</button>`) +
-           `<p>${preview}${purchases.length > 3 ? ' …' : ''}</p>` : '';
-       }
-       const items = rows.filter((x) => x.group === k ||
-         (k === 'planting' && x.group === 'shopping' && methods(x.plant_id).length));
-       return items.length
-         ? rule(label) +
-             items
-               .map((t) =>
-                 actionCheck(
-                   S.year + '-' + S.month + '-' + t.title,
-                   t.title,
-                   [t.section, t.note].filter(Boolean).join(' · '),
-                 ),
-               )
-               .join('')
-         : '';
-     })
-     .join('') || empty('No tasks in this window.')
- }
- <p class="muted">These tasks are saved by month on this device. Update the inventory separately. Choose growing methods in Buying tools.</p></div><div>
- ${readingPreview(S.month)}
- ${[
-   ['Harvest', v.harvest],
-   ['Flowering', v.blooms],
- ]
-   .map(
-     ([label, series]) =>
-       rule(label + ' · estimated') +
-       (series[S.month - 1]
-         .map(
-           (p) =>
-             `<div class="item">${link(p)}<small>${range(p.calendar[label.toLowerCase()])}</small></div>`,
-         )
-         .join('') || '<p class="muted">No window recorded.</p>'),
-   )
-   .join('')}
- ${rule('From your plan')}<p>${inPlan().length ? 'Check your trial placements before ordering.' : 'Explore plant combinations by area.'}</p><button class="outline" data-page="Analysis">Garden analysis ${icon('ArrowRight', 16)}</button></div></div><p class="footnote">${est}</p>`;
+  // Required repairs, purchased plants and the main pruning window take
+  // precedence over recurring checks. Never rank a wish as work to do.
+  const priority = (t) => (t.required ? 0 : t.planting ? 1 : t.main ? 2 : 3);
+  const jobs = [...care.slice(0, seasonal.length), ...pruning, ...care.slice(seasonal.length)].sort(
+    (a, b) => priority(a) - priority(b),
+  );
+  return { care, pruning, pending, purchases, options, jobs, todo: remaining(jobs) };
 }
+
+const remaining = (items) => items.filter((t) => !local.checks[t.key]);
+const check = (t) =>
+  `<input type="checkbox" aria-label="${esc(t.title)}" data-check="${esc(t.key)}" ${local.checks[t.key] ? 'checked' : ''}>`;
+function jobRow(t) {
+  return `<div class="job-row">
+    <label>${check(t)}<span><b>${esc(t.title)}</b>
+      <small>${esc([t.site, t.note].filter(Boolean).join(' · '))}</small></span></label>
+    ${
+      t.guide
+        ? `<button class="text" data-guide="${esc(t.guide)}">How to prune ${icon('ArrowUpRight', 14)}</button>`
+        : t.plant
+          ? link(plant(t.plant), 'Plant details')
+          : ''
+    }
+  </div>`;
+}
+
+export function jobInfo(key) {
+  const t = agenda().jobs.find((t) => t.key === key);
+  if (!t) return '';
+  return `<small class="eyebrow">${esc(t.group)} · ${range(t.window)}</small><h2>${esc(t.title)}</h2>
+    <p>${esc(t.site || 'Whole garden')}</p><p>${esc(t.note)}</p>
+    <small>${t.required ? 'Required this season. ' : ''}Checks are saved for ${monthName(S.month)} ${S.year} on this device.</small>
+    ${t.plant ? link(plant(t.plant)) : ''}
+    <div class="controls"><button class="primary" data-complete="${esc(t.key)}">${icon('Check')} Mark done</button>
+      <button class="outline" data-observe="Site note" data-note-area="${esc(t.site && D.design.areas[t.site] ? t.site : 'all')}">Add observation</button></div>`;
+}
+
+function nextJob({ jobs, todo, pending }) {
+  const t = todo[0];
+  const current = now().month === S.month && now().year === S.year;
+  const title = t?.guide
+    ? 'Check ' + t.title
+    : t?.title || (pending.length ? 'Review feeding needs' : 'Your checklist is clear');
+  const cue = t
+    ? t.cue || t.note || t.site
+    : pending.length
+      ? 'Feed only if the plant needs it.'
+      : 'See what’s growing this month.';
+  const detail = t?.guide ? `data-guide="${t.guide}"` : t ? `data-job="${esc(t.key)}"` : '';
+  return `<section class="next-job">
+    ${seasonArt(S.month)}
+    <div class="job-label">${current ? 'Start here' : monthName(S.month) + ' preview'}<span>${todo.length ? todo.length + ' left' : jobs.length + ' done'}</span></div>
+    <div class="job-copy" aria-live="polite"><h2>${esc(title)}</h2><p>${esc(cue)}</p></div>
+    <div class="job-buttons">${
+      t
+        ? `<button class="primary" ${detail}>${t.guide ? 'Prune guide' : 'Details'} ${icon('ArrowRight', 15)}</button>
+       <button class="job-done" id="complete-first" data-complete="${esc(t.key)}">${icon('Check', 17)} Done</button>`
+        : pending.length
+          ? `<button class="primary" data-review="food" data-period="${S.month}">Review ${pending.length} plants</button>`
+          : `<button class="primary" data-page="Analysis">Explore the garden ${icon('ArrowRight', 16)}</button>`
+    }
+    </div>
+  </section>`;
+}
+
+function checklist(data) {
+  const { care, pruning, pending, purchases, options, jobs, todo } = data;
+  const fold = (id, symbol, label, count, hint, content) =>
+    `<details class="job-group" data-keep="${id}">
+       <summary>${icon(symbol, 20)}<span><b>${label}</b><small>${esc(hint)}</small></span>
+         <span class="job-total ${count ? 'has-work' : ''}">${count}</span>${icon('ChevronRight', 16)}</summary>
+       <div>${content}</div>
+     </details>`;
+  const summary = (list, empty) => {
+    const next = remaining(list);
+    if (!next.length) return list.length ? 'All done' : empty;
+    if (next[0] === todo[0] && next.length > 1) return 'Also · ' + next[1].title;
+    return next[0].title;
+  };
+  const plantJobs = care.filter((t) => t.planting);
+  const upkeep = care.filter((t) => !t.planting);
+  const count = (list) => remaining(list).length;
+  const jobsDone = jobs.length - todo.length;
+  return `<section class="work-list">
+    <div class="list-heading"><h2>Monthly checklist</h2>
+      <span aria-live="polite">${jobsDone} of ${jobs.length} done</span></div>
+    <progress aria-label="Jobs complete" max="${jobs.length || 1}" value="${jobsDone}"></progress>
+    ${fold(
+      'care',
+      'Sprout',
+      'Garden care',
+      count(upkeep),
+      summary(upkeep, 'No scheduled jobs'),
+      upkeep.map(jobRow).join('') +
+        `<button class="text" data-review="season" data-period="${S.month}">Seasonal care guide →</button>`,
+    )}
+    ${fold(
+      'prune',
+      'Scissors',
+      'Pruning',
+      count(pruning),
+      summary(pruning, 'No reminders this month'),
+      (pruning.length
+        ? '<p>Check the plant before cutting. Mark done once for the entire pruning window.</p>'
+        : '') +
+        pruning.map(jobRow).join('') +
+        `<button class="text" data-pruning="all" data-period="${S.month}">Full pruning schedule →</button>`,
+    )}
+    ${fold(
+      'plant',
+      'Shovel',
+      'Plant & sow',
+      count(plantJobs),
+      summary(plantJobs, options.length ? 'Optional ideas available' : 'No planting due'),
+      plantJobs.map(jobRow).join('') +
+        (options.length
+          ? '<h3>Optional plans</h3><p>Only if you have the plants or seeds. These stay outside your checklist.</p>' +
+            options.map(jobRow).join('')
+          : '') +
+        `<button class="text" data-plant-schedule>See planting dates →</button>`,
+    )}
+    <small class="work-note">Checks stay on this device. Update planted inventory separately.</small>
+    <h2>Decisions</h2>
+    <button class="decision" data-buy-period="${S.month}">${icon('ShoppingBasket', 20)}
+      <span><b>Shopping</b><small>${
+        purchases.length
+          ? esc(
+              purchases
+                .slice(0, 3)
+                .map((r) => r.name)
+                .join(' · '),
+            )
+          : 'No open orders for this month'
+      }</small></span>
+      <span class="job-total">${purchases.length}</span>${icon('ChevronRight', 16)}
+    </button>
+    <button class="decision" data-review="food" data-period="${S.month}">${icon('Droplets', 20)}
+      <span><b>Feeding</b><small>${pending.length ? 'Annual review · Feed only if needed' : 'No annual reviews left this month'}</small></span>
+      <span class="job-total">${pending.length}</span>${icon('ChevronRight', 16)}
+    </button>
+  </section>`;
+}
+
+export function dashboard() {
+  const data = agenda();
+  return `<div class="monthly">
+    ${monthBar()}
+    <div class="month-layout">
+      ${nextJob(data)}
+      ${checklist(data)}
+      <div class="month-side">
+        ${gardenGlance()}
+        ${readingPreview(S.month)}
+        <button class="text observe-link" data-observe="Site note" data-note-area="all">${icon('NotebookPen')} Record a garden observation</button>
+      </div>
+    </div>
+  </div>`;
+}
+
 function methodsPanel() {
   return `<details class="panel"><summary>Choose growing methods</summary><p>Select seed and starter steps for This month. Ticks on the planting schedule show your chosen methods.</p><div class="cards">${Object.entries(
     D.growing_methods.pathways,
@@ -190,7 +357,7 @@ export function calendar() {
   if (k === 'buying') return h + buying();
   h += `<div class="controls"><select aria-label="Month" id="calendarMonth">${monthOptions(m)}</select><select aria-label="Area" id="calendarArea">${areas(a, true)}</select></div>`;
   if (k === 'pruning') return h + pruningCalendar(m, a);
-  if (k === 'care') h += generalCalendar(m, a);
+  if (k === 'care') h += generalCalendar(m, a, calendarYear());
   if (k === 'ideas') return h + ideas('calendar');
   let body = '';
   if (k === 'care') {
