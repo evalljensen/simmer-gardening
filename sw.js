@@ -1,10 +1,12 @@
-const CACHE = 'simmer-gardens-v23';
+const CACHE = 'simmer-gardens-v24';
 const files = [
   './',
   'index.html',
   'manifest.json',
   'style.css',
   'icon.svg',
+  'favicon.svg',
+  'apple-touch-icon.png',
   'icons.svg',
   'app.js',
   'atlas.js',

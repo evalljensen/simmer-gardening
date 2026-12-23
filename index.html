@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#ffffff" />
     <link rel="manifest" href="manifest.json" />
-    <link rel="icon" href="icon.svg" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="stylesheet" href="style.css" />
     <title>Simmer Gardens</title>
   </head>
@@ -16,8 +17,10 @@
         <button id="open-menu" aria-controls="garden-menu" aria-expanded="false" aria-label="Open garden menu" aria-haspopup="dialog">
           <svg class="icon" width="23" height="23" aria-hidden="true"><use href="icons.svg#Menu"/></svg>
         </button>
+        <button id="page-back" hidden></button>
         <button class="brand" data-home aria-label="Simmer Gardens, back to this month"><img src="icon.svg" alt="" width="30" height="30" />Simmer Gardens</button>
         <div id="shortcuts" role="navigation" aria-label="Quick access"></div>
+        <button id="refresh-app" aria-label="Refresh garden" title="Refresh garden"><svg class="icon" width="19" height="19" aria-hidden="true"><use href="icons.svg#RefreshCw"/></svg></button>
         <button id="quick-note" data-journal-note><svg class="icon" width="17" height="17" aria-hidden="true"><use href="icons.svg#NotebookPen"/></svg>Note</button>
       </div>
     </div>
@@ -31,6 +34,7 @@
     <main id="main" tabindex="-1">Loading garden…</main>
     <dialog id="detail-dialog">
       <button id="close" aria-label="Close">×</button>
+      <button id="detail-back" class="text" hidden></button>
       <div id="modal"></div>
     </dialog>
     <div role="status" id="toast"></div>

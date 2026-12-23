@@ -14,7 +14,7 @@ export const metrics = {
     note: 'Each plant profile counts once, even for a drift of bulbs. Estimated windows can overlap without flowers opening on the same day.',
   },
   color: {
-    label: 'Color',
+    label: 'Colors',
     title: 'Flower colors',
     unit: 'color family',
     ink: '#b54d34',
@@ -22,7 +22,7 @@ export const metrics = {
     note: 'Distinct petal and bract colors in the bloom estimates. A multicolor profile can appear in two groups. A repeat needs a second plant in the same sightline.',
   },
   height: {
-    label: 'Height',
+    label: 'Heights',
     title: 'Layers in flower',
     unit: 'flowering layer',
     ink: '#605890',
@@ -44,7 +44,7 @@ export const metrics = {
     note: 'Each crop counts once in its typical picking window. Actual yields depend on age, pollination and weather. Confirm identity before eating anything.',
   },
   texture: {
-    label: 'Texture',
+    label: 'Leaf forms',
     title: 'Foliage textures',
     unit: 'leaf texture',
     ink: '#617330',

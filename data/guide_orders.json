@@ -14,6 +14,8 @@
           },
           "buy": "1 pack · ~18 seeds",
           "plant": "Sow Jan inside",
+          "pick": [6, 8],
+          "followingYear": true,
           "plantMonths": [
             1
           ],
@@ -34,6 +36,7 @@
           },
           "buy": "1 pack · ~1,400 seeds",
           "plant": "Sow Feb inside",
+          "pick": [6, 10],
           "plantMonths": [
             2
           ],
@@ -53,6 +56,7 @@
           },
           "buy": "1 pack · ~19 seeds",
           "plant": "Sow May outside",
+          "pick": [7, 9],
           "plantMonths": [
             5
           ],
@@ -70,6 +74,7 @@
           },
           "buy": "1 pack · 20 seeds",
           "plant": "Sow Jan inside",
+          "pick": [7, 9],
           "plantMonths": [
             1
           ],
@@ -88,6 +93,7 @@
           },
           "buy": "1 pack · ~220 seeds",
           "plant": "Sow Mar outside",
+          "pick": [4, 5],
           "plantMonths": [
             3
           ],
@@ -105,6 +111,7 @@
           },
           "buy": "1 pack · ~390 seeds",
           "plant": "Sow Aug–Sep",
+          "pick": [11, 3],
           "plantMonths": [
             8,
             9
@@ -123,6 +130,7 @@
           },
           "buy": "1 pack · ~300 seeds",
           "plant": "Sow Mar outside",
+          "pick": [4, 5],
           "plantMonths": [
             3
           ],
@@ -140,6 +148,7 @@
           },
           "buy": "1 pack · ~210 seeds",
           "plant": "Sow Mar–Apr",
+          "pick": [4, 5],
           "plantMonths": [
             3,
             4
@@ -159,6 +168,7 @@
           },
           "buy": "1 pack · ~55 seeds",
           "plant": "Sow Mar outside",
+          "pick": [6, 7],
           "plantMonths": [
             3
           ],
@@ -177,6 +187,7 @@
           },
           "buy": "1 pack · ~48 seeds",
           "plant": "Sow Jun outside",
+          "pick": [8, 9],
           "plantMonths": [
             6
           ],
@@ -194,6 +205,8 @@
           },
           "buy": "1 seed bulb · 6+ cloves",
           "plant": "Plant Oct outside",
+          "pick": [7],
+          "followingYear": true,
           "plantMonths": [
             10
           ],
@@ -213,6 +226,7 @@
           },
           "buy": "1 pack · ~25 seeds",
           "plant": "Sow Feb inside",
+          "pick": [7, 10],
           "plantMonths": [
             2
           ],
@@ -229,6 +243,7 @@
           },
           "buy": "1 pack · ~470 seeds",
           "plant": "Sow Mar–Apr",
+          "pick": [6, 10],
           "plantMonths": [
             3,
             4
@@ -247,6 +262,7 @@
           },
           "buy": "1 pack · ~25 seeds",
           "plant": "Sow Mar inside",
+          "pick": [8, 9],
           "plantMonths": [
             3
           ],
@@ -265,6 +281,7 @@
           },
           "buy": "1 pack · ~700 seeds",
           "plant": "Sow Apr inside",
+          "pick": [6, 9],
           "plantMonths": [
             4
           ],
@@ -284,6 +301,7 @@
           },
           "buy": "1 pack · ~45 seeds",
           "plant": "Sow Jun outside",
+          "pick": [8, 9],
           "plantMonths": [
             6
           ],
@@ -302,6 +320,7 @@
           },
           "buy": "1 pack · ¼ g seed",
           "plant": "Sow Aug–Sep",
+          "pick": [11, 3],
           "plantMonths": [
             8,
             9
@@ -320,6 +339,7 @@
           },
           "buy": "1 pack · ~43 seeds",
           "plant": "Sow Apr outside",
+          "pick": [6, 10],
           "plantMonths": [
             4
           ],
@@ -336,6 +356,7 @@
           },
           "buy": "1 pack · ~190 seeds",
           "plant": "Sow Jul outside",
+          "pick": [9, 2],
           "plantMonths": [
             7
           ],
@@ -353,6 +374,7 @@
           },
           "buy": "1 pack · ~380 seeds",
           "plant": "Sow Apr outside",
+          "pick": [6, 7],
           "plantMonths": [
             4
           ],

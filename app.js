@@ -1,3 +1,4 @@
+import { gapIdeas } from './analytics.js';
 import { zoneFor, primaryArea } from './orders.js';
 import { illustration } from './readingFigures.js';
 import { bookNoteForm } from './reading.js';
@@ -120,6 +121,7 @@ function render(top = false) {
     if (button.dataset.page === S.page) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');
   }
+  renderReturn();
   document.title = routes[S.page][1] + ' · Simmer Gardens';
   main.innerHTML = assets(routes[S.page][2]());
   if (!top) {
@@ -139,16 +141,83 @@ function render(top = false) {
     main.querySelector('[data-check="' + CSS.escape(saved.dataset.check) + '"]')?.focus({ preventScroll: true });
   }
 }
+// Keep navigation in this tab. History stores only a key, never notebook contents.
+// Snapshot before handlers change a destination's filters or the selected month.
+const visits = new Map();
+const session = Date.now();
+let serial = 0, visit;
+history.scrollRestoration = 'manual';
+function remember(trigger) {
+  if (!visit) return;
+  visit.state = { ...S };
+  visit.scroll = window.scrollY;
+  visit.atlas = $('#atlasArea')?.value;
+  visit.open = [...main.querySelectorAll('details')].map(el => el.open);
+  const origin = trigger?.closest('button, a, select');
+  visit.trigger = origin && main.contains(origin)
+    ? [...main.querySelectorAll('button, a, select')].indexOf(origin) : -1;
+}
+function enter(hash, replace = false) {
+  const id = ++serial;
+  visit = { parent: replace ? null : visit?.id, id };
+  visits.set(id, visit);
+  history[replace ? 'replaceState' : 'pushState']({ session, id }, '', hash || location.href);
+}
+function renderReturn() {
+  const secondary = !['Dashboard', 'Analysis'].includes(S.page);
+  const previous = visits.get(visit?.parent)?.state;
+  const back = $('#page-back');
+  document.documentElement.classList.toggle('secondary-page', secondary);
+  $('#shortcuts').hidden = secondary;
+  back.hidden = S.page === 'Dashboard' || (!secondary && !previous);
+  const label = previous ? routes[previous.page][1] : 'This month';
+  const title = previous?.page === S.page || !secondary ? 'Back' : 'Back to ' + label;
+  back.innerHTML = icon('ArrowLeft', 18) + '<span>' +
+    (title === 'Back' ? title : '<span class="back-to">Back to </span>' + label) + '</span>';
+  back.setAttribute('aria-label', title);
+}
+function restore(entry) {
+  visit = entry;
+  Object.assign(S, visit.state);
+  if (visit.atlas) selectArea(visit.atlas);
+  render(true);
+  main.querySelectorAll('details').forEach((el, i) => { el.open = !!visit.open[i]; });
+  const trigger = main.querySelectorAll('button, a, select')[visit.trigger];
+  trigger?.focus({ preventScroll: true });
+  window.scrollTo(0, visit.scroll);
+}
+
+// Keep an open plant profile beneath a guide or observation form.
+const panels = [];
+const panel = $('#modal');
+const panelBack = $('#detail-back');
+function updatePanel() {
+  panelBack.hidden = !panels.length;
+  panelBack.innerHTML = icon('ArrowLeft', 16) + ' Back';
+  if (panels.length) panelBack.focus({ preventScroll: true });
+}
+dialog.addEventListener('close', () => { if (!dialog.open) panels.length = 0; });
 function modal(html) {
-  $('#modal').innerHTML = assets(html);
+  if (dialog.open) {
+    panels.push({ nodes: [...panel.childNodes], y: dialog.scrollTop, focus: document.activeElement });
+  } else panels.length = 0;
+  panel.innerHTML = assets(html);
+  updatePanel();
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
 }
+function previousPanel() {
+  const previous = panels.pop();
+  if (!previous) return dialog.close();
+  panel.replaceChildren(...previous.nodes);
+  updatePanel();
+  previous.focus?.focus({ preventScroll: true });
+  dialog.scrollTop = previous.y;
+}
 function go(page, fromLink = false) {
   if (menu.open) menu.close();
-  if (fromLink && dialog.open) dialog.close();
-  if (!fromLink && page !== S.page && location.hash !== '#' + routes[page][3])
-    history.pushState(null, '', '#' + routes[page][3]);
+  if (dialog.open) dialog.close();
+  if (!fromLink) enter('#' + routes[page][3]);
   S.page = page;
   if (page === 'Inspiration') {
     S.ideasView = 'album';
@@ -204,19 +273,32 @@ async function importNotebook(input) {
     toast('Could not read this notebook. Select an exported Simmer JSON file.');
   }
 }
-function exportData() {
+function exportData(entry) {
   const a = document.createElement('a');
-  a.download = 'simmer-garden-notebook.json';
+  a.download = entry ? 'garden-note-' + entry.date + '.json' : 'simmer-garden-notebook.json';
   a.href = URL.createObjectURL(
-    new Blob([JSON.stringify(local, null, 2)], { type: 'application/json' }),
+    new Blob([JSON.stringify(entry || local, null, 2)], { type: 'application/json' }),
   );
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 document.addEventListener('click', async (e) => {
+  const anchor = e.target.closest('a[href^="#journal"]');
+  if (anchor && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
+    e.preventDefault();
+    remember(anchor);
+    enter(anchor.hash);
+    return openAppLink();
+  }
   const b = e.target.closest('button');
   if (!b) return;
   const d = b.dataset;
+  if (b.id === 'detail-back') return previousPanel();
+  if (b.id === 'page-back') {
+    if (visits.has(visit.parent)) return history.back();
+    return $('.brand').click();
+  }
+  if (!dialog.open) remember(b);
   if (b.id === 'open-menu') {
     b.setAttribute('aria-expanded', 'true');
     menu.showModal();
@@ -225,6 +307,25 @@ document.addEventListener('click', async (e) => {
   }
   if (b.id === 'close-menu') return menu.close();
   if (!D.garden) return;
+  if (d.resetLibrary !== undefined) {
+    Object.assign(S, { search: '', trait: 'all', facet: 'all', scope: 'all' });
+    render();
+    return $('#search').focus({ preventScroll: true });
+  }
+  if (d.ideasFor) return modal(gapIdeas(d.ideasFor, S.focus));
+  if (d.gap) {
+    panel.innerHTML = gapIdeas(d.gap, Number(d.when), d.site);
+    panel.querySelector('[data-gap][aria-pressed=true]')?.focus({ preventScroll: true });
+    dialog.scrollTop = 0;
+    return;
+  }
+  if (d.testHere) {
+    local.trials[d.testHere] = d.site;
+    save('Trial in plan · ' + plant(d.testHere).name);
+    S.metric = d.measure;
+    S.mode = 'planned';
+    return area(d.site, Number(d.when), 'plan');
+  }
   if (d.job) return modal(jobInfo(d.job));
   if (d.complete) {
     local.checks[d.complete] = true;
@@ -245,7 +346,7 @@ document.addEventListener('click', async (e) => {
   if (d.home !== undefined) {
     S.focus = S.month = now().month;
     S.year = now().year;
-    return go('Dashboard');
+    return go('Dashboard', S.page === 'Dashboard');
   }
   if (d.journalNote !== undefined) return modal(journalNoteForm(d.journalNote));
   if (d.removeNote !== undefined) {
@@ -271,6 +372,7 @@ document.addEventListener('click', async (e) => {
     return;
   }
   if (b.id === 'refresh-app') {
+    await registration?.update().catch(() => {});
     location.reload();
     return;
   }
@@ -322,7 +424,7 @@ document.addEventListener('click', async (e) => {
     return;
   }
   if (d.review) {
-    if (S.page === 'Calendar' && d.review === 'food') S.year = Number($('#calendarYear').value);
+    if (S.page === 'Calendar' && d.review === 'food' && $('#calendarYear')) S.year = Number($('#calendarYear').value);
     S.carePane = d.review;
     if (d.review === 'library') {
       S.readingMonth = Number(d.period || S.readingMonth);
@@ -332,7 +434,7 @@ document.addEventListener('click', async (e) => {
     }
     if (S.page !== 'Care') return go('Care');
     render();
-    main.querySelector('.tabs [data-review="' + d.review + '"]').focus({ preventScroll: true });
+    $('#carePane')?.focus({ preventScroll: true });
     return;
   }
   if (d.careGroup) {
@@ -341,7 +443,11 @@ document.addEventListener('click', async (e) => {
     main.querySelector('[data-care-group="' + S.careGroup + '"]').focus({ preventScroll: true });
     return;
   }
-  if (d.guide) return modal(careGuide(d.guide));
+  if (d.guide) {
+    if (panels.at(-1)?.nodes.some(n => n.dataset?.careId === d.guide))
+      return previousPanel();
+    return modal(careGuide(d.guide));
+  }
   if (d.careMonth !== undefined) {
     S.careMonth = Number(d.careMonth);
     render();
@@ -377,6 +483,11 @@ document.addEventListener('click', async (e) => {
     return go('Shopping List');
   }
   if (d.page) {
+    if (d.page === S.page) {
+      menu.close();
+      window.scrollTo(0, 0);
+      return;
+    }
     if (d.page === 'Analysis') return area(S.area);
     if (d.page === 'Care') {
       S.carePane = 'prune';
@@ -397,6 +508,10 @@ document.addEventListener('click', async (e) => {
     return;
   }
   if (d.vision) return area(d.vision, 0, 'vision');
+  if (d.reference !== undefined && dialog.open) {
+    panel.innerHTML = assets(referenceView(Number(d.reference)));
+    return;
+  }
   if (d.reference !== undefined) return modal(referenceView(Number(d.reference)));
   if (d.frame !== undefined) return modal(lightbox(Number(d.frame)));
   if (d.visit) {
@@ -431,11 +546,17 @@ document.addEventListener('click', async (e) => {
       : '[data-metric="' + S.metric + '"]' + (d.period ? '[data-period="' + S.focus + '"]' : '');
     render();
     main.querySelector(target)?.focus({ preventScroll: true });
+    const nav = main.querySelector('.year-selection');
+    if (nav && nav.getBoundingClientRect().top > innerHeight - 185)
+      nav.scrollIntoView({ block: 'start' });
     return;
   }
   if (d.area) return area(d.area, Number(d.cell));
   if (d.plant) {
+    if (panels.at(-1)?.nodes.some(n => n.dataset?.profile === d.plant))
+      return previousPanel();
     modal(profile(d.plant));
+    panel.firstElementChild.dataset.profile = d.plant;
     if (!bundle) {
       loadEncyclopediaPhotos();
       loadCultivarPhotos();
@@ -491,6 +612,7 @@ document.addEventListener('click', async (e) => {
     return;
   }
   if (d.trial) return trial(d.trial, local.trials[d.trial] === S.area);
+  if (d.exportNote !== undefined) return exportData(local.journalNotes[Number(d.exportNote)]);
   if (d.export !== undefined) return exportData();
   if (d.import !== undefined) return $('#notebook').click();
   if (d.delete !== undefined) {
@@ -516,15 +638,17 @@ document.addEventListener('click', async (e) => {
     const old = S.tab;
     S.focus = S.month = Number(d.focus);
     S.tab = old === 'plan' ? 'plan' : 'overview';
-    render(old !== S.tab);
+    if (old !== S.tab) return go('Analysis');
+    render();
     document.querySelector('[data-focus="' + S.focus + '"]')?.focus({ preventScroll: true });
     return;
   }
-  for (const k of ['mode', 'tab', 'calendar', 'shop', 'ideasView', 'calendarMode'])
+  for (const k of ['mode', 'tab'])
     if (d[k]) {
       S[k] = d[k];
       if (k === 'tab') S.mode = d[k] === 'plan' ? 'planned' : 'planted';
-      render(k === 'tab');
+      if (k === 'tab') return go(S.page);
+      render();
       const btn = document.querySelector(
         'button[data-' + k.replace(/[A-Z]/g, (x) => '-' + x.toLowerCase()) + '][aria-pressed=true]',
       );
@@ -543,7 +667,8 @@ document.addEventListener('submit', (e) => {
     if (index === '') local.journalNotes.unshift(data);
     else local.journalNotes[Number(index)] = data;
     dialog.close();
-    save('Note saved in Journal');
+    save('Note saved on this device · Journal');
+    if (e.submitter?.value === 'export') exportData(data);
     return render();
   }
   if (e.target.id === 'book-note') {
@@ -608,6 +733,7 @@ document.addEventListener('input', (e) => {
 });
 document.addEventListener('change', async (e) => {
   const { id, value, dataset, checked } = e.target;
+  if (!dialog.open) remember(e.target);
   if (e.target.name === 'kind' && e.target.form?.id === 'note') {
     $('#scent-fields').hidden = value !== 'Fragrance';
     $('#weight-fields').hidden = value !== 'Harvest';
@@ -645,6 +771,22 @@ document.addEventListener('change', async (e) => {
     save('This month updated');
     return;
   }
+  if (id === 'trait' || id === 'scope') S.facet = 'all';
+  if (id === 'ideaArea' && value !== 'all') {
+    panel.innerHTML = gapIdeas(dataset.measure, Number(dataset.when), value);
+    dialog.scrollTop = 0;
+    return;
+  }
+  if (id === 'preview-calendar') {
+    S.calendarMode = checked ? 'planned' : 'planted';
+    return render();
+  }
+  if (['calendar', 'shop', 'carePane', 'ideasView'].includes(id)) {
+    S[id] = value;
+    if (id === 'carePane' && value === 'library') S.readingMonth = S.month;
+    if (id === 'carePane') S.reviewMonth = S.month;
+    return render();
+  }
   if (id === 'atlasArea') {
     selectArea(value);
     render();
@@ -659,7 +801,7 @@ document.addEventListener('change', async (e) => {
   if (id === 'analysisView') {
     S.tab = value;
     S.mode = value === 'plan' ? 'planned' : 'planted';
-    return render();
+    return go('Analysis');
   }
   if (
     ![
@@ -679,6 +821,8 @@ document.addEventListener('change', async (e) => {
       'flowerFilter',
       'year',
       'scope',
+      'trait',
+      'facet',
       'spot',
       'walkYear',
       'ideaMonth',
@@ -705,10 +849,19 @@ function openAppLink() {
     if (page === 'Analysis') Object.assign(S, { tab: 'snapshot', mode: 'planted', focus: S.month });
     return go(page, true);
   }
-  if (S.page !== 'Journal' || location.hash === '#journal') go('Journal', true);
+  go('Journal', true);
   document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
-window.addEventListener('hashchange', openAppLink);
+window.addEventListener('popstate', (event) => {
+  if (!D.garden) return;
+  remember();
+  menu.close();
+  dialog.close();
+  const stored = event.state?.session === session && visits.get(event.state.id);
+  if (stored?.state) return restore(stored);
+  enter(location.hash, true);
+  openAppLink();
+});
 let refreshing = false,
   fingerprint = '',
   registration;
@@ -736,6 +889,7 @@ async function load() {
           toast('Local notes unavailable');
         }
       }
+      if (!fingerprint) enter(location.hash, true);
       if (!fingerprint && (isJournalLink() || Object.values(routes).some(r => '#' + r[3] === location.hash))) openAppLink();
       else render();
       fingerprint = fresh;
@@ -755,7 +909,7 @@ async function load() {
   }
 }
 $('footer').innerHTML =
-  `<div>${icon('MapPin', 16)} Seattle, WA</div><small>Zone 8b · estimated</small><small id="freshness">Loading…</small><button id="refresh-app" aria-label="Refresh garden" title="Refresh garden">${icon('RefreshCw', 16)}</button>`;
+  `<div>${icon('MapPin', 16)} Seattle, WA</div><small>Zone 8b · estimated</small><small id="freshness">Loading…</small>`;
 load();
 if (!bundle && 'serviceWorker' in navigator) {
   const controlled = !!navigator.serviceWorker.controller;

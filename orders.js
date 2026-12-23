@@ -87,7 +87,7 @@ function calendarRow(row) {
   return `<article class="guide-order calendar-order">${title}
     ${info ? `<p>${esc(info)}</p>` : ''}
     ${row.linked.map((r) => actionCheck(r.key, r.name, r.title + ' · Order in ' + monthName(r.month))).join('')}
-    <div class="order-links">${link(p, 'Garden calendar')}
+    <div class="order-links">${link(p, 'Plant profile')}
       ${supplier ? external(supplier.products[id], supplier.name) : ''}
     </div></article>`;
 }
@@ -111,10 +111,10 @@ function orderRow(row) {
     </div></article>`;
 }
 
-export function calendarHeader(title) {
+export function calendarHeader() {
   const current = now().year;
   const years = [...new Set([current - 1, current, current + 1, D.guide_orders.year, calendarYear()])].sort();
-  return `<div class="buy-head"><h1>${title}</h1><label>Year<select id="calendarYear">${options(years.map((y) => [y, y]), calendarYear())}</select></label></div>`;
+  return `<label>Year<select id="calendarYear">${options(years.map((y) => [y, y]), calendarYear())}</select></label>`;
 }
 
 export function buyingFilters(rows) {
@@ -125,13 +125,24 @@ export function buyingFilters(rows) {
   const sources = [['all', 'All sources'], ['calendar', 'Garden calendar'], ['pdf', 'All PDF guides']];
   const filter = (key, label, html) =>
     `<label>${label}<select id="${key}">${html}</select></label>`;
-  return `<div class="controls order-filters">
-    ${filter('buySource', 'Source', options(sources, S.buySource) +
-      `<optgroup label="PDF guides · ${year}">${options(Object.entries(guides).map(([id, g]) => [id, 'PDF · ' + g.title]), S.buySource)}</optgroup>`)}
+  const zoneOptions = [['all', 'All zones'], ...zones, ['dog', 'Dog pen'], ['unassigned', 'Unassigned']];
+  const summary = [
+    S.buySource !== 'all' && (guides[S.buySource]?.title || sources.find(([id]) => id === S.buySource)?.[1]),
+    S.buyZone !== 'all' && zoneOptions.find(([id]) => String(id) === S.buyZone)?.[1],
+  ].filter(Boolean).join(' · ');
+  return `<div class="plan-fields">
     ${filter('calendarMonth', 'Order month', monthOptions(S.calendarMonth))}
-    ${filter('buyZone', 'Zone', options([['all', 'All zones'], ...zones, ['dog', 'Dog pen'], ['unassigned', 'Unassigned']], S.buyZone))}
     ${filter('buyStatus', 'Status', options([['all','All items'], ['needed','Still needed'], ['purchased','Purchased']], S.buyStatus))}
+    ${calendarHeader()}
     </div>
+    <details class="buy-filters" data-keep="filters">
+      <summary>${esc(summary || 'Filter by zone or PDF guide')}</summary>
+      <div class="plan-fields">
+        ${filter('buyZone', 'Zone', options(zoneOptions, S.buyZone))}
+        ${filter('buySource', 'Source', options(sources, S.buySource) +
+          `<optgroup label="PDF guides · ${year}">${options(Object.entries(guides).map(([id, g]) => [id, 'PDF · ' + g.title]), S.buySource)}</optgroup>`)}
+      </div>
+    </details>
     <div class="buy-summary"><strong>${rows.length} item${rows.length === 1 ? '' : 's'}${total ? ' · ' + total + ' for full packs' : ''}</strong>
       <button class="text" data-reset-buying>Reset filters</button></div>
     ${calendarYear() !== year && S.buySource !== 'calendar' ? `<button class="text" data-buy-year="${year}">PDF guides are for ${year} · Show ${year} →</button>` : ''}`;
@@ -143,7 +154,7 @@ export function buyingList(rows) {
     const heading = r.review ? 'Research before buying' : r.month === 13 ? 'Check timing' : monthName(r.month);
     const start = previous !== heading;
     previous = heading;
-    return (start ? rule(heading) : '') + (r.guide ? orderRow(r) : calendarRow(r));
+    return (start && (!S.calendarMonth || r.review) ? rule(heading) : '') + (r.guide ? orderRow(r) : calendarRow(r));
   }).join('');
   return items || '<p class="muted">No purchases match these filters. Check the planting schedule or reset the filters.</p>';
 }

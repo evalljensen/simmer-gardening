@@ -1,3 +1,5 @@
+import { hues } from './metrics.js';
+import { level, layers } from './balance.js';
 import { readingNotes } from './reading.js';
 import { careLink } from './care.js';
 import { inspirationAlbum } from './vision.js';
@@ -24,7 +26,7 @@ import {
   link,
   rule,
   areas,
-  tabs,
+  sectionHeader,
   external,
   options,
   heading,
@@ -40,41 +42,64 @@ import { suppliers, ideas } from './planner.js';
 import { quantity, plantPhoto, photoKey, empty } from './analysis.js';
 import { encyclopediaPhotos } from './photos.js';
 
+// These categories use the same traits, color aliases and height bands as Analysis.
+// A possible scent is a research lead and is excluded from the scented-plant list.
+const filters = {
+  all: ['All traits'],
+  food: ['Edible', 'Crop', p => [traits(p).crop]],
+  scent: ['Scented', 'Scent source', p => [traits(p).scent === 'Varies by cultivar' ? '' : traits(p).scent]],
+  color: ['Flower color', 'Color', hues],
+  height: ['Height', 'Height band', p => [layers[level(p, 'all')]]],
+  bloom: ['Bloom', 'Month', p => p.calendar.flowering?.map(m => months[m - 1]) || []],
+  texture: ['Texture', 'Leaf shape', p => [traits(p).texture]],
+  forage: ['Pollinators', 'Food source', p => [traits(p).forage]],
+  evergreen: ['Winter foliage', 'Persistence', p => [p.foliage_type?.includes('evergreen') && p.foliage_type]],
+};
+const values = p => filters[S.trait][2]?.(p).filter(Boolean) || [];
+const titleCase = s => s[0].toUpperCase() + s.slice(1);
+function cardTrait(p) {
+  const names = values(p).map(titleCase).join(' / ');
+  const t = traits(p);
+  const leaf = S.trait === 'scent' && t.scent === 'Aromatic leaves';
+  const timing = S.trait === 'food' ? p.calendar.harvest : leaf
+    ? months.flatMap((_,i) => t.inLeaf(i+1) ? [i+1] : []) : p.calendar.flowering;
+  if (S.trait === 'height') return size(p) + ' tall';
+  if (['texture','evergreen'].includes(S.trait)) return names;
+  if (S.trait === 'bloom') return 'Bloom · ' + range(timing);
+  return (names || 'Bloom') + ' · ' + range(timing);
+}
 export function library() {
   const included = new Set(view('all', S.scope).plants.map((p) => p.id));
-  const list = D.encyclopedia.filter(
-    (p) =>
-      (S.scope === 'all' ||
-        included.has(p.id) ||
-        D.plantings.some((e) => e.area_only && e.plant_id === p.id)) &&
-      [
-        p.name,
-        p.botanical_name,
-        p.id,
-        p.sunlight,
-        ...established(D)
-          .filter((e) => e.plant_id === p.id)
-          .flatMap((e) => [located(e), e.details]),
-      ]
-        .join(' ')
-        .toLowerCase()
-        .includes(S.search.trim().toLowerCase()),
-  );
-  return (
-    heading('Plant encyclopedia') +
-    `<div class="controls"><input id="search" type="search" placeholder="Plant, botanical name or area" aria-label="Search plants" value="${esc(S.search)}"><select id="scope" aria-label="Inventory">${options(
-      [
-        ['all', 'All plants'],
-        ['planted', 'Planted'],
-        ['purchased', 'With purchases'],
-        ['planned', 'Full plan'],
-      ],
-      S.scope,
-    )}</select></div><p class="muted">${list.length} profiles · Includes preliminary estimates and reference images.</p>
- <div class="cards library">${list.map((p) => `<button data-plant="${p.id}">${plantPhoto(p)}<b>${esc(p.name)}</b><small>${plantFrame(p.id) ? 'Your garden · ' : ''}${esc(p.botanical_name || 'Group to research')}</small><span>${p.calendar.flowering?.length ? 'Bloom · ' + range(p.calendar.flowering) : esc(p.foliage_type || 'Timing unknown')}</span></button>`).join('')}</div>` +
-    (list.length ? '' : empty('No matching plants.'))
-  );
+  const pool = D.encyclopedia.filter(p => (S.scope === 'all' || included.has(p.id) ||
+    D.plantings.some(e => e.area_only && e.plant_id === p.id)) && (S.trait === 'all' || values(p).length));
+  const facets = [...new Set(pool.flatMap(values))];
+  const order = S.trait === 'height' ? layers : S.trait === 'bloom' ? months : null;
+  if (order) facets.sort((a,b) => order.indexOf(a) - order.indexOf(b));
+  else facets.sort();
+  const list = pool.filter(p => (S.facet === 'all' || values(p).includes(S.facet)) &&
+    [p.name, p.botanical_name, p.id, p.sunlight, ...established(D)
+      .filter(e => e.plant_id === p.id).flatMap(e => [located(e), e.details])]
+      .join(' ').toLowerCase().includes(S.search.trim().toLowerCase()));
+  const [,label] = filters[S.trait];
+  const planted = view('all','planted').base;
+  return heading('Plant encyclopedia') +
+    `<div class="library-search"><input id="search" type="search" placeholder="Plant, botanical name or area" aria-label="Search plants" value="${esc(S.search)}">
+    <select id="scope" aria-label="Inventory">${options([
+      ['all','All plants'], ['planted','Planted'], ['purchased','With purchases'], ['planned','Full plan'],
+    ], S.scope)}</select></div>
+    <div class="plan-fields">
+      <label>Explore by<select id="trait">${options(Object.entries(filters).map(([id, f]) => [id, f[0]]), S.trait)}</select></label>
+      ${label ? `<label>${label}<select id="facet">${options([['all','All'], ...facets.map(f => [f,titleCase(f)])], S.facet)}</select></label>` : ''}
+    </div>
+    <div class="plan-summary"><span aria-live="polite">${list.length} plant${list.length === 1 ? '' : 's'} · Estimates</span>
+      <button class="text" data-reset-library>Clear filters</button></div>
+    ${S.trait === 'scent' ? '<p class="muted">Cultivar-dependent scents are excluded.</p>' : ''}
+    <div class="cards library">${list.map(p => `<button data-plant="${p.id}">${plantPhoto(p)}
+      <b>${esc(p.name)}</b><small>${planted.has(p.id) || D.plantings.some(e=>e.plant_id===p.id) ? 'Planted' : 'Reference'} · ${esc(p.botanical_name || 'Group to research')}</small>
+      <span>${esc(cardTrait(p))}</span></button>`).join('')}</div>` +
+    (list.length ? '' : empty('No matching plants.', 'Clear filters to search the full encyclopedia.'));
 }
+
 export function credit(key) {
   const c = D.credits[key];
   return `<p class="muted">${external(c.url, c.title)} · ${esc(c.author)} · ${c.licenseURL ? external(c.licenseURL, c.license) : esc(c.license)}</p>`;
@@ -122,7 +147,7 @@ export function profile(id) {
  ${local.trials[id] ? '<p>Trial · ' + esc(local.trials[id]) + '</p>' : ''}
  ${D.suppliers.nurseries.some((n) => n.plant_ids.includes(id)) ? rule('Where to look') + suppliers(id) : ''}
  ${
-   document.getElementById('simmer-bundle')
+   globalThis.document?.getElementById('simmer-bundle')
      ? ''
      : `${rule('More reference photos')}<div data-cultivar-photo="${esc(p.botanical_name || p.name)}"><a target="_blank" rel="noopener">Look up flowers</a></div>
  ${encyclopediaPhotos(p, true)}<p class="muted">Online matches from Wikimedia Commons. Check source and identification.</p>`
@@ -130,18 +155,7 @@ export function profile(id) {
 }
 export function inspiration() {
   return (
-    heading(
-      'Inspiration',
-      'Design references and planting ideas are kept outside your inventory.',
-    ) +
-    tabs(
-      'ideas-view',
-      [
-        ['album', 'Design album'],
-        ['catalog', 'Planting ideas'],
-      ],
-      S.ideasView,
-    ) +
+    sectionHeader('Inspiration', 'ideasView', [['album', 'Design album'], ['catalog', 'Planting ideas']]) +
     `<details class="panel"><summary>Your design preferences</summary>${Object.entries(
       D.preferences.confirmed,
     )
@@ -165,9 +179,10 @@ export function journalNoteForm(index = '') {
       <label>What’s on your mind?<textarea name="note" maxlength="3200" rows="5" required autofocus>${esc(entry?.note)}</textarea></label>
       <label>Date of the thought<input type="date" name="date" required max="${today}" value="${esc(entry?.date || today)}"></label>
       <label>Type<select name="kind">${options([['Note', 'Note'], ['Wish', 'Wish']], entry?.kind || 'Note')}</select></label>
-      <label>Area<select name="area">${areas(entry?.area || 'all')}</select></label>
-      <small>Saved in this browser only. Export your data to keep a copy.</small>
+      <label>Area<select name="area">${areas(entry?.area || (S.page === 'Analysis' ? S.area : 'all'))}</select></label>
+      <small>Saved in this browser. Export this note below, or back up all saved data in Journal.</small>
       <button class="primary">Save note</button>
+      <button class="outline" value="export" type="submit">${icon('Download',16)} Save &amp; export this note</button>
     </form>`;
 }
 export function noteForm(kind, id = '', area = S.area) {
@@ -368,6 +383,7 @@ function journalNotes(fileUrl) {
         </div>` : ''}
         ${n.plants?.map((id) => link(plant(id))).join(' · ') || ''}
         ${index === -1 ? '' : `<button class="text" data-journal-note="${index}">Edit</button>
+          <button class="text" data-export-note="${index}">Export</button>
           <button class="text" data-remove-note="${index}">Delete</button>`}
       </div>
     </article>`;
@@ -377,7 +393,12 @@ export function journal(fileUrl = (path) => path) {
   const all = [...D.observations, ...local.notes].sort((a, b) => b.date.localeCompare(a.date));
   return (
     heading('Garden journal') +
-    `<div class="controls"><button class="primary" data-journal-note>${icon('Plus', 16)} Write a note</button><button class="outline" data-observe="Site note">Add observation</button><button class="outline" data-export>${icon('Download', 16)} Export my data</button><button class="outline" data-import>Import data</button><input hidden type="file" id="notebook" accept=".json,application/json"></div>
+    `<div class="controls"><button class="primary" data-journal-note>${icon('Plus', 16)} Write a note</button><button class="outline" data-observe="Site note">Add observation</button></div>
+ <div class="journal-backup"><button class="text" data-export>${icon('Download', 16)} Back up notebook</button>
+   <button class="text" data-import>${icon('Upload', 16)} Restore backup</button>
+   <input hidden type="file" id="notebook" accept=".json,application/json">
+ </div>
+ <small>Back up all local data as JSON. Use Export on a note for a separate copy.</small>
  ${journalNotes(fileUrl)}
  ${(D.garden.journal_plans || []).map((plan) => journalPlan(plan, fileUrl)).join('')}
  <p class="muted">Published plans are available on the website. Your own notes, trials, task checks and growing methods stay in this browser. Export a copy before moving devices or clearing site data.</p>

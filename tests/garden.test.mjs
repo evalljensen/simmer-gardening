@@ -1221,3 +1221,94 @@ test('month analysis keeps all eight planted measures, area and evidence separat
     local.trials = trials;
   }
 });
+
+import { profile, library } from '../library.js';
+import { gapIdeas } from '../analytics.js';
+import { createNotePR, singleNote } from '../scripts/note-pr.mjs';
+
+test('all encyclopedia profiles give cutting guidance and filters follow traits', () => {
+  Object.assign(D, d);
+  const old = { ...state };
+  try {
+    for (const p of d.encyclopedia) assert.match(profile(p.id), /profile-steps/, p.id);
+    assert.match(profile('hydrangea'), /first strong pair of live buds/);
+    assert.match(profile('narcissus-pueblo'), /Never tie or cut them green/);
+    Object.assign(state, { trait: 'scent', facet: 'Aromatic leaves', scope: 'all', search: '' });
+    assert.match(library(), /Rosemary/);
+    assert.doesNotMatch(library(), /Winter daphne/);
+    Object.assign(state, { trait: 'color', facet: 'pink' });
+    assert.match(library(), /Azalea/);
+    assert.doesNotMatch(library(), /Aromatic leaves/);
+    Object.assign(state, { trait: 'food', facet: 'Orchard fruit' });
+    assert.match(library(), /Apple/);
+    assert.doesNotMatch(library(), /data-plant="mint"/);
+  } finally { Object.assign(state, old); }
+});
+
+test('one bed explains its own seasonal windows and limits proposals to the target month', () => {
+  Object.assign(D, d);
+  const old = { ...state };
+  const trials = local.trials;
+  try {
+    local.trials = {};
+    Object.assign(state, { tab: 'seasons', metric: 'scent', focus: 2, area: 'Full-shade side yard' });
+    const html = analysis();
+    assert.match(html, /Sweet box \(Christmas box\)[\s\S]*?Jan–Mar/);
+    assert.doesNotMatch(html, /metric-compare|data-compare-area|data-test-here/);
+    assert.match(gapIdeas('scent', 2, 'Backyard'), /data-test-here="daphne-odora"/);
+    assert.doesNotMatch(gapIdeas('scent', 8, 'Backyard'), /data-test-here="daphne-odora"/);
+    const winter = gapIdeas('food', 2);
+    assert.match(winter, /Mâche/);
+    assert.match(winter, /Miner’s lettuce/);
+    assert.match(winter, /data-buy-zone="7"/);
+    assert.doesNotMatch(gapIdeas('food', 7), /Mâche/);
+    assert.match(gapIdeas('food', 7, 'Backyard'), /Swiss chard/);
+    assert.match(gapIdeas('food', 7, 'Vegetable garden'), /Pick Jul 2028/);
+    assert.doesNotMatch(gapIdeas('food', 7, 'Carport baskets'), /data-guide-plan/);
+    assert.deepEqual(local.trials, {});
+  } finally { Object.assign(state, old); local.trials = trials; }
+});
+
+test('compact tools share buying controls and retain every schedule and library', () => {
+  Object.assign(D, d);
+  const old = { ...state };
+  try {
+    Object.assign(state, { calendar: 'flowering', shop: 'buying', calendarMonth: 0 });
+    assert.match(calendar(), /id="calendar"/);
+    assert.match(calendar(), /Include plans/);
+    for (const key of ['flowering', 'harvest', 'buying', 'pruning', 'care', 'ideas']) {
+      state.calendar = key;
+      assert.doesNotMatch(calendar(), /data-calendar=|undefined|NaN/);
+    }
+    for (const key of ['buying', 'inventory', 'ideas', 'nurseries']) {
+      state.shop = key;
+      assert.match(shopping(), /id="shop"/);
+      assert.doesNotMatch(shopping(), /data-shop=|undefined|NaN/);
+    }
+  } finally { Object.assign(state, old); }
+});
+
+test('note PR helper accepts only one reviewed note, commits to a branch and opens a PR', () => {
+  const note = { date: '2026-12-19', area: 'Backyard', kind: 'Note', note: 'Private test' };
+  assert.throws(() => singleNote(local, d.garden));
+  assert.throws(() => singleNote({ ...note, checks: {} }, d.garden));
+  assert.throws(() => singleNote({ ...note, area: 'Invalid' }, d.garden));
+  const calls = [];
+  const fake = (endpoint, method, payload) => {
+    calls.push({ endpoint, method, payload });
+    if (endpoint.endsWith('commits/main')) return { sha: 'current' };
+    if (endpoint.endsWith('?ref=current'))
+      return { sha: 'file', content: Buffer.from(JSON.stringify(d.garden)).toString('base64') };
+    return { html_url: 'test-pr' };
+  };
+  assert.equal(createNotePR(note, 'owner/garden', fake), 'test-pr');
+  const [, , branch, update, pr] = calls;
+  assert.match(branch.payload.ref, /^refs\/heads\/journal\/note-/);
+  assert.equal(update.payload.branch, pr.payload.head);
+  assert.equal(update.method, 'PUT');
+  assert.equal(pr.payload.base, 'main');
+  const published = JSON.parse(Buffer.from(update.payload.content, 'base64').toString());
+  assert.throws(() => singleNote(note, published));
+  assert.equal(published.journal_notes.shift().note, note.note);
+  assert.deepEqual(published, d.garden);
+});

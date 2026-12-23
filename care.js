@@ -5,7 +5,7 @@ import {
   state as S,
   local,
   now,
-  tabs,
+  sectionHeader,
   monthOptions,
   areaName,
   areas,
@@ -153,26 +153,13 @@ export function gardenCare() {
   const shown = base.filter((r) => !S.careMonth || r.w.months.includes(S.careMonth));
   const filtered =
     S.careGroup !== 'all' || S.careKind !== 'all' || S.careArea !== 'all' || S.careSearch;
-  const count = new Set(
-    D.care.guides.flatMap((g) => g.plants).filter((id) => locations(D, id).length),
-  ).size;
   const header = `<section class="pruning">
- <div class="bar"><div><small class="eyebrow">${S.carePane === 'library' ? 'Seattle · Seasonal essays' : `Seattle · ${count} care profiles`}</small><h1>${S.carePane === 'library' ? 'Garden library' : 'Garden care'}</h1></div>
- <button class="outline" data-page="Plant Encyclopedia">${icon('BookOpenText', 16)} Encyclopedia</button></div>
- ${tabs(
-   'review',
-   [
-     ['prune', 'Pruning'],
-     ['food', 'Feeding'],
-     ['season', 'Seasonal tasks'],
-     ['library', 'Library'],
-   ],
-   S.carePane,
- )}`;
+    ${sectionHeader('Garden care', 'carePane', [
+      ['prune', 'Pruning'], ['food', 'Feeding'], ['season', 'Seasonal tasks'], ['library', 'Reading'],
+    ])}`;
   if (S.carePane === 'library') return header + gardenLibrary() + '</section>';
   if (S.carePane !== 'prune') return header + carePane() + '</section>';
   return `${header}
- ${!filtered ? `<div class="trim-features">${feature('hydrangea', 'Cut it way back?', 'Keep live stems until you know the type.')}${feature('english-shrub-roses', 'Shape or deadhead?', 'When to cut the 13 roses by the wall.')}</div>` : ''}
  <div class="trim-filters"><input type="search" id="careSearch" aria-label="Find plant" placeholder="Find a plant or variety" value="${esc(S.careSearch)}">
  <select id="careArea" aria-label="Pruning area">${areas(S.careArea, true)}</select>
  <select id="careKind" aria-label="Type of work">${options([['all', 'All work'], ...Object.entries(kinds)], S.careKind)}</select>
@@ -182,9 +169,10 @@ export function gardenCare() {
  <div class="trim-legend">${Object.keys(kinds).map(kindLabel).join('')}</div></div>
  <p class="muted">Select a month to see what to check. Each bar counts tasks in season. Do a main prune once within its window, only if needed.</p>
  ${fieldTips()}
+ ${!filtered ? `<div class="trim-features">${feature('hydrangea', 'Cut it way back?', 'Keep live stems until you know the type.')}${feature('english-shrub-roses', 'Shape or deadhead?', 'When to cut the 13 roses by the wall.')}</div>` : ''}
  <div aria-live="polite">${rule(S.careMonth ? monthName(S.careMonth) : 'All year', `<span class="count">${shown.length} ${shown.length === 1 ? 'task' : 'tasks'}</span>`)}</div>
  ${shown.length ? shown.map(row).join('') : `<div class="empty"><h3>No scheduled work for this selection</h3><p>${base.length ? 'Leave healthy growth alone. You can still check care instructions for the rest of the year.' : 'Only identified inventory profiles have care guides. Try another area or search.'}</p>${base.length ? '<button class="outline" data-care-month="0">Show all months</button>' : '<button class="outline" data-clear-pruning>Clear filters</button>'}</div>`}
- </section>`;
+ <button class="inline" data-page="Plant Encyclopedia">Explore the encyclopedia →</button></section>`;
 }
 
 // One completion covers a full seasonal window, including both months of a rose prune.
@@ -295,7 +283,7 @@ export function careGuide(id) {
   const area = S.page === 'Calendar' ? S.calendarArea : S.page === 'Care' ? S.careArea : 'all';
   const chosen =
     sites.find((s) => s.area === area)?.area || (sites.length === 1 ? sites[0].area : 'all');
-  return `<div class="care-guide">
+  return `<div class="care-guide" data-care-id="${esc(id)}">
  <small class="eyebrow">Garden care</small><h1>${esc(p.name)}</h1><p>${esc(sitesText(sites))}</p>
  <div class="trim-note">${esc(g.note)}</div>
  <div class="trim-actions"><button class="primary" data-observe="Pruning" data-for-plant="${id}" data-note-area="${chosen === 'unassigned' ? 'all' : esc(chosen)}">${icon('NotebookPen', 15)} Log pruning</button>${link(p, 'Plant profile')}</div>
@@ -326,11 +314,56 @@ export function careGuide(id) {
  }
  </div>`;
 }
+// Reference-only care does not create jobs for plants outside the inventory.
+const referenceCuts = {
+  peonies: 'After flowering, clip spent heads above a strong leaf. After fall dieback, cut herbaceous stems near the soil and discard diseased leaves. Keep woody tree peony stems.',
+  'tree-peonies': 'Keep the woody framework. When buds swell in spring, remove confirmed dead tips to a live bud. Clip spent flowers above leaves after bloom.',
+  'autumn-flowering-crocuses': 'Confirm the species first. Flag the patch and keep all green leaves until they die naturally, even if leaves and flowers appear in different seasons. Never harvest unknown corms.',
+  'saffron-crocus': 'Protect the leaves through winter and spring. Let them die back completely before clearing or mowing. Only verified Crocus sativus produces edible saffron stigmas. Toxic Colchicum looks similar.',
+  artichokes: 'Cut tight buds before they open, taking a short stem. After the last side buds, cut spent stalks at the base. Leave healthy basal growth.',
+  'edible-flowering-onions': 'After bloom, clip spent stems to limit seeding. Leave enough green foliage to feed the bulb. Confirm the edible species and keep alliums away from pets.',
+  garlic: 'For hardneck garlic, snip the scape after it curls. Keep the leaves. When several lower leaves brown and upper leaves are green, lift one test bulb to check the wrappers.',
+  thyme: 'After bloom shear lightly above green leaves. Leave green shoots on every stem and avoid cutting into bare old wood.',
+  sage: 'After frost risk and once buds break in spring, shorten leggy shoots to a leafy pair. Leave green growth below every cut.',
+  peas: 'Train vines up supports as they grow. Pick regularly. Cut finished healthy vines at soil level after harvest.',
+  'climbing-beans': 'Guide vines onto supports. Pinch the growing tip only when it outgrows the support. Cut exhausted vines at soil level after harvest.',
+  cucumbers: 'Tie in climbing stems as they grow. Remove diseased leaves with clean tools on a dry day. Leave healthy foliage to shade the fruit.',
+  tomatoes: 'Identify the habit first. Leave bush types intact. For a trained indeterminate vine, pinch out small unwanted side shoots while retaining leaf cover. Clear leaves touching soil.',
+  basil: 'Once established, pinch the tip above a pair of leaves to branch. Remove flower spikes as they form for a longer leaf harvest. Leave most of the plant each time.',
+  'hardy-fuchsias': 'Leave stems through winter. In spring, wait for new shoots before trimming dead tips to live growth. Only remove fully dead stems at the base.',
+  'japanese-anemones': 'Cut spent flower stems near the base in fall or late winter before new leaves emerge. Wear gloves to avoid irritating sap.',
+  'silver-foliage-plants': 'Identify the species before cutting. Woody shrubs, grasses and soft perennials need different treatment. Leave live stems and crowns intact.',
+  asparagus: 'After the spring harvest, leave all green fern growth to replenish the crown. Cut yellowed, dead fronds near the soil in late fall or winter.',
+  dahlias: 'After bloom follow spent flowers down to a leaf pair and snip above it. Cut back blackened stems after frost. Keep tubers protected from winter wet and freezing.',
+  'english-daisy': 'Deadhead spent flowers if you want fewer seedlings. Mow around flowering patches and any green bulb leaves mixed through the lawn.',
+  'daphne-odora': 'Keep pruning to a minimum. Just after bloom, trim a stray shoot above a leaf if essential. Avoid old wood. Wear gloves and keep toxic cuttings away from children and pets.',
+  geranium: 'For hardy cranesbills, remove tired flower stems after the first flush. Trim sprawling growth to fresh basal leaves. Water during regrowth.',
+  brunnera: 'After the spring flowers fade, remove spent stalks to limit seedlings. Leave healthy foliage. Clear dead leaves before new growth starts.',
+  salvia: 'Identify the species. For herbaceous salvias, snip spent spikes to the next leafy pair after bloom. Leave woody types intact until spring regrowth shows.',
+  viola: 'Pinch spent flower stems at their base as blooms fade. Shorten leggy stems above leafy growth and water during recovery.',
+  'trailing-fuchsia': 'Pinch soft tips in spring for branching. Remove faded flowers during summer. Confirm hardiness before winter and shelter tender plants before frost.',
+  bergenia: 'Trim winter-damaged leaves at their base before spring flowers. Cut spent stalks after bloom. Keep the evergreen center and surface rhizomes intact.',
+  'moss-phlox': 'Once the spring display ends, lightly trim flowering tips above green growth. Avoid cutting into bare woody stems.',
+};
+const springBulb = /^(crocus-|narcissus-|ipheion-|muscari-|striped-squill|white-camassia)/;
 export function careLink(id) {
-  const g = guideFor(id);
-  return g
-    ? `<button class="profile-care" data-guide="${id}">${icon('Sprout', 20)}<span>Garden care<small>${g.windows.map((w) => kinds[w.kind] + ' · ' + range(w.months)).join('  /  ')}</small></span>${icon('ChevronRight', 17)}</button>`
-    : '';
+  const guide = guideFor(id);
+  const bulb = springBulb.test(id);
+  const info = bulb
+    ? 'Mow around each patch while any leaves are green. Leaves use sunlight to refill the bulb or corm for next year’s flowers. Never tie or cut them green. Mow over a patch only once its leaves have yellowed and collapsed naturally, often six weeks or more after bloom.'
+    : guide?.note || referenceCuts[id];
+  if (!info) return '';
+  const title = bulb ? 'When can I mow?' : id === 'hydrangea' ? 'Should I cut it back?' : 'When and how to cut';
+  const first = guide?.windows[0];
+  return `<section class="profile-steps">
+    <h3>${title}</h3><p>${esc(info)}</p>
+    ${guide ? `<p><b>${range(first.months)} · ${esc(first.title)}</b></p>
+      <p>${esc(first.when)} ${esc(first.how)}</p><p><b>Limit</b> · ${esc(first.limit)}</p>
+      ${guide.windows.slice(1).map(w => `<details><summary>${range(w.months)} · ${esc(w.title)}</summary>
+        <p>${esc(w.when)} ${esc(w.how)}</p><p><b>Limit</b> · ${esc(w.limit)}</p></details>`).join('')}
+      <button class="profile-care" data-guide="${id}">${icon('Sprout', 19)}
+        <span>${id === 'hydrangea' ? 'See cuts by hydrangea type' : 'Full care guide & reminders'}</span>${icon('ChevronRight', 16)}</button>` : ''}
+  </section>`;
 }
 
 // A review is a decision for the year. It never means that fertilizer is required.

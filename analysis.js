@@ -74,7 +74,7 @@ function analysisNav() {
     ${
       monthly
         ? monthBar()
-        : `<div class="study-head"><h1>${esc(areaName(S.area))}</h1>
+        : S.tab === 'seasons' ? '' : `<div class="study-head"><h1>${esc(areaName(S.area))}</h1>
       <button class="text" data-tab="snapshot">${icon('ArrowLeft', 16)} By month</button></div>`
     }
     <div class="analysis-pickers">

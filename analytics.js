@@ -1,4 +1,4 @@
-import { areaName, D, esc, flowerPaint, icon, link, local, plant, state as S, view } from './ui.js';
+import { areas, safety, areaName, D, esc, flowerPaint, icon, link, local, plant, state as S, view } from './ui.js';
 import {
   established,
   monthName,
@@ -55,153 +55,260 @@ function matrix(year, base) {
     })
     .join('');
   return `<div class="metric-matrix"><div class="metric-row metric-month"><span>Month</span>${head}</div>${rows}
-    <p>Shading compares months within each row. A dash means no matching estimate.${year !== base ? ' Gold corners show added plants, including repeats of a color, layer or texture.' : ''}</p></div>`;
+    <p>Darker means more within a row. A dash means no estimate.${year !== base ? ' Gold corners show added plants, including repeats of a color, layer or texture.' : ''}</p></div>`;
 }
 
-export function gardenStory(row, year, key, notes) {
-  const has = (id) => row.profiles.has(plant(id));
-  const hasGroup = (name) => row.groups.has(name);
-  const active = (test) => {
-    const hits = year.flatMap((r, i) => (test(r[key]) ? [i + 1] : []));
-    return hits.length ? range(hits) : '';
-  };
-  const multiple = (name) => row.groups.get(name)?.length > 1;
-  switch (key) {
-    case 'bloom': {
-      if (S.tab !== 'plan' && row.count && notes.length)
-        return `${plural(notes.length, 'bloom record')} in ${monthName(S.focus)} across the journal. Compare the dated flowers below with the monthly estimate.`;
-      const single = active((r) => r.count === 1);
-      return single
-        ? 'One profile carries the display in ' +
-            single +
-            '. A short flowering spell could leave part of that month quiet.'
-        : 'The bloom calendar counts varieties and groups. A single large shrub can still dominate a bed.';
-    }
-    case 'color': {
-      const repeated = [...row.groups.keys()].filter(multiple);
-      const matches = simultaneous(notes);
-      if (has('azalea') && S.area === 'Backyard') {
-        const peak = notes.find(
-          (n) => n.peak && n.plant === 'azalea' && n.colors?.includes('pink'),
-        );
-        if (peak) {
-          const together = matches.find(
-            (n) => n.date === peak.date && n.color === 'pink' && n.ids.has('azalea'),
-          );
-          return together
-            ? `The azalea shared its peak pink with ${[...together.ids]
-                .filter((id) => id !== 'azalea')
-                .map((id) => plant(id).name)
-                .join(', ')} on ${peak.date}.`
-            : `The azalea peaked on ${peak.date}. No second pink plant was recorded here on the same day.`;
-        }
-      }
-      if (matches.length) {
-        const match = matches[0];
-        return `Your notes show ${match.color} on ${match.ids.size} plants in ${match.area} on ${match.date}.`;
-      }
-      if (has('azalea') && S.area === 'Backyard')
-        return 'You saw only the azalea’s pink at peak. The dogwood shares a calendar window, but the exact overlap is still open.';
-      if (repeated.length)
-        return (
-          'Possible repeats in ' +
-          repeated.join(', ') +
-          '. ' +
-          (S.area === 'all'
-            ? 'These may be in different beds.'
-            : 'A dated sighting of both plants can confirm a pairing.')
-        );
-      return 'One big splash of color can outweigh several small flowers. The size of the display is still unknown.';
-    }
-    case 'height':
-      return row.count > 1
-        ? 'Flowering spans more than one layer. Look at the lowest and highest together to see what bridges the gap.'
-        : 'A low drift and a taller flowering shrub can create contrast even if they share a color.';
-    case 'scent': {
-      const flowers = active((r) => [...r.groups.keys()].some((k) => k.endsWith('blossom')));
-      if (has('sweet-box'))
-        return 'Christmas box can perfume the shaded side passage in winter. Its exact spot by the driveway is still tentative.';
-      if (hasGroup('Aromatic leaves') && row.groups.size === 1)
-        return 'This month’s scent comes from foliage. It is easiest to notice beside a path, where leaves get brushed.';
-      if (flowers)
-        return (
-          'Estimated scented blossom in ' +
-          flowers +
-          '. Wind and shelter can make the same shrub smell stronger near a door.'
-        );
-      return 'Flower color alone says little about scent. The fragrance of many roses, azaleas and rhododendrons depends on the cultivar.';
-    }
-    case 'food': {
-      const fruit = active((r) => r.groups.has('Orchard fruit') || r.groups.has('Berries & vines'));
-      if (fruit)
-        return (
-          'Fruit picking could span ' +
-          fruit +
-          '. Compare that run with the herb season to spot the change from leaves to fruit.'
-        );
-      if (has('rosemary'))
-        return 'Rosemary stretches the herb season into winter. A picking window can include small snips even when growth has slowed.';
-      return 'The harvest calendar estimates when a crop might be ready. Only weighed harvests contribute to your yield record.';
-    }
-    case 'texture':
-      if (hasGroup('Bold') && (hasGroup('Fine') || hasGroup('Divided')))
-        return `${row.groups.get('Bold')[0].name} brings broad leaves, while ${(row.groups.get('Divided') || row.groups.get('Fine'))[0].name} adds finer detail. The contrast works best in one sightline.`;
-      if (has('japanese-maple'))
-        return 'The maple’s divided leaves stand out against the solid face of the stone wall. A broad leaf nearby would echo that contrast.';
-      return 'Texture comes from the scale and shape of foliage. A single leaf shape can unify a border, while a contrasting shape draws the eye.';
-    case 'forage': {
-      const nectar = active((r) => [...r.groups.keys()].some((k) => k.startsWith('Nectar')));
-      return (
-        (!nectar
-          ? 'No likely nectar window recorded here.'
-          : 'Possible nectar in ' + nectar + '.') +
-        ' Double flowers can hide the center from visitors, so flower count alone can overstate the food supply.'
+export function colorStory(row, notes) {
+  const has = id => row.profiles.has(plant(id));
+  const multiple = name => row.groups.get(name)?.length > 1;
+
+  const repeated = [...row.groups.keys()].filter(multiple);
+  const matches = simultaneous(notes);
+  if (has('azalea') && S.area === 'Backyard') {
+    const peak = notes.find(
+      (n) => n.peak && n.plant === 'azalea' && n.colors?.includes('pink'),
+    );
+    if (peak) {
+      const together = matches.find(
+        (n) => n.date === peak.date && n.color === 'pink' && n.ids.has('azalea'),
       );
-    }
-    case 'evergreen': {
-      if (row.count && row.groups.size > 1)
-        return `${[...row.groups.values()].map((ps) => ps[0].name).join(' · ')}. These carry ${row.groups.size} different leaf textures into winter.${S.area === 'all' ? ' Compare beds to see where they occur together.' : ''}`;
-      const resting = year.filter((r) => !r.bloom.count).length;
-      return resting && row.count
-        ? `Persistent foliage helps hold the view together through ${plural(resting, 'month')} without a recorded bloom window.`
-        : 'A low fern and a tall conifer contribute different shapes even when neither is in flower. The winter baseline stays constant across the year.';
+      return together
+        ? `The azalea shared its peak pink with ${[...together.ids]
+            .filter((id) => id !== 'azalea')
+            .map((id) => plant(id).name)
+            .join(', ')} on ${peak.date}.`
+        : `The azalea peaked on ${peak.date}. No second pink plant was recorded here on the same day.`;
     }
   }
+  if (matches.length) {
+    const match = matches[0];
+    return `Your notes show ${match.color} on ${match.ids.size} plants in ${match.area} on ${match.date}.`;
+  }
+  if (has('azalea') && S.area === 'Backyard')
+    return 'You saw only the azalea’s pink at peak. The dogwood shares a calendar window, but the exact overlap is still open.';
+  if (repeated.length)
+    return (
+      'Possible repeats in ' +
+      repeated.join(', ') +
+      '. ' +
+      (S.area === 'all'
+        ? 'These may be in different beds.'
+        : 'A dated sighting of both plants can confirm a pairing.')
+    );
+  return 'One big splash of color can outweigh several small flowers. The size of the display is still unknown.';
 }
 
-function highlight(year, base, notes, total) {
-  const key = S.metric;
-  const metric = metrics[key];
+const meaning = {
+  bloom: 'Plant types in flower. A drift of one variety counts once.',
+  color: 'Different flower colors. Three pink plants still count as one color.',
+  height: 'Bands of flowering plants by height. Under 1 ft, 1–3 ft, 3–8 ft and 8 ft or taller. Uses measured heights or estimated mature midpoints.',
+  scent: 'Plants with scented flowers or aromatic leaves. Leaves usually need a touch.',
+  food: 'Crops in their picking window. Each crop counts once, regardless of yield. Confirm identity before eating.',
+  texture: 'Leaf shapes on view. Fine sprays, simple leaves, large bold leaves or divided foliage.',
+  forage: 'Plants likely to offer nectar or pollen. Visits need a sighting.',
+  evergreen: 'Plant types expected to hold foliage through winter. The number stays constant.',
+};
+const roles = {
+  bloom: 'flowers', color: 'flower colors', height: 'flowering layers', scent: 'fragrance',
+  food: 'edibles', texture: 'foliage contrast', forage: 'pollinator food', evergreen: 'winter foliage',
+};
+const season = (year, key, p) =>
+  year.flatMap((r, i) => r[key].profiles.has(p) ? [i + 1] : []);
+const missed = (year, key) => year.flatMap((r, i) =>
+  r[key].count && (key !== 'scent' || [...r.scent.groups.keys()].some(g => g.endsWith('blossom')))
+    ? [] : [i + 1]);
+
+// Each name links to the same profile as Encyclopedia. Use the actual metric's
+// windows (including foliage and picking holds), not a default bloom date.
+function seasonRows(v, year, key, row, inactive) {
+  const groups = new Map();
+  const records = established(D);
+  for (const month of year) {
+    for (const [name, plants] of month[key].groups) {
+      for (const p of plants) {
+        if (row.profiles.has(p) === inactive) continue;
+        if (!groups.has(name)) groups.set(name, new Set());
+        groups.get(name).add(p);
+      }
+    }
+  }
+  return [...groups].map(([name, plants]) => {
+    const lines = [...plants].map(p => {
+      const tentative = S.area !== 'all' && records.some(r =>
+        r.plant_id === p.id && plantedHere(r, S.area) && r.location_status === 'tentative');
+      const status = !v.base.has(p.id) ? 'Projected' : tentative ? 'Likely location' : '';
+      const timing = range(season(year, key, p));
+      return `<div>${link(p)}<span>${status ? '<small>' + status + '</small>' : ''}${timing}</span></div>`;
+    });
+    return `<div class="season-rows"><b>${mark(name)}${esc(name[0].toUpperCase() + name.slice(1))}</b>${lines.join('')}</div>`;
+  }).join('');
+}
+
+export function metricReading(v, year, key, base = year) {
   const row = year[S.focus - 1][key];
-  const { peak, covered, gaps, max } = summary(year, key);
+  const current = monthName(S.focus);
+  const kind = observationKinds[key];
+  const notes = kind ? observationsFor([...D.observations, ...local.notes], S.area, S.focus, kind) : [];
+  const gaps = missed(year, key);
+  const missing = key === 'scent' ? 'No scented bloom estimated' : 'No estimate';
   const existing = base[S.focus - 1][key];
-  const prev = existing.count;
-  const repeats = metric.diversity
-    ? [...row.groups].flatMap(([name, ps]) => {
-        const count = existing.groups.get(name)?.length;
-        return count && ps.length > count
-          ? [name + ' · ' + count + ' → ' + ps.length + ' profiles']
-          : [];
-      })
-    : [];
-  const changed = year.flatMap((m, i) =>
-    m[key].profiles.size > base[i][key].profiles.size ? [i + 1] : [],
-  );
-  const story = total
-    ? gardenStory(row, year, key, notes)
-    : 'This area has no assigned profiles in this view. Its seasons are still unknown.';
-  return `<section class="metric-highlight" aria-live="polite">
-    <small>${monthName(S.focus)} · ${metric.label}</small>
-    <h3><strong>${row.count}</strong> ${unit(row.count, metric.unit)}</h3>
-    ${year === base ? '' : `<b>${prev} existing → ${row.count} projected</b>`}
-    ${repeats.length ? `<p class="metric-repeats">${esc(repeats.join(' / '))}</p>` : ''}
-    <p>${esc(story)}</p>
-    <dl><div><dt>Across the year</dt><dd>${covered.length} of 12 months</dd></div>
-    ${max ? `<div><dt>${peak.length === 12 ? 'Steady' : 'Peak · ' + max}</dt><dd>${range(peak)}</dd></div>` : ''}
-    ${gaps.length ? `<div><dt>No estimate</dt><dd>${range(gaps)}</dd></div>` : ''}
-    ${changed.length ? `<div><dt>Plan adds to</dt><dd>${range(changed)}</dd></div>` : ''}</dl>
+  const repeats = metrics[key].diversity ? [...row.groups].flatMap(([name, ps]) => {
+    const count = existing.groups.get(name)?.length;
+    return count && ps.length > count ? [name + ' · ' + count + ' → ' + ps.length + ' profiles'] : [];
+  }) : [];
+  const later = seasonRows(v, year, key, row, true);
+  const inPlan = S.tab === 'plan';
+  const elsewhere = key === 'scent' ? 'Other scent sources' : key === 'food' ? 'Other harvests' : 'Other plants';
+  const selected = row.count ? seasonRows(v, year, key, row, false)
+    : `<p>No ${roles[key]} estimated here in ${current}.</p>`;
+  return `<section class="reading-detail">
+    <p class="metric-key">${meaning[key]}</p>
+    ${base === year ? '' : `<b>${existing.count} existing → ${row.count} projected</b>
+      ${repeats.length ? `<p>${esc(repeats.join(' / '))}</p>` : ''}`}
+    ${selected}
+    ${key === 'color' && row.count ? `<p>${esc(colorStory(row, notes))}</p>` : ''}
+    ${later ? `<details class="rest-year" data-keep="rest-${key}" ${!row.count || ['food','scent'].includes(key) ? 'open' : ''}>
+      <summary>${elsewhere} this year</summary>${later}</details>` : ''}
+    ${row.other.size ? `<details class="metric-extra" data-keep="extra-${key}" ${key === 'scent' ? 'open' : ''}>
+      <summary>${key === 'forage' ? 'Habitat & uncertain flowers' : key === 'scent' ? 'Check these for scent · excluded from count' : 'What’s excluded'}</summary>
+      ${groupRows(row.other, v)}</details>` : ''}
+    <div class="opportunity">
+      <span>${gaps.length ? missing + ' · ' + range(gaps) : 'Estimates cover all 12 months'}</span>
+      ${inPlan ? '' : `<button class="text" data-ideas-for="${key}">Ideas for ${roles[key]} in ${current} ${icon('ArrowRight', 15)}</button>`}
+    </div>
+    ${inPlan ? monthIdeas(v, row) + daphneTrial() : recordPanel(kind, notes)}
   </section>`;
 }
+
+// Optional experiments are restricted to this garden's suggested locations.
+// Validate the month against the same computation as the chart before showing one.
+const additionalSites = {
+  'daphne-odora': ['Backyard', 'Backyard foundation beds', 'Cherry tree border', 'Opposite curved border', 'Back path', 'Raised retaining wall'],
+  thyme: ['Backyard', 'Vegetable garden'],
+  'ipheion-alberto-castillo': ['Flowering lawn', 'Cherry tree border', 'Opposite curved border'],
+  'narcissus-thalia': ['Cherry tree border', 'Opposite curved border', 'Backyard'],
+};
+const siteTests = {
+  'daphne-odora': 'Only in sheltered bright partial shade with excellent drainage, away from play and pets. Toxic if eaten.',
+  thyme: 'Test one pot on a sunny, freely draining edge. Brush the leaves to release their scent.',
+  'ipheion-alberto-castillo': 'Check your stock first. Use a bright patch that can stay unmown until leaves die back.',
+  'narcissus-thalia': 'Check your stock first. Try a bright pocket away from pets and food beds. Bulbs are toxic if eaten.',
+};
+function experiment(key, m, area) {
+  const site = D.design.areas[area];
+  if (!site) return '';
+  const v = view(area, 'planted');
+  const here = monthlyMetrics(v, area, m)[key];
+  const options = trialOptions(D).filter(e => !e.candidate_locations || e.candidate_locations.includes(area));
+  const picks = [];
+  for (const { plant_id: id } of options) {
+    const reason = site.ideas[id] || (additionalSites[id]?.includes(area) && siteTests[id]);
+    if (!reason || v.base.has(id) || (local.trials[id] && local.trials[id] !== area)) continue;
+    const p = plant(id);
+    const plan = inventory(D, area, 'planned', { ...local.trials, [id]: area });
+    const row = monthlyMetrics(plan, area, m)[key];
+    if (!row.profiles.has(p)) continue;
+    const groups = [...row.groups].flatMap(([name, list]) => list.includes(p) ? [name] : []);
+    const gain = Number(groups.some(name => !here.groups.has(name))) + (key === 'scent' && !groups.includes('Aromatic leaves') ? 2 : 0);
+    const timing = range(season(calendarMetrics(plan, area), key, p));
+    picks.push({ gain, html: `<article><b>${link(p)}</b> · ${timing}
+      <small>${esc(groups.join(' / '))} · Plant ${range(p.calendar.planting)}</small>
+      <p>${esc(reason)}</p>${safety(id) && !siteTests[id] ? `<p>${esc(safety(id))}</p>` : ''}
+      <button class="outline" data-site="${esc(area)}" data-test-here="${id}" data-measure="${key}" data-when="${m}">${local.trials[id] ? 'View trial' : 'Try in plan'} ${icon('ArrowRight',14)}</button>
+    </article>` });
+  }
+  return picks.sort((a,b) => Number(b.gain) - Number(a.gain)).slice(0,3).map(item => item.html).join('');
+}
+
+function fieldIdea(key, m, area) {
+  const shade = ['Full-shade side yard','Back path','Raised retaining wall'].includes(area);
+  const winter = [11,12,1,2].includes(m);
+  if (key === 'scent') {
+    if (winter) return 'For winter scent, smell flowering Christmas box at a nursery. Try a pot in sheltered, well-drained shade off the path. Check how far its scent carries before planting.';
+    if ([3,4,5].includes(m)) return 'Try a pot of fragrant sweet violets in light shade. Smell the flowers first and keep runners contained. Check that they are still open in your target week.';
+    return shade
+      ? 'On a brighter shaded edge, smell a fragrant hosta in bloom before choosing one. Keep hostas out of reach of dogs and cats. Most hostas have little scent.'
+      : 'For scent on touch, try a potted herb by a sunny path. For perfume in the air, smell a flowering plant from a few steps away during the target week.';
+  }
+  if (key === 'food') {
+    if (['Roadside border','Carport trough','Carport baskets'].includes(area))
+      return 'Check splash, runoff and light before growing food here. Only consider a clean, food-safe planter away from traffic spray and car fluids. Use fresh potting mix.';
+    if (winter) return 'For winter leaves, start mâche in late summer in a bright, clean planter. Protect it from slugs and heavy rain. Aim for plants already established before daylight drops.';
+    if (shade) return 'Check light after leaf-out. Try a pot of parsley in the brightest pocket with steady moisture. In deep shade, move the pot to light and keep this bed for foliage.';
+    return 'Try loose-leaf lettuce in a clean planter with morning sun. Sow small batches about a fortnight apart, starting 4–6 weeks before your target harvest. Shade it from summer heat.';
+  }
+  return {
+    bloom: 'Visit a nursery during this exact week and test a flowering pot in an open pocket. Match light, drainage and mature spread before committing.',
+    color: 'Take a picture from one viewpoint at peak bloom. Repeat one visible color lower down using a pot in flower on the same day.',
+    height: 'Mark the heights of flowers already visible. Hold a flowering pot at the missing level and check the sightline before filling it.',
+    texture: 'Compare a broad leaf with the smallest leaf already in view. Try a potted fern beside a leafy mass in shade, or fine grass on a sunny edge.',
+    forage: 'Try a single open flower with a visible center. Count visits over ten minutes on a warm, still day before repeating it.',
+    evergreen: 'Photograph the bed in winter. Test a small evergreen in a bare spot and check the mature width against emerging bulbs.',
+  }[key];
+}
+
+// The guide's first-year picking dates differ from mature plant profiles.
+// Only its named beds qualify. Shared atlas numbers do not imply a shared crop.
+const edibleSites = {
+  'Flowering lawn': [1, 'Use the sunny outer curve, away from lawn treatments, bulbs and pet access.'],
+  'Cherry tree border': [2, 'Use clean boxes on the bright perimeter with their own drip. Keep off the tree roots.'],
+  'Carport trough': [3, 'Keep Trout Run ornamental. Use separate garden-side boxes only if safe from exhaust, roof runoff and road spray.'],
+  'Vegetable garden': [4, 'Use the sunny beds above the maple wall. Keep garlic away from pets.'],
+  'Back herb garden': [5, 'Use the sunny dry lip and a separate chive pot away from dogs and bulbs.'],
+  Patio: [6, 'Use movable containers with 6–8 hours of sun. Protect pets from tomato foliage and unripe fruit.'],
+  'Full-shade side yard': [7, 'Try two raised trays on drip in the brightest spot right of the driveway. Keep them clear of iris and bulbs. Move them if seedlings stretch.'],
+  'Back path': [8, 'Use a stable landing off the path. Keep water off the bank and leave the vines intact.'],
+  'Lower rose garden': [9, 'Only use a sunny, untreated strip clear of drift and systemic rose treatments.'],
+  'Roadside border': [10, 'Use clean raised containers well away from traffic dust, splash and runoff. Skip this site if unsure.'],
+  'Raised retaining wall': [11, 'Use removable trays only on firm ground beyond the maple roots. Leave the wall cap and drainage clear.'],
+  Backyard: [12, 'Use labeled boxes on the sunny side of the lawn, away from toxic azalea and rhododendron foliage and clear of dogwood roots.'],
+};
+function guideHarvest(area, m) {
+  const site = edibleSites[area];
+  const orders = D.guide_orders.guides['edibles-2027']?.orders;
+  if (!site || !orders) return '';
+  const [zone, caution] = site;
+  const matches = orders.filter(r => {
+    if (!r.zones[zone] || !r.pick) return false;
+    const [a, b = a] = r.pick;
+    return b < a ? m >= a || m <= b : m >= a && m <= b;
+  });
+  if (!matches.length) return '';
+  const list = matches.map(r => {
+    const [a,b] = r.pick;
+    const year = r.followingYear ? '2028' : b < a ? '2027–28' : '2027';
+    return `<article><b>${esc(r.name)}</b>
+      <small>Pick ${months[a-1]}${b ? '–' + months[b-1] : ''} ${year} · Order ${months[r.month-1]} 2027</small>
+      <p>${esc(r.plant)}${r.id === 'D' ? ' · First-year crop may be light' : ''}</p></article>`;
+  }).join('');
+  return `<section class="guide-harvest"><h3>From your 2027 edible plan · #${zone}</h3>
+    <p>${esc(caution)}</p>${list}
+    <button class="outline" data-guide-plan="edibles-2027" data-buy-zone="${zone}">Shop the guide for #${zone} ${icon('ArrowRight',14)}</button>
+    <p><small>Proposed sowing dates and estimated harvests. Check the site and availability first.</small></p>
+    </section>`;
+}
+
+export function gapIdeas(key, m, area = S.area) {
+  const year = calendarMetrics(view(area, 'planted'), area);
+  const row = year[m - 1][key];
+  const gaps = missed(year, key);
+  const guide = key === 'food' ? guideHarvest(area, m) : '';
+  const ideas = guide ? '' : experiment(key, m, area);
+  return `<div class="gap-ideas">
+    <small class="kicker">Suggestions · ${esc(areaName(area))}</small>
+    <h2>${monthName(m)} · ${roles[key]}</h2>
+    <p>${row.count ? 'Estimated here · ' + esc([...row.profiles].map(p => p.name).join(', ')) :
+      'No matching estimate. Check what’s actually here before you buy.'}</p>
+    ${gaps.length ? `<h3>${key === 'scent' ? 'Months without a scented flower estimate' : 'Months without an estimate'}</h3>
+      <div class="gap-months">${gaps.map(n => `<button data-site="${esc(area)}" data-gap="${key}" data-when="${n}" aria-pressed="${m === n}">${months[n-1]}</button>`).join('')}</div>` : ''}
+    ${guide || (ideas ? `<p>These ideas fit the estimated window. Trials change your plan and may add shopping suggestions. Your planted inventory stays the same.</p>${ideas}` :
+      `<h3>${area === 'all' ? 'Choose an area for planting trials' : 'A small test for this spot'}</h3>
+      <p>${esc(fieldIdea(key,m,area))}</p>
+      <small>Verify the plant, site and safety for children and pets. This idea is outside the forecast.</small>
+      ${area === 'all' ? `<label>Area<select id="ideaArea" data-measure="${key}" data-when="${m}">${areas('all')}</select></label>` : ''}`)}
+    </div>`;
+}
+
 
 const textureMarks = {
   Fine: '<path d="M3 22Q9 11 23 4M7 17L6 9M11 13L11 5M15 10L16 3M7 17L16 18M11 13L20 14M16 9L23 9"/>',
@@ -283,7 +390,6 @@ function compareAreas(mode) {
     ${byArea.slice(0, show).map(button).join('')}
     ${!show ? '<p>No area has a matching estimate. Some records are garden-wide only.</p>' : ''}
     <details><summary>${byArea.length - show} more areas</summary>${byArea.slice(show).map(button).join('')}</details>
-    ${S.area !== 'all' ? '<button class="text" data-compare-area="all">View whole garden ' + icon('ArrowRight', 15) + '</button>' : ''}
     <small>Shared plantings can appear in more than one bed. Tentative locations are included. Whole-garden totals also include unplaced profiles.</small>
   </section>`;
 }
@@ -321,7 +427,7 @@ function monthIdeas(v, row) {
 }
 
 function daphneTrial() {
-  if (S.metric !== 'scent' || S.tab !== 'plan' || S.mode !== 'planned') return '';
+  if (![2,3].includes(S.focus) || !additionalSites['daphne-odora'].includes(S.area) || S.metric !== 'scent' || S.tab !== 'plan' || S.mode !== 'planned') return '';
   const where = local.trials['daphne-odora'];
   const placed = where === S.area;
   return `<section class="hint">
@@ -342,39 +448,21 @@ export function analytics(v) {
   const metric = metrics[key];
   const year = calendarMetrics(v, S.area);
   const base = mode === 'planted' ? year : calendarMetrics(view(S.area, 'planted'), S.area);
-  const row = year[S.focus - 1][key];
-  const kind = observationKinds[key];
-  const notes = kind
-    ? observationsFor([...D.observations, ...local.notes], S.area, S.focus, kind)
-    : [];
-  const where = esc(areaName(S.area));
-  const label = { planted: 'Existing plants', purchased: 'With purchases', planned: 'Full plan' }[
-    mode
-  ];
-  const empty = v.plants.length
-    ? 'No matching estimate for this month.'
-    : 'No plants assigned in this view.';
-  const extra = row.other.size
-    ? `<details class="metric-extra" ${!row.count || key === 'forage' ? 'open' : ''}>
-    <summary>${key === 'forage' ? 'Habitat & uncertain flowers' : 'Outside the count'}</summary>
-    ${key === 'forage' ? '<p>Woody cover and ground shelter may offer refuge. Hollow or pithy stems can support nesting if left standing. These are year-round habitat possibilities.</p>' : ''}
-    ${groupRows(row.other, v)}</details>`
-    : '';
+  const label = { planted: 'Existing plants', purchased: 'With purchases', planned: 'Full plan' }[mode];
   return `<section class="metrics" style="--tone:${metric.ink}">
     <div class="metrics-heading">
-      <div><small>${label} · ${where}</small><h2>Year at a glance</h2></div>
+      <div><small>${label} · ${esc(areaName(S.area))}</small><h2>Year at a glance</h2></div>
       <button class="text" data-tab="${S.tab === 'plan' ? 'seasons' : 'plan'}">${S.tab === 'plan' ? 'Back to existing' : 'Compare plan'} ${icon('ArrowRight', 15)}</button>
     </div>
-    <p>Select a row or month to see the plants behind each estimate.</p>
-    <div class="metric-top">${matrix(year, base)}${highlight(year, base, notes, v.plants.length)}</div>
-    <div class="metric-bottom">
-      <div><div class="metric-nav"><h3>${metric.title} · ${months[S.focus - 1]}</h3>
-        <button aria-label="Previous month" data-month-step="-1">${icon('ChevronLeft', 16)}</button>
-        <button aria-label="Next month" data-month-step="1">${icon('ChevronRight', 16)}</button></div>
-        <p>${metric.note}</p>
-        ${row.count ? groupRows(row.groups, v) : `<p class="metric-zero">${empty}</p>`}
-        ${extra}${monthIdeas(v, row)}${daphneTrial()}${mode === 'planted' ? recordPanel(kind, notes) : ''}
-      </div>
-      ${compareAreas(mode)}
-    </div></section>`;
+    <p>Tap a cell for plants and dates. Colors, heights and leaf forms count groups. Other rows count plant types.</p>
+    <div class="year-reading">${matrix(year, base)}
+      <section class="year-selection" aria-live="polite">
+        <div class="metric-nav"><h3>${metric.title} · ${months[S.focus - 1]}</h3>
+          <button aria-label="Previous month" data-month-step="-1">${icon('ChevronLeft', 16)}</button>
+          <button aria-label="Next month" data-month-step="1">${icon('ChevronRight', 16)}</button></div>
+        ${metricReading(v, year, key, base)}
+      </section>
+    </div>
+    ${S.area === 'all' ? `<details data-keep="compare-areas"><summary>Compare garden areas</summary>${compareAreas(mode)}</details>` : ''}
+    </section>`;
 }

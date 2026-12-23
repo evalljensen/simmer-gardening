@@ -1,6 +1,6 @@
 # Simmer Gardens
 
-Start at [This month](https://evalljensen.github.io/simmer-gardening/#month) for the next job in this Seattle garden. [Analysis](https://evalljensen.github.io/simmer-gardening/#analysis) explains what to look for in the same month. Open the three-line menu for the rest of the garden. **Today** returns to the current month in Seattle.
+Start at [This month](https://evalljensen.github.io/simmer-gardening/#month) for the next job in this Seattle garden. [Analysis](https://evalljensen.github.io/simmer-gardening/#analysis) explains what to look for in the same month. Open the three-line menu for the rest of the garden. The calendar icon between the arrows returns to the current month in Seattle. Refresh and Note stay at the top. Other pages show a back arrow that restores the previous view in this tab.
 
 ## Common scenarios
 
@@ -12,6 +12,8 @@ Start at [This month](https://evalljensen.github.io/simmer-gardening/#month) for
 | Check before cutting or feeding | This month → Pruning or Feeding | The pruning guide includes timing and limits. A feeding review can end with skipping fertilizer. |
 | Buy for a specific bed | This month → Shopping | Start with open items for the selected month. Filter by PDF and zone. Reset filters to see other months. |
 | Plant a packet bought earlier | This month → Plant & sow | A checked PDF order appears during its planting window in the guide year. The checklist and inventory stay separate. Optional ideas remain outside the count. |
+| Find a gap | Analysis → Across the year | Choose an area and select a month in Fragrance or Harvest. Open Ideas and pick a month without an estimate. Guide proposals stay separate from the inventory. |
+| Find a specific trait | Encyclopedia → Explore by | Select Edible, Scented or Flower color to get a second filter. The inventory selector keeps references separate from planted entries. |
 | Find a plant or a bed | Menu → Garden atlas or Encyclopedia | Choose an area to analyze, or search by plant name for care instructions. |
 | Remember a thought or record evidence | Note or Journal → Add observation | Use a note for a wish. Use an observation for a dated sighting, scent or harvest. Export the notebook to move personal records between browsers. |
 
@@ -47,15 +49,16 @@ Open the resulting HTML in a current browser that supports import maps. The file
 - **My vision** holds goals, suggested directions and album studies. In the patio concept, compare four and six trees. The drawing shows relationships only. Actual tree counts, walnut species and safe setbacks need a site check.
 - **Planting plan** is the place to test changes. **+ Purchased** adds unplanted purchases. **Full plan** also includes definite intentions and local trials. Unassigned plants count only in the whole garden. An area's planting plan can move a purchased group between eligible locations. Research holds and uncertain stock are excluded.
 - **Height & layers** uses mature ranges. Silhouette height represents the range midpoint. Width is illustrative. Look up the listed spread before choosing spacing.
-- **Analysis → Across the year** compares eight dimensions for a selected bed or the whole garden. Color, height and texture count distinct groups. Bloom, fragrance, harvest, pollinators and evergreen structure count matching plant profiles. Shading scales within each row. Select a month to see the plants, exclusions and other areas. The seasonal tables are below the chart.
+- **Analysis → Across the year** compares eight dimensions for a selected bed or the whole garden. Color, height and texture count distinct groups. Bloom, fragrance, harvest, pollinators and evergreen structure count matching plant profiles. Shading scales within each row. Select a month to see plants, date ranges, exclusions and a link to ideas for that month. In Whole garden, open Compare garden areas to see other beds. The seasonal tables are below the chart.
 - **Compare plan** keeps the month and dimension selected. Gold corners identify additions, including a repeated pink flower in an existing color family. Dated flower observations provide evidence for actual overlap. Winter daphne is an optional trial with a toxicity warning. It stays outside the planted inventory.
 - **Estimates and evidence** come from separate sources. `traits.js` holds working horticultural estimates for scent, leaf shape, months in leaf, food groups, forage and shelter. `metrics.js` combines them with calendars, measured or estimated heights and foliage persistence. Conditional flower forms and unknowns stay outside the respective counts. These estimates cannot measure canopy cover, insect abundance, scent distance or yield.
 - **Journal** accepts pollinator visits, fragrance observations with an optional distance category and harvest weights in ounces. Analytics groups weights by year for the selected month and area. A blank weight leaves the yield unknown. These records never create tasks.
 - **This month** opens first. Check off a pruning job once for the whole window. Change which jobs appear using the reminder checkbox in each plant’s guide. Frost, irrigation, moisture and cleanup checks follow Seattle seasons. These are in-app prompts without live weather or camera data.
 - **Garden care** includes **Pruning**, **Feeding** and **Seasonal tasks**. Filter the pruning calendar by area, plant group, work type, month or search. Open a guide for timing cues, limits, technique, sources and care history. The encyclopedia links to the same guides. Tag individual specimens when logging cuts and feeding.
-- **Garden care → Library** contains twelve original illustrated essays about the plants and places in this garden. April’s bloom dates and August’s shade geometry are illustrative. The bookshelf credits the known March–May page numbers in Christine Allison’s 1995 edition. Earlier reading notes remain in Journal, including former reading tasks. Saved ideas remain in My vision.
+- **Garden care → Reading** contains twelve original illustrated essays about the plants and places in this garden. April’s bloom dates and August’s shade geometry are illustrative. The bookshelf credits the known March–May page numbers in Christine Allison’s 1995 edition. Earlier reading notes remain in Journal, including former reading tasks. Saved ideas remain in My vision.
 - **Feeding** suggests a single review per profile each year. A review can record a decision to skip. Check off the profile once you have considered all its plants. For split applications, follow the product label. Keep the amounts and dates in Journal.
-- **[Buying](https://evalljensen.github.io/simmer-gardening/#buying)** opens the same list from Calendar and Shopping. Choose the year, order month and zone. **All sources** combines scheduled PDF orders with calendar suggestions. Specific orders take the place of corresponding generic reminders. **Source** also lets you see just the garden calendar, all PDFs or a single guide. A checkbox covers every zone sharing the pack. The **Purchased** filter shows what you checked, while **Shopping → Inventory** keeps the original stock records.
+- **Calendar** starts with flowering. The selector beside the title also offers harvest, pruning, care, buying and planting ideas. Flower and harvest windows use existing plants until you turn on **Include plans**.
+- **[Buying](https://evalljensen.github.io/simmer-gardening/#buying)** opens the same list from Calendar and Shopping. Choose the year and order month. Open **Filter by zone or PDF guide** to narrow the list. **All sources** combines scheduled PDF orders with calendar suggestions. Specific orders take the place of corresponding generic reminders. **Source** also lets you see just the garden calendar, all PDFs or a single guide. A checkbox covers every zone sharing the pack. The **Purchased** filter shows what you checked, while **Shopping → Inventory** keeps the original stock records.
 - **Planting schedule** shows sowing and planting dates for your selected month, including orders made earlier. **Buying tools** lets you pick seed or starter reminders for This month and compare bulk prices. Nursery availability and discounts need confirmation.
 - **Journal → [A year of edibles](https://evalljensen.github.io/simmer-gardening/#journal/edibles-2027)** links to the [13-page edible plan](plans/edibles-2027.pdf) for all twelve numbered areas and three dog pen planters. Includes shared packet costs, harvest estimates and planting sketches.
 - **Journal → [Notes](https://evalljensen.github.io/simmer-gardening/#journal/notes)** shows dated notes and wishes first. Write a note using the original date, which defaults to today in Seattle. Entries written in the app stay in the current browser alongside observations, placements, growing methods and task checks. Export and import JSON to transfer these choices. Import replaces the local notebook after confirmation. Published notes are stored separately in `data/garden.json`. Wishes never change the planted inventory, survey evidence or shopping tasks.
@@ -63,6 +66,26 @@ Open the resulting HTML in a current browser that supports import maps. The file
 - **Journal → [Winter buying guide](https://evalljensen.github.io/simmer-gardening/#journal/winter-buying)** compares the first 11, original 28 and maximum 68 plants, with price sources, depth, light, space and buying advice for each map letter. Change the calculator’s quantities and prices for local quotes. Changes last until reload. The PDF and CSV keep the original estimates.
 - **Journal → [What to buy and when](https://evalljensen.github.io/simmer-gardening/#journal/nursery-guides)** opens the December 20, 2026 planting maps. Select an area for a closer view across seasons, or open, save and print one map per buying season. Each letter marks one proposed plant. Outlined letters are optional. The February order combines the original 28 plants with up to 40 extras. Spring includes the three potted peonies in May. Summer shows each bulb or corm as a dot for fall planting. Check space on site before buying. The December 19 files preserve the original quantities.
 - **Journal → [After the crocuses](https://evalljensen.github.io/simmer-gardening/#journal/after-the-crocuses)** opens the December 19, 2026 proposal for the five front areas. Click the entry title to bookmark it. The interactive plan saves its own quantities in this browser. The PDF and CSV preserve the original proposal. Published plans are included with the site and portable edition, separate from personal notebook exports and planted counts.
+
+## Export a journal note
+
+**Note → Save & export this note** downloads just the text, date, type and area as a JSON file. For an existing note, choose **Journal → Export** beside it. For a complete backup use **Journal → Back up notebook**. **Restore backup** accepts the full notebook and replaces local data after confirmation. A personal backup may contain private observations. Keep it outside the repository.
+
+### Optional GitHub pull request
+
+The public app saves locally. It never needs a GitHub token. To publish a chosen note, use Node 22.12 or newer in a trusted local checkout. Start with a local preview and check the wording, area and date.
+
+```sh
+node scripts/note-pr.mjs ~/Downloads/garden-note-YYYY-MM-DD.json
+```
+
+When you want the note in repository history, use an authenticated GitHub CLI with permission to push branches and open pull requests. Substitute your file path and repository.
+
+```sh
+node scripts/note-pr.mjs ~/Downloads/garden-note-YYYY-MM-DD.json --publish OWNER/REPO
+```
+
+This creates a branch from the latest `main`, inserts one note in `data/garden.json` and opens a pull request. It rejects full notebooks and duplicate entries. Anyone with repository access can read the branch even before merge. Publishing to a public repository makes the note public immediately. Check the pull request before merging. If GitHub blocks the pull request after the commit, the branch will still exist. The script leaves your local note in place.
 
 ## Files and privacy
 

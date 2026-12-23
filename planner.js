@@ -22,8 +22,7 @@ import {
   esc,
   options,
   monthOptions,
-  heading,
-  tabs,
+  sectionHeader,
   plant,
   external,
   stock,
@@ -322,7 +321,7 @@ function plantingCalendar({ plans, includeCalendar }) {
         add(link(plant(id)), (methods(id).includes(label) ? '✓ ' : '') + label, ms, colors[phase]);
     }
   }
-  return `<details class="buy-schedule"><summary>Planting schedule${m ? ' · ' + monthName(m) : ''}</summary>
+  return `<details class="buy-schedule" data-keep="schedule"><summary>Planting schedule${m ? ' · ' + monthName(m) : ''}</summary>
     <p class="muted">Guide dates show when to sow or plant. Calendar windows include alternative growing methods.</p>
     ${lines.size ? calendarHead(m) + [...lines].map(([name, tracks]) => `<h4>${name}</h4>${tracks}`).join('') :
       '<p>No timing recorded for this selection.</p>'}</details>`;
@@ -332,7 +331,7 @@ function buying() {
   const data = buyingRows(inPlan());
   return `<section class="buying">${buyingFilters(data.rows)}
     <div class="buy-tools">${plantingCalendar(data)}
-    <details><summary>Buying tools</summary>
+    <details data-keep="tools"><summary>Buying tools</summary>
       <p>Use the list to shop by order month. Open Planting schedule to see what goes in the ground. One check covers all zones sharing a pack. Checks stay in your notebook and leave planted counts unchanged.</p>
       <p>Prices exclude delivery and tax. Confirm availability and compare the two camas and triteleia proposals before combining guides.</p>
       ${methodsPanel()}${priceForm()}
@@ -345,17 +344,25 @@ export function calendar() {
     a = S.calendarArea,
     k = S.calendar,
     active = (ms) => ms?.length && (!m || ms.includes(m));
-  let h = calendarHeader('Calendar') +
-    tabs('calendar', [
-      ['buying', 'Buying'],
-      ['harvest', 'Harvest'],
-      ['flowering', 'Flowering'],
-      ['pruning', 'Pruning'],
-      ['care', 'Care'],
-      ['ideas', 'Ideas'],
-    ], k);
+  let h = sectionHeader('Calendar', 'calendar', [
+    ['flowering', 'Flowering'],
+    ['harvest', 'Harvest'],
+    ['pruning', 'Pruning'],
+    ['care', 'Seasonal care'],
+    ['buying', 'Buying'],
+    ['ideas', 'Planting ideas'],
+  ]);
   if (k === 'buying') return h + buying();
-  h += `<div class="controls"><select aria-label="Month" id="calendarMonth">${monthOptions(m)}</select><select aria-label="Area" id="calendarArea">${areas(a, true)}</select></div>`;
+  const windows = k === 'flowering' || k === 'harvest';
+  h += `<div class="plan-fields">
+    <label>Month<select id="calendarMonth">${monthOptions(m)}</select></label>
+    <label>Area<select id="calendarArea">${areas(a, true)}</select></label>
+    ${k === 'care' ? calendarHeader() : ''}
+  </div>`;
+  if (windows) h += `<div class="plan-summary">
+    <span>${S.calendarMode === 'planned' ? 'Striped = projected' : 'Estimated windows'}</span>
+    <label><input type="checkbox" id="preview-calendar" ${S.calendarMode === 'planned' ? 'checked' : ''}> Include plans</label>
+    </div>`;
   if (k === 'pruning') return h + pruningCalendar(m, a);
   if (k === 'care') h += generalCalendar(m, a, calendarYear());
   if (k === 'ideas') return h + ideas('calendar');
@@ -370,18 +377,6 @@ export function calendar() {
     body = [...lines].map(([name, tracks]) => `<h4>${name}</h4>${tracks}`).join('');
   } else {
     const v = view(a, S.calendarMode);
-    h +=
-      tabs(
-        'calendar-mode',
-        [
-          ['planted', 'In the garden'],
-          ['planned', 'Plan preview'],
-        ],
-        S.calendarMode,
-      ) +
-      (S.calendarMode === 'planned'
-        ? '<p class="muted">Stripes mark projected additions. Unallocated purchases and wishes appear in Unassigned.</p>'
-        : '<p class="muted">Estimated windows for existing plants. Dated sightings appear in Analysis and Journal.</p>');
     body = v.plants
       .filter((p) => active(p.calendar[k]) && (k !== 'harvest' || !v.harvestHolds.has(p.id)))
       .sort((p, q) => p.calendar[k][0] - q.calendar[k][0])
@@ -506,13 +501,12 @@ export function suppliers(id) {
   );
 }
 export function shopping() {
-  let h = (S.shop === 'buying' ? calendarHeader('Shopping') : heading('Shopping')) +
-    tabs('shop', [
-      ['buying', 'Buying'],
-      ['inventory', 'Inventory'],
-      ['ideas', 'Ideas'],
-      ['nurseries', 'Nurseries'],
-    ], S.shop);
+  let h = sectionHeader('Shopping', 'shop', [
+    ['buying', 'Buying list'],
+    ['inventory', 'Inventory'],
+    ['ideas', 'Ideas'],
+    ['nurseries', 'Nurseries'],
+  ]);
   if (S.shop === 'buying') return h + buying();
   if (S.shop === 'ideas') return h + ideas('shop');
   if (S.shop === 'nurseries')

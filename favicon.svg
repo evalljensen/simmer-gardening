@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="1024" height="1024" role="img" aria-label="April flower">
+<rect width="100" height="100" rx="22" fill="#123F36"/>
+
+<rect x="43.56" y="8.56" width="12.88" height="12.88" rx="1.8" fill="#ffc1cd"/>
+<rect x="29.56" y="22.56" width="12.88" height="12.88" rx="1.8" fill="#ffc1cd"/>
+<rect x="43.56" y="22.56" width="12.88" height="12.88" rx="1.8" fill="#ff93b6"/>
+<rect x="57.56" y="22.56" width="12.88" height="12.88" rx="1.8" fill="#ffc1cd"/>
+<rect x="15.56" y="36.56" width="12.88" height="12.88" rx="1.8" fill="#ffc1cd"/>
+<rect x="29.56" y="36.56" width="12.88" height="12.88" rx="1.8" fill="#ff93b6"/>
+<rect x="43.56" y="36.56" width="12.88" height="12.88" rx="1.8" fill="#ffcf68"/>
+<rect x="57.56" y="36.56" width="12.88" height="12.88" rx="1.8" fill="#ff93b6"/>
+<rect x="71.56" y="36.56" width="12.88" height="12.88" rx="1.8" fill="#ffc1cd"/>
+<rect x="29.56" y="50.56" width="12.88" height="12.88" rx="1.8" fill="#ffc1cd"/>
+<rect x="43.56" y="50.56" width="12.88" height="12.88" rx="1.8" fill="#ee5f88"/>
+<rect x="57.56" y="50.56" width="12.88" height="12.88" rx="1.8" fill="#ffc1cd"/>
+<rect x="15.56" y="64.56" width="12.88" height="12.88" rx="1.8" fill="#d3e88a"/>
+<rect x="43.56" y="64.56" width="12.88" height="12.88" rx="1.8" fill="#9bcd79"/>
+<rect x="71.56" y="64.56" width="12.88" height="12.88" rx="1.8" fill="#d3e88a"/>
+<rect x="29.56" y="78.56" width="12.88" height="12.88" rx="1.8" fill="#9bcd79"/>
+<rect x="43.56" y="78.56" width="12.88" height="12.88" rx="1.8" fill="#9bcd79"/>
+<rect x="57.56" y="78.56" width="12.88" height="12.88" rx="1.8" fill="#9bcd79"/>
+
+</svg>

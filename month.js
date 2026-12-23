@@ -2,7 +2,7 @@ import { D, state as S, local, esc, icon, areaName, plant, view, flowerPaint } f
 import { monthName, months } from './garden.js';
 import { calendarMetrics, monthlyMetrics, metrics, observationsFor } from './metrics.js';
 import { layers } from './balance.js';
-import { gardenStory, groupRows, observationKinds, recordPanel } from './analytics.js';
+import { colorStory, metricReading } from './analytics.js';
 import { monthlyPruning, careChecks } from './care.js';
 import { areaPhoto } from './survey.js';
 
@@ -11,7 +11,7 @@ export function monthBar() {
     <h1 aria-live="polite" aria-atomic="true">${monthName(S.month)} <span>${S.year}</span></h1>
     <div class="month-switch">
       <button id="previous-month" data-offset="-1" aria-label="Previous month">${icon('ChevronLeft', 20)}</button>
-      <button id="current-month" data-today aria-label="Return to this month">Today</button>
+      <button id="current-month" data-today aria-label="Return to this month" title="This month">${icon('CalendarDays', 18)}</button>
       <button id="next-month" data-offset="1" aria-label="Next month">${icon('ChevronRight', 20)}</button>
     </div>
   </div>`;
@@ -59,7 +59,7 @@ const labels = {
   bloom: ['In bloom', 'Flower2'],
   color: ['Flower colors', 'Flower2'],
   height: ['Heights in bloom', 'ChartNoAxesColumn'],
-  scent: ['Scent', 'Leaf'],
+  scent: ['Fragrance', 'Leaf'],
   food: ['Edibles to pick', 'Apple'],
   texture: ['Foliage texture', 'Trees'],
   forage: ['Pollinators', 'Sprout'],
@@ -92,15 +92,6 @@ function brief(k, row) {
       .filter((l) => list.includes(l))
       .map((l) => l.split(' · ')[1])
       .join(' · ');
-  if (k === 'scent') {
-    const leaves = row.groups.get('Aromatic leaves')?.length || 0;
-    return [
-      row.count > leaves ? 'Floral scents ' + (row.count - leaves) : '',
-      leaves ? 'Aromatic foliage ' + leaves : '',
-    ]
-      .filter(Boolean)
-      .join(' · ');
-  }
   if (k === 'texture') return list.join(' · ');
   const plants = names(row);
   return (
@@ -144,21 +135,13 @@ function yearStrip(k, year) {
 
 function metricDetail(k, v, year) {
   const row = year[S.focus - 1][k];
-  const kind = observationKinds[k];
-  const notes = kind
-    ? observationsFor([...D.observations, ...local.notes], S.area, S.focus, kind)
-    : [];
-  const story = row.count ? gardenStory(row, year, k, notes) : '';
   return `<details data-dimension="${k}" data-keep="metric-${k}" style="--tone:${metrics[k].ink}">
     <summary class="signal">${caption(k, row)}
       <strong>${row.count || '–'}</strong>${icon('ChevronRight', 16)}</summary>
     <div class="measure-content">
       ${yearStrip(k, year)}
-      ${story ? `<p>${esc(story)}</p>` : ''}
-      ${groupRows(row.groups, v)}
-      <small>${metrics[k].note}</small>
+      ${metricReading(v, year, k)}
       <button class="text more-link" data-snapshot="${k}" data-lens="seasons" data-site="${esc(S.area)}">Compare all months ${icon('ArrowRight', 14)}</button>
-      ${recordPanel(kind, notes)}
     </div>
   </details>`;
 }
@@ -188,7 +171,7 @@ function fieldCheck(v, year) {
     const notes = observationsFor([...D.observations, ...local.notes], S.area, m, 'Flowering');
     return [
       'Does the azalea have a match?',
-      gardenStory(row.color, year, 'color', notes),
+      colorStory(row.color, notes),
       action('Flowering', 'Log the azalea', 'azalea'),
     ];
   }

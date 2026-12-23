@@ -31,6 +31,9 @@ export const areas = (a, loose = false) =>
   );
 export const monthOptions = (m) =>
   options([[0, 'All year'], ...months.map((_, i) => [i + 1, monthName(i + 1)])], m);
+export const sectionHeader = (title, key, choices) =>
+  `<div class="section-head"><h1>${title}</h1>
+    <select id="${key}" aria-label="${title} view">${options(choices, state[key])}</select></div>`;
 export const tabs = (key, items, current) =>
   `<div class="tabs">${items.map(([id, label]) => `<button data-${key}="${id}" aria-pressed="${id === current}">${label}</button>`).join('')}</div>`;
 export const link = (p, label) =>
@@ -102,7 +105,7 @@ export const state = {
   metric: 'bloom',
   month: today.month,
   year: today.year,
-  calendar: 'buying',
+  calendar: 'flowering',
   calendarYear: 0,
   calendarMonth: 0,
   buyZone: 'all',
@@ -122,6 +125,8 @@ export const state = {
   ideaMonth: today.month,
   search: '',
   scope: 'all',
+  trait: 'all',
+  facet: 'all',
   ideaSearch: '',
   kind: 'all',
 };

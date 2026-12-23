@@ -76,6 +76,8 @@ const scripts = [
 const page = read('index.html')
   .replaceAll('icons.svg#', '#')
   .replace(/<link[^>]*rel="manifest"[^>]*>/, '')
+  .replaceAll('favicon.svg', 'data:image/svg+xml;base64,' + inline('favicon.svg'))
+  .replaceAll('apple-touch-icon.png', 'data:image/png;base64,' + inline('apple-touch-icon.png'))
   .replaceAll('icon.svg', 'data:image/svg+xml;base64,' + inline('icon.svg'))
   .replace(/<link[^>]*rel="stylesheet"[^>]*>/, () => '<style>' + read('style.css') + '</style>')
   .replace(
