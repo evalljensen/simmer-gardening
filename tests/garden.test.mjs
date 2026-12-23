@@ -51,9 +51,9 @@ test('each area has a working guide, and every idea has a placement, a profile a
 });
 test('repeated and shared records count once per profile, including foundation rosemary', () => {
   const v = inventory(d);
-  assert.equal(v.plants.length, 47);
-  assert.deepEqual(numbers(v), [1, 8, 20, 24, 20, 15, 8, 7, 2, 1, 0, 0]);
-  assert.deepEqual(numbers(inventory(d, cherry)), [0, 2, 4, 4, 2, 2, 1, 1, 0, 0, 0, 0]);
+  assert.equal(v.plants.length, 46);
+  assert.deepEqual(numbers(v), [1, 8, 19, 23, 19, 15, 8, 7, 2, 1, 0, 0]);
+  assert.deepEqual(numbers(inventory(d, cherry)), [0, 2, 4, 5, 3, 2, 1, 1, 0, 0, 0, 0]);
   assert.equal(inventory(d, 'Back herb garden').plants[0].id, 'rosemary');
   assert.equal(v.plants.filter((p) => p.id === 'rosemary').length, 1);
   assert.equal(inventory(d, 'Carport trough').plants.length, 0);
@@ -101,6 +101,8 @@ test('roadside groups and shared views do not increase garden totals', () => {
     [
       [null, 5, false],
       [road, 3, true],
+      ['Opposite curved border', 1, true],
+      ['Back path', 1, true],
     ],
   );
   assert.equal(inventory(d).plants.filter((p) => p.id === 'blueberry').length, 1);
@@ -156,7 +158,7 @@ test('the cherry combination is isolated from other trial placements and does no
     ],
   );
   assert.ok(!comparison(d, cherry, { geranium: 'Hillside' }).ids.includes('geranium'));
-  assert.equal(inventory(d, cherry).plants.length, 6);
+  assert.equal(inventory(d, cherry).plants.length, 7);
   assert.equal(comparison(d, 'Vegetable garden', {}).phase, 'harvest');
 });
 test('shopping and care respect specific years, crop methods and research holds', () => {
@@ -623,7 +625,8 @@ test('every established profile has a single care guide and feeding review, incl
   Object.assign(D, d);
   const existing = [...new Set(established(d).map((r) => r.plant_id))].sort();
   const { guides, sources } = d.care;
-  assert.deepEqual(guides.flatMap((g) => g.plants).sort(), existing);
+  const lastKnown = d.plantings.filter(r => r.status === 'unconfirmed').map(r => r.plant_id);
+  assert.deepEqual(guides.flatMap((g) => g.plants).sort(), [...existing, ...lastKnown].sort());
   assert.deepEqual(
     feedingRows(d)
       .flatMap((f) => f.plants)
@@ -659,7 +662,7 @@ test('month, group, area, work and variety filters retain only matching establis
   Object.assign(D, d);
   const ids = (filters) =>
     new Set(careRows(d, filters).flatMap((r) => r.profiles.map((x) => x.p.id)));
-  assert.equal(ids({ group: 'fruit' }).size, 13);
+  assert.equal(ids({ group: 'fruit' }).size, 12);
   assert.deepEqual(
     [...ids({ area: 'Lower rose garden', kind: 'main', month: 2 })],
     ['english-shrub-roses'],
@@ -667,7 +670,8 @@ test('month, group, area, work and variety filters retain only matching establis
   assert.deepEqual([...ids({ area: 'Lower rose garden', kind: 'main', month: 7 })], []);
   assert.deepEqual([...ids({ search: 'Blue Marlin', area: cherry })], ['crocus-blue-marlin']);
   assert.ok(ids({ area: 'Backyard' }).has('dogwood'));
-  assert.ok(ids({ area: 'unassigned' }).has('japanese-maple'));
+  assert.ok(!ids({ area: 'unassigned' }).has('japanese-maple'));
+  assert.ok(!ids({ area: 'unassigned' }).has('blueberry'));
   assert.ok(ids({ area: 'Raised retaining wall' }).has('japanese-maple'));
   assert.ok(ids({ area: 'Backyard', group: 'woody' }).has('rhododendron'));
   for (const area of names) {
@@ -845,8 +849,8 @@ test('all eight monthly rows follow the selected inventory and area, including e
   }
   const year = calendarMetrics(inventory(d), 'all');
   assert.deepEqual(summary(year, 'bloom').peak, [4]);
-  assert.deepEqual(summary(year, 'food').peak, [8]);
-  assert.equal(year[7].food.count, 12);
+  assert.deepEqual(summary(year, 'food').peak, [8, 9]);
+  assert.equal(year[7].food.count, 11);
   assert.equal(year[0].evergreen.count, 10);
   assert.ok(year.every((month) => month.evergreen.count === year[0].evergreen.count));
   assert.ok(
@@ -1438,4 +1442,54 @@ test('Atlas separates tentative plants, unknown beds and totals without repeatin
   } finally {
     selectArea('Backyard');
   }
+});
+
+test('five blueberries and five mapped Japanese maples reconcile to their garden totals', () => {
+  Object.assign(D, d);
+  const mapped = {
+    blueberry: { 'Roadside border': 3, 'Opposite curved border': 1, 'Back path': 1 },
+    'japanese-maple': {
+      'Opposite curved border': 1, 'Cherry tree border': 1, Backyard: 1, Patio: 1, 'Raised retaining wall': 1,
+    },
+  };
+  for (const [id, sites] of Object.entries(mapped)) {
+    const records = d.plantings.filter(row => row.plant_id === id);
+    const total = records.find(r => !r.location);
+    const splits = records.filter(r => r.inventory_subset);
+    assert.equal(total.quantity, 5);
+    assert.deepEqual(Object.fromEntries(splits.map(r => [r.location, r.quantity])), sites);
+    assert.equal(splits.reduce((sum,r) => sum + r.quantity, 0), total.quantity);
+    assert.equal(inventory(d).plants.filter(p => p.id === id).length, 1);
+    assert.ok(!inventory(d, 'unassigned').base.has(id));
+    for (const area of Object.keys(sites)) {
+      const v = inventory(d, area);
+      assert.ok(v.base.has(id));
+      if (id === 'blueberry') assert.ok(v.harvest[6].some(p => p.id === id));
+    }
+    const incomplete = { ...d, plantings: d.plantings.filter(r => r !== splits[0]) };
+    assert.ok(inventory(incomplete, 'unassigned').base.has(id));
+    assert.ok(careRows(incomplete, { area: 'unassigned' }).some(r => r.guide.plants.includes(id)));
+  }
+});
+
+test('last known currant is visible for identification but excluded from forecasts and jobs', () => {
+  Object.assign(D, d);
+  const row = d.plantings.find(r => r.plant_id === 'currant');
+  assert.equal(row.status, 'unconfirmed');
+  assert.equal(row.location, 'Backyard');
+  for (const area of ['all', row.location, 'unassigned']) {
+    const v = inventory(d, area);
+    assert.ok(!v.base.has('currant'));
+    assert.ok(!v.harvest.flat().some(p => p.id === 'currant'));
+    assert.ok(!careRows(d, { area }).some(r => r.guide.plants.includes('currant')));
+    assert.ok(!feedingRows(d, area).some(f => f.plants.includes('currant')));
+  }
+  selectArea(row.location);
+  assert.match(atlas(), /To confirm here[\s\S]*?data-plant="currant"[\s\S]*?Japanese maple/);
+  assert.match(profile('currant'), /Presence unconfirmed/);
+  assert.match(careGuide('currant'), /How much/);
+  assert.doesNotMatch(careGuide('currant'), /Remind me|Log pruning|Log feeding|data-check=/);
+  const restored = { ...d, plantings: d.plantings.map(r => r === row ? { ...r, status: 'existing' } : r) };
+  assert.ok(inventory(restored, row.location).base.has('currant'));
+  assert.ok(careRows(restored, { area: row.location }).some(r => r.guide.plants.includes('currant')));
 });

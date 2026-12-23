@@ -1,5 +1,5 @@
 import { gardenLibrary } from './reading.js';
-import { isCareNote, established, months, monthName, range, byId, plantedHere } from './garden.js';
+import { isCareNote, established, fullyMapped, months, monthName, range, byId, plantedHere } from './garden.js';
 import {
   D,
   state as S,
@@ -37,10 +37,8 @@ function locations(d, id) {
     ];
   });
   const total = records.find((r) => !r.location && r.quantity);
-  const mapped = records
-    .filter((r) => r.location && r.inventory_subset)
-    .reduce((n, r) => n + (r.quantity || 0), 0);
-  if (!list.length || (total && mapped && mapped < total.quantity))
+  const split = records.some(r => r.location && r.inventory_subset && r.quantity);
+  if (!list.length || (total && split && !fullyMapped(total, records)))
     list.push({ area: 'unassigned', likely: false });
   return list;
 }
@@ -96,7 +94,7 @@ const careNotes = (ids) =>
     .filter((n) => isCareNote(n.kind) && ids.includes(n.plant))
     .sort((a, b) => b.date.localeCompare(a.date));
 export const guideFor = (id) =>
-  locations(D, id).length ? D.care.guides.find((g) => g.plants.includes(id)) : null;
+  D.care.guides.find((g) => g.plants.includes(id)) || null;
 function fieldTips() {
   return `<details class="trim-basics"><summary>Before you cut · Timing, tools & safety</summary><p>Use the months to plan a visit. Let frost, bud break, flowering and harvest decide the day. A two-month range gives you a choice of dates for one main prune. Check the last cut before taking more.</p>
  <p><b>Choose the cut.</b> For a shorter shoot, cut just above a healthy bud or side branch. To thin, take a whole branch back to its origin just outside the swollen collar. Leave the collar intact. Avoid flush cuts, long stubs and topping.</p>
@@ -239,7 +237,7 @@ function collection(rows) {
     )
     .join('')}</div>
  ${fruit ? `<p>About ${D.care.fruit_estimate} fruit plants across the garden, by your estimate. Individual counts and some locations are still open. Check each graft, cane or vine before cutting.</p>` : ''}
- ${trees ? '<p>Ornamental trees and shrubs include your pink dogwood, at least four Japanese maples and the camellias. Fruit trees have their own filter.</p>' : ''}
+ ${trees ? '<p>Ornamental trees and shrubs include your pink dogwood, Japanese maples and camellias. Fruit trees have their own filter.</p>' : ''}
  ${S.careSearch || S.careGroup !== 'all' ? plantIndex(rows) : ''}`;
 }
 // Show the cut relative to the buds, with the retained stem below the dashed line.
@@ -280,13 +278,14 @@ export function careGuide(id) {
     photo = plantFrame(id),
     records = careNotes([id]);
   const sites = locations(D, id);
+  const current = sites.length > 0;
   const area = S.page === 'Calendar' ? S.calendarArea : S.page === 'Care' ? S.careArea : 'all';
   const chosen =
     sites.find((s) => s.area === area)?.area || (sites.length === 1 ? sites[0].area : 'all');
   return `<div class="care-guide" data-care-id="${esc(id)}">
- <small class="eyebrow">Garden care</small><h1>${esc(p.name)}</h1><p>${esc(sitesText(sites))}</p>
+ <small class="eyebrow">Garden care</small><h1>${esc(p.name)}</h1><p>${current ? esc(sitesText(sites)) : 'Reference only · Presence unconfirmed'}</p>
  <div class="trim-note">${esc(g.note)}</div>
- <div class="trim-actions"><button class="primary" data-observe="Pruning" data-for-plant="${id}" data-note-area="${chosen === 'unassigned' ? 'all' : esc(chosen)}">${icon('NotebookPen', 15)} Log pruning</button>${link(p, 'Plant profile')}</div>
+ <div class="trim-actions">${current ? `<button class="primary" data-observe="Pruning" data-for-plant="${id}" data-note-area="${chosen === 'unassigned' ? 'all' : esc(chosen)}">${icon('NotebookPen', 15)} Log pruning</button>` : ''}${link(p, 'Plant profile')}</div>
  ${records.length ? `<section class="trim-previous"><b>Previous care</b>${records.map((n) => `<p>${esc(n.date)} · ${esc(n.kind)} · ${esc(areaName(n.area))}${n.specimen ? ' · ' + esc(n.specimen) : ''}<br>${esc(n.note)}</p>`).join('')}</section>` : ''}
  ${id === 'hydrangea' ? hydrangeas() : ''}
  ${g.windows
@@ -296,11 +295,11 @@ export function careGuide(id) {
      ) => `<section class="cut-plan"><div>${kindLabel(w.kind)} · ${range(w.months)}</div><h3>${esc(w.title)}</h3>
  <p>${esc(w.when)}</p><p class="trim-limit"><b>How much</b> · ${esc(w.limit)}</p><p>${esc(w.how)}</p>
  ${id === 'english-shrub-roses' && w.kind === 'main' ? cutDiagram(true) : ''}
- <label class="choice trim-opt"><input type="checkbox" data-check="${reminderKey(g, w)}" ${enabled(g, w, local.checks) ? 'checked' : ''}> Remind me in This month · ${range(w.months)}</label></section>`,
+ ${current ? `<label class="choice trim-opt"><input type="checkbox" data-check="${reminderKey(g, w)}" ${enabled(g, w, local.checks) ? 'checked' : ''}> Remind me in This month · ${range(w.months)}</label>` : ''}</section>`,
    )
    .join('')}
  <section class="cut-plan"><h3>Ongoing care</h3><p>${esc(g.care)}</p></section>
- ${plantFood(g, id, chosen)}
+ ${plantFood(g, id, current ? chosen : null)}
  ${photo ? frameLink(photo) : ''}
  ${fieldTips()}${
    g.sources.length
@@ -362,7 +361,7 @@ export function careLink(id) {
       ${guide.windows.slice(1).map(w => `<details><summary>${range(w.months)} · ${esc(w.title)}</summary>
         <p>${esc(w.when)} ${esc(w.how)}</p><p><b>Limit</b> · ${esc(w.limit)}</p></details>`).join('')}
       <button class="profile-care" data-guide="${id}">${icon('Sprout', 19)}
-        <span>${id === 'hydrangea' ? 'See cuts by hydrangea type' : 'Full care guide & reminders'}</span>${icon('ChevronRight', 16)}</button>` : ''}
+        <span>${id === 'hydrangea' ? 'See cuts by hydrangea type' : locations(D, id).length ? 'Full care guide & reminders' : 'Care guide'}</span>${icon('ChevronRight', 16)}</button>` : ''}
   </section>`;
 }
 
@@ -394,8 +393,9 @@ const logFood = (id, area) =>
   `<button class="text" data-observe="Feeding" data-for-plant="${id}" data-note-area="${area === 'unassigned' ? 'all' : esc(area)}">Log feeding ${icon('NotebookPen', 14)}</button>`;
 function plantFood(g, id, area) {
   const f = D.care.feeding.find((f) => f.id === g.feed);
-  return `<section class="cut-plan"><h3>Feeding</h3>${foodDetails(f)}${feedCheck(S.year, id)}
- <small>Check after reviewing all plants in this profile, even if you skipped feeding.</small>${logFood(id, area)}</section>`;
+  const controls = area ? `${feedCheck(S.year, id)}
+    <small>Check after reviewing all plants in this profile, even if you skipped feeding.</small>${logFood(id, area)}` : '';
+  return `<section class="cut-plan"><h3>Feeding</h3>${foodDetails(f)}${controls}</section>`;
 }
 
 export function careChecks(month, year, area = 'all') {

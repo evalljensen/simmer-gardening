@@ -40,7 +40,8 @@ export const research = (id) => id === 'autumn-flowering-crocuses';
 export const matches = (area, location) =>
   area === 'all' || (area === 'unassigned' ? !location : area === location);
 export const established = (d) => [
-  ...d.plantings,
+  // A last-known site is evidence to check, not evidence of a living plant.
+  ...d.plantings.filter(r => r.status !== 'unconfirmed'),
   ...d.bulb_inventory.filter((x) => x.status === 'planted'),
 ];
 export const purchased = (d) => d.bulb_inventory.filter((x) => x.status === 'purchased');
@@ -50,6 +51,12 @@ export const wishlist = (d) =>
   );
 export const needsReview = (x) => research(x.plant_id) || x.status === 'interested';
 export const located = (x) => x.location || x.locations?.join(' & ') || x.intended_location;
+// Garden totals and the individual planting locations describe the same plants.
+export function fullyMapped(total, records) {
+  if (!total.quantity || located(total)) return false;
+  const mapped = records.filter(r => r.plant_id === total.plant_id && r.inventory_subset && located(r));
+  return mapped.reduce((n, r) => n + (r.quantity || 0), 0) >= total.quantity;
+}
 export const areaLabel = (x) =>
   (x.location_status === 'tentative' ? 'Likely · ' : '') +
   (located(x) || x.candidate_locations?.join(' or ') || 'Garden-wide');
@@ -93,7 +100,9 @@ export function inventory(d, area = 'all', mode = 'planted', trials = {}) {
         .concat(d.design.candidates.map((p) => ({ plant_id: p.id, status: 'interested' })))
         .filter((e) => !needsReview(e) || (!research(e.plant_id) && trials[e.plant_id])),
     );
-  const base = new Set(existing.filter((e) => plantedHere(e, area)).map((e) => e.plant_id));
+  const base = new Set(existing
+    .filter(e => plantedHere(e, area) && !(area === 'unassigned' && fullyMapped(e, existing)))
+    .map(e => e.plant_id));
   for (const id of d.design.areas[area]?.shared || [])
     if (existing.some((e) => e.plant_id === id)) base.add(id);
   const assigned = (e) => located(e) || trials[e.plant_id];

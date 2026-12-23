@@ -86,6 +86,7 @@ function gardenRecords(records) {
 function bedInventory(name, plants, records) {
   const here = records.filter(r => plantedHere(r, name));
   const confirmed = [], possible = [];
+  const lastKnown = D.plantings.filter(r => r.status === 'unconfirmed' && r.location === name);
   for (const p of plants) {
     const matches = here.filter(r => r.plant_id === p.id);
     const row = matches.find(r => r.location_status !== 'tentative');
@@ -99,7 +100,9 @@ function bedInventory(name, plants, records) {
     confirmed.push(link(p, p.name + count.replaceAll(' ', '\u00a0')));
   }
   return `${confirmed.length ? `<h3>Planted here</h3><p class="atlas-plants">${confirmed.join(' · ')}</p>` : ''}
-    ${possible.length ? `<h3>To confirm here</h3><p class="atlas-plants">${possible.join(' · ')}</p>` : ''}`;
+    ${possible.length || lastKnown.length ? '<h3>To confirm here</h3>' : ''}
+    ${possible.length ? `<p class="atlas-plants">${possible.join(' · ')}</p>` : ''}
+    ${lastKnown.map(r => `<p>${link(plant(r.plant_id))} · ${esc(r.details)}</p>`).join('')}`;
 }
 
 function siteNotes(s) {

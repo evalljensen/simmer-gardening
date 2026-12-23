@@ -77,12 +77,18 @@ export function library() {
   const order = S.trait === 'height' ? layers : S.trait === 'bloom' ? months : null;
   if (order) facets.sort((a,b) => order.indexOf(a) - order.indexOf(b));
   else facets.sort();
+  const uncertain = D.plantings.filter(e => e.status === 'unconfirmed');
+  const records = [...established(D), ...uncertain];
   const list = pool.filter(p => (S.facet === 'all' || values(p).includes(S.facet)) &&
-    [p.name, p.botanical_name, p.id, p.sunlight, ...established(D)
+    [p.name, p.botanical_name, p.id, p.sunlight, ...records
       .filter(e => e.plant_id === p.id).flatMap(e => [located(e), e.details])]
       .join(' ').toLowerCase().includes(S.search.trim().toLowerCase()));
   const [,label] = filters[S.trait];
   const planted = view('all','planted').base;
+  const status = id => {
+    if (planted.has(id) || D.plantings.some(e => e.area_only && e.plant_id === id)) return 'Planted';
+    return uncertain.some(e => e.plant_id === id) ? 'Presence unconfirmed' : 'Reference';
+  };
   return heading('Plant encyclopedia') +
     `<div class="library-search"><input id="search" type="search" placeholder="Plant, botanical name or area" aria-label="Search plants" value="${esc(S.search)}">
     <select id="scope" aria-label="Inventory">${options([
@@ -96,7 +102,7 @@ export function library() {
       <button class="text" data-reset-library>Clear filters</button></div>
     ${S.trait === 'scent' ? '<p class="muted">Cultivar-dependent scents are excluded.</p>' : ''}
     <div class="cards library">${list.map(p => `<button data-plant="${p.id}">${plantPhoto(p)}
-      <b>${esc(p.name)}</b><small>${planted.has(p.id) || D.plantings.some(e=>e.plant_id===p.id) ? 'Planted' : 'Reference'} · ${esc(p.botanical_name || 'Group to research')}</small>
+      <b>${esc(p.name)}</b><small>${status(p.id)} · ${esc(p.botanical_name || 'Group to research')}</small>
       <span>${esc(cardTrait(p))}</span></button>`).join('')}</div>` +
     (list.length ? '' : empty('No matching plants.', 'Clear filters to search the full encyclopedia.'));
 }
@@ -112,6 +118,7 @@ export function profile(id) {
   const recs = [...D.plantings, ...D.bulb_inventory, ...D.intentions].filter(
     (e) => e.plant_id === id,
   );
+  const lastKnown = recs.find(e => e.status === 'unconfirmed');
   const rows = [
     ...recs
       .filter((e) => e.measured_ft)
@@ -133,7 +140,9 @@ export function profile(id) {
       .filter(([, ms]) => ms?.length)
       .map(([k, ms]) => [k.replaceAll('_', ' '), range(ms)]),
   ];
-  return `<h1>${esc(p.name)}</h1><p><i>${esc(p.botanical_name)}</i></p>${careLink(id)}
+  return `<h1>${esc(p.name)}</h1><p><i>${esc(p.botanical_name)}</i></p>
+ ${lastKnown ? `<p class="hint"><b>Presence unconfirmed</b> · ${esc(lastKnown.details)} Excluded from planted estimates and reminders.</p>` : ''}
+ ${careLink(id)}
  ${shot ? frameLink(shot) : D.credits[photo] ? `<img class="detail" alt="${esc(p.name)} reference" src="images/${photo}.jpg">${credit(photo)}<small>Illustrative reference. Cultivar and flower colour may differ.</small>` : ''}
  <p>${esc(p.design_interest)}</p><div class="facts">${rows
    .filter(([k, v]) => v)
@@ -144,7 +153,7 @@ export function profile(id) {
    .map((n) => '<p>' + esc(n) + '</p>')
    .join('')}
  <p class="hint">${esc(safety(id) || 'Safety unverified. Check the exact species for child and pet safety before planting.')}</p>
- ${rule(view('all', 'planted').base.has(id) ? 'Garden record' : 'Planning record')}${recs.map((e) => `<div class="item"><div><b>${esc(areaLabel(e))}</b> · ${esc(e.status.replaceAll('_', ' '))}${D.bulb_inventory.includes(e) && (e.status === 'purchased' || e.status === 'planted') ? ' · ' + quantity(e) : e.quantity != null ? ' · ' + (e.quantity_kind === 'minimum' ? 'at least ' : '') + e.quantity : ''}<small>${esc(e.details || e.plant)}</small><small>${esc(e.location_basis)}</small></div></div>`).join('') || '<p>Idea only.</p>'}
+ ${rule(lastKnown || view('all', 'planted').base.has(id) ? 'Garden record' : 'Planning record')}${recs.map((e) => `<div class="item"><div><b>${esc(areaLabel(e))}</b> · ${esc(e.status.replaceAll('_', ' '))}${D.bulb_inventory.includes(e) && (e.status === 'purchased' || e.status === 'planted') ? ' · ' + quantity(e) : e.quantity != null ? ' · ' + (e.quantity_kind === 'minimum' ? 'at least ' : '') + e.quantity : ''}<small>${esc(e.details || e.plant)}</small><small>${esc(e.location_basis)}</small></div></div>`).join('') || '<p>Idea only.</p>'}
  ${local.trials[id] ? '<p>Trial · ' + esc(local.trials[id]) + '</p>' : ''}
  ${D.suppliers.nurseries.some((n) => n.plant_ids.includes(id)) ? rule('Where to look') + suppliers(id) : ''}
  ${

@@ -49,11 +49,11 @@
   {
     "plant": "Blueberry",
     "quantity": 5,
-    "details": "Five blueberries in total, including three by the road. Two placements remain unresolved. Silver Dollar label recorded, exact plant unknown.",
+    "details": "Five bushes total. Three grow by the road, one in the front curve and one along the back path. The Silver Dollar label has not been matched to a particular bush.",
     "status": "existing",
     "location": null,
     "plant_id": "blueberry",
-    "location_basis": "User confirmed 2026-12-03"
+    "location_basis": "Original count confirmed 2026-12-03. Gardener later identified the front curve and path."
   },
   {
     "plant": "Raspberry",
@@ -152,12 +152,12 @@
   {
     "plant": "Japanese maple",
     "plant_id": "japanese-maple",
-    "quantity": 4,
+    "quantity": 5,
     "quantity_kind": "minimum",
     "location": null,
     "status": "existing",
-    "details": "At least four Japanese maples garden-wide, including the tree above the wall. Locations of the other trees still need confirmation.",
-    "location_basis": "Gardener confirmed at least four trees."
+    "details": "At least five trees. One by the front door, one at the road end of the cherry border, one in the middle of the backyard, one on the patio and one above the retaining wall.",
+    "location_basis": "Gardener named four locations in addition to the tree above the wall."
   },
   {
     "plant": "Japanese maple",
@@ -167,6 +167,46 @@
     "details": "The feature tree above the stone wall below the vegetable garden. Finely divided burgundy foliage. Cultivar unknown.",
     "status": "existing",
     "location_basis": "Owner confirmed. Uphill walk at 1:05.",
+    "inventory_subset": true
+  },
+  {
+    "plant": "Japanese maple",
+    "plant_id": "japanese-maple",
+    "location": "Opposite curved border",
+    "quantity": 1,
+    "details": "By the front door, on the house side of the front garden.",
+    "status": "existing",
+    "location_basis": "Gardener confirmed the front door. Grouped with the adjacent curved border for the atlas.",
+    "inventory_subset": true
+  },
+  {
+    "plant": "Japanese maple",
+    "plant_id": "japanese-maple",
+    "location": "Cherry tree border",
+    "quantity": 1,
+    "details": "By the road at the end of the cherry border.",
+    "status": "existing",
+    "location_basis": "Gardener confirmed the location.",
+    "inventory_subset": true
+  },
+  {
+    "plant": "Japanese maple",
+    "plant_id": "japanese-maple",
+    "location": "Backyard",
+    "quantity": 1,
+    "details": "In the middle of the backyard, separate from the tree on the retaining wall.",
+    "status": "existing",
+    "location_basis": "Gardener confirmed the location.",
+    "inventory_subset": true
+  },
+  {
+    "plant": "Japanese maple",
+    "plant_id": "japanese-maple",
+    "location": "Patio",
+    "quantity": 1,
+    "details": "At the patio.",
+    "status": "existing",
+    "location_basis": "Gardener confirmed the location.",
     "inventory_subset": true
   },
   {
@@ -311,11 +351,11 @@
   {
     "plant": "Currants",
     "plant_id": "currant",
-    "location": null,
+    "location": "Backyard",
     "quantity": null,
-    "details": "Growing in the garden. Bed and number of shrubs unknown.",
-    "status": "existing",
-    "location_basis": "Working survey or discussion assignment",
+    "details": "Last known under the main Japanese maple in the backyard. Check whether the shrub is still there and identify it before pruning or picking.",
+    "status": "unconfirmed",
+    "location_basis": "Gardener recalled the spot but was unsure whether the shrub remains.",
     "inventory_subset": false
   },
   {
@@ -454,6 +494,26 @@
     "status": "existing",
     "details": "Three of the five recorded blueberry shrubs grow along the road.",
     "location_basis": "Owner confirmed"
+  },
+  {
+    "plant": "Blueberry",
+    "plant_id": "blueberry",
+    "location": "Opposite curved border",
+    "quantity": 1,
+    "details": "One blueberry grows in the curved bed in the front yard.",
+    "status": "existing",
+    "location_basis": "Gardener confirmed the front curve.",
+    "inventory_subset": true
+  },
+  {
+    "plant": "Blueberry",
+    "plant_id": "blueberry",
+    "location": "Back path",
+    "quantity": 1,
+    "details": "One blueberry grows along the path. The exact bend is unknown.",
+    "status": "existing",
+    "location_basis": "Gardener reported a path planting, mapped to the back path.",
+    "inventory_subset": true
   },
   {
     "plant": "Mixed spring crocuses",
