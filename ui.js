@@ -81,7 +81,7 @@ export const safety = (id) =>
       }[id] || plant(id)?.toxicity;
 export const now = () => {
   const [month, day, year] = new Date()
-    .toLocaleDateString('en-US', { timeZone: 'America/Los_Angeles' })
+    .toLocaleDateString('en-US', { timeZone: D.garden?.starter ? D.garden.timeZone || undefined : 'America/Los_Angeles' })
     .split('/')
     .map(Number);
   return { month, day, year };

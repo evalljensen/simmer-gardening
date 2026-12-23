@@ -1,3 +1,9 @@
+# First setup
+
+When someone wants their own garden, start with [ONBOARDING.md](ONBOARDING.md). Extract the kit, accept their worksheet or interview them and create a separate private project with `scripts/start-garden.mjs`. Follow the generated README.md and AGENTS.md in that folder. Confirm their terrain choice, build a numbered atlas, and ask what is growing in each area. Respect their own location, climate, timing, supplier preferences and sharing choices. Keep the original garden unchanged. The sample-specific preferences below apply only to the original project.
+
+For changes to shared code or setup docs in the source repository, run `node --test tests/onboarding.test.mjs`. Rebuild `onboarding/garden-starter.zip` with `python3 scripts/starter-kit.py` and run it again with `--check`. Keep the kit free of data, garden media, plans and credentials.
+
 # Garden journal
 
 When the gardener mentions a new wish for the garden or a preference about plants or suppliers, offer a short first-person journal entry in chat. Include the date of the original statement in Seattle time and ask if they want it in the public app. An explicit request to add the note is already confirmation.
@@ -16,11 +22,7 @@ Use [the 68-plant area guide](plans/winter-by-area.pdf) as the visual reference 
 
 For an approved PDF-only Journal entry, use a dated note with a stable ID and numeric `pdfPages`, place the file at `plans/<id>.pdf`, and update the service worker cache and file list. Always show the PDF’s first page beside its entry. Run `node scripts/pdf-covers.mjs` with Poppler installed whenever a PDF changes, include the resulting `plans/covers/<id>.jpg`, and bump the service worker cache. Verify the Journal deep link, clickable cover, PDF and portable build. Preserve prior guides and dates.
 
-Run `python scripts/guide-pages.py` with PyMuPDF and Pillow after changing a PDF. Include `data/guide_pages.json` and its `plans/pages/` images. Map the printed pages and plant letters in `orders.js`. Check both the PDF button and cover, page navigation and Close guide, including a direct link to `#journal/<id>/page/<number>`.
-
-## A different gardener's first setup
-
-When someone asks to start their own garden from this repository, follow [ONBOARDING.md](ONBOARDING.md) in a separate private copy. Accept a garden brief from [the optional worksheet](onboarding/index.html) or use a short conversation. Existing locations, calendar assumptions, dated notes, photos, plans, suppliers and permissions belong to the example garden. Use the new gardener’s own evidence and publication choices. Ordinary updates to Simmer Gardens stay in this project.
+Run `python scripts/guide-pages.py` with PyMuPDF and Pillow after changing a PDF. Include `data/guide_pages.json` and its `plans/pages/` images. For new guides put a `pages` array of numbered zones and printed order IDs in `data/guide_orders.json` as described in [the handoff](onboarding/HANDOFF.md). Existing fixed layouts remain in `orders.js`. Check both the PDF button and cover, page navigation and Close guide, including a direct link to `#journal/<id>/page/<number>`.
 
 ## Shopping from guides
 

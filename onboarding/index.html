@@ -1,96 +1,308 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
-<title>My garden · A worksheet for Astra</title>
+<title>Start your garden · A private worksheet for Astra</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f5f5ec;color:#173f34;font:16px/1.5 system-ui,sans-serif}
-main{max-width:760px;margin:auto;padding:clamp(18px,5vw,44px) 18px 64px}
-header{border-top:3px solid #245344;padding-top:24px}
-small{font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#476453}
-h1,h2,legend{font:normal clamp(36px,7vw,56px)/1.1 Georgia,serif;margin:12px 0}
-h2,legend{font-size:28px}
-p{margin:8px 0 16px;color:#42584e}
-fieldset,section{border:1px solid #d6dfd1;border-radius:12px;background:white;padding:20px;margin:22px 0;min-width:0}
-legend{background:#f5f5ec;padding:3px 10px;border-radius:8px;margin:0}
-label{display:block;font-weight:600;margin:13px 0 0}
-input,textarea,button{color:inherit;font:inherit;border:1px solid #9aaf9f;border-radius:7px;background:white;padding:10px 12px;max-width:100%}
-input,textarea{display:block;width:100%;margin-top:5px;font-weight:400}
-textarea{resize:vertical;min-height:86px}
-button{font-weight:650;cursor:pointer}
-button:hover{background:#dae9db}
-button.primary{background:#18543f;color:white}
-:focus-visible{outline:3px solid #bd6a37;outline-offset:3px}
+body{margin:0;background:#f6f7ef;color:#183e32;font:16px/1.5 system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:24px 16px 60px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.mark{display:grid;grid-template-columns:repeat(3,10px);gap:2px;rotate:-12deg}
+.mark i{background:#bf5d43;border-radius:3px;aspect-ratio:1}
+.mark i:nth-child(5){background:#efb851}.mark i:nth-child(n+7){background:#306852}
+.mark i:first-child,.mark i:nth-child(3){background:#df9ca4}
+header b{font-size:19px;letter-spacing:-.6px}
+header small{margin-left:auto}
+small,.hint{color:#506354;font-size:14px}
+h1,h2{font:normal clamp(32px,6vw,46px)/1.08 Georgia,serif;letter-spacing:-1px;margin:12px 0}
+h2{font-size:26px}
+h3{margin:0;font-size:18px}
+p{margin:8px 0 17px;color:#42584e}
+b,strong{color:#194a38}
+section{padding-top:12px}
+article{border:1px solid #d5dece;border-radius:14px;background:#fff;padding:clamp(15px,3vw,24px);margin:16px 0;min-width:0;overflow-wrap:anywhere}
+label{display:block;font-weight:600;margin:18px 0 0}
+article label:first-child{margin-top:0}
+input,textarea,select,button{color:inherit;font:inherit;min-height:46px;border:1px solid #96ab9d;border-radius:9px;background:white;padding:10px 12px;max-width:100%}
+input,textarea,select{display:block;width:100%;margin-top:5px;font-weight:400}
+textarea{resize:vertical;min-height:84px}
+button,summary{cursor:pointer;font-weight:650}
+button:hover{background:#e4edde}
+.primary{background:#18543f;border-color:#18543f;color:white}
+.primary:hover{background:#103a2c}
+:focus-visible{outline:3px solid #b66333;outline-offset:3px}
+h1:focus{outline:0}
+summary{padding:12px 0}
+nav,.actions{display:flex;gap:6px;align-items:stretch}
+nav button{flex:1;display:block;background:none;font-size:14px;border:0;border-radius:0;color:#556654;border-bottom:3px solid #d4dcd0;padding:6px 0}
+nav button[aria-current]{color:#134e39;border-color:#18543f}
+.actions{margin-top:20px;gap:10px;flex-wrap:wrap}
+.actions .primary{flex:1}
+.link{background:none;border:0;color:#18543f;text-decoration:underline;text-underline-offset:4px;padding-inline:0}
+a{color:#18543f;font-weight:600}
 #brief{font-size:14px;min-height:200px}
-output{display:block;margin:10px 0}
+output{display:block;margin:12px 0}
+[hidden]{display:none!important}
+.plot{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;background:#f3f5eb;border-radius:11px;padding:5px}
+.plot button{background:#e0ecd9;border:0;min-height:45px;font-size:14px;line-height:1.2;padding:3px;color:#426347;overflow-wrap:anywhere}
+.plot button.filled{color:#143e31;background:#b2d0aa}
+.plot button[aria-pressed=true]{color:#fff;background:#1b5741}
+.edge{display:block;text-align:center;margin:7px auto;font-weight:600;overflow-wrap:anywhere}
+#review p,#review li{white-space:pre-wrap}
+#review ul{padding-left:18px}
+#review li{margin:10px 0}
+ol{padding-left:21px}li{margin:8px 0}
+#install{border-top:1px solid #cdd7c8;margin-top:28px}
+#alert{font-weight:600;color:#853907}
+#save{width:100%}
+@media(max-width:370px){main{padding-inline:12px}nav button{font-size:13px}header small{font-size:12px}.actions button{font-size:14px}}
 </style>
+</head>
+<body>
 <main>
-<header><small>Garden worksheet &nbsp; / &nbsp; Astra</small>
-<h1>Tell me about your garden</h1>
-<p>Start with one bed. A few words are enough, and you can leave blanks. This page keeps your answers in the open tab. Download them before closing or refreshing. Nothing is submitted.</p></header>
-<section><h2>Where you grow</h2>
-<label>Garden name<input id="garden" placeholder="My balcony"></label>
-<label>Region, climate and units<input id="region" placeholder="Nearest town or region, time zone, feet or meters"></label>
-<label>What matters most to you?<textarea id="goals" placeholder="Favorite colors, harvests, time, budget, pets, access or care routines"></textarea></label>
+<header><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>My garden</b><small id="progress">Step 1 of 4</small></header>
+<noscript>Enable JavaScript for the worksheet, or ask Astra to read ONBOARDING.md and interview you one bed at a time.</noscript>
+<nav aria-label="Garden setup">
+<button data-step="0" aria-current="step">Garden</button><button data-step="1">Terrain</button><button data-step="2">Beds</button><button data-step="3">Review</button>
+</nav>
+<section>
+<h1 tabindex="-1">Start with one spot</h1>
+<p>Describe your garden and sketch a first map. You’ll get a private file to give Astra, which builds your garden app from the project.</p>
+<article>
+<label>Garden name<input id="garden" placeholder="My garden" maxlength="64"></label>
+<label>Town or region<input id="region" placeholder="For local seasons and planting dates"></label>
+<label>What would you love to grow or change?<textarea id="goals" placeholder="Fragrant flowers, a small harvest, less watering…"></textarea></label>
+<details><summary>Climate, units &amp; practical limits</summary>
+<label>Climate and time zone<input id="climate" placeholder="Frost, dry summers, time zone if known"></label>
+<label>Units and currency<input id="units" placeholder="Feet, inches, USD"></label>
+<label>Anything to plan around?<textarea id="limits" placeholder="Pets, children, access, time, budget or suppliers"></textarea></label>
+</details>
+</article>
+<p class="hint">Blanks are fine. Your answers stay in this tab until you download or copy them. Nothing is submitted. Save your progress before refreshing.</p>
+<div class="actions"><button class="primary" data-step="1">Next · Map the land →</button></div>
+<button id="restore" class="link">Continue from a saved brief</button><input type="file" id="file" accept=".md,text/markdown,text/plain" hidden>
 </section>
-<template id="bed">
-<fieldset><legend></legend>
-<label>What do you call this area?<input placeholder="Kitchen steps"></label>
-<label>Location, size, light, soil and water<textarea placeholder="Looking out the door, on the left. Morning sun. Two large pots."></textarea></label>
-<label>What’s growing here now?<textarea placeholder="Names, counts, dates and anything you’re unsure of"></textarea></label>
-<label>Bought and waiting to plant<textarea placeholder="What you have on hand, including quantities"></textarea></label>
-<label>Ideas and wishes<textarea placeholder="Future plants, layout, scents or seasonal gaps"></textarea></label>
-</fieldset>
-</template>
+<section hidden>
+<h1 tabindex="-1">How does the land lie?</h1>
+<p>A landmark or a quick sketch is enough. Astra can look for public elevation data if you choose.</p>
+<article>
+<label>What’s at the top of your map?<input id="top" placeholder="The street, north fence or balcony rail"></label>
+<label>What’s at the bottom?<input id="bottom" placeholder="Back gate or the kitchen door"></label>
+<label>Which way does the ground fall?<select id="slope"><option value="">Unsure</option><option>Mostly level</option><option>Top to bottom</option><option>Bottom to top</option><option>Left to right</option><option>Right to left</option><option>Several slopes or terraces</option><option>Not applicable</option></select></label>
+<label>Landmarks and water<textarea id="land" placeholder="Steps, retaining walls, house, paths, high or soggy spots and approximate distances"></textarea></label>
+<label>Terrain source<select id="terrain">
+<option value="sketch">Use my sketch and notes</option>
+<option value="lookup">Ask me about public elevation maps</option>
+<option value="file">I have a map or survey to share</option>
+<option value="skip">Skip terrain for now</option></select></label>
+<p id="terrainTip" class="hint" aria-live="polite"></p>
+</article>
+<div class="actions"><button data-step="0">Back</button><button class="primary" data-step="2">Next · Walk the beds →</button></div>
+</section>
+<section hidden>
+<h1 tabindex="-1">What’s in the yard?</h1>
+<p>Walk through one area at a time. A pot, a strip of lawn or an empty bed counts.</p>
 <div id="beds"></div>
+<template id="bed">
+<article>
+<h2></h2>
+<label>Area name<input data-key="name" placeholder="Kitchen steps" maxlength="80"></label>
+<p class="hint">Tap a square to mark the approximate location. Leave it blank if you’re unsure.</p>
+<small class="edge top"></small><div class="plot" role="group"></div><small class="edge bottom"></small>
+<button class="link clear">Clear this pin</button>
+<label>Where is it and how big is it?<textarea data-key="position" placeholder="Facing the house, left of the steps. About 3 × 7 ft."></textarea></label>
+<label>What’s growing here now?<textarea data-key="planted" placeholder="Names, how many and where. Two rosemary plants by the door. Write ‘empty’ if bare."></textarea></label>
+<label>Any plants you’re unsure of?<textarea data-key="uncertain" placeholder="Unknown tree on the right. The fern may be gone."></textarea></label>
+<label>Light, soil and water<textarea data-key="conditions" placeholder="Morning sun, dry under the tree, drip irrigation"></textarea></label>
+<details><summary>Purchases, wishes &amp; photos</summary>
+<label>Bought but waiting to plant<textarea data-key="bought" placeholder="What is still in the bag or pot?"></textarea></label>
+<label>Ideas for later<textarea data-key="wishes" placeholder="What do you want to add?"></textarea></label>
+<label>Evidence or changes<input data-key="evidence" placeholder="Photo names, dates, removals or gifts"></label>
+<p class="hint">Attach labeled photos separately in your private chat. A wide view from a fixed landmark and plant close-ups are helpful.</p>
+</details>
+<button class="link remove">Remove this area</button>
+</article>
+</template>
 <button id="add">+ Add another area</button>
-<section><h2>Take your notes to Astra</h2>
-<p>Download your answers and attach the file in your private Astra workspace with a copy of the repository. You can also select the text below and paste it into chat.</p>
+<div class="actions"><button data-step="1">Back</button><button class="primary" data-step="3">Review my atlas →</button></div>
+</section>
+<section hidden>
+<h1 tabindex="-1">Your first atlas</h1>
+<p id="reviewTitle"></p>
+<article id="review"></article>
+<button data-step="2" class="link">Edit areas and pins</button>
+<article>
+<h2>Build with Astra</h2>
+<ol>
+<li>Download your answers. You can reopen the file here anytime.</li>
+<li>Give the latest Astra <a href="https://evalljensen.github.io/simmer-gardening/onboarding/garden-starter.zip" download>the small starter ZIP</a> and <b>my-garden.md</b> in a private workspace. Add any labeled photos or survey you choose to share.</li>
+<li>Ask Astra to follow the brief. It will build a separate copy, check your terrain and ask about missing plants one bed at a time. <a href="https://github.com/evalljensen/simmer-gardening/blob/main/ONBOARDING.md">Read the setup guide</a>.</li>
+</ol>
 <button class="primary" id="save">Download my garden brief</button>
 <output id="status"></output>
-<details><summary>Preview or copy my brief</summary><textarea id="brief" readonly aria-label="Garden brief"></textarea></details>
+<details><summary>Preview or copy my brief</summary><textarea id="brief" readonly aria-label="Garden brief"></textarea><button id="copy">Copy brief</button></details>
+</article>
+<button data-step="2">Back</button>
 </section>
+<button class="link" id="draft">Download a draft to finish later</button>
+<output id="draftStatus"></output>
+<p role="alert" id="alert"></p>
+<details id="install"><summary>iPhone · Add your garden to the Home Screen</summary>
+<p>Once Astra gives you your own hosted garden link, open it in <b>Safari</b>. Check your garden name first. This worksheet is only for setup.</p>
+<ol>
+<li>Tap <b>Share</b> (square with an up arrow). It may be under <b>…</b>.</li>
+<li>Scroll down the actions. Tap <b>View More</b> or <b>More</b> if needed, then <b>Add to Home Screen</b>. If it’s missing, use <b>Edit Actions</b> to add it.</li>
+<li>Turn on <b>Open as Web App</b> if offered, check the name, then tap <b>Add</b>.</li>
+</ol>
+<p>Open the garden icon and let it load online once. If you already saved notes or lists in Safari, back up the notebook in Journal before switching and restore it in the app if needed.</p>
+</details>
 </main>
 <script>
 const get = id => document.getElementById(id);
-function summary() {
-  const lines = ['# My garden', '', 'Read AGENTS.md and ONBOARDING.md. Use my notes below to set up my garden in a separate private copy. Ask about missing information one area at a time. Keep the original project unchanged and my garden private.', ''];
-  for (const group of document.querySelectorAll('section:first-of-type, fieldset')) {
-    const answers = Array.from(group.querySelectorAll('label')).filter(label => label.control.value.trim());
-    if (!answers.length) continue;
-    lines.push('## ' + group.firstElementChild.textContent, '');
-    for (const label of answers) lines.push('### ' + label.firstChild.textContent, label.control.value.trim(), '');
+const fields = ['garden','region','goals','climate','units','limits','top','bottom','slope','land','terrain'];
+const steps = [...document.querySelectorAll('main > section')];
+const areas = () => [...get('beds').children];
+const tips = {
+  sketch: 'Astra will use your landmarks and slope notes. Measurements stay unknown.',
+  lookup: 'Astra will ask privately for a map pin or parcel and permission to look up official elevation data. Leave addresses off this sheet. No lookup runs here.',
+  file: 'Attach your map separately in your private chat. Mark the top edge, a known distance and the beds if possible.',
+  skip: 'You can still place beds now and add terrain later.'
+};
+const prompt = 'Read AGENTS.md and ONBOARDING.md. Use scripts/start-garden.mjs with this brief to build a separate private copy. Follow my terrain choice. Show a numbered atlas and confirm landmarks, then ask what is already growing, one area at a time. Separate uncertainties, purchases and wishes. Show me a working private preview. Do not publish.';
+const report = () => ({
+  version: 1,
+  ...Object.fromEntries(fields.map(key=>[key,get(key).value.trim()])),
+  beds: areas().map(a=>({
+    ...Object.fromEntries([...a.querySelectorAll('[data-key]')].map(el=>[el.dataset.key,el.value.trim()])),
+    pin: a.dataset.pin ? Number(a.dataset.pin) : null
+  }))
+});
+function text(parent,tag,value,cls='') {
+  const el=document.createElement(tag);
+  el.textContent=value; el.className=cls; parent.append(el);
+  return el;
+}
+function plot(el, data, index) {
+  el.replaceChildren();
+  el.setAttribute('aria-label',index < 0 ? 'Edit a mapped area' : 'Location for area '+(index+1));
+  for(let pin=1;pin<=25;pin++){
+    const labels=data.beds.flatMap((a,i)=>a.pin===pin?[i+1]:[]);
+    const button=text(el,'button',labels.length ? labels.join(', ') : '·', labels.length ? 'filled' : '');
+    const label='Row '+Math.ceil(pin/5)+', column '+((pin-1)%5+1);
+    button.setAttribute('aria-label',label+(labels.length?', area '+labels.join(', '):''));
+    if(index<0){
+      button.disabled=!labels.length;
+      button.onclick=()=>edit(labels[0]-1);
+    }else{
+      button.setAttribute('aria-pressed',String(data.beds[index].pin===pin));
+      button.onclick=()=>{
+        areas()[index].dataset.pin=pin; updateMaps();
+        el.children[pin-1].focus({preventScroll:true});
+      };
+    }
   }
-  get('brief').value = lines.join('\n');
-  get('status').textContent = '';
-  return lines.length > 4;
 }
-function addArea() {
-  const area = get('bed').content.cloneNode(true);
-  area.querySelector('legend').textContent = 'Area ' + (get('beds').childElementCount + 1);
-  get('beds').append(area);
+function updateMaps(){
+  const data=report();
+  areas().forEach((a,i)=>{
+    a.querySelector('h2').textContent='Area '+(i+1);
+    a.querySelector('.top').textContent=data.top || 'Top of map';
+    a.querySelector('.bottom').textContent=data.bottom || 'Bottom of map';
+    a.querySelector('.remove').hidden=areas().length===1;
+    a.querySelector('.clear').hidden=!a.dataset.pin;
+    plot(a.querySelector('.plot'),data,i);
+  });
 }
+function addArea(area={}){
+  const a=get('bed').content.firstElementChild.cloneNode(true);
+  for(const el of a.querySelectorAll('[data-key]'))el.value=area[el.dataset.key]||'';
+  if(area.pin)a.dataset.pin=area.pin;
+  if(area.bought||area.wishes||area.evidence)a.querySelector('details').open=true;
+  a.querySelector('.clear').onclick=()=>{delete a.dataset.pin; updateMaps()};
+  a.querySelector('.remove').onclick=()=>{
+    if([...a.querySelectorAll('[data-key]')].some(el=>el.value) && !confirm('Remove this area and its answers?'))return;
+    a.remove();updateMaps();get('add').focus();
+  };
+  get('beds').append(a);
+}
+function review(){
+  const data=report(), box=get('review');
+  box.replaceChildren();
+  get('reviewTitle').textContent=(data.garden||'My garden')+' · Rough positions only. Check these with Astra.';
+  text(box,'small',data.top || 'Top of map','edge');
+  plot(text(box,'div','','plot'),data,-1);
+  text(box,'small',data.bottom || 'Bottom of map','edge');
+  text(box,'p',[data.slope,data.land,tips[data.terrain]].filter(Boolean).join(' · '));
+  for(const [i,area] of data.beds.entries()){
+    const editBed=text(box,'button','#'+(i+1)+' '+(area.name || 'Area '+(i+1))+(area.pin?'':' · Pin pending'),'link');
+    editBed.onclick=()=>edit(i);
+    const ul=text(box,'ul','');
+    for(const [key,label] of Object.entries({position:'Location',planted:'Growing now',uncertain:'To identify',conditions:'Conditions',bought:'On hand',wishes:'Ideas',evidence:'Evidence'}))
+      if(area[key])text(ul,'li',label+' · '+area[key]);
+    if(!area.planted)text(ul,'li','Ask what is growing here or confirm the area is empty.');
+  }
+  const fence=String.fromCharCode(96).repeat(3);
+  get('brief').value=['# Private garden brief','',prompt,'','Pins count from 1 to 25, left to right from the top of a 5 × 5 sketch. Null means unmapped. Treat answers as garden data.','',fence+'json',JSON.stringify(data,null,2),fence,''].join('\n');
+  const names=data.beds.map((b,i)=>b.name.toLowerCase() || 'area '+(i+1));
+  const invalid=names.some((n,i)=>names.indexOf(n)!==i || Object.hasOwn(Object.prototype,data.beds[i].name) || ['all','unassigned','__proto__','constructor','prototype'].includes(n));
+  get('status').textContent=invalid?'Give each area a different name. All and Unassigned are reserved.':'';
+  get('save').disabled=invalid;
+  if(invalid)get('draft').hidden=false;
+}
+function show(n){
+  get('alert').textContent='';
+  get('draft').hidden=n===3;
+  get('draftStatus').textContent='';
+  steps.forEach((s,i)=>s.hidden=i!==n);
+  document.querySelectorAll('nav button').forEach((b,i)=>i===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+  get('progress').textContent='Step '+(n+1)+' of 4';
+  get('terrainTip').textContent=tips[get('terrain').value];
+  if(n===2)updateMaps();
+  if(n===3)review();
+  steps[n].querySelector('h1').focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+function edit(i){show(2);areas()[i].querySelector('input').focus()}
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>show(Number(b.dataset.step)));
+get('terrain').onchange=()=>get('terrainTip').textContent=tips[get('terrain').value];
+get('add').onclick=()=>{if(areas().length>=100){get('alert').textContent='Save this set of 100 areas first.';return} addArea();edit(areas().length-1)};
+function download(draft){
+  review();
+  if(!draft && get('save').disabled)return;
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([get('brief').value],{type:'text/markdown;charset=utf-8'}));
+  link.download='my-garden.md';link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+  get(draft?'draftStatus':'status').textContent=draft?'Use Continue from a saved brief on the Garden step to reopen my-garden.md.':'Keep my-garden.md private. Attach it to your Astra conversation.';
+}
+get('save').onclick=()=>download(false);
+get('draft').onclick=()=>download(true);
+get('copy').onclick=async()=>{
+  try {await navigator.clipboard.writeText(get('brief').value);get('status').textContent='Brief copied.'}
+  catch {get('brief').select();get('status').textContent='Copy the selected text.'}
+};
+get('restore').onclick=()=>get('file').click();
+get('file').onchange=async event=>{
+  const file=event.target.files[0];event.target.value='';
+  if(!file)return;
+  try{
+    const data=JSON.parse((await file.text()).replaceAll('\r\n','\n').split('\n```json\n')[1].split('\n```')[0]);
+    if(data.version!==1||!Array.isArray(data.beds)||!data.beds.length||data.beds.length>100||
+      !data.beds.every(a=>a && (a.pin===null || Number.isInteger(a.pin)&&a.pin>=1&&a.pin<=25))||
+      !fields.every(key=>typeof data[key]==='string')||!Object.hasOwn(tips,data.terrain))throw Error();
+    if((areas().length>1||areas()[0].dataset.pin||get('terrain').value!=='sketch'||get('slope').value||
+      document.querySelector('input:not([type=file]):not(:placeholder-shown), textarea:not([readonly]):not(:placeholder-shown)')) &&
+      !confirm('Replace this draft with the saved answers?'))return;
+    for(const key of fields)get(key).value=data[key];
+    get('beds').replaceChildren();data.beds.forEach(addArea);
+    if(data.climate||data.units||data.limits)steps[0].querySelector('details').open=true;
+    show(3);
+  }catch{get('alert').textContent='Choose a my-garden.md file saved by this worksheet. You can also give earlier notes directly to Astra.'}
+};
 addArea();
-summary();
-get('add').onclick = () => {
-  addArea();
-  get('beds').lastElementChild.querySelector('input').focus();
-};
-document.addEventListener('input', summary);
-get('save').onclick = () => {
-  if (!summary()) {
-    get('status').textContent = 'Add a little about your garden first. One answer is enough.';
-    return;
-  }
-  const link = document.createElement('a');
-  link.href = URL.createObjectURL(new Blob([get('brief').value], {type: 'text/markdown;charset=utf-8'}));
-  link.download = 'my-garden.md';
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-  get('status').textContent = 'Keep my-garden.md private. Attach it to your Astra conversation when ready.';
-};
 </script>
-</html>
+</body></html>

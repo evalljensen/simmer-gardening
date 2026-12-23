@@ -1,5 +1,6 @@
 """Render the public Journal PDF pages and links. Run at repo root with PyMuPDF and Pillow."""
 import json
+import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -11,11 +12,17 @@ folder.mkdir(exist_ok=True)
 books = {}
 for entry in garden["journal_notes"] + garden["journal_plans"]:
     name = entry["id"]
+    if not re.fullmatch(r"[a-z0-9-]+", name):
+        raise ValueError("Expected a lowercase Journal ID")
     path = Path("plans", name + ".pdf")
     if not path.is_file():
+        if entry.get("pdfPages") or entry.get("guide"):
+            raise FileNotFoundError(path)
         continue
     pages = []
     with fitz.open(path) as doc:
+        if entry.get("pdfPages") and entry["pdfPages"] != len(doc):
+            raise ValueError(f"{name} has {len(doc)} pages, check pdfPages")
         for i, page in enumerate(doc):
             target = folder / f"{name}-{i + 1}.webp"
             raster = page.get_pixmap(matrix=fitz.Matrix(2.75, 2.75), alpha=False)

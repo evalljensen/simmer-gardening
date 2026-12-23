@@ -4239,3 +4239,27 @@ nav small { font-weight: 400; color: var(--text); }
   .order-actions { gap: 5px; }
   .list-picker { padding-inline: 8px; }
 }
+
+/* A first garden can have an incomplete sketch, no photographs and no orders. */
+.first-guide { background: var(--wash); border-radius: 16px; margin: 20px 0; padding: clamp(16px, 4vw, 30px); max-width: 610px; }
+.first-guide > svg { color: var(--green); }
+.first-guide h2 { margin-top: 10px; }
+.first-guide .text { display: inline; font-size: inherit; }
+.first-guide summary, .install-help summary { padding: 12px 0; color: var(--green); }
+.install-help { margin-top: 12px; }
+.install-help p { font-size: 14px; }
+.first-month, .first-atlas, .first-atlas p { overflow-wrap: anywhere; }
+.first-month { max-width: 700px; }
+.first-atlas .atlas-plan { aspect-ratio: 1; background: #e2efda; }
+.first-atlas .atlas-plan button { width: 40px; height: 40px; }
+.first-atlas .atlas-grid { row-gap: 20px; }
+.first-atlas .bed-photo { width: 100%; border-radius: 12px; margin-top: 12px; }
+.first-atlas .map-edge { display: block; text-align: center; font-size: 14px; margin: 6px 0; }
+.first-atlas .relief-key { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 6px solid transparent; border-image: linear-gradient(90deg,#529f94,#e9e4d6) 1; font-size: 13px; }
+.first-atlas .atlas-detail p { white-space: pre-line; }
+.first-atlas svg { width: 100%; }
+.first-atlas .atlas-detail small { display: block; margin-block: 10px; }
+.garden-name { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.first-month .text { min-height: 44px; }
+.start-link { display: flex; align-items: center; min-height: 44px; }
+.brand:has(.garden-name) { min-width: 0; max-width: 320px; }

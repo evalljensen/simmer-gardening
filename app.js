@@ -1,10 +1,12 @@
+import { installHelp, firstMonth, firstAnalysis, firstProfile } from './starter.js';
+import { guidePrompt } from './buying.js';
 import { gapIdeas } from './analytics.js';
 import { reader } from './guidebook.js';
 import { zoneFor, primaryArea, setPriority, calendarYear, guideRows, addButton } from './orders.js';
 import { illustration } from './readingFigures.js';
 import { bookNoteForm } from './reading.js';
 import { gardenCare, careGuide } from './care.js';
-import { atlas, selectPlace, selectArea, loadGuide, mountGuide } from './atlas.js';
+import { atlas, configureAtlas, selectPlace, selectArea, loadGuide, mountGuide } from './atlas.js';
 import { referenceView, openAlbum } from './vision.js';
 import { lightbox } from './survey.js';
 import {
@@ -18,7 +20,7 @@ import {
   shoppingLists,
   currentArea,
 } from './garden.js';
-import { D, local, state as S, storageKey, icon, now, plant, view } from './ui.js';
+import { D, local, state as S, storageKey, esc, icon, now, plant, view } from './ui.js';
 import { analysis, previewPlan } from './analysis.js';
 import { dashboard, calendar, shopping, jobInfo } from './planner.js';
 import { library, inspiration, journal, profile, credit, noteForm, journalNoteForm } from './library.js';
@@ -84,19 +86,39 @@ const navigationButton = (key, hint = false) => {
   const [symbol, title, , , description] = routes[key];
   return `<button data-page="${key}">${icon(symbol, 19)}<span>${title}${hint ? '<small>' + description + '</small>' : ''}</span></button>`;
 };
-$('#shortcuts').innerHTML = ['Dashboard', 'Analysis', 'Calendar', 'Shopping List']
-  .map((page) => navigationButton(page))
-  .join('');
-$('nav').innerHTML = [
-  ['In the garden', ['Dashboard', 'Analysis', 'Care']],
-  ['Plan ahead', ['Calendar', 'Shopping List', 'Atlas']],
-  ['Explore & record', ['Plant Encyclopedia', 'Inspiration', 'Journal']],
-]
-  .map(
-    ([label, pages]) =>
-      `<div class="menu-label">${label}</div>${pages.map((p) => navigationButton(p, true)).join('')}`,
-  )
-  .join('');
+function configureGarden() {
+  const g = D.garden;
+  configureAtlas(g);
+  if (!g.starter) return;
+  routes.Dashboard[2] = firstMonth;
+  routes.Analysis[2] = firstAnalysis;
+  for (const key of ['Inspiration', 'Care', 'Plant Encyclopedia']) delete routes[key];
+  const date = now();
+  Object.assign(S, { year: date.year, month: date.month, focus: date.month });
+  const title = document.createElement('span');
+  title.textContent = g.name;
+  title.className = 'garden-name';
+  $('.brand').lastChild.replaceWith(title);
+  $('.brand').setAttribute('aria-label', g.name+', back to this month');
+  $('footer').innerHTML = `<div>${esc(g.region || g.name)}</div><small id="freshness">Loading…</small>${installHelp}`;
+  navigation();
+}
+function navigation() {
+  $('#shortcuts').innerHTML = ['Dashboard', 'Analysis', 'Calendar', 'Shopping List']
+    .map((page) => navigationButton(page))
+    .join('');
+  $('nav').innerHTML = [
+    ['In the garden', ['Dashboard', 'Analysis', 'Care']],
+    ['Plan ahead', ['Calendar', 'Shopping List', 'Atlas']],
+    ['Explore & record', ['Plant Encyclopedia', 'Inspiration', 'Journal']],
+  ]
+    .map(
+      ([label, pages]) =>
+        `<div class="menu-label">${label}</div>${pages.filter(p=>routes[p]).map((p) => navigationButton(p, true)).join('')}`,
+    )
+    .join('');
+}
+navigation();
 menu.addEventListener('close', () => $('#open-menu').setAttribute('aria-expanded', 'false'));
 menu.addEventListener('click', (e) => {
   if (e.target === menu && e.clientX >= menu.getBoundingClientRect().right) menu.close();
@@ -134,7 +156,7 @@ function render(top = false) {
     else button.removeAttribute('aria-current');
   }
   renderReturn();
-  document.title = routes[S.page][1] + ' · Simmer Gardens';
+  document.title = routes[S.page][1] + ' · ' + (D.garden.starter ? D.garden.name : 'Simmer Gardens');
   main.innerHTML = assets(routes[S.page][2]());
   if (!top) restoreDetails(open);
   if (S.page === 'Atlas') mountGuide();
@@ -416,6 +438,7 @@ document.addEventListener('click', async (e) => {
     S.year = Number(d.forYear);
     S.metric = d.measure;
     area(d.checkSite, Number(d.when));
+    if (D.garden.starter) return;
     const detail = main.querySelector('[data-dimension="' + S.metric + '"]');
     detail.open = true;
     detail.scrollIntoView({ block: 'start' });
@@ -501,7 +524,7 @@ document.addEventListener('click', async (e) => {
     return render();
   }
   if (d.returnMap !== undefined) {
-    main.querySelector('[data-place][aria-pressed=true]').focus({ preventScroll: true });
+    main.querySelector('[data-place][aria-pressed=true]')?.focus({ preventScroll: true });
     return main.querySelector('.atlas-plan').scrollIntoView({ block: 'start' });
   }
   if (d.atlasArea) {
@@ -684,7 +707,7 @@ document.addEventListener('click', async (e) => {
   if (d.plant) {
     if (panels.at(-1)?.nodes.some(n => n.dataset?.profile === d.plant))
       return previousPanel();
-    modal(profile(d.plant));
+    modal(D.garden.starter ? firstProfile(plant(d.plant)) : profile(d.plant));
     panel.firstElementChild.dataset.profile = d.plant;
     if (!bundle) {
       loadEncyclopediaPhotos();
@@ -716,19 +739,19 @@ document.addEventListener('click', async (e) => {
     return;
   }
   if (d.observe) return modal(noteForm(d.observe, d.forPlant, d.noteArea));
-  if (d.copy) {
+  if (d.copy || d.guidePrompt !== undefined) {
     const s = d.copy,
-      prompt =
+      prompt = d.guidePrompt !== undefined ? guidePrompt :
         'Help me inventory the ' +
         s +
-        ' at Simmer Gardens. Review ' +
+        ' in my garden. Review ' +
         view(s, 'planted')
           .plants.map((p) => p.name)
           .join(', ') +
-        '. Ask about dimensions, sun, soil, quantities, heights, colours and desired changes, then propose updates to the inventory.';
+        '. Ask what is growing there, how many, where each plant sits, what is uncertain and what has changed. Keep purchases and wishes separate. Confirm my inventory and map positions before updating the atlas.';
     try {
       await navigator.clipboard.writeText(prompt);
-      toast('Copied interview prompt');
+      toast('Prompt copied');
     } catch {
       window.prompt('Copy this prompt', prompt);
     }
@@ -1025,7 +1048,7 @@ function openAppLink() {
   }
   if (!isJournalLink()) {
     const page = Object.keys(routes).find(k => routes[k][3] === (location.hash.slice(1) || 'month'));
-    if (!page) return;
+    if (!page) return go('Dashboard', true);
     if (page === 'Guide') return go('Journal', true);
     if (page === 'Shopping List') S.shop = 'buying';
     if (page === 'Analysis') Object.assign(S, { tab: 'snapshot', mode: 'planted', focus: S.month });
@@ -1063,7 +1086,9 @@ async function load() {
     if (fingerprint !== fresh) {
       Object.assign(D, Object.fromEntries(entries));
       D.encyclopedia.push(...D.design.candidates);
+      if (fingerprint) configureAtlas(D.garden);
       if (!fingerprint) {
+        configureGarden();
         try {
           const saved = JSON.parse(localStorage.getItem(storageKey));
           if (saved) Object.assign(local, notebook(D, saved));
@@ -1091,7 +1116,8 @@ async function load() {
   }
 }
 $('footer').innerHTML =
-  `<div>${icon('MapPin', 16)} Seattle, WA</div><small>Zone 8b · estimated</small><small id="freshness">Loading…</small>`;
+  `<div>${icon('MapPin', 16)} Seattle, WA</div><small>Zone 8b · estimated</small><small id="freshness">Loading…</small>${installHelp}
+    ${bundle ? '' : '<a class="start-link" href="./onboarding/">Start your own garden →</a>'}`;
 load();
 if (!bundle && 'serviceWorker' in navigator) {
   const controlled = !!navigator.serviceWorker.controller;

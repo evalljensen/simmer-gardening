@@ -1,4 +1,4 @@
-const CACHE = 'simmer-gardens-v28';
+const CACHE = 'simmer-gardens-v29';
 const files = [
   './',
   'index.html',
@@ -13,6 +13,7 @@ const files = [
   'icons.svg',
   'app.js',
   'atlas.js',
+  'starter.js',
   'ui.js',
   'analysis.js',
   'analytics.js',
@@ -36,6 +37,7 @@ const files = [
   'flowers.js',
   'survey.js',
   'timeline.js',
+  // Example attachments
   'plans/after-the-crocuses.html',
   'plans/after-the-crocuses.pdf',
   'plans/after-the-crocuses.csv',
@@ -51,6 +53,7 @@ const files = [
   'plans/nursery/february-order.csv',
   'plans/nursery/spring.png',
   'plans/nursery/summer.png',
+  // End example attachments
 ];
 const covers = files
   .filter((file) => file.endsWith('.pdf'))
@@ -86,6 +89,8 @@ self.addEventListener('install', (event) =>
         ),
       );
       const books = await (await c.match('data/guide_pages.json')).json();
+      const extra = Object.keys(books).filter(id => !files.includes('plans/'+id+'.pdf'));
+      if (extra.length) await c.addAll(extra.flatMap(id => ['plans/'+id+'.pdf','plans/covers/'+id+'.jpg']));
       const pages = Object.values(books).flat().map(p => p.image);
       for (let start = 0; start < pages.length; start += 6)
         await c.addAll(pages.slice(start, start + 6));

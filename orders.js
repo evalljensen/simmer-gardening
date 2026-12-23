@@ -85,7 +85,7 @@ export function buyingRows(trials, {
 
 // Both winter PDFs describe one order. The earlier planting plan contributes
 // only the later seasonal extras. The dog pen has no measured inventory.
-export const orderSource = id => id === 'winter-buying' ? 'winter-by-area' : id;
+export const orderSource = id => !D.garden?.starter && id === 'winter-buying' ? 'winter-by-area' : id;
 const front = ['7', '2', '1', '3', '10'];
 // The order of the letters on each printed page differs from purchase order.
 const layoutKeys = {
@@ -94,26 +94,38 @@ const layoutKeys = {
   'winter-by-area': ['ABCDE', 'FGHI', 'JK', 'LM', 'N'],
   'winter-buying': ['', '', '', '', '', 'AB', 'CD', 'E', 'FG', 'HI', 'JK', 'LM', 'N', ''],
 };
+// New guides record the printed area and ordered item IDs per page.
+const sheets = id => D.guide_orders?.guides?.[id]?.pages;
 export function pageZones(id, page) {
+  if (sheets(id)) {
+    const zone = sheets(id)[page-1]?.zone;
+    return zone && (places[Number(zone)-1] || zone === 'dog') ? [String(zone)] : [];
+  }
+  if (D.garden?.starter) return [];
   if (id === 'edibles-2027') return [page === 13 ? 'dog' : String(page)];
   if (id === 'after-the-crocuses') return ({ 2: ['1'], 3: ['7','2'], 4: ['3','10'] })[page] || [];
   if (id === 'winter-buying') {
     const zone = ['7','7','7','2','2','1','3','10'][page - 6];
     return zone ? [zone] : [];
   }
-  return front[page-1] ? [front[page-1]] : [];
+  return layoutKeys[id] && front[page-1] ? [front[page-1]] : [];
 }
 export function pageOrders(id, page) {
   const zones = pageZones(id, page);
   const rows = guideRows({ plan: orderSource(id) }).filter(r => zones.some(z => r.zones[z]));
-  const keys = layoutKeys[id]?.[page-1];
+  const keys = sheets(id) ? sheets(id)[page-1]?.items : layoutKeys[id]?.[page-1];
   if (keys == null) return rows;
   return [...keys].map(letter => rows.find(r => r.id === letter)).filter(Boolean);
 }
-export function pageFor(id, zone) {
+export function pageFor(id, zone, item) {
+  if (sheets(id)) {
+    const n = sheets(id).findIndex(p => String(p?.zone) === String(zone) &&
+      (!item || !p.items || p.items.includes(item)));
+    return n < 0 ? 1 : n+1;
+  }
   if (id === 'edibles-2027') return zone === 'dog' ? 13 : Number(zone);
   if (id === 'after-the-crocuses') return zone === '1' ? 2 : ['2','7'].includes(zone) ? 3 : 4;
-  return front.indexOf(zone) + 1;
+  return Math.max(1, front.indexOf(zone) + 1);
 }
 export const hasWindow = (r, month) => {
   const [a,b=a] = r.pick || r.bloom || [];
@@ -141,7 +153,7 @@ export function addButton(row) {
     </select></label>`;
 }
 export function guideLink(row, zone, label = 'See layout') {
-  return `<button class="text" data-book="${esc(row.guide)}" data-sheet="${pageFor(row.guide,zone)}" aria-label="${label} · ${esc(zoneName(zone))}">${label} ${icon('ArrowRight', 13)}</button>`;
+  return `<button class="text" data-book="${esc(row.guide)}" data-sheet="${pageFor(row.guide,zone,row.id)}" aria-label="${label} · ${esc(zoneName(zone))}">${label} ${icon('ArrowRight', 13)}</button>`;
 }
 export function areaCheck(row, zone) {
   if (!zone || zone === 'dog') return '';

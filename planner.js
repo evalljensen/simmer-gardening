@@ -340,10 +340,9 @@ export function calendar(fileUrl = path => path) {
   let h = sectionHeader('Calendar', 'calendar', [
     ['flowering', 'Flowering'],
     ['harvest', 'Harvest'],
-    ['pruning', 'Pruning'],
-    ['care', 'Seasonal care'],
+    ...(D.garden.starter ? [] : [['pruning', 'Pruning'], ['care', 'Seasonal care']]),
     ['buying', 'Buying'],
-    ['ideas', 'Planting ideas'],
+    ...(D.garden.starter ? [] : [['ideas', 'Planting ideas']]),
   ]);
   if (k === 'buying') return h + buying(inPlan(), fileUrl);
   const windows = k === 'flowering' || k === 'harvest';
@@ -390,7 +389,7 @@ export function calendar(fileUrl = path => path) {
       ? calendarHead(m) + body
       : k === 'care'
         ? ''
-        : empty('No matching windows.', 'Try All year or Whole garden.')) +
+        : D.garden.starter && !D.plantings.length ? '<p>Confirm the plants in your <button class="text" data-page="Atlas">garden atlas</button> with Astra to see seasonal dates here.</p>' : empty('No matching windows.', 'Try All year or Whole garden.')) +
     `<p class="footnote">${est}</p>`
   );
 }
@@ -494,6 +493,7 @@ export function suppliers(id) {
   );
 }
 export function shopping(fileUrl = path => path) {
+  if (D.garden.starter) return '<h1>Shopping</h1>' + buying(inPlan(),fileUrl);
   let h = sectionHeader('Shopping', 'shop', [
     ['buying', S.shop === 'buying' ? 'More' : 'Shopping planner'],
     ['tools', 'Buying tools'],

@@ -9,6 +9,7 @@ const winterChapters = ['Winter shopping', 'Full order', 'Suppliers', 'Planting 
 const seasonalChapters = ['The five areas', '#1 · Lawn curve', '#7 & #2 · Shade', '#3 & #10 · Carport & road',
   'Quantities', 'Season comparison', 'Schedule'];
 const chapter = (id, n) => {
+  if (D.garden.starter) return pageZones(id,n).map(zoneName).join(' · ') || 'Guide';
   if (id === 'winter-buying') return winterChapters[n-1];
   if (id === 'after-the-crocuses') return seasonalChapters[n-1];
   return pageZones(id, n).map(zoneName).join(' · ') || 'Guide';
@@ -21,13 +22,13 @@ export function guideSummary(id) {
   const rows = guideRows({ plan: key });
   const saved = rows.filter(r => onList(r.key)).length;
   const bought = rows.filter(r => r.checked).length;
-  const description = {
+  const description = !D.garden.starter && {
     'winter-buying': 'How to choose and plant the same 68 plants as the area guide. Both use one list.',
     'winter-by-area': 'The 68-plant layout. The winter buying guide explains the same order.',
     'after-the-crocuses': 'Only seasonal extras are listed. Use the newer winter guide for the first order.',
     'edibles-2027': 'Compare picking windows by area. One seed pack can supply several beds.',
     'mail-order-2027': 'Compare flower windows. Check the seasonal plan for overlapping bulb orders.',
-  }[id];
+  }[id] || 'These are suggestions. Save a plant to consider it for this bed.';
   return `<div class="guide-summary"><b>${esc(guide.title)} · ${rows.length} options</b>
     <span>${esc(description)}</span>${saved || bought ? `<small>${saved} saved · ${bought} purchased</small>` : ''}</div>`;
 }
@@ -84,8 +85,8 @@ export function reader(fileUrl) {
     if (!group.length) return '';
     return `${zones.length > 1 ? '<h3>'+esc(zoneName(z))+'</h3>' : ''}${group.map(r => decision(r,z)).join('')}`;
   }).join('');
-  const title = id === 'winter-buying' ? 'Winter buying guide' :
-    id === 'after-the-crocuses' ? 'After the crocuses' : guide?.title || 'Journal PDF';
+  const title = !D.garden.starter && id === 'winter-buying' ? 'Winter buying guide' :
+    !D.garden.starter && id === 'after-the-crocuses' ? 'After the crocuses' : guide?.title || D.garden.journal_notes?.find(n => n.id === id)?.title || 'Journal PDF';
   const label = chapter(id,n);
   const count = rows.length;
   const saved = rows.filter(r => onList(r.key)).length;
@@ -112,7 +113,8 @@ export function reader(fileUrl) {
         <div><h2>${choices ? zones.length === 1 ? esc(zoneName(zones[0])) : 'On this page' : 'Shopping options'}</h2>
           <button class="text" data-my-list>My lists ${icon('ArrowRight',15)}</button></div>
         ${choices ? `<p class="guide-summary">${count} ${count === 1 ? 'option' : 'options'} · ${saved} saved${rows.some(r=>Object.keys(r.zones).length>1) ? ' · Shared packs count once' : ''}</p>` : guideSummary(id)}
-        ${choices || '<p>Select an area page above to compare the suggested plants with your garden.</p>'}
+        ${choices || (guide ? '<p>Select an area page above to compare the suggested plants with your garden.</p>' :
+          '<p>This PDF has no linked shopping items yet. Ask your agent to connect its orders to your atlas.</p>')}
         ${saved ? `<button class="outline" data-my-list>${icon('ShoppingBasket',16)} View my lists</button>` : ''}
         ${guide ? `<button class="${saved ? 'text' : 'outline'}" data-guide-plan="${source}" ${zones.length === 1 ? 'data-buy-zone="'+zones[0]+'"' : ''}>${zones.length===1 ? 'Browse all options for this area' : 'Browse all options in this guide'}</button>` : ''}
         <button class="text" data-exit-guide>${icon('X',16)} Close guide</button>

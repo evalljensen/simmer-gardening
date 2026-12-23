@@ -6,23 +6,41 @@ import {
   onList, priority, zoneName,
 } from './orders.js';
 
-const books = {
+const captions = {
   'edibles-2027': ['Edibles', 'Fruit, herbs and vegetables for 12 areas and the dog pen.'],
   'mail-order-2027': ['Bulbs & bare roots', 'Irises, snowdrops and saffron across five front beds.'],
   'winter-by-area': ['Winter perennials', 'Where to put 68 plants across five beds.'],
   'winter-buying': ['Winter buying guide', 'Sizes, prices and planting depths for the same winter order.'],
   'after-the-crocuses': ['After the crocuses', 'Peonies and other seasonal extras for the front garden.'],
 };
+// Journal entries are the catalog. A rendered guide can be read before its
+// proposed orders have been mapped, without inheriting another bed's choices.
+export const guidePrompt = 'Read AGENTS.md. Ask which atlas beds I want to plan, what is there now, my budget and when I can plant. Make a PDF buying guide with a layout, quantities, prices and timing for each bed. Show me the draft. Once I approve, add it to Journal, link its orders and check it in Shopping → PDF guides. Keep proposals separate from planted stock. Keep my copy private.';
 function bookshelf(fileUrl) {
+  const entries = [
+    ...(D.garden.journal_notes || []).filter(n => n.pdfPages || n.guide),
+    ...(D.garden.journal_plans || []).filter(n => !n.sheets),
+  ].filter(n => /^[a-z0-9-]+$/.test(n.id) && D.guide_pages[n.id]?.length);
+  if (!entries.length) return `<section class="first-guide">
+    ${icon('BookOpen',28)}<h2>Make your first PDF guide</h2>
+    <p>Start with one bed in <button class="text" data-page="Atlas">Garden atlas</button>. Tell Astra or your coding agent what’s growing there and what you’d like to add.</p>
+    <p>The agent builds a PDF with a layout, quantities, prices and planting dates. After you approve it, the agent adds it to <button class="text" data-page="Journal">Journal</button> and links the orders.</p>
+    <p>Once your app updates, the cover appears here automatically. Open it to save plants to your lists.</p>
+    <button class="primary" data-guide-prompt>Copy prompt for Astra</button>
+    <details><summary>Read the prompt</summary><p>${esc(guidePrompt)}</p></details>
+  </section>`;
+  const order = Object.keys(captions);
+  entries.sort((a,b) => order.indexOf(a.id) - order.indexOf(b.id));
   return `<p class="shop-intro">Open a PDF and save plants to <b>Will buy</b>, <b>Maybe</b> or <b>Sounds cool</b>.</p>
-    <div class="guide-shelf">${Object.entries(books).map(([id, [title, note]]) => {
+    <div class="guide-shelf">${entries.map(entry => {
+      const { id } = entry;
+      const [title, note] = (!D.garden.starter && Object.hasOwn(captions,id) && captions[id]) || [entry.title || D.guide_orders.guides[id]?.title || 'Garden guide', entry.summary || entry.date];
       const pages = D.guide_pages[id];
-      if (!pages) return '';
       return `<article class="shelf-entry">
         <a href="${esc(fileUrl('plans/' + id + '.pdf'))}" data-book="${id}" aria-label="Open ${esc(title)} PDF">
           <span class="shelf-paper"><img alt="" src="${esc(fileUrl('plans/covers/' + id + '.jpg'))}"></span>
           <span class="shelf-caption">
-            <small>PDF · ${pages.length} pages</small><b>${esc(title)}</b><span>${esc(note)}</span>
+            <small>PDF · ${pages.length} ${pages.length === 1 ? 'page' : 'pages'}</small><b>${esc(title)}</b><span>${esc(note)}</span>
           </span>${icon('ChevronRight', 18)}
         </a>
       </article>`;
@@ -78,7 +96,7 @@ function periodHeader() {
 function filters() {
   const zone = S.buyZone, source = S.buySource, guides = D.guide_orders.guides;
   const areas = [['all','All areas'], ...places.map((_, i) => [i+1, zoneName(String(i+1))]),
-    ['dog','Dog pen'], ['unassigned','Unassigned']];
+    ...(D.garden.atlas ? [] : [['dog','Dog pen']]), ['unassigned','Unassigned']];
   const sources = [['all','All sources'], ['calendar','Garden calendar'], ['pdf','All PDF guides'],
     ...Object.entries(guides).map(([id,g])=>[id, g.title])];
   const active = [
@@ -196,7 +214,7 @@ function monthly(trials) {
   const tab = (name, label) => `<button data-buy-timing="${name}" aria-pressed="${phase === name}">${label} <span>${groups[name].length}</span></button>`;
   return `${periodHeader()}
     <div class="month-tools"><div class="order-switch">${tab('buy','Buy')}${tab('plant','Plant')}</div>${filters()}</div>
-    ${calendarYear() !== D.guide_orders.year ? `<button class="text other-year" data-buy-year="${D.guide_orders.year}">See the ${D.guide_orders.year} PDF plans →</button>` : ''}
+    ${Object.keys(D.guide_orders.guides).length && calendarYear() !== D.guide_orders.year ? `<button class="text other-year" data-buy-year="${D.guide_orders.year}">See the ${D.guide_orders.year} PDF plans →</button>` : ''}
     ${!rows.length ? `<p class="list-empty">No ${phase === 'plant' ? 'planting dates' : 'orders'} for this selection.
       ${S.buyStatus !== 'all' || S.buyZone !== 'all' || S.buySource !== 'all' ? '<button class="text" data-reset-buying>Show all options</button>' : ''}</p>` : ''}
     ${rows.map((r,i) => {

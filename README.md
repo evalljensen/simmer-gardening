@@ -1,5 +1,7 @@
 # Simmer Gardens
 
+**Starting your own garden?** Open the [private worksheet](https://evalljensen.github.io/simmer-gardening/onboarding/), or see [the Astra setup guide](ONBOARDING.md). To invite a friend, send the worksheet link.
+
 Start at [This month](https://evalljensen.github.io/simmer-gardening/#month) for the next job in this Seattle garden. [Analysis](https://evalljensen.github.io/simmer-gardening/#analysis) explains what to look for in the same month. Open the three-line menu for the rest of the garden. The calendar icon between the arrows returns to the current month in Seattle. Refresh and Note stay at the top. Other pages show a back arrow that restores the previous view in this tab.
 
 ## Common scenarios
@@ -34,7 +36,11 @@ See [the UX review](UX.md) for the navigation decisions and repeatable checks.
 
 ## Make your own garden
 
-Start with [the Astra onboarding guide](ONBOARDING.md). Use [the optional garden worksheet](https://evalljensen.github.io/simmer-gardening/onboarding/) to describe a site, its beds and the plants already there. The worksheet runs in your browser and downloads a private brief you can give Astra.
+Download your answers from the [garden worksheet](https://evalljensen.github.io/simmer-gardening/onboarding/). Give Astra the brief and the [starter ZIP](https://evalljensen.github.io/simmer-gardening/onboarding/garden-starter.zip) in a private workspace. The [setup guide](ONBOARDING.md) also works as a conversation. It covers terrain sources, bed positions, existing inventory, local seasons and creating your first PDF from Shopping.
+
+### iPhone · Add to Home Screen
+
+Open your own garden site in **Safari**. Tap **Share** (sometimes under **…**), scroll down, then **View More** or **More** if needed → **Add to Home Screen**. Use **Edit Actions** if it’s missing. Turn on **Open as Web App** if offered, check the name and tap **Add**. Open the new icon online once. Back up existing notes in Journal before switching, as Safari and the Home Screen app can use separate storage.
 
 ## Run locally
 
@@ -50,8 +56,12 @@ With Node 22.12 or later, run the tests and optionally create a self-contained H
 
 ```sh
 node tests/garden.test.mjs
+node --test tests/onboarding.test.mjs
+python3 scripts/starter-kit.py --check
 node scripts/portable.mjs ../Simmer-Gardens.html
 ```
+
+After editing shared app code or onboarding materials, rebuild the small starter ZIP with `python3 scripts/starter-kit.py` before the ZIP check.
 
 Open the resulting HTML in a current browser that supports import maps. The file includes the JSON records, local reference images, any included survey images, styles, and scripts. Automatic online photo searches are disabled in this edition. Browser storage for downloaded files varies by browser and file path.
 

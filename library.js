@@ -379,7 +379,7 @@ function journalNotes(fileUrl) {
     const time = `<time datetime="${esc(n.date)}">${date}</time>`;
     return `<article ${n.id ? `id="journal/${esc(n.id)}"` : ''}>
       <div>${n.id ? `<a href="#journal/${esc(n.id)}">${time}</a>` : time}
-        <small>${esc(n.kind)} · ${index === -1 ? 'Published' : 'This browser'}${n.area && n.area !== 'all' ? ' · ' + esc(areaName(n.area)) : ''}</small></div>
+        <small>${esc(n.kind)} · ${index === -1 ? D.garden.starter ? 'Garden file' : 'Published' : 'This browser'}${n.area && n.area !== 'all' ? ' · ' + esc(areaName(n.area)) : ''}</small></div>
       <div>${index === -1 && (n.pdfPages || n.guide) ? pdfCover(n, fileUrl) : ''}
         ${n.title ? `<h3>${esc(n.title)}</h3>` : ''}<p>${esc(n.note)}</p>
         ${index === -1 ? guideSummary(n.id) : ''}
@@ -414,11 +414,11 @@ export function journal(fileUrl = (path) => path) {
  <small>Back up all local data as JSON. Use Export on a note for a separate copy.</small>
  ${journalNotes(fileUrl)}
  ${(D.garden.journal_plans || []).map((plan) => journalPlan(plan, fileUrl)).join('')}
- <p class="muted">Published plans are available on the website. Your own notes, trials, task checks and growing methods stay in this browser. Export a copy before moving devices or clearing site data.</p>
- ${readingNotes()}
- ${rule('Survey coverage')}${[...new Set(all.map((n) => n.date.slice(0, 4)))].map((y) => `<h4>${y}</h4><div class="survey">${months.map((m, i) => `<span class="${all.some((n) => n.kind.toLowerCase() === 'survey' && n.date.startsWith(y) && Number(n.date.slice(5, 7)) === i + 1) ? 'recorded' : ''}">${m}</span>`).join('')}</div>`).join('')}
+ ${D.garden.starter ? '<p>Open <button class="text" data-page="Shopping List">Shopping → PDF guides</button> to plan a guide with Astra. Notes and observations you add here stay in this browser.</p>' :
+ '<p class="muted">Published plans are available on the website. Your own notes, trials, task checks and growing methods stay in this browser. Export a copy before moving devices or clearing site data.</p>' + readingNotes()}
+ ${D.garden.starter && !all.length ? '' : `${rule('Survey coverage')}${[...new Set(all.map((n) => n.date.slice(0, 4)))].map((y) => `<h4>${y}</h4><div class="survey">${months.map((m, i) => `<span class="${all.some((n) => n.kind.toLowerCase() === 'survey' && n.date.startsWith(y) && Number(n.date.slice(5, 7)) === i + 1) ? 'recorded' : ''}">${m}</span>`).join('')}</div>`).join('')}
  <p class="muted">Green indicates a survey. A survey alone says nothing about flowering.</p>
- ${album('all')}
+ ${album('all')}`}
  ${rule('Observations')}${all.map((n) => `<article class="entry"><small>${esc(n.date)}${n.date_precision === 'month' ? ' · approximate' : ''} · ${esc(n.kind)}${n.strength ? ' · ' + esc(n.strength) : ''}${n.ounces ? ' · ' + n.ounces + ' oz' : ''}${n.specimen ? ' · ' + esc(n.specimen) : ''}${n.peak ? ' · Peak' : ''}${n.colors?.length ? ' · ' + esc(n.colors.join(' / ')) : ''} ${n.area ? ' · ' + esc(areaName(n.area)) : ''}</small>${n.plant ? link(plant(n.plant)) : ''}<p>${esc(n.note)}</p>${local.notes.includes(n) ? '<button class="inline" data-delete="' + local.notes.indexOf(n) + '">Delete</button>' : ''}</article>`).join('')}`
   );
 }

@@ -38,3 +38,11 @@ The first question on a garden walk is “What should I do now?” The next is �
 - Follow links to the atlas, a specific journal PDF, a care guide and a filtered buying list. Check browser Back, reload, offline operation after installation, and local notebook persistence.
 
 These are interface and data checks. Actual bloom overlap, scent range, yields and safe pruning conditions still need observations in the garden.
+
+## First garden checks
+
+- Follow the worksheet link from the README or garden menu. Try a phone width of 320 px. Enter one known bed and an unmapped one, download a draft, reopen it and check the map orientation and quantities.
+- Extract only the starter ZIP. Run the setup command in ONBOARDING.md. Verify the destination rejects reuse and a clean browser shows the new name, private beds, empty guides and its own notebook.
+- Confirm the sketch never shows invented heights. With a cropped test grid verify the gradient, middle profile, high/low values and attribution. Try a grid with missing heights and check it stays a sketch.
+- Open Shopping → PDF guides in a blank project. Copy the prompt. Add an approved guide using the new README, render it and confirm both covers, exact bed links, split pack, purchase and planting months. Check offline and portable copies.
+- Check the iPhone installation help on the worksheet and in the app menu. On a phone, launch the correct hosted site from the Home Screen after installation. Verify notebook backup before switching storage contexts.

@@ -1,9 +1,10 @@
+import { personalAtlas } from './starter.js';
 import { areaPhoto } from './survey.js';
 import { established, located, plantedHere } from './garden.js';
 import { springSummary } from './analysis.js';
 import { D, esc, view, link, icon, options, section, plant } from './ui.js';
 
-export const places = [
+const examplePlaces = [
   [52, 26, 'Flowering lawn', 'Opposite curved border'],
   [71, 32, 'Cherry tree border'],
   [29, 36, 'Carport trough', 'Carport baskets'],
@@ -17,8 +18,15 @@ export const places = [
   [11, 61, 'Raised retaining wall'],
   [32, 68, 'Backyard'],
 ];
+export let places = examplePlaces;
 let selected = 11, selectedArea = places[selected][2],
   privateGuide = '';
+export function configureAtlas(garden) {
+  const name = selectedArea;
+  places = garden.atlas ? garden.sections.map(s => [...(s.pin || [null,null]), s.name]) : examplePlaces;
+  selectPlace(garden.atlas ? 0 : 11);
+  selectArea(name);
+}
 export function selectPlace(i) {
   selected = Number(i);
   selectedArea = places[selected][2];
@@ -125,6 +133,7 @@ export function atlas() {
   const planted = view(name, 'planted'),
     shot = areaPhoto(name);
   const records = established(D);
+  if (D.garden.atlas) return personalAtlas(selected, bedInventory(name, planted.plants, records), shot);
   return `<section class="atlas">
  <h1>Garden atlas</h1>
  <p class="atlas-hint">Pick a map number or choose a bed by name.</p>
