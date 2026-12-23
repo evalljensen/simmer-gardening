@@ -479,19 +479,29 @@ document.addEventListener('click', async (e) => {
     await loadGuide(null);
     return render();
   }
+  if (d.returnMap !== undefined) {
+    main.querySelector('[data-place][aria-pressed=true]').focus({ preventScroll: true });
+    return main.querySelector('.atlas-plan').scrollIntoView({ block: 'start' });
+  }
   if (d.atlasArea) {
     await loadGuide(null);
     selectArea(d.atlasArea);
+    if (S.page === 'Atlas') {
+      render();
+      return $('#atlasArea').focus({ preventScroll: true });
+    }
     go('Atlas');
-    const target = main.querySelector(d.atlasArea === 'all' ? '.atlas-directory' : '.atlas-detail');
-    target?.scrollIntoView({ block: 'start' });
+    if (d.atlasArea !== 'all' && innerWidth <= 720)
+      main.querySelector('.atlas-detail').scrollIntoView({ block: 'start' });
     return;
   }
   if (d.place !== undefined) {
     selectPlace(d.place);
     render();
-    main.querySelector('[data-place][aria-pressed=true]').focus({ preventScroll: true });
-    if (innerWidth <= 720) main.querySelector('.atlas-detail').scrollIntoView({ block: 'start' });
+    if (innerWidth <= 720) {
+      $('#atlasArea').focus({ preventScroll: true });
+      main.querySelector('.atlas-detail').scrollIntoView({ block: 'start' });
+    } else main.querySelector('[data-place][aria-pressed=true]').focus({ preventScroll: true });
     return;
   }
   if (d.bookNote) return modal(bookNoteForm(d.bookNote));

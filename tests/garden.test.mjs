@@ -1109,9 +1109,12 @@ test('Atlas covers every section once, including the four shared numbers and are
       assert.ok(html.includes(`data-copy="${name}"`));
       assert.ok(html.includes(`data-note-area="${name}"`));
       assert.equal((html.match(/data-place="/g) || []).length, 12);
-      assert.equal((html.match(/class="atlas-card"/g) || []).length, names.length);
+      assert.equal((html.match(/<option value=/g) || []).length, names.length);
+      assert.doesNotMatch(html, /atlas-card|atlas-months|data-cell=|atlas-directory/);
+      assert.ok(html.includes(`data-area="${name}"`));
       assert.equal((html.match(/class="atlas-plan"/g) || []).length, 1);
-      assert.ok(html.includes('Garden-wide & unassigned records'));
+      assert.match(html, /Garden-wide records/);
+      assert.match(html, /Locations to confirm/);
     }
     assert.equal(zoneFor('Carport baskets'), '3');
     assert.equal(zoneFor('Hillside'), '8');
@@ -1410,5 +1413,29 @@ test('My list is a portable choice distinct from a purchase, planting job and in
   } finally {
     local.checks = checks;
     Object.assign(state, prev);
+  }
+});
+
+test('Atlas separates tentative plants, unknown beds and totals without repeating bulb history', () => {
+  Object.assign(D, d);
+  try {
+    selectArea('Full-shade side yard');
+    const html = atlas();
+    const [confirmed, possible] = html.split('<h3>To confirm here</h3>');
+    assert.match(confirmed, /data-plant="striped-squill"/);
+    assert.doesNotMatch(confirmed, /data-plant="crocus-blue-marlin"/);
+    assert.match(possible, /data-plant="crocus-blue-marlin"/);
+    const unknown = html.split('data-keep="atlas-unknown"')[1].split('</details>')[0];
+    const totals = html.split('data-keep="atlas-totals"')[1].split('</details>')[0];
+    assert.doesNotMatch(unknown, /data-plant="(blueberry|japanese-maple|rhododendron)"/);
+    assert.match(totals, /data-plant="blueberry"/);
+    assert.match(totals, /data-plant="japanese-maple"/);
+    assert.equal((totals.match(/Spring planting complete/g) || []).length, 1);
+    assert.equal((unknown.match(/Planted, exact beds unknown/g) || []).length, 1);
+    assert.doesNotMatch(unknown, /A few hundred corms were given away/);
+    assert.ok(html.includes('data-return-map'));
+    assert.match(unknown, /data-plant="crocus-blue-pearl"/);
+  } finally {
+    selectArea('Backyard');
   }
 });

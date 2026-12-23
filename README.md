@@ -116,7 +116,7 @@ The spring order is complete. The quantities bought are retained in `purchased_q
 
 ## Garden atlas
 
-[Garden atlas](https://evalljensen.github.io/simmer-gardening/#atlas) includes all 16 areas. Pick one of the 12 map numbers, choose a specific bed in the selector, or browse the photo directory. Related areas share a map number and keep their own plant records and site notes. The Buying button opens that numbered zone’s list. Select a month on a flowering chart to explore it in Analysis. Site notes and the interview prompt are under **Site notes & planting history**.
+[Garden atlas](https://evalljensen.github.io/simmer-gardening/#atlas) includes all 16 areas. Pick a map number or choose a bed in the selector. Four map numbers cover two beds each. Each bed has its own photo where available, plant list, tentative identifications and site notes. **Analyze area** opens seasonal estimates and **Shopping** shows orders for the numbered zone. Use **Map** on a phone to return to the selected pin. **Locations to confirm** groups plants with unknown beds. **Garden-wide records** includes totals that already cover individual beds. **Private terrain map** opens the local atlas controls.
 
 Use **Open private atlas** with the original or updated standalone Simmer Garden Atlas HTML export on HTTPS or localhost. The app checks the export's SHA-256 fingerprint before loading it in a sandboxed frame. The file stays in memory until you close the private atlas or refresh. Keep private exports outside the repository. A revised export needs a new reviewed fingerprint in atlas.js.
 

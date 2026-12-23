@@ -1680,27 +1680,23 @@ dialog h2 {
 }
 
 
-.atlas-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-}
+.atlas-hint { color: var(--text); margin-top: 6px; }
 .atlas-grid {
   display: grid;
   grid-template-columns: minmax(260px, 40%) minmax(0, 1fr);
   gap: 4%;
-  margin: 24px 0;
+  margin: 18px 0 8px;
 }
 .atlas-plan {
   position: relative;
   aspect-ratio: 5/8;
-  align-self: center;
+  align-self: start;
   background: #f7f6eb;
   width: 100%;
-  max-width: 420px;
-  margin: auto;
+  max-width: 398px;
+  margin-inline: auto;
+  border-radius: 16px;
+  overflow: hidden;
 }
 .atlas-plan svg {
   width: 100%;
@@ -1731,25 +1727,6 @@ dialog h2 {
   object-fit: cover;
   border-radius: 14px;
 }
-.atlas-months {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  align-items: end;
-  margin: 10px 0;
-}
-.atlas-months button {
-  text-align: center;
-  font-size: 12px;
-}
-.atlas-months i {
-  display: block;
-  margin: 4px 2px;
-  background: #568363;
-  border-radius: 4px;
-}
-.atlas-months button:hover i {
-  background: #ad4b35;
-}
 #atlas-frame {
   border: none;
   width: 100%;
@@ -1763,7 +1740,7 @@ dialog h2 {
     gap: 15px;
   }
   .atlas-plan {
-    max-width: 285px;
+    max-width: 264px;
   }
 }
 
@@ -3709,16 +3686,20 @@ dialog h2 {
 .order-title {
   margin-top: 14px;
 }
-.atlas-detail,
-.atlas-directory {
-  scroll-margin-top: 16px;
-  min-width: 0;
-}
+.atlas-detail { min-width: 0; }
+.atlas-selector { display: flex; align-items: center; gap: 12px; }
+.atlas-selector > button { display: none; }
 #atlasArea {
+  flex: 1;
   width: 100%;
-  font-size: 18px;
+  min-width: 0;
+  font-size: 17px;
   font-weight: 600;
   color: var(--green);
+}
+@media (max-width: 720px) {
+  .atlas-selector > button { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; }
+  #atlasArea { font-size: 16px; padding-inline: 7px; }
 }
 .atlas-photo {
   margin-top: 14px;
@@ -3737,31 +3718,19 @@ dialog h2 {
   letter-spacing: -.03em;
   margin-top: 18px;
 }
-.atlas-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 268px), 1fr));
-  gap: 10px;
+.atlas .atlas-detail h3 { font-size: 15px; margin: 12px 0 0; }
+.atlas-detail .atlas-plants { margin: 3px 0 0; }
+.atlas-detail .controls { margin-top: 16px; gap: 10px 16px; }
+.atlas-detail .controls .text { min-height: 38px; }
+@media (max-width: 960px) {
+  .atlas-detail .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+  .atlas-detail .controls button { min-height: 42px; }
+  .atlas-detail .controls .text { border: none; padding-inline: 0; }
 }
-.atlas-card {
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-  display: flex;
-  gap: 12px;
-  padding: 9px;
-  align-items: center;
-  text-align: left;
-}
-.atlas-card img {
-  width: 60px;
-  height: 60px;
-  object-fit: cover;
-  border-radius: 6px;
-}
-.atlas-card[aria-pressed='true'],
-.atlas-card:hover {
-  background: var(--wash);
-  border-color: var(--green);
-}
+.atlas-records { margin-top: 14px; }
+.atlas-records > details { border-top: 1px solid var(--rule); padding-block: 14px; }
+.atlas-records summary { color: var(--green); }
+.atlas-records p { max-width: 75ch; margin: 10px 0; }
 .buying .guide-order:has(input:checked) .order-zones span:not(.selected) {
   background: var(--wash);
 }

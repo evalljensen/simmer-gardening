@@ -1,7 +1,7 @@
 import { areaPhoto } from './survey.js';
-import { established, located, monthName } from './garden.js';
-import { cover, springSummary } from './analysis.js';
-import { D, esc, view, link, icon, options, section, plant, rule } from './ui.js';
+import { established, located, plantedHere } from './garden.js';
+import { springSummary } from './analysis.js';
+import { D, esc, view, link, icon, options, section, plant } from './ui.js';
 
 export const places = [
   [52, 26, 'Flowering lawn', 'Opposite curved border'],
@@ -51,20 +51,55 @@ export function mountGuide() {
   const frame = document.getElementById('atlas-frame');
   if (frame) frame.srcdoc = privateGuide;
 }
-function directory(entries) {
-  const records = established(D).filter((x) => !located(x));
-  return `<section class="atlas-directory">
-    ${rule('All areas')}
-    <div class="atlas-cards">${entries.map(([name, label]) => {
-      const shot = areaPhoto(name), count = view(name, 'planted').plants.length;
-      return `<button class="atlas-card" data-atlas-area="${esc(name)}" aria-pressed="${selectedArea === name}">
-        <img src="${shot ? esc(shot.path) : 'images/' + cover(name) + '.jpg'}" loading="lazy" alt="">
-        <span><b>${esc(label)}</b><small>${count} plant profile${count === 1 ? '' : 's'} · ${shot ? 'Garden walk' : 'Illustration'}</small></span></button>`;
-    }).join('')}</div>
-    ${springSummary('all')}
-    ${records.length ? rule('Garden-wide & unassigned records') + records.map((e) =>
-      `<div class="item"><div>${link(plant(e.plant_id))}<p>${esc(e.details)}</p></div></div>`).join('') : ''}
-    <p class="footnote">${esc(D.garden.source)}</p></section>`;
+// A total with known placements (e.g. all five blueberries) is not a sixth
+// plant to place. Group the remaining spring corms under one planting report.
+function gardenRecords(records) {
+  const totals = [], unplaced = [], crocuses = [];
+  for (const row of records.filter(r => !located(r))) {
+    if (records.some(r => r.plant_id === row.plant_id && located(r))) totals.push(row);
+    else if (row.plant_id.startsWith('crocus-')) crocuses.push(row);
+    else unplaced.push(row);
+  }
+  const notes = rows => rows.map(r =>
+    `<p>${link(plant(r.plant_id))} · ${esc(r.details)}</p>`).join('');
+  return `<div class="atlas-records">
+    ${unplaced.length || crocuses.length ? `<details data-keep="atlas-unknown">
+      <summary>Locations to confirm</summary>
+      ${notes(unplaced)}
+      ${crocuses.length ? `<p><b>Spring crocuses</b> · Planted, exact beds unknown.</p>
+        <p>${crocuses.map(r => link(plant(r.plant_id))).join(' · ')}</p>` : ''}
+    </details>` : ''}
+    <details data-keep="atlas-totals"><summary>Garden-wide records</summary>
+      <p class="muted">These totals include plants already shown in individual areas.</p>
+      ${notes(totals)}
+      ${springSummary('all')}
+      <p class="footnote">${esc(D.garden.source)}</p>
+    </details>
+    <details data-keep="atlas-private"><summary>Private terrain map</summary>
+      <p>${globalThis.document?.getElementById('atlas-data') ? 'View contours and aerial imagery.' : 'Open your saved atlas HTML file to view contours and aerial imagery. It stays in this tab until you close it or refresh.'}</p>
+      <button class="outline" id="atlas-open">Open private atlas</button>
+      <input type="file" id="atlas-file" accept=".html" hidden>
+    </details>
+  </div>`;
+}
+
+function bedInventory(name, plants, records) {
+  const here = records.filter(r => plantedHere(r, name));
+  const confirmed = [], possible = [];
+  for (const p of plants) {
+    const matches = here.filter(r => r.plant_id === p.id);
+    const row = matches.find(r => r.location_status !== 'tentative');
+    if (!row) {
+      possible.push(link(p));
+      continue;
+    }
+    // Never attribute a shared pack to each of its locations.
+    const count = row.quantity && row.location === name
+      ? (row.quantity_kind === 'minimum' ? ' × at least ' : ' × ') + row.quantity : '';
+    confirmed.push(link(p, p.name + count.replaceAll(' ', '\u00a0')));
+  }
+  return `${confirmed.length ? `<h3>Planted here</h3><p class="atlas-plants">${confirmed.join(' · ')}</p>` : ''}
+    ${possible.length ? `<h3>To confirm here</h3><p class="atlas-plants">${possible.join(' · ')}</p>` : ''}`;
 }
 
 function siteNotes(s) {
@@ -86,11 +121,10 @@ export function atlas() {
     g = D.design.areas[name];
   const planted = view(name, 'planted'),
     shot = areaPhoto(name);
-  const counts = planted.blooms.map((xs) => xs.length);
+  const records = established(D);
   return `<section class="atlas">
- <div class="atlas-top"><h1>Garden atlas</h1><div class="controls">
- <button class="outline" id="atlas-open">Open private atlas</button><input type="file" id="atlas-file" accept=".html" hidden></div></div>
- <p>Choose a map number or browse <button class="text" data-atlas-area="all">all ${entries.length} areas</button>. <button class="text" data-walk="Back path">Back path · July and December ${icon('ArrowUpRight', 14)}</button></p>
+ <h1>Garden atlas</h1>
+ <p class="atlas-hint">Pick a map number or choose a bed by name.</p>
  <div class="atlas-grid"><div class="atlas-plan">
  <svg viewBox="0 0 200 320" aria-label="Illustrative garden plan, driveway at top, roses at bottom" role="img">
  <path fill="#c9dab1" d="M5 12Q66 -12 102 25L189 105L160 311H5Z"/>
@@ -121,38 +155,22 @@ export function atlas() {
  ${Array.from({ length: 15 }, (_, i) => `<circle cx="${14 + i * 10}" cy="${301 + (i % 3)}" r="4" fill="${i % 2 ? '#db9398' : '#b45569'}"/>`).join('')}
  <g fill="#98465b"><circle cx="16" cy="193" r="14"/><circle cx="27" cy="194" r="14"/><circle cx="22" cy="202" r="12"/></g>
  <g text-anchor="middle" font-size="8" fill="#203b30"><text x="58" y="52">Drive</text><text x="94" y="156" fill="white">HOUSE</text><text x="58" y="200">Yard</text><text x="99" y="208">Herbs</text><text x="144" y="195">Patio</text></g></svg>
- ${places.map(([x, y, n], i) => `<button data-place="${i}" aria-label="${esc(n)}" aria-pressed="${selected === i}" style="left:${x}%;top:${y}%">${i + 1}</button>`).join('')}</div>
+ ${places.map(([x, y, n], i) => `<button data-place="${i}" aria-label="#${i + 1} ${esc(n)}" title="${esc(n)}" aria-pressed="${selected === i}" style="left:${x}%;top:${y}%">${i + 1}</button>`).join('')}</div>
  <div class="atlas-detail" aria-live="polite">
+ <div class="atlas-selector">
  <select aria-label="Atlas area" id="atlasArea">${options(entries, name)}</select>
+ <button class="text" data-return-map>${icon('Map',16)} Map</button></div>
  ${nearby.length ? `<p>Also at #${selected + 1} · ${nearby.map((a) => `<button class="text" data-atlas-area="${esc(a)}">${esc(a)}</button>`).join(' · ')}</p>` : ''}
  <div class="atlas-photo">${shot ? `<button class="atlas-yard" data-frame="${D.media.indexOf(shot)}"><img src="${esc(shot.path)}" alt="${esc(shot.title)}"><span class="credit">Your garden ${icon('ArrowUpRight', 12)}</span></button>` : '<span class="placeholder">Garden photo pending</span>'}</div>
- <h2>In the garden</h2>
- <strong>${esc(s.sunlight || 'Light to confirm')} · ${planted.plants.length ? planted.plants.length + ' plant profile' + (planted.plants.length === 1 ? '' : 's') : 'Inventory pending'}</strong>
+ <h2>${esc(s.sunlight || 'Light to confirm')}</h2>
  <p>${esc(g.field)}</p>
- ${
-   planted.plants.length
-     ? `<p class="atlas-plants">${planted.plants
-         .map((p) => {
-           const row = D.plantings.find((x) => x.location === name && x.plant_id === p.id);
-           const tentative = row?.location_status === 'tentative' || D.bulb_inventory.some(
-             (x) => x.plant_id === p.id && x.location_status === 'tentative' &&
-               (x.location === name || x.locations?.includes(name)),
-           );
-           return (
-             link(p) + (row?.quantity ? (row.quantity_kind === 'minimum' ? ' × at least ' : ' × ') + row.quantity : '') + (tentative ? ' (likely)' : '')
-           );
-         })
-         .join(' · ')}</p>`
-     : ''
- }
- ${siteNotes(s)}
- ${counts.some(Boolean) ? `<strong>Estimated flowering groups</strong>
- <div class="atlas-months">${counts.map((n, i) => `<button data-area="${esc(name)}" data-cell="${i + 1}" aria-label="${monthName(i + 1)}, ${n} flowering groups" title="${monthName(i + 1)}, ${n} groups"><span>${n}</span><i style="height:${3 + (n * 42) / Math.max(...counts, 1)}px"></i>${'JFMAMJJASOND'[i]}</button>`).join('')}</div>` : '<p class="muted">Flowering dates still need confirmation.</p>'}
+ ${bedInventory(name, planted.plants, records)}
  <div class="controls"><button class="primary" data-area="${esc(name)}">Analyze area</button>
- <button class="outline" data-buy-zone="${selected + 1}">Buying · #${selected + 1}</button>
- <button class="outline" data-vision="${esc(name)}">My vision</button>
- <button class="outline" data-walk="${esc(name)}">Through time ${icon('ArrowRight', 14)}</button></div>
+ <button class="outline" data-buy-zone="${selected + 1}">Shopping · #${selected + 1}</button>
+ <button class="text" data-vision="${esc(name)}">My vision</button>
+ <button class="text" data-walk="${esc(name)}">Through time</button></div>
+ ${siteNotes(s)}
  </div></div>
- <p class="muted">Schematic only. Check slope conditions before disturbing the bank. ${globalThis.document?.getElementById('atlas-data') ? 'Open the private atlas for contours and aerial imagery.' : 'Your local terrain guide stays in this tab until closed or refreshed.'}</p>
- ${directory(entries)}</section>`;
+ <p class="footnote">Schematic only. Check slope conditions before disturbing the bank.</p>
+ ${gardenRecords(records)}</section>`;
 }
