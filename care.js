@@ -1,10 +1,10 @@
-import { gardenLibrary, readingPreview } from './reading.js';
 import { isCareNote, established, fullyMapped, months, monthName, range, byId, plantedHere } from './garden.js';
 import {
   D,
   state as S,
   local,
   now,
+  monthSwitch,
   areaName,
   esc,
   options,
@@ -123,7 +123,6 @@ const careViews = [
   ['food', 'Sprout', 'Fertilizer'],
   ['mulch', 'Shovel', 'Mulch'],
   ['season', 'CalendarDays', 'Seasonal'],
-  ['library', 'BookOpen', 'Reading'],
 ];
 
 // Build each plant once. Month selection applies separately to each kind of care.
@@ -182,36 +181,57 @@ function soilTask(p, item, feed) {
   };
 }
 
-// With one type of work, opening the plant goes straight to the instructions.
-function carePlant({ p, sites, cuts, food, mulch }) {
-  const tasks = [
-    cuts.length && cutTask(p, cuts),
-    food && soilTask(p, food, true),
-    mulch && soilTask(p, mulch, false),
-  ].filter(Boolean);
-  const single = tasks.length === 1;
-  const [first] = tasks;
+function carePlant({ p, sites }, task) {
   const place = (sites[0].likely ? 'likely ' : '') + areaName(sites[0].area) + (sites.length > 1 ? ` +${sites.length - 1}` : '');
-  const preview = single
-    ? `<span class="care-cue">${icon(first.symbol, 15)}<span>${S.reviewMonth ? first.preview : first.schedule}</span></span>`
-    : tasks.map(t => `<span>${icon(t.symbol, 14)}${t.label}</span>`).join('');
-  return `<details class="care-plant" data-care-plant="${p.id}" data-keep="${single ? first.key : 'plant-' + p.id}">
+  const timing = task.timing && S.reviewMonth ? `<p><b>${task.label} · ${task.timing}</b></p>` : '';
+  return `<details class="care-plant" data-care-plant="${p.id}" data-keep="${task.key}">
     <summary class="care-name">
       ${plantPhoto(p)}
       <span><span><strong>${esc(p.name)}</strong> <small>(${esc(place)})</small></span>
-        <span class="care-preview">${preview}</span></span>
+        <span class="care-preview">${S.carePane === 'all' ? '' : icon(task.symbol, 15)}<span>${S.reviewMonth ? task.preview : task.schedule}</span></span>
+      </span>
       ${icon('ChevronRight', 17)}
     </summary>
     <div class="care-body">
       ${sites.length > 1 ? `<p class="care-sites">${esc(sitesText(sites))}</p>` : ''}
-      ${single ? `<div class="care-instructions">${first.timing && S.reviewMonth ? `<p><b>${first.label} · ${first.timing}</b></p>` : ''}${first.instructions}</div>` :
-        tasks.map(t => `<details class="care-task" data-keep="${t.key}">
-          <summary>${icon(t.symbol, 15)}<span>${t.label}</span><span>${t.schedule}</span>${icon('ChevronRight', 15)}</summary>
-          <div class="care-instructions">${t.instructions}</div>
-        </details>`).join('')}
+      <div class="care-instructions">${timing}${task.instructions}</div>
       ${guideButton(p.id, 'Full care guide & reminders')}
     </div>
   </details>`;
+}
+
+// A plant can appear under different headings, once per type of work.
+function careSection(key, title, symbol, rows, count) {
+  if (!count) return '';
+  const expanded = S.reviewMonth || S.careSearch.trim() || S.reviewArea !== 'all';
+  return `<details class="care-section" data-keep="section-${key}-${S.reviewMonth}-${expanded ? 'list' : 'year'}" ${expanded ? 'open' : ''}>
+    <summary><h2>${icon(symbol, 17)}${title}<span>${count}</span>${icon('ChevronRight', 16)}</h2></summary>
+    ${rows}
+  </details>`;
+}
+
+function plantList(plants, pane) {
+  const sections = [
+    ['prune', 'Pruning', 'Scissors', e => e.cuts.length && cutTask(e.p, e.cuts)],
+    ['food', 'Fertilize', 'Sprout', e => e.food && soilTask(e.p, e.food, true)],
+    ['mulch', 'Mulch', 'Shovel', e => e.mulch && soilTask(e.p, e.mulch, false)],
+  ];
+  return sections.map(([key, title, symbol, taskFor]) => {
+    if (pane !== 'all' && pane !== key) return '';
+    const rows = plants.flatMap(entry => {
+      const task = taskFor(entry);
+      return task ? [carePlant(entry, task)] : [];
+    });
+    if (pane !== 'all') return `<div class="care-list">${rows.join('')}</div>`;
+    return careSection(key, title, symbol, rows.join(''), rows.length);
+  }).join('');
+}
+
+export function stepCareMonth(month, year, offset) {
+  // From All year, enter the selected year at its nearest end.
+  if (!month) return { month: offset < 0 ? 12 : 1, year };
+  const date = new Date(year, month - 1 + offset, 1);
+  return { month: date.getMonth() + 1, year: date.getFullYear() };
 }
 
 function careMonthPicker(month, today) {
@@ -220,20 +240,13 @@ function careMonthPicker(month, today) {
   return `<select aria-label="Care month" id="reviewMonth">${options(choices, current ? 'now' : month)}</select>`;
 }
 
-function careExtras(month) {
-  if (month) return `<section class="care-month-extras">
-    ${D.care.seasonal.filter(t => t.months.includes(month)).map(t =>
-      `<details data-keep="season-${month}-${esc(t.title)}">
-        <summary>${icon('CalendarDays', 19)}<span><small>Seasonal care</small>${esc(t.title)}</span>${icon('ChevronRight', 16)}</summary>
-        <p>${esc(t.action)}</p>
-      </details>`).join('')}
-    ${readingPreview(month)}
-  </section>`;
-  const dates = months.map((_,i) => i+1);
-  return `<section class="care-extras">
-    <h2>Seasonal care</h2>${seasonal(month)}
-    <h2>Reading</h2>${dates.map(readingPreview).join('')}
-  </section>`;
+function seasonalSection(month) {
+  const tasks = D.care.seasonal.filter(t => !month || t.months.includes(month));
+  const rows = tasks.map(t => `<details class="care-season" data-keep="season-${month}-${esc(t.title)}">
+    <summary><span>${!month ? `<small>${range(t.months)}</small>` : ''}${esc(t.title)}</span>${icon('ChevronRight', 16)}</summary>
+    <p>${esc(t.action)}</p>
+  </details>`).join('');
+  return careSection('season', 'Seasonal care', 'CalendarDays', rows, tasks.length);
 }
 
 function emptyCare(rows, pane, month) {
@@ -249,7 +262,7 @@ function emptyCare(rows, pane, month) {
 
 export function gardenCare() {
   const { carePane: pane, reviewMonth: month, reviewArea: area, careSearch: query } = S;
-  const byPlant = pane !== 'library' && pane !== 'season';
+  const byPlant = pane !== 'season';
   const rows = byPlant ? careRows(D, { area, search: query }) : [];
   const plants = byPlant ? carePlants(rows, pane, month) : [];
   const today = now();
@@ -257,17 +270,17 @@ export function gardenCare() {
   const year = S.reviewYear === today.year ? '' : ' ' + S.reviewYear;
   const count = plants.length ? ` · ${plants.length} ${plants.length === 1 ? 'plant' : 'plants'}` : '';
   const header = `<section class="pruning">
-    <div class="care-heading"><h1>Garden care</h1>
-      ${pane !== 'library' ? `<span role="status">${period}${year}${count}</span>` : ''}
+    <div class="care-heading">
+      <div><h1>Garden care</h1><span role="status" aria-atomic="true">${period}${year}${count}</span></div>
+      ${monthSwitch()}
     </div>
     <div class="care-views" role="group" aria-label="Garden care view">
       ${careViews.map(([key, symbol, name]) =>
         `<button data-care-view="${key}" aria-pressed="${pane === key}">${icon(symbol, 20)}${name}</button>`).join('')}
     </div>`;
-  if (pane === 'library') return header + gardenLibrary() + '</section>';
   const picker = careMonthPicker(month, today);
   if (pane === 'season') return header + picker + seasonal(month) + '</section>';
-  const extras = pane === 'all' && !query.trim() && area === 'all';
+  const includeSeason = pane === 'all' && !query.trim() && area === 'all';
   return `${header}
     <div class="care-tools">
       <label>${icon('Search', 17)}<input type="search" id="careSearch" aria-label="Find a plant" placeholder="Find a plant" value="${esc(query)}"></label>
@@ -281,10 +294,8 @@ export function gardenCare() {
       ${fieldTips()}</details>` : ''}
     ${pane === 'food' ? feedingHelp() : ''}
     ${pane === 'mulch' ? '<p class="care-tip">Depths include existing mulch. Top up only where it’s thin.</p>' : ''}
-    ${extras && !month ? `<details class="care-calendar" data-keep="extras-year">
-      <summary>Seasonal care &amp; reading</summary>${careExtras(month)}</details>` : ''}
-    ${plants.length ? `<div class="care-list">${plants.map(carePlant).join('')}</div>` : emptyCare(rows, pane, month)}
-    ${extras && month ? careExtras(month) : ''}
+    ${plants.length ? plantList(plants, pane) : emptyCare(rows, pane, month)}
+    ${includeSeason ? seasonalSection(month) : ''}
   </section>`;
 }
 

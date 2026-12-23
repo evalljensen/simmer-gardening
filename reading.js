@@ -46,7 +46,7 @@ const references = {
 
 export function readingPreview(month) {
   const essay = essays[month - 1];
-  return `<button class="reading-preview" data-review="library" data-period="${month}">
+  return `<button class="reading-preview" data-read-essay="${month}">
  ${icon('BookOpenText', 22)}<span><small>${monthName(month)} reading · ${esc(essay.topic)}</small><strong>${esc(essay.title)}</strong></span>${icon('ArrowRight', 18)}</button>`;
 }
 
@@ -83,7 +83,7 @@ export function gardenLibrary() {
     previous = m === 1 ? 12 : m - 1,
     next = (m % 12) + 1;
   const photo = gardenPhoto(essay);
-  return `<div class="shelf">
+  return `<h1>Reading</h1><div class="shelf">
  <div class="reading-months" role="group" aria-label="Monthly essays">${months.map((name, i) => `<button data-reading-month="${i + 1}" aria-label="${monthName(i + 1)} · ${esc(essays[i].title)}" aria-pressed="${m === i + 1}">${name}</button>`).join('')}</div>
  <article class="garden-essay" aria-labelledby="essay-title">
  <header class="essay-intro">

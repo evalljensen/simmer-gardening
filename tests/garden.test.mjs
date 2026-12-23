@@ -618,6 +618,7 @@ import {
   feedingRows,
   mulchRows,
   gardenCare,
+  stepCareMonth,
   careLink,
   careSummary,
   pruningCalendar,
@@ -763,6 +764,7 @@ test('each month is a self-contained illustrated essay with no reading assignmen
       const html = gardenLibrary();
       const preview = readingPreview(month);
       assert.ok(html.includes(essay.title) && preview.includes(essay.title));
+      assert.ok(preview.includes(`data-read-essay="${month}"`));
       assert.match(html, /class="lesson-figure"/);
       assert.match(html, /dgoJL227ZpkC/);
       assert.match(html, /class="essay-sources"/);
@@ -1600,15 +1602,25 @@ test('mulch advice covers each established profile once and separates exclusions
   }
 });
 
+test('care arrows wrap across years and enter All year at each end', () => {
+  assert.deepEqual(stepCareMonth(12, 2026, 1), {month:1, year:2027});
+  assert.deepEqual(stepCareMonth(1, 2027, -1), {month:12, year:2026});
+  assert.deepEqual(stepCareMonth(0, 2027, -1), {month:12, year:2027});
+  assert.deepEqual(stepCareMonth(0, 2027, 1), {month:1, year:2027});
+  assert.deepEqual(stepCareMonth(4, 2027, 1), {month:5, year:2027});
+});
+
 test('care icons expose filtered schedules, review year and links from calendar and month', () => {
   Object.assign(D, d);
   const old = { ...state };
   try {
     Object.assign(state, { page:'Care', careSearch:'hydrangea', reviewMonth:4, reviewArea:'Backyard', reviewYear:2028, year:2027 });
-    for (const pane of ['all','prune','food','mulch','season','library']) {
+    for (const pane of ['all','prune','food','mulch','season']) {
       state.carePane = pane;
       const html = gardenCare();
-      assert.equal((html.match(/data-care-view=/g) || []).length, 6);
+      assert.equal((html.match(/data-care-view=/g) || []).length, 5);
+      assert.match(html, /data-offset="-1".*data-today.*data-offset="1"/s);
+      assert.doesNotMatch(html, /data-care-view="library"|reading-preview|class="shelf"/);
       assert.ok(html.includes('data-care-view="' + pane + '" aria-pressed="true"'));
       assert.doesNotMatch(html, /id="(?:carePane|careKind|careArea|reviewArea)"|data-care-group|Whole garden|All work|undefined|NaN/);
       if (pane === 'food' || pane === 'mulch') {
@@ -1635,12 +1647,14 @@ test('Garden care opens on the local month with compact locations and All year s
     Object.assign(state, { page:'Care', carePane:'all', careSearch:'', reviewArea:'all' });
     const current = gardenCare();
     assert.match(current, /<option value="now" selected>This month<\/option><option value="0" >All year/);
-    assert.equal((current.match(/class="reading-preview"/g) || []).length, 1);
+    assert.doesNotMatch(current, /reading-preview|data-read-essay/);
     state.reviewMonth = 4;
     const april = gardenCare();
     assert.match(april, /<details class="care-plant" data-care-plant="hydrangea"[^>]*>\s*<summary class="care-name">.*?<strong>Hydrangea<\/strong> <small>\(Backyard\)<\/small>/s);
     assert.match(april, /<strong>Japanese maple<\/strong> <small>\(Cherry tree border \+4\)<\/small>.*?Raised retaining wall/s);
-    assert.ok(april.includes(`April · ${april.match(/data-care-plant=/g).length} plants`));
+    const unique = new Set([...april.matchAll(/data-care-plant="([^"]+)"/g)].map(m => m[1]));
+    assert.ok(april.includes(`April · ${unique.size} plants`));
+    assert.match(april, /<h2>.*?Pruning<span>.*?cut-hydrangea.*?<h2>.*?Fertilize<span>.*?food-hydrangea.*?<h2>.*?Mulch<span>.*?mulch-hydrangea.*?<h2>.*?Seasonal care<span>/s);
     state.reviewYear = today.year + 1;
     state.reviewMonth = today.month;
     assert.doesNotMatch(gardenCare(), /value="now" selected/);
@@ -1669,17 +1683,18 @@ test('quiet months stay selected, with a shortcut to the next matching care or t
   } finally { Object.assign(state, old); }
 });
 
-test('All puts each established plant first and combines only the care in the selected month', () => {
+test('All groups by task, with each plant once per relevant section and no Reading', () => {
   Object.assign(D, d);
   const old = { ...state };
   try {
     Object.assign(state, { page:'Care', carePane:'all', careSearch:'', reviewMonth:0, reviewArea:'all' });
     const html = gardenCare();
-    const ids = h => [...h.matchAll(/data-care-plant="([^"]+)"/g)].map(m=>m[1]).sort();
+    const ids = h => [...new Set([...h.matchAll(/data-care-plant="([^"]+)"/g)].map(m => m[1]))].sort();
     assert.deepEqual(ids(html), [...new Set(established(d).map(e=>e.plant_id))].sort());
-    assert.equal((html.match(/class="reading-preview"/g) || []).length, 12);
+    assert.doesNotMatch(html, /reading-preview|data-read-essay/);
+    assert.equal((html.match(/class="care-section"/g) || []).length, 4);
     for (const t of d.care.seasonal) assert.ok(html.includes(t.title));
-    assert.match(html, /<strong>Hydrangea<\/strong>.*cut-hydrangea.*food-hydrangea.*mulch-hydrangea/s);
+    assert.match(html, /cut-hydrangea.*<strong>Hydrangea<\/strong>.*food-hydrangea.*mulch-hydrangea/s);
     assert.doesNotMatch(html, /data-care-plant="currant"|data-care-group|trim-feature|trim-filters/);
     state.reviewArea = 'Backyard';
     state.careSearch = 'hydrangea';
@@ -1690,7 +1705,7 @@ test('All puts each established plant first and combines only the care in the se
       assert.equal(text.includes('food-hydrangea'),food);
       assert.equal(text.includes('mulch-hydrangea'),mulch);
       assert.match(text,/data-clear-area/);
-      assert.doesNotMatch(text,/class="care-extras"/);
+      assert.doesNotMatch(text,/class="care-season"/);
     }
     state.careSearch = '';
     state.reviewArea = 'all';
@@ -1703,7 +1718,10 @@ test('All puts each established plant first and combines only the care in the se
         ...mulchRows(d,'all',month).flatMap(r=>r.plants),
       ]);
       assert.deepEqual(ids(h),[...expected].sort());
-      assert.equal((h.match(/class="reading-preview"/g) || []).length, 1);
+      assert.doesNotMatch(h, /reading-preview|data-read-essay/);
+      for (const section of h.split('class="care-section"').slice(1)) {
+        assert.equal(ids(section).length, (section.match(/data-care-plant=/g) || []).length);
+      }
     }
   } finally { Object.assign(state, old); }
 });

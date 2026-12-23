@@ -1,4 +1,4 @@
-import { D, state as S, local, esc, icon, areaName, plant, view, flowerPaint } from './ui.js';
+import { D, state as S, local, esc, icon, monthSwitch, areaName, plant, view, flowerPaint } from './ui.js';
 import { monthName, months } from './garden.js';
 import { calendarMetrics, monthlyMetrics, metrics, observationsFor } from './metrics.js';
 import { layers } from './balance.js';
@@ -9,11 +9,7 @@ import { areaPhoto } from './survey.js';
 export function monthBar() {
   return `<div class="month-bar">
     <h1 aria-live="polite" aria-atomic="true">${monthName(S.month)} <span>${S.year}</span></h1>
-    <div class="month-switch">
-      <button id="previous-month" data-offset="-1" aria-label="Previous month">${icon('ChevronLeft', 20)}</button>
-      <button id="current-month" data-today aria-label="Return to this month" title="This month">${icon('CalendarDays', 18)}</button>
-      <button id="next-month" data-offset="1" aria-label="Next month">${icon('ChevronRight', 20)}</button>
-    </div>
+    ${monthSwitch()}
   </div>`;
 }
 

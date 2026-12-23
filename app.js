@@ -4,8 +4,8 @@ import { gapIdeas } from './analytics.js';
 import { reader } from './guidebook.js';
 import { zoneFor, primaryArea, setPriority, calendarYear, guideRows, addButton } from './orders.js';
 import { illustration } from './readingFigures.js';
-import { bookNoteForm } from './reading.js';
-import { gardenCare, careGuide } from './care.js';
+import { bookNoteForm, gardenLibrary } from './reading.js';
+import { gardenCare, careGuide, stepCareMonth } from './care.js';
 import { atlas, configureAtlas, selectPlace, selectArea, loadGuide, mountGuide } from './atlas.js';
 import { referenceView, openAlbum } from './vision.js';
 import { lightbox } from './survey.js';
@@ -65,6 +65,7 @@ const routes = {
     'Buy from your lists and PDF guides',
   ],
   Care: ['Sprout', 'Garden care', gardenCare, 'care', 'Pruning, fertilizer, mulch and seasonal advice'],
+  Reading: ['BookOpenText', 'Reading', gardenLibrary, 'reading', 'Monthly garden essays and books'],
   Atlas: ['Map', 'Garden atlas', atlas, 'atlas', 'Find a bed and see what grows there'],
   'Plant Encyclopedia': ['Leaf', 'Encyclopedia', library, 'plants', 'Look up a plant'],
   Inspiration: [
@@ -92,7 +93,7 @@ function configureGarden() {
   if (!g.starter) return;
   routes.Dashboard[2] = firstMonth;
   routes.Analysis[2] = firstAnalysis;
-  for (const key of ['Inspiration', 'Care', 'Plant Encyclopedia']) delete routes[key];
+  for (const key of ['Inspiration', 'Care', 'Reading', 'Plant Encyclopedia']) delete routes[key];
   const date = now();
   Object.assign(S, { year: date.year, month: date.month, focus: date.month });
   const title = document.createElement('span');
@@ -110,7 +111,7 @@ function navigation() {
   $('nav').innerHTML = [
     ['In the garden', ['Dashboard', 'Analysis', 'Care']],
     ['Plan ahead', ['Calendar', 'Shopping List', 'Atlas']],
-    ['Explore & record', ['Plant Encyclopedia', 'Inspiration', 'Journal']],
+    ['Explore & record', ['Plant Encyclopedia', 'Inspiration', 'Reading', 'Journal']],
   ]
     .map(
       ([label, pages]) =>
@@ -560,6 +561,10 @@ document.addEventListener('click', async (e) => {
     save('Reading note deleted');
     return render();
   }
+  if (d.readEssay) {
+    S.readingMonth = Number(d.readEssay);
+    return go('Reading');
+  }
   if (d.readingMonth) {
     const paging = b.closest('.essay-pager');
     S.readingMonth = Number(d.readingMonth);
@@ -571,7 +576,6 @@ document.addEventListener('click', async (e) => {
   }
   if (d.careView) {
     if (d.careView === S.carePane) return;
-    if (d.careView === 'library') S.readingMonth = S.reviewMonth || S.month;
     S.carePane = d.careView;
     render();
     main.querySelector(`[data-care-view="${S.carePane}"]`)?.focus({ preventScroll: true });
@@ -580,13 +584,9 @@ document.addEventListener('click', async (e) => {
   if (d.review) {
     if (S.page !== 'Care') S.reviewYear = Number($('#calendarYear')?.value || S.year);
     S.carePane = d.review;
-    if (d.review === 'library') {
-      S.readingMonth = Number(d.period || S.readingMonth);
-    } else if (d.review !== 'prune') {
-      S.reviewMonth = Number(d.period ?? S.month);
-      S.reviewArea = d.reviewArea || 'all';
-      S.careSearch = '';
-    }
+    S.reviewMonth = Number(d.period ?? S.month);
+    S.reviewArea = d.reviewArea || 'all';
+    S.careSearch = '';
     return go('Care');
   }
   if (d.nextCare || d.clearArea !== undefined || d.clearCare !== undefined) {
@@ -648,6 +648,7 @@ document.addEventListener('click', async (e) => {
     }
     if (d.page === 'Analysis') return area(S.area);
     if (d.page === 'Care') resetCare();
+    if (d.page === 'Reading') S.readingMonth = S.month;
     if (d.page === 'Shopping List') Object.assign(S, {
       shop: 'buying', buyPane: 'guides', buyTiming: 'buy', buySource: 'all', buyZone: 'all',
       buyStatus: 'all', calendarArea: 'all', calendarYear: D.guide_orders.year, calendarMonth: 0,
@@ -777,6 +778,12 @@ document.addEventListener('click', async (e) => {
     if (!confirm('Delete this local observation?')) return;
     local.notes.splice(Number(d.delete), 1);
     save();
+    return render();
+  }
+  if (S.page === 'Care' && (d.offset || d.today !== undefined)) {
+    const date = d.offset ? stepCareMonth(S.reviewMonth, S.reviewYear, Number(d.offset)) : now();
+    S.reviewMonth = date.month;
+    S.reviewYear = date.year;
     return render();
   }
   if (d.offset || d.monthStep) {
