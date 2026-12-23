@@ -5,7 +5,6 @@ import {
   state as S,
   local,
   now,
-  monthOptions,
   areaName,
   esc,
   options,
@@ -149,70 +148,125 @@ function carePlants(rows, pane, month) {
     .filter(e => e && (e.cuts.length || e.food || e.mulch));
 }
 
-function cutTimes(p, cuts) {
+function cutTask(p, cuts) {
   const recent = careNotes([p.id]).find(n => n.kind === 'Pruning' &&
     (S.reviewArea === 'all' || n.area === S.reviewArea || n.area === 'all'));
-  return `<details class="care-task" data-keep="cut-${p.id}">
-    <summary>${icon('Scissors', 15)}<span>Pruning</span><span>${cuts.map(w =>
-      `<span><b>${range(w.months)}</b> · ${esc(w.title)}</span>`).join('')}</span>${icon('ChevronRight', 15)}</summary>
-    <div>${cuts.map(w => `<p>${kindLabel(w.kind)} · ${range(w.months)}</p>
-      <p>${esc(w.when)} ${esc(w.how)}</p><p><b>Limit</b> · ${esc(w.limit)}</p>`).join('')}
-      ${recent ? `<small>Last cut · ${esc(recent.date)} · ${esc(recent.specimen || areaName(recent.area))} · ${esc(recent.note)}</small>` : ''}
-      ${guideButton(p.id, 'Pruning guide & reminders')}
-    </div></details>`;
+  return {
+    key: 'cut-' + p.id, label: 'Pruning', symbol: 'Scissors',
+    preview: cuts.map(w => esc(w.title)).join(' · '),
+    schedule: cuts.map(w =>
+      `<span><b>${range(w.months)}</b> · ${esc(w.title)}</span>`).join(''),
+    instructions: cuts.map(w => `<p>${kindLabel(w.kind)} · ${range(w.months)}</p>
+      <p>${esc(w.when)} ${esc(w.how)}</p><p><b>Limit</b> · ${esc(w.limit)}</p>`).join('') +
+      (recent ? `<small>Last cut · ${esc(recent.date)} · ${esc(recent.specimen || areaName(recent.area))} · ${esc(recent.note)}</small>` : ''),
+  };
 }
 
 function soilTask(p, item, feed) {
-  const type = feed ? 'food' : 'mulch';
   const material = D.care.materials[item.materialId];
   const shop = D.care.shops[material.shop];
   const year = S.reviewYear || S.year;
   const reviewed = feed && reviewDone(year, p.id);
   const cue = feed ? (shop ? material.name : item.summary) : item.material;
   const date = feed && item.remind ? monthName(item.month) + ' if needed' : feed ? feedWindow(item) : mulchWindow(item);
-  return `<details class="care-task" data-keep="${type}-${p.id}">
-    <summary>${icon(feed ? 'Sprout' : 'Shovel', 15)}<span>${feed ? 'Fertilizer' : 'Mulch'}</span>
-      <span><b>${date}</b> · ${esc(cue)}
-        ${shop ? `<span class="care-store">${external(shop.url, (feed ? 'Ask ' : '') + shop.name)}</span>` : ''}
-        ${!feed && !shop && item.months.length ? `<small>${esc(material.name)}</small>` : ''}
-        ${reviewed ? `<small>Reviewed for ${year}</small>` : ''}
-      </span>${icon('ChevronRight', 15)}</summary>
-    <div>${soilAdvice(item, feed)}${careActions(p.id, S.reviewArea, feed)}</div>
+  const status = reviewed ? `<small>Reviewed for ${year}</small>` : '';
+  return {
+    key: (feed ? 'food-' : 'mulch-') + p.id, label: feed ? 'Fertilizer' : 'Mulch',
+    symbol: feed ? 'Sprout' : 'Shovel',
+    preview: (feed && shop ? 'If needed · ' : '') + esc(cue) + status,
+    schedule: `<b>${date}</b> · ${esc(cue)}
+      ${shop ? `<span class="care-store">${external(shop.url, (feed ? 'Ask ' : '') + shop.name)}</span>` : ''}
+      ${!feed && !shop && item.months.length ? `<small>${esc(material.name)}</small>` : ''}${status}`,
+    timing: date,
+    instructions: `${soilAdvice(item, feed)}${careActions(p.id, S.reviewArea, feed)}`,
+  };
+}
+
+// With one type of work, opening the plant goes straight to the instructions.
+function carePlant({ p, sites, cuts, food, mulch }) {
+  const tasks = [
+    cuts.length && cutTask(p, cuts),
+    food && soilTask(p, food, true),
+    mulch && soilTask(p, mulch, false),
+  ].filter(Boolean);
+  const single = tasks.length === 1;
+  const [first] = tasks;
+  const place = (sites[0].likely ? 'likely ' : '') + areaName(sites[0].area) + (sites.length > 1 ? ` +${sites.length - 1}` : '');
+  const preview = single
+    ? `<span class="care-cue">${icon(first.symbol, 15)}<span>${S.reviewMonth ? first.preview : first.schedule}</span></span>`
+    : tasks.map(t => `<span>${icon(t.symbol, 14)}${t.label}</span>`).join('');
+  return `<details class="care-plant" data-care-plant="${p.id}" data-keep="${single ? first.key : 'plant-' + p.id}">
+    <summary class="care-name">
+      ${plantPhoto(p)}
+      <span><span><strong>${esc(p.name)}</strong> <small>(${esc(place)})</small></span>
+        <span class="care-preview">${preview}</span></span>
+      ${icon('ChevronRight', 17)}
+    </summary>
+    <div class="care-body">
+      ${sites.length > 1 ? `<p class="care-sites">${esc(sitesText(sites))}</p>` : ''}
+      ${single ? `<div class="care-instructions">${first.timing && S.reviewMonth ? `<p><b>${first.label} · ${first.timing}</b></p>` : ''}${first.instructions}</div>` :
+        tasks.map(t => `<details class="care-task" data-keep="${t.key}">
+          <summary>${icon(t.symbol, 15)}<span>${t.label}</span><span>${t.schedule}</span>${icon('ChevronRight', 15)}</summary>
+          <div class="care-instructions">${t.instructions}</div>
+        </details>`).join('')}
+      ${guideButton(p.id, 'Full care guide & reminders')}
+    </div>
   </details>`;
 }
 
-function carePlant({ p, sites, cuts, food, mulch }) {
-  return `<article class="care-plant${S.carePane === 'all' ? '' : ' single-care'}" data-care-plant="${p.id}">
-    <button class="care-name" data-guide="${p.id}">
-      ${plantPhoto(p)}
-      <span><strong>${esc(p.name)}</strong><small>${esc(sitesText(sites))}</small></span>${icon('ChevronRight', 18)}
-    </button>
-    ${cuts.length ? cutTimes(p, cuts) : ''}
-    ${food ? soilTask(p, food, true) : ''}
-    ${mulch ? soilTask(p, mulch, false) : ''}
-  </article>`;
+function careMonthPicker(month, today) {
+  const current = month === today.month && S.reviewYear === today.year;
+  const choices = [['now', 'This month'], [0, 'All year'], ...months.map((_, i) => [i + 1, monthName(i + 1)])];
+  return `<select aria-label="Care month" id="reviewMonth">${options(choices, current ? 'now' : month)}</select>`;
 }
 
 function careExtras(month) {
-  const dates = month ? [month] : months.map((_,i) => i+1);
+  if (month) return `<section class="care-month-extras">
+    ${D.care.seasonal.filter(t => t.months.includes(month)).map(t =>
+      `<details data-keep="season-${month}-${esc(t.title)}">
+        <summary>${icon('CalendarDays', 19)}<span><small>Seasonal care</small>${esc(t.title)}</span>${icon('ChevronRight', 16)}</summary>
+        <p>${esc(t.action)}</p>
+      </details>`).join('')}
+    ${readingPreview(month)}
+  </section>`;
+  const dates = months.map((_,i) => i+1);
   return `<section class="care-extras">
     <h2>Seasonal care</h2>${seasonal(month)}
     <h2>Reading</h2>${dates.map(readingPreview).join('')}
   </section>`;
 }
 
+function emptyCare(rows, pane, month) {
+  if (!rows.length) return `<div class="empty"><h3>No matching plants</h3>
+    <button class="text" data-clear-care>Clear search and area</button></div>`;
+  const topic = { all: 'care', food: 'fertilizer checks', mulch: 'mulch checks', prune: 'pruning' }[pane];
+  const next = months.map((_, i) => (month + i) % 12 + 1).find(m => carePlants(rows, pane, m).length);
+  const year = S.reviewYear + (next < month ? 1 : 0);
+  return `<div class="empty care-empty"><h3>No ${topic} scheduled for ${monthName(month)}</h3>
+    ${next ? `<button class="text" data-next-care="${next}" data-year="${year}">Next · ${monthName(next)} ${icon('ArrowRight', 15)}</button>` : ''}
+    <button class="text" data-clear-care="year">Show all year</button></div>`;
+}
+
 export function gardenCare() {
   const { carePane: pane, reviewMonth: month, reviewArea: area, careSearch: query } = S;
-  const header = `<section class="pruning"><h1>Garden care</h1>
+  const byPlant = pane !== 'library' && pane !== 'season';
+  const rows = byPlant ? careRows(D, { area, search: query }) : [];
+  const plants = byPlant ? carePlants(rows, pane, month) : [];
+  const today = now();
+  const period = month ? monthName(month) : 'All year';
+  const year = S.reviewYear === today.year ? '' : ' ' + S.reviewYear;
+  const count = plants.length ? ` · ${plants.length} ${plants.length === 1 ? 'plant' : 'plants'}` : '';
+  const header = `<section class="pruning">
+    <div class="care-heading"><h1>Garden care</h1>
+      ${pane !== 'library' ? `<span role="status">${period}${year}${count}</span>` : ''}
+    </div>
     <div class="care-views" role="group" aria-label="Garden care view">
       ${careViews.map(([key, symbol, name]) =>
         `<button data-care-view="${key}" aria-pressed="${pane === key}">${icon(symbol, 20)}${name}</button>`).join('')}
     </div>`;
   if (pane === 'library') return header + gardenLibrary() + '</section>';
-  const picker = `<select aria-label="Care month" id="reviewMonth">${monthOptions(month)}</select>`;
+  const picker = careMonthPicker(month, today);
   if (pane === 'season') return header + picker + seasonal(month) + '</section>';
-  const rows = careRows(D, { area, search: query });
-  const plants = carePlants(rows, pane, month);
   const extras = pane === 'all' && !query.trim() && area === 'all';
   return `${header}
     <div class="care-tools">
@@ -227,14 +281,12 @@ export function gardenCare() {
       ${fieldTips()}</details>` : ''}
     ${pane === 'food' ? feedingHelp() : ''}
     ${pane === 'mulch' ? '<p class="care-tip">Depths include existing mulch. Top up only where it’s thin.</p>' : ''}
-    ${extras ? `<details class="care-calendar" data-keep="extras-${month}" ${!plants.length ? 'open' : ''}>
-      <summary>Seasonal care &amp; reading${month ? ' · '+monthName(month) : ''}</summary>${careExtras(month)}</details>` : ''}
-    ${plants.length ? plants.map(carePlant).join('') : `<div class="empty">
-      <h3>${month ? 'No plant care scheduled this month' : 'No matching plants'}</h3>
-      <button class="text" data-clear-care>${month ? 'Show all year' : 'Clear search and area'}</button></div>`}
+    ${extras && !month ? `<details class="care-calendar" data-keep="extras-year">
+      <summary>Seasonal care &amp; reading</summary>${careExtras(month)}</details>` : ''}
+    ${plants.length ? `<div class="care-list">${plants.map(carePlant).join('')}</div>` : emptyCare(rows, pane, month)}
+    ${extras && month ? careExtras(month) : ''}
   </section>`;
 }
-
 
 // One completion covers a full seasonal window, including both months of a rose prune.
 const reminderKey = (g, w) => 'care-remind-' + g.plants[0] + '-' + w.kind;
@@ -444,10 +496,10 @@ export function generalCalendar(month, area, year = S.year) {
   return `<div class="trim-preview">
     ${month ? `<h3>${monthName(month)} · ${year}</h3>${careSummary(month, year, area)}` :
       checks.length ? `<h3>Annual feeding checks</h3>${checks.map(f => `<p>${months[f.month - 1]} · ${esc(f.title)}</p>`).join('')}` : ''}
-    ${guide('food', 'Fertilizer guide', feeding.length ? month : 0)}
+    ${guide('food', 'Fertilizer guide', month)}
     ${windows.size ? `<h3>Mulch · check depth first</h3>${[...windows].map(([dates,titles]) =>
       `<p><b>${dates}</b> · ${esc(titles.join(' · '))}</p>`).join('')}` : ''}
-    ${guide('mulch', 'Mulch by plant', windows.size ? month : 0)}
+    ${guide('mulch', 'Mulch by plant', month)}
     ${month ? '' : `<h3>Garden-wide care</h3>${D.care.seasonal.map(t => `<p>${range(t.months)} · ${esc(t.title)}</p>`).join('')}`}
     ${guide('season', 'Seasonal tasks', month)}</div>`;
 }

@@ -3996,7 +3996,9 @@ nav small { font-weight: 400; color: var(--text); }
 .plant-soil summary { padding-block: 12px; }
 .plant-soil summary .icon { vertical-align: middle; margin: 0 3px; }
 .soil-dates { background: var(--wash); padding: 9px 12px; border-radius: 8px; }
-.secondary-page main .pruning > h1 { font-size: 21px; }
+.care-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.secondary-page main .care-heading h1 { font-size: 21px; }
+.care-heading span { color: var(--muted); font-size: 13px; }
 .care-tools { display: flex; gap: 9px; }
 .care-tools label { position: relative; min-width: 0; flex: 1; }
 .care-tools .icon { position: absolute; top: 50%; left: 12px; transform: translateY(-50%); color: var(--muted); }
@@ -4010,62 +4012,88 @@ nav small { font-weight: 400; color: var(--text); }
 .care-tip { font-size: 13px; margin-block: 14px; }
 .care-extras .reading-preview { margin-top: 8px; }
 .care-extras h2 { margin-top: 16px; }
-.care-plant { padding: 17px 0 12px; border-bottom: 1px solid #d6ded8; }
-.care-name {
+.care-empty h3 { margin: 0 0 5px; }
+.care-empty button { min-height: 44px; padding: 0 12px; }
+.care-list { margin-top: 8px; }
+.care-plant { border-bottom: 1px solid var(--rule); }
+.care-plant summary, .care-month-extras summary { list-style: none; }
+.care-plant summary::-webkit-details-marker, .care-month-extras summary::-webkit-details-marker { display: none; }
+.care-name, .care-month-extras summary {
   display: grid;
-  width: 100%;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 13px;
-  margin-bottom: 7px;
+  gap: 12px;
+  padding: 12px 0;
+  color: var(--ink);
+  line-height: 1.35;
+  font-weight: 400;
 }
-.care-name img, .care-name .placeholder { display: grid; place-items: center; width: 59px; height: 59px; border-radius: 12px; aspect-ratio: 1; }
-.care-name strong { display: block; font-size: 24px; font-weight: 600; line-height: 1.13; letter-spacing: -.035em; }
-.care-name small { font-size: 13px; margin-top: 4px; }
-.care-name:hover strong, .care-name > .icon { color: var(--green); }
+.care-name img, .care-name .placeholder { width: 46px; height: 46px; border-radius: 11px; aspect-ratio: 1; }
+.care-name strong { font-size: 17px; font-weight: 600; letter-spacing: -.025em; }
+.care-name small { display: inline-block; font-size: 13px; }
+.care-name:hover strong, .care-name > .icon, .care-month-extras .icon { color: var(--green); }
+.care-plant [open] > summary > .icon:last-child,
+.care-plant[open] > summary > .icon:last-child,
+.care-month-extras [open] > summary > .icon:last-child { transform: rotate(90deg); }
+.care-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 13px;
+  margin-top: 4px;
+  color: var(--text);
+  font-size: 13px;
+}
+.care-preview > span { display: inline-flex; gap: 5px; align-items: center; }
+.care-preview .icon { color: var(--green); }
+.care-preview .care-cue { align-items: start; }
+.care-cue .icon { margin-top: 1px; }
+.care-cue > span { text-wrap: pretty; }
+.care-cue > span > span, .care-cue small { display: block; }
+.care-body { margin-bottom: 6px; }
+.care-body > .text { min-height: 44px; }
+.care-sites { margin: 0 0 8px; font-size: 13px; }
 .care-task > summary {
   display: grid; grid-template-columns: 16px 78px minmax(0,1fr) 16px;
   align-items: baseline; gap: 8px; padding-block: 11px;
-  min-height: 43px; color: var(--text); font-weight: 400;
-  list-style: none; line-height: 1.45;
+  min-height: 44px; color: var(--text); font-weight: 400;
+  line-height: 1.45;
 }
-.single-care .care-task > summary { grid-template-columns: minmax(0,1fr) 16px; }
-.single-care .care-task > summary > :is(.icon:first-child, span:first-of-type) { display: none; }
-.care-task > summary::-webkit-details-marker { display: none; }
 .care-task > summary > .icon { align-self: start; margin-top: 2px; color: var(--green); }
 .care-task > summary > span:first-of-type { color: var(--ink); font-weight: 550; }
 .care-task > summary > span, .supply-note { text-wrap: pretty; }
 .care-task > summary > span > span { display: block; }
 .care-task > summary b { color: #35453b; font-weight: 550; }
-.care-task[open] > summary > .icon:last-child { transform: rotate(90deg); }
 .care-task + .care-task { border-top: 1px solid #edf0ed; }
-.care-task > div { border-radius: 12px; background: var(--wash); padding: 10px 15px; margin-bottom: 10px; }
-.care-task > div > a { display: inline-block; padding-block: 9px; }
-.care-task > div > button { min-height: 40px; }
+.care-instructions { border-radius: 12px; background: var(--wash); padding: 10px 15px; }
+.care-instructions > a { display: inline-block; padding-block: 9px; }
 .care-store a { display: inline-block; padding-top: 3px; font-size: 13px; }
 .supply-note { background: white; padding: 10px 13px; border-radius: 8px; }
 .supply-note small { margin-top: 5px; }
 .plant-soil .supply-note a { margin: 0; }
+.care-month-extras { margin-top: 18px; }
+.care-month-extras details { background: var(--wash); border-radius: 12px; padding-inline: 16px; margin-block: 10px; }
+.care-month-extras summary { font-size: 15px; font-weight: 550; }
+.care-month-extras summary small { margin-bottom: 2px; font-weight: 400; }
+.care-month-extras p { padding-bottom: 14px; margin-top: 0; }
 @media (min-width: 850px) {
-  .care-plant { display: grid; grid-template-columns: minmax(240px, 33%) 1fr; gap: 0 32px; }
-  .care-name { grid-row: 1 / span 3; align-self: start; }
-  .care-name img, .care-name .placeholder { width: 70px; height: 70px; }
-  .care-task { grid-column: 2; }
+  .care-name > span:not(.placeholder) { display: grid; grid-template-columns: minmax(270px, 40%) 1fr; align-items: center; gap: 18px; }
+  .care-preview { margin: 0; gap: 6px 22px; font-size: 14px; }
+  .care-body { margin-inline: 58px 26px; }
 }
 @media (max-width: 760px) {
   .care-views { gap: 1px; margin-block: 12px 15px; grid-template-columns: .77fr 1fr 1.15fr .91fr 1.12fr 1.06fr; }
   .care-views button { flex-direction: column; gap: 4px; min-height: 56px; font-size: clamp(11px, 3vw, 13px); }
   .care-tools input { font-size: 16px; }
   .care-tools select { padding-inline: 8px; }
-  .care-name strong { font-size: 22px; }
-  .single-care .care-task > summary { padding-block: 6px; }
-  .care-name img, .care-name .placeholder { width: 51px; height: 51px; }
-  .care-plant { padding-top: 15px; }
+  .care-name { padding-block: 11px; gap: 10px; }
+  .care-name strong { font-size: 16px; }
+  .care-name img, .care-name .placeholder { width: 44px; height: 44px; }
   .care-task > summary { grid-template-columns: 15px 60px minmax(0, 1fr) 15px; gap: 6px; }
 }
 @media (max-width: 366px) {
   .care-views { margin-inline: -7px; }
   .care-views button { font-size: 10.5px; }
+  .care-preview { gap: 4px 8px; }
   .care-task > summary { grid-template-columns: 60px minmax(0, 1fr) 15px; }
   .care-task > summary > .icon:first-child { display: none; }
 }

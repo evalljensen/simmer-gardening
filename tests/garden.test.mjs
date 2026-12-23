@@ -265,7 +265,7 @@ test('camera plans are proposals linked to named viewpoints and valid source fra
 
 import { layerFor, simultaneous } from '../balance.js';
 import { analysis } from '../analysis.js';
-import { D, local, state } from '../ui.js';
+import { D, local, state, now } from '../ui.js';
 import { journal, journalNoteForm } from '../library.js';
 import { openAlbum, inspirationAlbum } from '../vision.js';
 
@@ -1622,6 +1622,50 @@ test('care icons expose filtered schedules, review year and links from calendar 
     assert.match(generalCalendar(4, 'Backyard'), /data-review="mulch" data-period="4" data-review-area="Backyard"/);
     state.month = 4;
     assert.match(dashboard(), /data-review="mulch" data-period="4"/);
+  } finally { Object.assign(state, old); }
+});
+
+test('Garden care opens on the local month with compact locations and All year still available', () => {
+  Object.assign(D, d);
+  const today = now();
+  assert.equal(state.reviewMonth, today.month);
+  assert.equal(state.reviewYear, today.year);
+  const old = { ...state };
+  try {
+    Object.assign(state, { page:'Care', carePane:'all', careSearch:'', reviewArea:'all' });
+    const current = gardenCare();
+    assert.match(current, /<option value="now" selected>This month<\/option><option value="0" >All year/);
+    assert.equal((current.match(/class="reading-preview"/g) || []).length, 1);
+    state.reviewMonth = 4;
+    const april = gardenCare();
+    assert.match(april, /<details class="care-plant" data-care-plant="hydrangea"[^>]*>\s*<summary class="care-name">.*?<strong>Hydrangea<\/strong> <small>\(Backyard\)<\/small>/s);
+    assert.match(april, /<strong>Japanese maple<\/strong> <small>\(Cherry tree border \+4\)<\/small>.*?Raised retaining wall/s);
+    assert.ok(april.includes(`April · ${april.match(/data-care-plant=/g).length} plants`));
+    state.reviewYear = today.year + 1;
+    state.reviewMonth = today.month;
+    assert.doesNotMatch(gardenCare(), /value="now" selected/);
+  } finally { Object.assign(state, old); }
+});
+
+test('quiet months stay selected, with a shortcut to the next matching care or the full year', () => {
+  Object.assign(D, d);
+  const old = { ...state };
+  try {
+    Object.assign(state, { page:'Care', carePane:'food', careSearch:'hydrangea',
+      reviewArea:'Backyard', reviewMonth:12, reviewYear:2026, month:12 });
+    assert.match(gardenCare(), /No fertilizer checks scheduled for December.*data-next-care="4" data-year="2027".*Show all year/s);
+    state.carePane = 'mulch';
+    state.careSearch = 'iris';
+    state.reviewArea = 'all';
+    const iris = gardenCare();
+    assert.match(iris, /Show all year/);
+    assert.doesNotMatch(iris, /data-next-care/);
+    state.careSearch = 'no such plant';
+    assert.match(gardenCare(), /No matching plants/);
+    for (const html of [generalCalendar(12, 'Backyard'), dashboard()]) {
+      assert.match(html, /data-review="food" data-period="12"/);
+      assert.match(html, /data-review="mulch" data-period="12"/);
+    }
   } finally { Object.assign(state, old); }
 });
 

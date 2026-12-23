@@ -1,7 +1,7 @@
 import { buying } from './buying.js';
 import { onList, priority, rank, buyingRows, guideRows, calendarHeader, calendarYear, zoneFor } from './orders.js';
 import { readingPreview } from './reading.js';
-import { monthlyPruning, pruningCalendar, careChecks, generalCalendar, mulchRows } from './care.js';
+import { monthlyPruning, pruningCalendar, careChecks, generalCalendar } from './care.js';
 import {
   monthName,
   range,
@@ -137,10 +137,6 @@ export function agenda(month = S.month, year = S.year) {
 const remaining = (items) => items.filter((t) => !local.checks[t.key]);
 const check = (t) =>
   `<input type="checkbox" aria-label="${esc(t.title)}" data-check="${esc(t.key)}" ${local.checks[t.key] ? 'checked' : ''}>`;
-function mulchLink() {
-  const current = mulchRows(D, 'all', S.month).length > 0;
-  return `<button class="text" data-review="mulch" data-period="${current ? S.month : 0}">${current ? monthName(S.month) + ' mulch checks' : 'Mulch by plant'} →</button>`;
-}
 function jobRow(t) {
   return `<div class="job-row">
     <label>${check(t)}<span><b>${esc(t.title)}</b>
@@ -226,7 +222,7 @@ function checklist(data) {
       count(upkeep),
       summary(upkeep, 'No scheduled jobs'),
       upkeep.map(jobRow).join('') +
-        `<div class="care-links">${mulchLink()}<button class="text" data-review="season" data-period="${S.month}">Seasonal care guide →</button></div>`,
+        `<div class="care-links"><button class="text" data-review="mulch" data-period="${S.month}">${monthName(S.month)} mulch checks →</button><button class="text" data-review="season" data-period="${S.month}">Seasonal care guide →</button></div>`,
     )}
     ${fold(
       'prune',
@@ -262,7 +258,7 @@ function checklist(data) {
       }</small></span>
       <span class="job-total">${saved.length || purchases.length}</span>${icon('ChevronRight', 16)}
     </button>
-    <button class="decision" data-review="food" data-period="${pending.length ? S.month : 0}">${icon('Sprout', 20)}
+    <button class="decision" data-review="food" data-period="${S.month}">${icon('Sprout', 20)}
       <span><b>Fertilizer</b><small>${pending.length ? 'Annual review · Feed only if needed' : 'No annual reviews left this month'}</small></span>
       <span class="job-total">${pending.length}</span>${icon('ChevronRight', 16)}
     </button>

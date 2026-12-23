@@ -264,6 +264,10 @@ function previousPanel() {
   previous.focus?.focus({ preventScroll: true });
   dialog.scrollTop = previous.y;
 }
+function resetCare() {
+  const { month, year } = now();
+  Object.assign(S, { carePane: 'all', reviewMonth: month, reviewYear: year, reviewArea: 'all', careSearch: '' });
+}
 function go(page, fromLink = false) {
   if (menu.open) menu.close();
   if (dialog.open) dialog.close();
@@ -585,14 +589,17 @@ document.addEventListener('click', async (e) => {
     }
     return go('Care');
   }
-  if (d.clearArea !== undefined || d.clearCare !== undefined) {
-    if (d.clearCare !== undefined && S.reviewMonth) S.reviewMonth = 0;
+  if (d.nextCare || d.clearArea !== undefined || d.clearCare !== undefined) {
+    if (d.nextCare) {
+      S.reviewMonth = Number(d.nextCare);
+      S.reviewYear = Number(d.year);
+    } else if (d.clearCare === 'year') S.reviewMonth = 0;
     else {
       S.reviewArea = 'all';
       if (d.clearCare !== undefined) S.careSearch = '';
     }
     render();
-    $('#careSearch')?.focus({ preventScroll: true });
+    $('.care-name, .care-empty button')?.focus({ preventScroll: true });
     return;
   }
   if (d.guide) {
@@ -607,7 +614,7 @@ document.addEventListener('click', async (e) => {
     return;
   }
   if (d.pruning) {
-    Object.assign(S, { carePane: 'prune', reviewYear: S.year, reviewMonth: Number(d.period ?? now().month),
+    Object.assign(S, { carePane: 'prune', reviewYear: Number($('#calendarYear')?.value || S.year), reviewMonth: Number(d.period ?? now().month),
       reviewArea: d.pruning, careSearch: '' });
     return go('Care');
   }
@@ -640,9 +647,7 @@ document.addEventListener('click', async (e) => {
       return;
     }
     if (d.page === 'Analysis') return area(S.area);
-    if (d.page === 'Care') {
-      Object.assign(S, { carePane:'all', reviewMonth:0, reviewYear:S.year, reviewArea:'all', careSearch:'' });
-    }
+    if (d.page === 'Care') resetCare();
     if (d.page === 'Shopping List') Object.assign(S, {
       shop: 'buying', buyPane: 'guides', buyTiming: 'buy', buySource: 'all', buyZone: 'all',
       buyStatus: 'all', calendarArea: 'all', calendarYear: D.guide_orders.year, calendarMonth: 0,
@@ -973,6 +978,12 @@ document.addEventListener('change', async (e) => {
     return;
   }
   if (id === 'bookPage') return turnPage(Number(value));
+  if (id === 'reviewMonth' && value === 'now') {
+    const date = now();
+    S.reviewMonth = date.month;
+    S.reviewYear = date.year;
+    return render();
+  }
   if (id === 'preview-calendar') {
     S.calendarMode = checked ? 'planned' : 'planted';
     return render();
@@ -1047,6 +1058,7 @@ function openAppLink() {
     const page = Object.keys(routes).find(k => routes[k][3] === (location.hash.slice(1) || 'month'));
     if (!page) return go('Dashboard', true);
     if (page === 'Guide') return go('Journal', true);
+    if (page === 'Care') resetCare();
     if (page === 'Shopping List') S.shop = 'buying';
     if (page === 'Analysis') Object.assign(S, { tab: 'snapshot', mode: 'planted', focus: S.month });
     return go(page, true);
