@@ -234,10 +234,16 @@ export function stepCareMonth(month, year, offset) {
   return { month: date.getMonth() + 1, year: date.getFullYear() };
 }
 
-function careMonthPicker(month, today) {
+function careMonthPicker(month) {
+  const today = now();
   const current = month === today.month && S.reviewYear === today.year;
   const choices = [['now', 'This month'], [0, 'All year'], ...months.map((_, i) => [i + 1, monthName(i + 1)])];
-  return `<select aria-label="Care month" id="reviewMonth">${options(choices, current ? 'now' : month)}</select>`;
+  const period = month ? monthName(month) : 'All year';
+  return monthSwitch(`<label class="care-period">
+    <span aria-hidden="true" data-short="${month ? months[month - 1] : period}">${period}</span>
+    <span aria-hidden="true">${S.reviewYear}</span>${icon('ChevronRight', 14)}
+    <select aria-label="Care month, ${period} ${S.reviewYear}" id="reviewMonth">${options(choices, current ? 'now' : month)}</select>
+  </label>`);
 }
 
 function seasonalSection(month) {
@@ -265,27 +271,24 @@ export function gardenCare() {
   const byPlant = pane !== 'season';
   const rows = byPlant ? careRows(D, { area, search: query }) : [];
   const plants = byPlant ? carePlants(rows, pane, month) : [];
-  const today = now();
-  const period = month ? monthName(month) : 'All year';
-  const year = S.reviewYear === today.year ? '' : ' ' + S.reviewYear;
-  const count = plants.length ? ` · ${plants.length} ${plants.length === 1 ? 'plant' : 'plants'}` : '';
+  const count = plants.length ? `${plants.length} ${plants.length === 1 ? 'plant' : 'plants'}` : '';
+  const searching = S.careSearchOpen || !!query;
   const header = `<section class="pruning">
     <div class="care-heading">
-      <div><h1>Garden care</h1><span role="status" aria-atomic="true">${period}${year}${count}</span></div>
-      ${monthSwitch()}
+      <div><h1>Garden care</h1><span role="status" aria-atomic="true">${count}</span></div>
+      ${careMonthPicker(month)}
     </div>
-    <div class="care-views" role="group" aria-label="Garden care view">
-      ${careViews.map(([key, symbol, name]) =>
-        `<button data-care-view="${key}" aria-pressed="${pane === key}">${icon(symbol, 20)}${name}</button>`).join('')}
+    <div class="care-toolbar">
+      <div class="care-views" role="group" aria-label="Garden care view">
+        ${careViews.map(([key, symbol, name]) =>
+          `<button data-care-view="${key}" aria-pressed="${pane === key}">${icon(symbol, 20)}${name}</button>`).join('')}
+      </div>
+      ${byPlant ? `<button id="care-find" aria-controls="careSearch" aria-expanded="${searching}" aria-label="${searching ? 'Clear and close search' : 'Find a plant'}">${icon(searching ? 'X' : 'Search', 19)}</button>
+      <label class="care-search">${icon('Search', 17)}<input type="search" id="careSearch" aria-label="Find a plant" placeholder="Find a plant" value="${esc(query)}"></label>` : ''}
     </div>`;
-  const picker = careMonthPicker(month, today);
-  if (pane === 'season') return header + picker + seasonal(month) + '</section>';
+  if (pane === 'season') return header + seasonal(month) + '</section>';
   const includeSeason = pane === 'all' && !query.trim() && area === 'all';
   return `${header}
-    <div class="care-tools">
-      <label>${icon('Search', 17)}<input type="search" id="careSearch" aria-label="Find a plant" placeholder="Find a plant" value="${esc(query)}"></label>
-      ${picker}
-    </div>
     ${area !== 'all' ? `<button class="care-context" data-clear-area aria-label="Clear area · ${esc(areaName(area))}">${esc(areaName(area))} ${icon('X',14)}</button>` : ''}
     ${pane === 'prune' ? `<details class="care-calendar" data-keep="prune-chart">
       <summary>Pruning calendar</summary>${chart(rows)}

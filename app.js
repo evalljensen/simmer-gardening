@@ -267,7 +267,7 @@ function previousPanel() {
 }
 function resetCare() {
   const { month, year } = now();
-  Object.assign(S, { carePane: 'all', reviewMonth: month, reviewYear: year, reviewArea: 'all', careSearch: '' });
+  Object.assign(S, { carePane: 'all', reviewMonth: month, reviewYear: year, reviewArea: 'all', careSearch: '', careSearchOpen: false });
 }
 function go(page, fromLink = false) {
   if (menu.open) menu.close();
@@ -574,6 +574,13 @@ document.addEventListener('click', async (e) => {
       .focus({ preventScroll: true });
     return;
   }
+  if (b.id === 'care-find') {
+    S.careSearchOpen = b.getAttribute('aria-expanded') !== 'true';
+    if (!S.careSearchOpen) S.careSearch = '';
+    render();
+    $(S.careSearchOpen ? '#careSearch' : '#care-find').focus({ preventScroll: true });
+    return;
+  }
   if (d.careView) {
     if (d.careView === S.carePane) return;
     S.carePane = d.careView;
@@ -587,6 +594,7 @@ document.addEventListener('click', async (e) => {
     S.reviewMonth = Number(d.period ?? S.month);
     S.reviewArea = d.reviewArea || 'all';
     S.careSearch = '';
+    S.careSearchOpen = false;
     return go('Care');
   }
   if (d.nextCare || d.clearArea !== undefined || d.clearCare !== undefined) {
@@ -615,7 +623,7 @@ document.addEventListener('click', async (e) => {
   }
   if (d.pruning) {
     Object.assign(S, { carePane: 'prune', reviewYear: Number($('#calendarYear')?.value || S.year), reviewMonth: Number(d.period ?? now().month),
-      reviewArea: d.pruning, careSearch: '' });
+      reviewArea: d.pruning, careSearch: '', careSearchOpen: false });
     return go('Care');
   }
   if (d.buyYear) {
@@ -780,8 +788,8 @@ document.addEventListener('click', async (e) => {
     save();
     return render();
   }
-  if (S.page === 'Care' && (d.offset || d.today !== undefined)) {
-    const date = d.offset ? stepCareMonth(S.reviewMonth, S.reviewYear, Number(d.offset)) : now();
+  if (S.page === 'Care' && d.offset) {
+    const date = stepCareMonth(S.reviewMonth, S.reviewYear, Number(d.offset));
     S.reviewMonth = date.month;
     S.reviewYear = date.year;
     return render();

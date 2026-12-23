@@ -31,9 +31,10 @@ export const areas = (a, loose = false) =>
   );
 export const monthOptions = (m) =>
   options([[0, 'All year'], ...months.map((_, i) => [i + 1, monthName(i + 1)])], m);
-export const monthSwitch = () => `<div class="month-switch">
+export const monthSwitch = (center = `<button id="current-month" data-today aria-label="Return to this month" title="This month">${icon('CalendarDays', 18)}</button>`) =>
+    `<div class="month-switch">
       <button id="previous-month" data-offset="-1" aria-label="Previous month">${icon('ChevronLeft', 20)}</button>
-      <button id="current-month" data-today aria-label="Return to this month" title="This month">${icon('CalendarDays', 18)}</button>
+      ${center}
       <button id="next-month" data-offset="1" aria-label="Next month">${icon('ChevronRight', 20)}</button>
     </div>`;
 export const sectionHeader = (title, key, choices) =>
@@ -128,6 +129,7 @@ export const state = {
   reviewMonth: today.month,
   reviewYear: today.year,
   careSearch: '',
+  careSearchOpen: false,
   shop: 'buying',
   ideaMonth: today.month,
   search: '',

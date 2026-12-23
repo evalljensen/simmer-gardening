@@ -1619,7 +1619,10 @@ test('care icons expose filtered schedules, review year and links from calendar 
       state.carePane = pane;
       const html = gardenCare();
       assert.equal((html.match(/data-care-view=/g) || []).length, 5);
-      assert.match(html, /data-offset="-1".*data-today.*data-offset="1"/s);
+      assert.match(html, /data-offset="-1".*aria-label="Care month, April 2028" id="reviewMonth".*data-offset="1"/s);
+      assert.equal((html.match(/id="reviewMonth"/g) || []).length, 1);
+      assert.doesNotMatch(html, /data-today|class="care-tools"/);
+      assert.equal(html.includes('aria-controls="careSearch"'), pane !== 'season');
       assert.doesNotMatch(html, /data-care-view="library"|reading-preview|class="shelf"/);
       assert.ok(html.includes('data-care-view="' + pane + '" aria-pressed="true"'));
       assert.doesNotMatch(html, /id="(?:carePane|careKind|careArea|reviewArea)"|data-care-group|Whole garden|All work|undefined|NaN/);
@@ -1653,7 +1656,9 @@ test('Garden care opens on the local month with compact locations and All year s
     assert.match(april, /<details class="care-plant" data-care-plant="hydrangea"[^>]*>\s*<summary class="care-name">.*?<strong>Hydrangea<\/strong> <small>\(Backyard\)<\/small>/s);
     assert.match(april, /<strong>Japanese maple<\/strong> <small>\(Cherry tree border \+4\)<\/small>.*?Raised retaining wall/s);
     const unique = new Set([...april.matchAll(/data-care-plant="([^"]+)"/g)].map(m => m[1]));
-    assert.ok(april.includes(`April · ${unique.size} plants`));
+    assert.ok(april.includes(`aria-label="Care month, April ${state.reviewYear}"`));
+    assert.ok(april.includes(`>${unique.size} plants</span>`));
+    assert.match(dashboard(), /data-offset="-1".*data-today.*data-offset="1"/s);
     assert.match(april, /<h2>.*?Pruning<span>.*?cut-hydrangea.*?<h2>.*?Fertilize<span>.*?food-hydrangea.*?<h2>.*?Mulch<span>.*?mulch-hydrangea.*?<h2>.*?Seasonal care<span>/s);
     state.reviewYear = today.year + 1;
     state.reviewMonth = today.month;
