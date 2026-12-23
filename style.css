@@ -4024,21 +4024,32 @@ nav small { font-weight: 400; color: var(--text); }
 .care-section { margin-top: 10px; }
 .care-section > summary, .care-plant summary, .care-season summary { list-style: none; }
 .care-section summary::-webkit-details-marker, .care-plant summary::-webkit-details-marker { display: none; }
+.care-section > summary {
+  min-height: 44px;
+  background: var(--wash);
+  border-radius: 10px;
+  padding: 11px 12px;
+}
 .care-section > summary h2 {
   display: flex;
   align-items: center;
   gap: 9px;
-  min-height: 44px;
-  background: var(--wash);
-  border-radius: 10px;
-  padding: 8px 12px;
   font-size: 15px;
   color: var(--green);
   letter-spacing: -.015em;
   margin: 0;
 }
 .care-section > summary h2 span { margin-left: auto; font-size: 13px; font-weight: 500; color: var(--text); }
-.care-section > summary:hover h2 { background: var(--pale); }
+.care-section > summary:hover { background: var(--pale); }
+.care-section > summary small {
+  margin: 2px 0 0 26px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 400;
+  font-size: 13px;
+}
+.care-section[open] > summary small { display: none; }
 .care-name {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;

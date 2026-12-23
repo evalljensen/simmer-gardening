@@ -201,11 +201,14 @@ function carePlant({ p, sites }, task) {
 }
 
 // A plant can appear under different headings, once per type of work.
-function careSection(key, title, symbol, rows, count) {
-  if (!count) return '';
-  const expanded = S.reviewMonth || S.careSearch.trim() || S.reviewArea !== 'all';
-  return `<details class="care-section" data-keep="section-${key}-${S.reviewMonth}-${expanded ? 'list' : 'year'}" ${expanded ? 'open' : ''}>
-    <summary><h2>${icon(symbol, 17)}${title}<span>${count}</span>${icon('ChevronRight', 16)}</h2></summary>
+function careSection(key, title, symbol, rows, names) {
+  if (!names.length) return '';
+  const searching = !!S.careSearch.trim();
+  const preview = names.slice(0, 3).join(', ') + (names.length > 3 ? '…' : '');
+  const scope = searching ? 'search' : S.reviewArea;
+  return `<details class="care-section" data-keep="section-${key}-${S.reviewYear}-${S.reviewMonth}-${esc(scope)}"${searching ? ' open' : ''}>
+    <summary><h2>${icon(symbol, 17)}${title}<span>${names.length}</span>${icon('ChevronRight', 16)}</h2>
+      ${S.reviewMonth ? `<small>${esc(preview)}</small>` : ''}</summary>
     ${rows}
   </details>`;
 }
@@ -218,12 +221,15 @@ function plantList(plants, pane) {
   ];
   return sections.map(([key, title, symbol, taskFor]) => {
     if (pane !== 'all' && pane !== key) return '';
-    const rows = plants.flatMap(entry => {
+    const names = [], rows = [];
+    for (const entry of plants) {
       const task = taskFor(entry);
-      return task ? [carePlant(entry, task)] : [];
-    });
+      if (!task) continue;
+      names.push(entry.p.name);
+      rows.push(carePlant(entry, task));
+    }
     if (pane !== 'all') return `<div class="care-list">${rows.join('')}</div>`;
-    return careSection(key, title, symbol, rows.join(''), rows.length);
+    return careSection(key, title, symbol, rows.join(''), names);
   }).join('');
 }
 
@@ -252,7 +258,7 @@ function seasonalSection(month) {
     <summary><span>${!month ? `<small>${range(t.months)}</small>` : ''}${esc(t.title)}</span>${icon('ChevronRight', 16)}</summary>
     <p>${esc(t.action)}</p>
   </details>`).join('');
-  return careSection('season', 'Seasonal care', 'CalendarDays', rows, tasks.length);
+  return careSection('season', 'Seasonal care', 'CalendarDays', rows, tasks.map(t => t.title));
 }
 
 function emptyCare(rows, pane, month) {

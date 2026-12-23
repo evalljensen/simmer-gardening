@@ -1688,6 +1688,35 @@ test('quiet months stay selected, with a shortcut to the next matching care or t
   } finally { Object.assign(state, old); }
 });
 
+test('All starts collapsed with monthly previews and opens matching sections for a plant search', () => {
+  Object.assign(D, d);
+  const old = { ...state };
+  try {
+    Object.assign(state, { page:'Care', carePane:'all', careSearch:'', reviewArea:'all', reviewYear:2027 });
+    const groups = html => html.match(/<details class="care-section"[^>]*>/g) || [];
+    for (let month = 0; month <= 12; month++) {
+      state.reviewMonth = month;
+      const html = gardenCare();
+      const headings = groups(html);
+      assert.ok(headings.length);
+      for (const heading of headings) assert.doesNotMatch(heading, /\bopen\b/);
+      const previews = html.match(/<\/h2>\s*<small>[^<]+<\/small><\/summary>/g) || [];
+      assert.equal(previews.length, month ? headings.length : 0);
+    }
+    state.reviewMonth = 4;
+    assert.equal(groups(gardenCare()).length, 4);
+    state.careSearch = 'hydrangea';
+    const matches = groups(gardenCare());
+    assert.equal(matches.length, 3);
+    for (const heading of matches) assert.match(heading, /\bopen\b/);
+    state.careSearch = '';
+    state.carePane = 'mulch';
+    const mulch = gardenCare();
+    assert.equal(groups(mulch).length, 0);
+    assert.match(mulch, /data-care-plant="hydrangea"/);
+  } finally { Object.assign(state, old); }
+});
+
 test('All groups by task, with each plant once per relevant section and no Reading', () => {
   Object.assign(D, d);
   const old = { ...state };

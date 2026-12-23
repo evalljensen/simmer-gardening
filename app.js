@@ -607,7 +607,7 @@ document.addEventListener('click', async (e) => {
       if (d.clearCare !== undefined) S.careSearch = '';
     }
     render();
-    $('.care-name, .care-empty button')?.focus({ preventScroll: true });
+    $('.care-section:not([open]) > summary, .care-name, .care-empty button')?.focus({ preventScroll: true });
     return;
   }
   if (d.guide) {
