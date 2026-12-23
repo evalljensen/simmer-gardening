@@ -1,6 +1,6 @@
 import { gapIdeas } from './analytics.js';
 import { reader } from './guidebook.js';
-import { zoneFor, primaryArea, onList, guideRows } from './orders.js';
+import { zoneFor, primaryArea, setPriority, calendarYear, guideRows, addButton } from './orders.js';
 import { illustration } from './readingFigures.js';
 import { bookNoteForm } from './reading.js';
 import { gardenCare, careGuide } from './care.js';
@@ -15,6 +15,7 @@ import {
   comparison,
   located,
   notebook,
+  shoppingLists,
   currentArea,
 } from './garden.js';
 import { D, local, state as S, storageKey, icon, now, plant, view } from './ui.js';
@@ -24,7 +25,7 @@ import { library, inspiration, journal, profile, credit, noteForm, journalNoteFo
 import { loadEncyclopediaPhotos, loadIdeaImages, loadCultivarPhotos } from './photos.js';
 const packed = document.getElementById('simmer-bundle');
 const bundle = packed ? JSON.parse(packed.textContent) : null;
-// In the portable edition, create each attachment URL once, on the first Journal visit.
+// In the portable edition, create each attachment URL once, when the first guide opens.
 const planUrls = new Map();
 function planUrl(path) {
   const file = bundle?.plans?.[path];
@@ -53,11 +54,11 @@ const routes = {
     'analysis',
     'See what’s in season and where to look',
   ],
-  Calendar: ['CalendarDays', 'Calendar', calendar, 'calendar', 'Plan the year by month or area'],
+  Calendar: ['CalendarDays', 'Calendar', () => calendar(planUrl), 'calendar', 'Plan the year by month or area'],
   'Shopping List': [
     'ShoppingBasket',
     'Shopping',
-    shopping,
+    () => shopping(planUrl),
     'buying',
     'Buy from your lists and PDF guides',
   ],
@@ -115,10 +116,19 @@ function save(message) {
     toast('Storage unavailable. Export your changes before leaving.');
   }
 }
+// A priority change can move an order between groups or remove it entirely.
+function detailState() {
+  return new Map([...main.querySelectorAll('details[data-keep]')].map(el => [el.dataset.keep, el.open]));
+}
+function restoreDetails(open) {
+  for (const el of main.querySelectorAll('details[data-keep]')) {
+    if (open.has(el.dataset.keep)) el.open = open.get(el.dataset.keep);
+  }
+}
 function render(top = false) {
   const saved = document.activeElement;
   const pos = saved?.type === 'search' ? saved.selectionStart : null;
-  const open = [...main.querySelectorAll('details[data-keep][open]')].map(el => el.dataset.keep);
+  const open = detailState();
   for (const button of document.querySelectorAll('nav [data-page], #shortcuts [data-page]')) {
     if (button.dataset.page === S.page) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');
@@ -126,10 +136,7 @@ function render(top = false) {
   renderReturn();
   document.title = routes[S.page][1] + ' · Simmer Gardens';
   main.innerHTML = assets(routes[S.page][2]());
-  if (!top) {
-    for (const detail of main.querySelectorAll('details[data-keep]'))
-      if (open.includes(detail.dataset.keep)) detail.open = true;
-  }
+  if (!top) restoreDetails(open);
   if (S.page === 'Atlas') mountGuide();
   if (!bundle) loadIdeaImages();
   if (top) {
@@ -158,6 +165,7 @@ function remember(trigger) {
   const paper = main.querySelector('.page-scroller');
   if (paper) visit.pan = [paper.scrollLeft, paper.scrollTop];
   visit.atlas = $('#atlasArea')?.value;
+  visit.named = detailState();
   visit.open = [...main.querySelectorAll('details')].map(el => el.open);
   const origin = trigger?.closest('button, a, select');
   visit.trigger = origin && main.contains(origin)
@@ -192,7 +200,10 @@ function restore(entry) {
   Object.assign(S, visit.state);
   if (visit.atlas) selectArea(visit.atlas);
   render(true);
-  main.querySelectorAll('details').forEach((el, i) => { el.open = !!visit.open[i]; });
+  main.querySelectorAll('details').forEach((el, i) => {
+    if (!el.dataset.keep) el.open = !!visit.open[i];
+  });
+  restoreDetails(visit.named);
   const trigger = main.querySelectorAll('button, a, select')[visit.trigger];
   trigger?.focus({ preventScroll: true });
   if (visit.pan) main.querySelector('.page-scroller')?.scrollTo(...visit.pan);
@@ -279,7 +290,7 @@ async function importNotebook(input) {
     const restored = notebook(D, JSON.parse(await file.text()));
     if (
       !confirm(
-        'Replace the saved journal, reading notes, checkmarks, growing methods and trials in this browser with the chosen file?',
+        'Replace the saved journal, reading notes, shopping lists, checkmarks, growing methods and trials in this browser with the chosen file?',
       )
     )
       return;
@@ -306,6 +317,12 @@ function turnPage(n) {
   history.replaceState(history.state, '', sheetHash(S.bookId, n));
   render(true);
   $('#bookPage').focus({ preventScroll: true });
+}
+function setOrderPeriod(year, month) {
+  S.calendarYear = year;
+  S.calendarMonth = month;
+  if (year !== D.guide_orders.year && S.buySource !== 'calendar') S.buySource = 'all';
+  render();
 }
 function leaveGuide() {
   if (visits.has(visit.parent)) return history.back();
@@ -363,28 +380,37 @@ document.addEventListener('click', async (e) => {
     b.setAttribute('aria-label', 'Zoom page, currently ' + S.bookZoom + ' times');
     return;
   }
-  if (d.saveOrder) {
-    const selected = !onList(d.saveOrder);
-    local.checks['list-' + d.saveOrder] = selected;
-    save(selected ? 'Added to Shopping → My list' : 'Removed from My list');
-    if (dialog.open) {
-      b.setAttribute('aria-pressed', selected);
-      const name = b.closest('article').querySelector('b').textContent;
-      b.setAttribute('aria-label', (selected ? 'Remove from my list' : 'Add to my list') + ' · ' + name);
-      b.innerHTML = icon(selected ? 'Check' : 'Plus',15) + (selected ? ' On my list' : ' Add to list');
-      return;
+  if (d.myList !== undefined) {
+    Object.assign(S, { shop: 'buying', buyPane: 'lists', buySource: 'all', buyStatus: 'all', calendarArea: 'all',
+      buyZone: 'all', calendarMonth: 0, calendarYear: D.guide_orders.year });
+    return go('Shopping List');
+  }
+  if (d.buyPane || d.listMonths !== undefined) {
+    const pane = d.buyPane || 'month';
+    if (pane === S.buyPane) return;
+    if (pane === 'month') {
+      if (!S.calendarMonth && S.buySource === 'all' && S.buyZone === 'all')
+        S.calendarMonth = S.year === calendarYear() ? S.month : 1;
+      if (d.listMonths) Object.assign(S, {
+        calendarMonth: Number(d.listMonths), buyTiming: d.phase,
+        buyStatus: 'saved', buySource: 'all', buyZone: 'all', calendarArea: 'all',
+      });
     }
-    const paper = main.querySelector('.page-scroller');
-    const pan = paper && [paper.scrollLeft, paper.scrollTop];
+    S.buyPane = pane;
+    return go(S.page);
+  }
+  if (d.buyTiming) {
+    S.buyTiming = d.buyTiming;
     render();
-    if (pan) main.querySelector('.page-scroller')?.scrollTo(...pan);
-    main.querySelector('[data-save-order="' + CSS.escape(d.saveOrder) + '"]')?.focus({ preventScroll: true });
+    main.querySelector('[data-buy-timing][aria-pressed=true]').focus({ preventScroll: true });
     return;
   }
-  if (d.myList !== undefined) {
-    Object.assign(S, { shop: 'buying', buySource: 'all', buyStatus: 'saved', calendarArea: 'all',
-      buyZone: 'all', calendarMonth: 0, calendarYear: Number(d.listYear || D.guide_orders.year) });
-    return go('Shopping List');
+  if (d.periodStep) {
+    const step = Number(d.periodStep);
+    const next = S.calendarMonth ? S.calendarMonth + step : step > 0 ? 1 : 12;
+    setOrderPeriod(calendarYear() + (next === 13 ? 1 : next === 0 ? -1 : 0), next === 13 ? 1 : next || 12);
+    main.querySelector('[data-period-step="' + step + '"]').focus({ preventScroll: true });
+    return;
   }
   if (d.checkSite) {
     S.year = Number(d.forYear);
@@ -423,13 +449,8 @@ document.addEventListener('click', async (e) => {
   }
   if (d.plantSchedule !== undefined) {
     Object.assign(S, { buySource: 'all', buyZone: 'all', calendarArea: 'all', buyStatus: 'all',
-      calendarYear: S.year, calendarMonth: S.month, shop: 'buying' });
-    go('Shopping List');
-    const schedule = main.querySelector('.buy-schedule');
-    schedule.open = true;
-    schedule.querySelector('summary').focus({ preventScroll: true });
-    schedule.scrollIntoView({ block: 'start' });
-    return;
+      calendarYear: S.year, calendarMonth: S.month, shop: 'buying', buyPane: 'month', buyTiming: 'plant' });
+    return go('Shopping List');
   }
   if (d.home !== undefined) {
     S.focus = S.month = now().month;
@@ -566,17 +587,24 @@ document.addEventListener('click', async (e) => {
     return go('Care');
   }
   if (d.buyYear) {
-    S.calendarYear = Number(d.buyYear);
-    return render();
+    return setOrderPeriod(Number(d.buyYear), S.calendarMonth);
   }
   if (d.resetBuying !== undefined || d.buyZone || d.guidePlan || d.buyPeriod) {
     S.buySource = Object.hasOwn(D.guide_orders.guides, d.guidePlan) ? d.guidePlan : 'all';
     S.buyZone = d.buyZone || 'all';
     S.calendarArea = primaryArea(S.buyZone);
     S.buyStatus = d.onlySaved ? 'saved' : d.buyPeriod ? 'needed' : 'all';
-    if (d.resetBuying === undefined) S.calendarYear = d.buyPeriod ? S.year : D.guide_orders.year;
+    if (d.resetBuying !== undefined) {
+      render();
+      const filters = main.querySelector('.buy-filters');
+      filters.open = false;
+      filters.querySelector('summary').focus({preventScroll:true});
+      return;
+    }
+    S.buyPane = 'month';
+    S.buyTiming = 'buy';
+    S.calendarYear = d.buyPeriod ? S.year : D.guide_orders.year;
     S.calendarMonth = Number(d.buyPeriod || 0);
-    if (d.resetBuying !== undefined) return render();
     S.shop = 'buying';
     return go('Shopping List');
   }
@@ -591,7 +619,10 @@ document.addEventListener('click', async (e) => {
       S.carePane = 'prune';
       S.careMonth = S.month;
     }
-    if (d.page === 'Shopping List') S.shop = 'buying';
+    if (d.page === 'Shopping List') Object.assign(S, {
+      shop: 'buying', buyPane: 'guides', buyTiming: 'buy', buySource: 'all', buyZone: 'all',
+      buyStatus: 'all', calendarArea: 'all', calendarYear: D.guide_orders.year, calendarMonth: 0,
+    });
     return go(d.page);
   }
   if (d.snapshot) {
@@ -854,6 +885,35 @@ document.addEventListener('change', async (e) => {
     return;
   }
   if (id === 'notebook') return importNotebook(e.target);
+  if (id === 'orderPeriod') {
+    const [year, month] = value.split('-').map(Number);
+    return setOrderPeriod(year, month);
+  }
+  if (id === 'savedOnly') {
+    S.buyStatus = checked ? 'saved' : 'all';
+    return render();
+  }
+  if (dataset.saveOrder) {
+    const key = dataset.saveOrder;
+    setPriority(key, value);
+    save(value ? 'Saved to ' + shoppingLists[value] : 'Removed from lists');
+    if (dialog.open) {
+      const name = e.target.closest('article').querySelector('b').textContent;
+      e.target.closest('.list-picker').outerHTML = addButton({key, name});
+      dialog.querySelector('[data-save-order="' + CSS.escape(key) + '"]')?.focus({preventScroll:true});
+      return;
+    }
+    const paper = main.querySelector('.page-scroller');
+    const pan = paper && [paper.scrollLeft, paper.scrollTop];
+    render();
+    if (pan) main.querySelector('.page-scroller')?.scrollTo(...pan);
+    if (value && main.querySelector('.priority-group')) {
+      main.querySelector('.priority-group[data-tier="' + value + '"]').open = true;
+    }
+    const field = main.querySelector('[data-save-order="' + CSS.escape(key) + '"]');
+    if (field && field.getClientRects().length) field.focus({ preventScroll: true });
+    return;
+  }
   if (dataset.check) {
     local.checks[dataset.check] = checked;
     const purchase = dataset.check.startsWith('guide-') && guideRows().find(r => r.key === dataset.check);
@@ -864,7 +924,14 @@ document.addEventListener('change', async (e) => {
     }
     save(message);
     if (S.page === 'Dashboard' || dataset.check.startsWith('care-')) return render();
-    if (/^(guide|buy)-/.test(dataset.check)) render();
+    if (/^(guide|buy)-/.test(dataset.check)) {
+      render();
+      if (!checked) {
+        const order = main.querySelector('[data-save-order="' + CSS.escape(dataset.check) + '"]');
+        const group = order?.closest('.priority-group');
+        if (group) group.open = true;
+      }
+    }
     return;
   }
   if (dataset.method) {
@@ -888,6 +955,10 @@ document.addEventListener('change', async (e) => {
   }
   if (['calendar', 'shop', 'carePane', 'ideasView'].includes(id)) {
     S[id] = value;
+    if (id === 'calendar' && value === 'buying') Object.assign(S, { buyPane: 'month', buyTiming: 'buy' });
+    if (id === 'shop' && value === 'tools') {
+      S.buyZone = S.buySource = S.buyStatus = S.calendarArea = 'all';
+    }
     if (id === 'carePane' && value === 'library') S.readingMonth = S.month;
     if (id === 'carePane') S.reviewMonth = S.month;
     return render();
@@ -916,7 +987,6 @@ document.addEventListener('change', async (e) => {
       'buyZone',
       'calendarYear',
       'calendarMonth',
-      'buyStatus',
       'careArea',
       'careKind',
       'nurseryArea',
@@ -935,6 +1005,7 @@ document.addEventListener('change', async (e) => {
     ].includes(id)
   )
     return;
+  if (id === 'calendarYear' && e.target.closest('.lists-head')) return setOrderPeriod(Number(value), S.calendarMonth);
   if (id === 'buyZone') S.calendarArea = primaryArea(value);
   if (id === 'calendarArea') S.buyZone = value === 'all' ? 'all' : zoneFor(value);
   if (id === 'buySource' && !['all', 'calendar'].includes(value)) S.calendarYear = D.guide_orders.year;

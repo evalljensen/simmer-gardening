@@ -1,4 +1,4 @@
-const CACHE = 'simmer-gardens-v27';
+const CACHE = 'simmer-gardens-v28';
 const files = [
   './',
   'index.html',
@@ -28,6 +28,7 @@ const files = [
   'garden.js',
   'planner.js',
   'orders.js',
+  'buying.js',
   'photos.js',
   'library.js',
   'guidebook.js',

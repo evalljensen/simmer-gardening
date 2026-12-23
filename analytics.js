@@ -288,10 +288,10 @@ function guideIdeas(key, m, area) {
   }).join('');
   return `<section class="guide-harvest"><h3>Journal plans · #${zone}</h3>
     <p>${food ? esc(caution) : 'Estimated bloom times. Check the site and compare overlapping bulb options before ordering.'}</p>
-    <small>Saving a proposal adds the full order to My list. Planted totals stay the same.</small>
+    <small>Save plants to a list without changing your planted totals.</small>
     ${list}
     <div class="order-links"><button class="outline" ${food ? 'data-guide-plan="edibles-2027"' : ''} data-buy-zone="${zone}">Shop ${food ? 'edibles in ' : ''}#${zone}</button>
-    <button class="text" data-my-list>My list ${icon('ArrowRight',14)}</button></div>
+    <button class="text" data-my-list>My lists ${icon('ArrowRight',14)}</button></div>
     </section>`;
 }
 

@@ -286,6 +286,8 @@ export function comparison(d, area, trials) {
 
 export const isCareNote = (kind) => kind === 'Pruning' || kind === 'Feeding';
 export const scentStrengths = ['Only up close', 'At arm’s length', 'Across the path'];
+export const shoppingLists = { will: 'Will buy', maybe: 'Maybe', cool: 'Sounds cool' };
+
 // Keep imports portable without trusting HTML, arbitrary keys or stale area names.
 export function notebook(d, raw) {
   const object = (x) => x && typeof x === 'object' && !Array.isArray(x);
@@ -406,7 +408,11 @@ export function notebook(d, raw) {
       return [key, { area: entry.area, note: entry.note.trim(), target }];
     }),
   );
-  return { checks, trials, methods, notes, reading, journalNotes };
+  const priorities = Object.fromEntries(
+    Object.entries(object(raw.priorities) ? raw.priorities : {}).filter(([key, choice]) =>
+      /^(guide|buy)-\d{4}-[a-z0-9-]+$/i.test(key) && typeof choice === 'string' && Object.hasOwn(shoppingLists, choice)),
+  );
+  return { checks, trials, methods, notes, reading, journalNotes, priorities };
 }
 
 // Compare equal grades using equivalent totals, including delivery.

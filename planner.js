@@ -1,4 +1,5 @@
-import { onList, buyingList, buyingRows, guideRows, buyingFilters, calendarHeader, calendarYear, zoneFor } from './orders.js';
+import { buying } from './buying.js';
+import { onList, priority, rank, buyingRows, guideRows, calendarHeader, calendarYear, zoneFor } from './orders.js';
 import { readingPreview } from './reading.js';
 import { monthlyPruning, pruningCalendar, careChecks, generalCalendar } from './care.js';
 import {
@@ -191,7 +192,8 @@ function nextJob({ jobs, todo, pending }) {
 
 function checklist(data) {
   const { care, pruning, pending, purchases, options, jobs, todo } = data;
-  const saved = purchases.filter(r => onList(r.key));
+  const saved = purchases.filter(r => onList(r.key)).sort((a,b) => rank(a) - rank(b));
+  const definite = saved.filter(r => priority(r.key) === 'will').length;
   const fold = (id, symbol, label, count, hint, content) =>
     `<details class="job-group" data-keep="${id}">
        <summary>${icon(symbol, 20)}<span><b>${label}</b><small>${esc(hint)}</small></span>
@@ -249,8 +251,8 @@ function checklist(data) {
     <small class="work-note">Checks stay on this device. Update planted inventory separately.</small>
     <h2>Decisions</h2>
     <button class="decision" data-buy-period="${S.month}" ${saved.length ? 'data-only-saved="yes"' : ''}>${icon('ShoppingBasket', 20)}
-      <span><b>${saved.length ? 'Shopping · My list' : 'Shopping ideas'}</b><small>${
-        saved.length ? esc(saved.slice(0, 3).map(r => r.name).join(' · ')) :
+      <span><b>${saved.length ? 'Shopping · My lists' : 'Shopping ideas'}</b><small>${
+        saved.length ? (definite ? definite + ' to buy · ' : 'Considering · ') + esc(saved.slice(0, 3).map(r => r.name).join(' · ')) :
         purchases.length ? 'None saved for this month' : 'No open orders for this month'
       }</small></span>
       <span class="job-total">${saved.length || purchases.length}</span>${icon('ChevronRight', 16)}
@@ -322,19 +324,15 @@ function plantingCalendar({ plans, includeCalendar }) {
       '<p>No timing recorded for this selection.</p>'}</details>`;
 }
 
-function buying() {
-  const data = buyingRows(inPlan());
-  return `<section class="buying">${buyingFilters(data.rows)}
-    <div class="buy-tools">${plantingCalendar(data)}
-    <details data-keep="tools"><summary>Buying tools</summary>
-      <p>Use the list to shop by order month. Open Planting schedule to see what goes in the ground. One check covers all zones sharing a pack. Checks stay in your notebook and leave planted counts unchanged.</p>
-      <p>Prices exclude delivery and tax. Confirm availability and compare the two camas and triteleia proposals before combining guides.</p>
-      ${methodsPanel()}${priceForm()}
-    </details></div>
-    ${buyingList(data.rows)}</section>`;
+function buyingTools() {
+  return `<div class="plan-fields"><label>Month<select id="calendarMonth">${monthOptions(S.calendarMonth)}</select></label>
+    ${calendarHeader()}</div>
+    <div class="buy-tools">${plantingCalendar(buyingRows(inPlan()))}</div>
+    ${methodsPanel()}${priceForm()}
+    <p class="muted">Guide prices exclude delivery and tax. Check stock and compare the two camas and triteleia proposals before combining orders.</p>`;
 }
 
-export function calendar() {
+export function calendar(fileUrl = path => path) {
   const m = S.calendarMonth,
     a = S.calendarArea,
     k = S.calendar,
@@ -347,7 +345,7 @@ export function calendar() {
     ['buying', 'Buying'],
     ['ideas', 'Planting ideas'],
   ]);
-  if (k === 'buying') return h + buying();
+  if (k === 'buying') return h + buying(inPlan(), fileUrl);
   const windows = k === 'flowering' || k === 'harvest';
   h += `<div class="plan-fields">
     <label>Month<select id="calendarMonth">${monthOptions(m)}</select></label>
@@ -495,14 +493,16 @@ export function suppliers(id) {
       .join('') + (ns.length ? '<p class="muted">' + esc(D.suppliers.note) + '</p>' : '')
   );
 }
-export function shopping() {
+export function shopping(fileUrl = path => path) {
   let h = sectionHeader('Shopping', 'shop', [
-    ['buying', 'Buying list'],
+    ['buying', S.shop === 'buying' ? 'More' : 'Shopping planner'],
+    ['tools', 'Buying tools'],
     ['inventory', 'Inventory'],
     ['ideas', 'Ideas'],
     ['nurseries', 'Nurseries'],
   ]);
-  if (S.shop === 'buying') return h + buying();
+  if (S.shop === 'buying') return h + buying(inPlan(), fileUrl);
+  if (S.shop === 'tools') return h + buyingTools();
   if (S.shop === 'ideas') return h + ideas('shop');
   if (S.shop === 'nurseries')
     return (
@@ -515,7 +515,7 @@ export function shopping() {
         )
         .join('')
     );
-  h += '<p>Recorded stock and planting history. To review items checked off in Buying, choose Purchased there.</p>' +
+  h += '<p>Recorded stock and planting history. Review purchases in Shopping → My lists → Purchased.</p>' +
     springSummary('all');
   for (const [key, label] of [
     ['purchased', 'Awaiting planting'],

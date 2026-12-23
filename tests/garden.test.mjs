@@ -984,7 +984,8 @@ test('a pink repeat changes the monthly plan even when the number of colors stay
   }
 });
 
-import { guideRows, buyingRows, zoneFor } from '../orders.js';
+import { monthlyOrders } from '../buying.js';
+import { guideRows, buyingRows, zoneFor, onList, priority, setPriority } from '../orders.js';
 import { calendar, shopping, dashboard, agenda } from '../planner.js';
 import { places, selectArea, atlas } from '../atlas.js';
 
@@ -1021,7 +1022,7 @@ test('the 2027 guide orders reconcile to each journal plan and every atlas numbe
   assert.ok(html.includes('data-guide-plan="edibles-2027"'));
   assert.equal(readFileSync(new URL('../' + path, import.meta.url)).toString('ascii', 0, 5), '%PDF-');
   const worker = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
-  for (const asset of [path, 'orders.js', 'guide_orders']) assert.ok(worker.includes(asset));
+  for (const asset of [path, 'orders.js', 'buying.js', 'guide_orders']) assert.ok(worker.includes(asset));
 });
 
 test('calendar and shopping share one notebook check for a split pack and leave inventory intact', () => {
@@ -1031,7 +1032,7 @@ test('calendar and shopping share one notebook check for a split pack and leave 
   try {
     local.checks = {};
     Object.assign(state, { calendar: 'buying', shop: 'buying', calendarMonth: 4, calendarYear: 2027,
-      buyZone: 'dog', buySource: 'edibles-2027', buyStatus: 'all' });
+      buyZone: 'dog', buySource: 'edibles-2027', buyStatus: 'all', buyPane: 'month', buyTiming: 'buy' });
     const [cucumber] = guideRows({ zone: 'dog', month: 4 });
     assert.deepEqual(cucumber.zones, { 6: 1, dog: 2 });
     for (const html of [calendar(), shopping()]) {
@@ -1040,8 +1041,14 @@ test('calendar and shopping share one notebook check for a split pack and leave 
       assert.match(html, /Dog pen × 2/);
       assert.match(html, /#6 Patio × 1/);
       assert.doesNotMatch(html, /data-check="guide-2027-edibles-2027-T"/);
-      assert.match(html, /Little Finger/); // Plant carrots in April. The purchase belongs to February.
+      assert.doesNotMatch(html, /Little Finger/);
     }
+    state.buyTiming = 'plant';
+    for (const html of [calendar(), shopping()]) {
+      assert.match(html, /Little Finger/);
+      assert.doesNotMatch(html, /Spacemaster 80/);
+    }
+    state.buyTiming = 'buy';
     local.checks[cucumber.key] = true;
     assert.equal(guideRows({ zone: '6', month: 4, status: 'purchased' }).length, 1);
     assert.equal(guideRows({ zone: 'dog', month: 4, status: 'needed' }).length, 0);
@@ -1070,6 +1077,8 @@ test('Buying combines calendar and PDF orders before filtering and preserves sep
     assert.equal(all.filter((r) => r.plant_id === 'peas').length, 1);
     assert.ok(all.some((r) => !r.guide && r.plant_id === 'edible-flowering-onions'));
     assert.equal(new Set(all.map((r) => r.key)).size, all.length);
+    assert.ok(monthlyOrders([]).buy.some(row => row.review));
+    assert.ok(!monthlyOrders([]).plant.some(row => row.review));
     const [pea] = all.filter((r) => r.plant_id === 'peas');
     local.checks[pea.key] = true;
     assert.ok(!buyingRows([], { status: 'needed' }).rows.some((r) => r.plant_id === 'peas'));
@@ -1081,7 +1090,10 @@ test('Buying combines calendar and PDF orders before filtering and preserves sep
     assert.equal(buyingRows([], { month: 3, zone: 'dog' }).rows.length, 0);
     local.trials.peas = 'Patio';
     assert.ok(buyingRows(['peas'], { zone: '6', status: 'needed' }).rows.some((r) => r.plant_id === 'peas'));
-    assert.match(calendar(), /Choose growing methods/);
+    assert.doesNotMatch(calendar(), /Choose growing methods/);
+    assert.doesNotMatch(shopping(), /Compare a bulk price/);
+    state.shop = 'tools';
+    assert.match(shopping(), /Choose growing methods/);
     assert.match(shopping(), /Compare a bulk price/);
     state.year = 2027;
     state.month = 4;
@@ -1386,24 +1398,88 @@ test('Journal ideas match the target bed and season, with spring after autumn pl
   assert.doesNotMatch(gapIdeas('food', 3, 'Backyard'), /Swiss chard/);
 });
 
-test('My list is a portable choice distinct from a purchase, planting job and inventory', () => {
+test('Shopping opens the five readable guides directly without buying filters', () => {
   Object.assign(D, d);
-  const prev = { ...state }, checks = local.checks;
+  const prev = { ...state };
+  try {
+    Object.assign(state, { shop: 'buying', buyPane: 'guides' });
+    const html = shopping(path => 'bundle/' + path);
+    assert.doesNotMatch(html, /id="(buyZone|buySource|orderPeriod|calendarYear|buyStatus)"/);
+    for (const id of Object.keys(d.guide_pages)) {
+      assert.ok(html.includes(`href="bundle/plans/${id}.pdf" data-book="${id}"`));
+      assert.ok(html.includes(`src="bundle/plans/covers/${id}.jpg"`));
+    }
+    assert.match(html, /Will buy.*Maybe.*Sounds cool/);
+  } finally {
+    Object.assign(state, prev);
+  }
+});
+
+test('list choices are exclusive and survive notebook restore, moves, purchase and undo', () => {
+  Object.assign(D, d);
+  const prev = { ...state }, checks = local.checks, priorities = local.priorities;
+  const key = 'guide-2027-edibles-2027-R';
+  try {
+    Object.assign(state, { shop: 'buying', buyPane: 'lists', calendarYear: 2027, calendarMonth: 2,
+      buyStatus: 'saved', buyZone: 'all', buySource: 'all', bookId: 'edibles-2027', bookPage: 12 });
+    local.checks = { ['list-' + key]: true };
+    local.priorities = {};
+    for (const tier of ['cool','maybe','will']) {
+      setPriority(key, tier);
+      assert.equal(local.checks['list-' + key], undefined);
+      assert.equal(priority(key), tier);
+      assert.equal(onList(key), true);
+      assert.deepEqual(notebook(d, local).priorities, { [key]: tier });
+      assert.equal((shopping().match(/class="guide-order /g) || []).length, 1);
+      assert.ok(reader(path => path).includes(`value="${tier}" selected`));
+      assert.deepEqual(monthlyOrders([]).buy.map(row => row.key), [key]);
+      assert.equal(monthlyOrders([]).plant.length, 0);
+    }
+    setPriority(key, 'made-up');
+    assert.equal(priority(key), 'will');
+    local.checks[key] = true;
+    assert.equal(onList(key), false);
+    assert.equal(monthlyOrders([]).buy.length, 0);
+    assert.match(shopping(), /data-list-months="4" data-phase="plant"/);
+    state.calendarMonth = 4;
+    assert.deepEqual(monthlyOrders([]).plant.map(row => row.key), [key]);
+    local.checks[key] = false;
+    assert.equal(priority(key), 'will');
+    assert.equal(onList(key), true);
+    setPriority(key, '');
+    assert.equal(onList(key), false);
+    assert.deepEqual(monthlyOrders([]).plant, []);
+    assert.deepEqual(notebook(d, { ...local, priorities: {
+      [key]: ['cool'], junk: 'will', 'buy-2027-onion': 'other', 'buy-2027-garlic': 'maybe',
+    } }).priorities, { 'buy-2027-garlic': 'maybe' });
+  } finally {
+    local.checks = checks;
+    local.priorities = priorities;
+    Object.assign(state, prev);
+  }
+});
+
+test('an old list opens as Maybe and a purchase adds one planting job without changing inventory', () => {
+  Object.assign(D, d);
+  const prev = { ...state }, checks = local.checks, priorities = local.priorities;
   const before = inventory(d).plants.length;
   const row = guideRows().find(r => r.key === 'guide-2027-edibles-2027-R');
   const selected = () => buyingRows([], { source: 'all', year: 2027, zone: 'all', month: 0, status: 'saved' }).rows;
   const reminders = () => agenda(4, 2027).jobs.filter(t => t.key === 'sow-' + row.key);
   try {
     local.checks = {};
+    local.priorities = {};
     Object.assign(state, { month: 2, year: 2027, calendarYear: 2027, calendarMonth: 0, buySource: 'all',
-      buyZone: 'all', buyStatus: 'saved', shop: 'buying' });
+      buyZone: 'all', buyStatus: 'saved', shop: 'buying', buyPane: 'lists' });
     assert.equal(selected().length, 0);
     assert.doesNotMatch(dashboard(), /data-only-saved/);
     local.checks['list-' + row.key] = true;
     local.checks = notebook(d, local).checks;
     assert.deepEqual(selected().map(r => r.key), [row.key]);
     assert.match(dashboard(), /data-only-saved/);
-    assert.match(shopping(), /1 item · \$4.99 for full packs/);
+    assert.equal(priority(row.key), 'maybe');
+    assert.match(shopping(), /<b>Maybe<\/b><span>1<\/span><strong>\$4.99/);
+    assert.match(shopping(), /data-list-months="2" data-phase="buy"/);
     assert.match(shopping(), /data-sheet="12"/);
     assert.match(shopping(), /data-sheet="8"/);
     assert.equal(reminders().length, 0);
@@ -1416,6 +1492,7 @@ test('My list is a portable choice distinct from a purchase, planting job and in
     assert.equal(reminders().length, 0);
   } finally {
     local.checks = checks;
+    local.priorities = priorities;
     Object.assign(state, prev);
   }
 });

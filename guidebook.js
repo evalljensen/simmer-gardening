@@ -29,7 +29,7 @@ export function guideSummary(id) {
     'mail-order-2027': 'Compare flower windows. Check the seasonal plan for overlapping bulb orders.',
   }[id];
   return `<div class="guide-summary"><b>${esc(guide.title)} · ${rows.length} options</b>
-    <span>${esc(description)}</span>${saved || bought ? `<small>${saved} on my list · ${bought} purchased</small>` : ''}</div>`;
+    <span>${esc(description)}</span>${saved || bought ? `<small>${saved} saved · ${bought} purchased</small>` : ''}</div>`;
 }
 
 function pageLinks(page) {
@@ -63,13 +63,12 @@ function decision(row, zone) {
   const parts = Object.entries(row.zones);
   const letter = /^[A-Z]$/.test(row.id) ? `<i aria-label="Map ${row.id}">${row.id}</i>` : '';
   return `<article class="guide-choice">
-    <b>${letter}${esc(row.name)}</b>
-    <span>${benefit(row)} · ${esc(row.plant)}</span>
-    <p>${esc(comparisonHint(row, zone))}</p>
-    <small>Order ${months[row.month-1]} ${D.guide_orders.year} · ${esc(row.buy)} · ${price}</small>
+    <div class="choice-head"><b>${letter}${esc(row.name)}</b>${addButton(row)}</div>
+    <span>${price} · Buy ${months[row.month-1]} ${D.guide_orders.year} · ${esc(row.plant)}</span>
+    <small>${esc(row.buy)} · ${benefit(row)}</small>
     <small>${parts.map(([z,n]) => esc(zoneName(z)) + ' × ' + n).join(' · ')}</small>
     ${row.status || row.note ? `<small>${esc([row.status,row.note].filter(Boolean).join(' · '))}</small>` : ''}
-    <div>${addButton(row)} ${areaCheck(row, zone)}</div></article>`;
+    <div><p>${esc(comparisonHint(row, zone))}</p>${areaCheck(row, zone)}</div></article>`;
 }
 
 export function reader(fileUrl) {
@@ -83,7 +82,7 @@ export function reader(fileUrl) {
   const choices = zones.map(z => {
     const group = rows.filter(r => r.zones[z]);
     if (!group.length) return '';
-    return `<h3>${esc(zoneName(z))}</h3>${group.map(r => decision(r,z)).join('')}`;
+    return `${zones.length > 1 ? '<h3>'+esc(zoneName(z))+'</h3>' : ''}${group.map(r => decision(r,z)).join('')}`;
   }).join('');
   const title = id === 'winter-buying' ? 'Winter buying guide' :
     id === 'after-the-crocuses' ? 'After the crocuses' : guide?.title || 'Journal PDF';
@@ -110,11 +109,11 @@ export function reader(fileUrl) {
         <details class="page-text"><summary>Read as text</summary><p>${esc(page.text)}</p></details>
       </div>
       <section class="page-decisions">
-        <div><h2>${choices?'On this page':'Shopping options'}</h2>
-          <button class="text" data-my-list>My list ${icon('ArrowRight',15)}</button></div>
-        ${choices ? `<p class="guide-summary">${count} ${count === 1 ? 'option' : 'options'} · ${saved} on my list. Use Analysis to see what’s planted. Add to list saves one full order, even when shared across beds.</p>` : guideSummary(id)}
+        <div><h2>${choices ? zones.length === 1 ? esc(zoneName(zones[0])) : 'On this page' : 'Shopping options'}</h2>
+          <button class="text" data-my-list>My lists ${icon('ArrowRight',15)}</button></div>
+        ${choices ? `<p class="guide-summary">${count} ${count === 1 ? 'option' : 'options'} · ${saved} saved${rows.some(r=>Object.keys(r.zones).length>1) ? ' · Shared packs count once' : ''}</p>` : guideSummary(id)}
         ${choices || '<p>Select an area page above to compare the suggested plants with your garden.</p>'}
-        ${saved ? `<button class="outline" data-my-list>${icon('ShoppingBasket',16)} View my list</button>` : ''}
+        ${saved ? `<button class="outline" data-my-list>${icon('ShoppingBasket',16)} View my lists</button>` : ''}
         ${guide ? `<button class="${saved ? 'text' : 'outline'}" data-guide-plan="${source}" ${zones.length === 1 ? 'data-buy-zone="'+zones[0]+'"' : ''}>${zones.length===1 ? 'Browse all options for this area' : 'Browse all options in this guide'}</button>` : ''}
         <button class="text" data-exit-guide>${icon('X',16)} Close guide</button>
       </section>
