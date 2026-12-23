@@ -4263,3 +4263,4 @@ nav small { font-weight: 400; color: var(--text); }
 .first-month .text { min-height: 44px; }
 .start-link { display: flex; align-items: center; min-height: 44px; }
 .brand:has(.garden-name) { min-width: 0; max-width: 320px; }
+.first-atlas [hidden] { display:none; }

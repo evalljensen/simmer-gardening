@@ -1,6 +1,10 @@
 # First setup
 
-When someone wants their own garden, start with [ONBOARDING.md](ONBOARDING.md). Extract the kit, accept their worksheet or interview them and create a separate private project with `scripts/start-garden.mjs`. Follow the generated README.md and AGENTS.md in that folder. Confirm their terrain choice, build a numbered atlas, and ask what is growing in each area. Respect their own location, climate, timing, supplier preferences and sharing choices. Keep the original garden unchanged. The sample-specific preferences below apply only to the original project.
+When someone wants their own garden, start a private conversation. If they already shared the location for this purpose, use it. Otherwise the first reply should be just this question and its short explanation.
+
+> What’s your garden’s street address and city? I’ll use public maps to make your first view. A town is fine if you prefer regional advice.
+
+Follow [the map-first instructions](onboarding/HANDOFF.md) yourself. Do the lookup, create a private project and show a useful first view before inviting any extra detail. No intake form, bed list, survey or setup chores. If the location is ambiguous, ask only what resolves the match. Let the gardener return with a photo, a plant or a correction whenever they like. Update the same project over time. Never put the street address or coordinates in the app or publish without permission. The preferences below belong to the example garden only.
 
 For changes to shared code or setup docs in the source repository, run `node --test tests/onboarding.test.mjs`. Rebuild `onboarding/garden-starter.zip` with `python3 scripts/starter-kit.py` and run it again with `--check`. Keep the kit free of data, garden media, plans and credentials.
 

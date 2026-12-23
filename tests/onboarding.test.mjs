@@ -20,7 +20,7 @@ const start = () => {
   configureAtlas(D.garden);
   selectArea('Steps');
 };
-test('the saved worksheet preserves bed order, pin positions and the evidence boundary', () => {
+test('an earlier garden brief preserves bed order, pin positions and the evidence boundary', () => {
   const markdown = '# Brief\r\n```json\r\n' + JSON.stringify(brief) + '\r\n```';
   assert.deepEqual(readBrief(markdown),brief);
   assert.throws(()=>readBrief('# old brief'));
@@ -103,4 +103,46 @@ test('a private build has no sample inventory, cached media, remotes or shared n
     assert.deepEqual(JSON.parse(read('data/'+f+'.json')),data[f]);
   for(const m of read('sw.js').matchAll(/^  '([^']+\.(?:js|svg|png|html|json|css))',/gm))
     assert.ok(existsSync(join(one,m[1])),m[1]);
+});
+
+test('the public entry point collects no details and works without clipboard access',()=>{
+  const html=readFileSync(new URL('../onboarding/index.html',import.meta.url),'utf8');
+  assert.doesNotMatch(html,/<(?:form|input|select|textarea)\b|localStorage|fetch\(/i);
+  assert.match(html,/Copy message for Astra/);
+  assert.match(html,/<details id="help" open>.*garden-starter.zip.*only for my garden address first.*topographic map/s);
+  assert.match(html,/View More.*Add to Home Screen/s);
+});
+
+test('a map alone gives a first view with no invented beds, plantings or saved locator',()=>{
+  const privateFields={address:'10 Sample Lane',coordinates:[-123.4567,44.321]};
+  const ground={source:'Agency',date:'2024',resolution:'1 m',unit:'m',grid:[[5,6],[4,3]],...privateFields};
+  const file={version:1,terrain:'lookup',ground,land:'Approximate match',top:'North',bottom:'South',...privateFields};
+  const data=gardenData(readBrief(JSON.stringify(file)));
+  assert.doesNotMatch(JSON.stringify(data),/Sample Lane|123\.4567|coordinates/);
+  assert.deepEqual(data.plantings,[]);
+  assert.ok(data.garden.atlas.provisional);
+  assert.throws(()=>gardenData({...file,ground:{...ground,grid:[[1,null],[3,4]]}}));
+  Object.assign(D,data);
+  configureAtlas(D.garden);
+  selectArea('Garden');
+  assert.deepEqual(places,[[null,null,'Garden']]);
+  const html=atlas();
+  assert.match(html,/Approximate match.*Each contour.*Ground profile.*3 m lower.*North → South.*Agency/s);
+  assert.doesNotMatch(html,/Pick a pin|data-place=|Copy interview|NaN|undefined/);
+  assert.doesNotMatch(firstMonth(),/1 area in your atlas/);
+  const level=terrainViews({...ground,grid:[[4,4],[4,4]]});
+  assert.match(level.key,/similar heights/);
+  assert.doesNotMatch(level.key,/Each contour/);
+});
+
+test('a regional start works with no areas, elevations or plant names',()=>{
+  for(const input of [{},{version:1,beds:[],region:'Bath',climate:'Expect local frost.'}]){
+    Object.assign(D,gardenData(input));
+    configureAtlas(D.garden);
+    selectArea('Garden');
+    assert.match(atlas(),/reliable elevations/);
+    assert.doesNotMatch(atlas(),/atlas-plan|Ground profile|Pick a pin/);
+    assert.match(firstMonth(),/Open garden atlas/);
+    if(input.region) assert.match(firstMonth(),/Bath.*Expect local frost/s);
+  }
 });

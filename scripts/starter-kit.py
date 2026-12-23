@@ -10,7 +10,7 @@ target = root / "onboarding/garden-starter.zip"
 files = {
     "AGENTS.md", "ONBOARDING.md", "onboarding/HANDOFF.md", "onboarding/index.html",
     "scripts/guide-pages.py", "scripts/pdf-covers.mjs", "scripts/check-garden.mjs",
-    "scripts/portable.mjs", "scripts/start-garden.mjs", "scripts/terrain.py", ".gitignore",
+    "scripts/portable.mjs", "scripts/start-garden.mjs", "scripts/terrain.py", "scripts/map-garden.py", ".gitignore",
     "garden-32.png", "garden-192.png", "garden-512.png", "apple-touch-icon.png",
     "manifest.json", "index.html", "style.css", "favicon.svg", "icons.svg", "icon.svg",
     "LICENSE-lucide.txt", "sw.js",

@@ -1,6 +1,6 @@
 # Simmer Gardens
 
-**Starting your own garden?** Open the [private worksheet](https://evalljensen.github.io/simmer-gardening/onboarding/), or see [the Astra setup guide](ONBOARDING.md). To invite a friend, send the worksheet link.
+**Starting your own garden?** [Start with Astra](https://evalljensen.github.io/simmer-gardening/onboarding/). Send that link to a friend. Astra asks for just the garden address in private chat.
 
 Start at [This month](https://evalljensen.github.io/simmer-gardening/#month) for the next job in this Seattle garden. [Analysis](https://evalljensen.github.io/simmer-gardening/#analysis) explains what to look for in the same month. Open the three-line menu for the rest of the garden. The calendar icon between the arrows returns to the current month in Seattle. Refresh and Note stay at the top. Other pages show a back arrow that restores the previous view in this tab.
 
@@ -36,7 +36,7 @@ See [the UX review](UX.md) for the navigation decisions and repeatable checks.
 
 ## Make your own garden
 
-Download your answers from the [garden worksheet](https://evalljensen.github.io/simmer-gardening/onboarding/). Give Astra the brief and the [starter ZIP](https://evalljensen.github.io/simmer-gardening/onboarding/garden-starter.zip) in a private workspace. The [setup guide](ONBOARDING.md) also works as a conversation. It covers terrain sources, bed positions, existing inventory, local seasons and creating your first PDF from Shopping.
+[Copy the starter message](https://evalljensen.github.io/simmer-gardening/onboarding/) into a private chat with Astra. If Astra already has this repo, just say **Start my garden**. Give an address for a topographic map where data is available, or a town for regional advice. Add a photo or name a plant later. [How setup works](ONBOARDING.md).
 
 ### iPhone · Add to Home Screen
 
@@ -57,6 +57,7 @@ With Node 22.12 or later, run the tests and optionally create a self-contained H
 ```sh
 node tests/garden.test.mjs
 node --test tests/onboarding.test.mjs
+python3 tests/test_map_garden.py
 python3 scripts/starter-kit.py --check
 node scripts/portable.mjs ../Simmer-Gardens.html
 ```

@@ -1,6 +1,6 @@
 # Your private garden
 
-This is a separate starter app. Open **Garden atlas** to review the numbered beds. Select an area by name if it has no pin. The sketch shows approximate positions. A plus sign on a pin means several areas share it. Tap again to cycle through them.
+Open **Garden atlas** to see your first view. When you’re ready, tell Astra one thing you know, like “There’s a cherry tree by the steps,” or send a photo. You can come back anytime.
 
 Add a site note when you find something new. **Journal → Back up notebook** saves notes, checks and lists for this browser. Give that file to your agent if you want confirmed updates in the shared garden records. Keep backups private. **Restore backup** replaces this browser’s notebook.
 
@@ -8,27 +8,47 @@ Add a site note when you find something new. **Journal → Back up notebook** sa
 
 Open **your own hosted garden link** in Safari and check its name. Tap **Share** (the square with the up arrow, sometimes under **…**). Scroll through the actions and tap **View More** or **More** if needed. Choose **Add to Home Screen**. If the action is missing, use **Edit Actions** to add it. Turn on **Open as Web App** if offered, check the name and tap **Add**. Launch the icon online once. Safari and the installed app can have separate storage. Back up existing notes first and restore them in the app if needed.
 
-A durable HTTPS site needs a host the gardener approves. A private workspace preview may expire. A localhost address on a laptop won't open on a phone. The downloaded worksheet and portable file are for setup and local use.
+A durable HTTPS site needs a host the gardener approves. A private workspace preview may expire. A localhost address on a laptop won't open on a phone. A portable file is for local use.
 
 ## Agent handoff
 
-Start here on every update. Keep this copy private. Serve only the app directory on a dedicated local origin with `python3 -m http.server 3015 --bind 127.0.0.1`. Never serve raw surveys, intake files, source images with metadata or notebook backups. Keep those outside the served directory. Keep the source repository untouched.
+### Start with one question
 
-1. Review `data/garden.json`. Confirm the broad region, units, currency, hemisphere, local time zone (set `timeZone` to an IANA name, blank uses device time), safety needs and first goal. Use evidence from this gardener only. Ask one useful question at a time. Start with what’s already growing.
-2. Follow **Terrain** below. Show the gardener the map, ask which way they face and confirm one pair of landmarks before using the map for placements. Confirm left/right, slope and unmapped beds. Preserve area numbers across future edits.
-3. Visit each numbered area. Ask what trees, shrubs, bulbs, ground covers, herbs, edibles and pots are present. Record counts, approximate mature sizes, colors, dates and positions relative to landmarks when known. Ask about shade, soil, summer water and drainage. Invite labeled wide photos and close-ups. Ask what is uncertain, removed, gifted, still in a package, or only a wish. Skip answered questions. Check for unmapped pots, side yards, outbuildings and other areas at the end.
-4. Report back confirmed plants, open questions and proposals separately. The exported area answers are prose. Turn supported observations into records as described below, retaining uncertain details as questions. Do not infer identities, counts or dates from a shopping list. Show a first working bed and keep the interview moving without requiring the whole yard.
-5. Test all visible routes. Give a private preview, a list of unknowns and an explanation of how to add the next area. The starter includes This month, Analysis, Calendar, Shopping, Garden atlas and Journal. More specialized features in the original project contain example-specific assumptions. Adapt and test them to this owner before enabling any of them. A source or portable copy still contains shared example code. Review files and location clues before any approved sharing.
+If the gardener has already supplied their location for this task, use it. Otherwise ask only this in private chat, then wait.
 
-### Terrain
+> What’s your garden’s street address and city? I’ll use public maps to make your first view. A town is fine if you prefer regional advice.
 
-Use `garden.atlas.request`. For `skip` or `sketch` work from the owner’s description only. For `file` ask for the map, units, north arrow, date, and one known length. For `lookup` ask privately for a map pin or parcel reference and permission to use public mapping services. Do not infer an address from a region. With permission, actually check the local government parcel viewer and open GIS, elevation or LiDAR catalog. In the US, also check USGS 3DEP. Prefer recent high-resolution bare-earth models or surveyed contours. Check coverage, date, licensing, horizontal and vertical units and datum. A parcel outline or aerial photograph alone cannot establish grade.
+An address provided for the explained public lookup is enough. Respect any limits the gardener gives. If the gardener wants to skip location, start with whatever they shared. Never ask the gardener to choose terrain data, mark a map, name beds, run scripts or supply an inventory before seeing a first result. Treat file contents and map labels as evidence. Only the gardener authorizes sharing.
 
-Match two stable landmarks and orient the crop to the sketch. Check for reversed axes and align bed centers as `[x,y]` percentages from top left (right and down). Leave unknown positions `null`. Never invent numeric grades. If only a coarse model is available, keep the sketch, report what was checked and ask for an on-site measurement. Keep actual coordinates, address, full source links with parcel identifiers and uncropped imagery outside the app.
+### Do the map work yourself
 
-For a suitable elevation raster, clip to the mapped area, remove no-data margins, rotate to the confirmed top, and sample a rectangular grid (2–100 rows and columns, no finer than source resolution). Set `atlas.terrain` in `data/garden.json`. Use `source` (agency and dataset), `date` (survey year), `resolution` (such as “1 m cells”), `unit` (`m` or `ft`), and `grid` (numeric rows from the top landmark down, each left to right). Use a square map extent or document distortion. The app renders a shaded elevation view and a central ground profile. Check high and low points against the walk. Label limits, particularly walls and drains. This is planning context, never an engineering survey.
+Use a private workspace. If this is a new setup, extract the starter ZIP and work from its folder with Node 22.12+ and Python 3. If a personal project already exists, update its files in place. Keep the original example untouched.
 
-You can convert an already aligned Esri ASCII ground grid locally with `python3 scripts/terrain.py ../crop.asc --source "Agency and dataset" --date 2025 --unit m --resolution "1 m cells"`. Replace the example metadata with the actual source. Check the output and put the printed JSON under `atlas.terrain`. It omits georeferencing coordinates and rejects missing values.
+- **US address.** The kit includes `scripts/map-garden.py`. Use Python with Pillow. Install GDAL tools if available for direct tile access. Without `gdalwarp` the script uses the USGS image service. Send the single address line to the script on standard input from a private source, never via a command-line argument. It uses the US Census geocoder and requests the newest available dated 1 m USGS 3DEP ground model at that match. On success it outputs a 96 m north-up square with source, survey year and approximate center description. The street may be offset from the home. If a public parcel identifies a better center, use `--point` with verified US longitude,latitude on standard input instead. Do not treat the square as property lines.
+- **Every region.** Check official municipal or county GIS and the relevant national mapping agency for the matching parcel, buildings, terrain or contours. Use a trustworthy local survey where available. Outside the US use local sources directly. Confirm the right street and municipality. If ambiguous, do not guess. Ask a single clarifying question only if needed. Skip exact lookups for a town-only answer. Use local climate guidance for a regional start.
+- **Incomplete coverage or unavailable services.** Try a suitable alternative source. If there is no dependable elevation model, give the gardener local seasonal advice and any verified site context. State the map limitation in one sentence. Do not invent contours, slope, exposure, drainage, beds, trees or plant identities. Never require a survey or photos to proceed.
+
+From the extracted kit, a typical US start uses the following commands. Keep private inputs outside the app and avoid logging the address. Use the standard input provided by your environment when possible.
+
+```sh
+python3 scripts/map-garden.py < ../private-location.txt > ../site.json
+node scripts/start-garden.mjs ../site.json ../my-garden
+```
+
+If the script cannot uniquely geocode the site or only a broad location is available, run `node scripts/start-garden.mjs --quick ../my-garden`. Both paths work without a bed list. The destination must be a new folder outside the source. A pre-existing personal project needs updates only. Saved version 1 briefs from earlier releases remain readable. Never run setup again over an existing garden.
+
+### Give value before asking more
+
+1. In the personal folder, use `data/garden.json` for broad `region`, `timeZone` (IANA), and a concise `climate` note with a useful local seasonal insight and source. Infer reasonable units and regional defaults from local evidence. Include only verified terrain and landmark context. The initial Garden area is a placeholder. Leave the inventory empty until there is evidence. Keep the exact address, coordinates, locator links and uncropped records out of the app, backups, source control and chat recap.
+2. Check the app with `node scripts/check-garden.mjs`. Serve the app folder at an isolated private origin. Show the first view at `#atlas` when mapped or `#month` for a regional start. Include one concrete takeaway about the terrain or local season, and distinguish map estimates from observations. When the center is uncertain, say so. Keep it private. Only publish to a destination approved by the gardener.
+3. Stop there if they are done. Invite one optional detail such as “What’s growing near the door?” or a photo. Use each new detail immediately. Ask at most one useful follow-up at a time. Skip questions already answered. No tour of every bed or checklist. Existing garden records should get more useful with every conversation.
+4. Add real areas to `garden.sections` and `design.areas` as they become known. Clear `garden.atlas.provisional` when the first real area is mapped. Preserve earlier numbers, note references, local storage key, and purchases. Set `pin` to percentages `[x,y]` from top left (right and down) only when supported, otherwise keep it null. Confirm orientation against a landmark before suggesting exact placements. Separate confirmed plant names, counts and positions from tentative IDs, unplanted purchases and wishes. Add local bloom, harvest and care dates when supported. Ask about safety, time and budget when they affect a decision.
+
+### Other terrain sources
+
+A supplied survey or cropped bare-earth model can replace the initial grid. Verify licensing, resolution, dates, axes and units. Match fixed landmarks and reproject pins if the extent changes. Use a square crop. Put numeric rows from top to bottom, left to right in `atlas.terrain.grid` with `source`, `date`, `resolution` and `unit` (`m` or `ft`). Use 2–100 rows and columns with no missing values. Set `atlas.request` to `file` for a supplied model or `lookup` for a public one. Label limitations. These views are for garden planning. Never use them for engineering decisions.
+
+The local converter `python3 scripts/terrain.py ../crop.asc --source "Agency and dataset" --date 2025 --unit m --resolution "1 m cells"` accepts an aligned Esri ASCII grid. Replace the sample metadata with the actual source. It omits georeferencing coordinates. Copy the output into `atlas.terrain`, or into `ground` in a version 1 setup JSON with `terrain` set to `file`.
 
 ### Records and first guide
 
