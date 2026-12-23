@@ -1,5 +1,6 @@
 import { gapIdeas } from './analytics.js';
-import { zoneFor, primaryArea } from './orders.js';
+import { reader } from './guidebook.js';
+import { zoneFor, primaryArea, onList, guideRows } from './orders.js';
 import { illustration } from './readingFigures.js';
 import { bookNoteForm } from './reading.js';
 import { gardenCare, careGuide } from './care.js';
@@ -43,6 +44,7 @@ const $ = (s) => document.querySelector(s),
   dialog = $('#detail-dialog'),
   menu = $('#garden-menu');
 const routes = {
+  Guide: ['BookOpen', 'Guide', () => reader(planUrl), 'guide'],
   Dashboard: ['House', 'This month', dashboard, 'month', 'Pick the next garden job'],
   Analysis: [
     'ChartNoAxesColumn',
@@ -149,8 +151,12 @@ let serial = 0, visit;
 history.scrollRestoration = 'manual';
 function remember(trigger) {
   if (!visit) return;
+  const ideas = dialog.open && panel.querySelector('.gap-ideas');
+  visit.ideas = ideas ? { ...ideas.dataset, scroll: dialog.scrollTop } : null;
   visit.state = { ...S };
   visit.scroll = window.scrollY;
+  const paper = main.querySelector('.page-scroller');
+  if (paper) visit.pan = [paper.scrollLeft, paper.scrollTop];
   visit.atlas = $('#atlasArea')?.value;
   visit.open = [...main.querySelectorAll('details')].map(el => el.open);
   const origin = trigger?.closest('button, a, select');
@@ -175,6 +181,11 @@ function renderReturn() {
   back.innerHTML = icon('ArrowLeft', 18) + '<span>' +
     (title === 'Back' ? title : '<span class="back-to">Back to </span>' + label) + '</span>';
   back.setAttribute('aria-label', title);
+  if (S.page === 'Guide') {
+    back.innerHTML = icon('X', 18) + '<span>Close guide</span>';
+    back.setAttribute('aria-label', 'Close guide');
+  }
+  document.documentElement.classList.toggle('reading-guide', S.page === 'Guide');
 }
 function restore(entry) {
   visit = entry;
@@ -184,7 +195,13 @@ function restore(entry) {
   main.querySelectorAll('details').forEach((el, i) => { el.open = !!visit.open[i]; });
   const trigger = main.querySelectorAll('button, a, select')[visit.trigger];
   trigger?.focus({ preventScroll: true });
+  if (visit.pan) main.querySelector('.page-scroller')?.scrollTo(...visit.pan);
   window.scrollTo(0, visit.scroll);
+  if (visit.ideas) {
+    const { measure, when, site, scroll } = visit.ideas;
+    modal(gapIdeas(measure, Number(when), site));
+    dialog.scrollTop = scroll;
+  }
 }
 
 // Keep an open plant profile beneath a guide or observation form.
@@ -282,7 +299,36 @@ function exportData(entry) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
+const sheetHash = (id,n) => '#journal/' + id + '/page/' + n;
+function turnPage(n) {
+  if (!D.guide_pages[S.bookId]?.[n - 1]) return;
+  S.bookPage = n;
+  history.replaceState(history.state, '', sheetHash(S.bookId, n));
+  render(true);
+  $('#bookPage').focus({ preventScroll: true });
+}
+function leaveGuide() {
+  if (visits.has(visit.parent)) return history.back();
+  enter('#journal/' + S.bookId, true);
+  openAppLink();
+}
+document.addEventListener('keydown', (event) => {
+  if (S.page !== 'Guide' || menu.open || dialog.open) return;
+  if (event.key === 'Escape') leaveGuide();
+  if (event.target.closest('select, .page-scroller')) return;
+  if (event.key === 'ArrowRight') turnPage(S.bookPage + 1);
+  if (event.key === 'ArrowLeft') turnPage(S.bookPage - 1);
+});
 document.addEventListener('click', async (e) => {
+  const book = e.target.closest('[data-book]');
+  if (book && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
+    const { book: id, sheet } = book.dataset;
+    if (!Object.hasOwn(D.guide_pages, id)) return;
+    e.preventDefault();
+    remember(book);
+    enter(sheetHash(id, Number(sheet || 1)));
+    return openAppLink();
+  }
   const anchor = e.target.closest('a[href^="#journal"]');
   if (anchor && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
     e.preventDefault();
@@ -294,11 +340,12 @@ document.addEventListener('click', async (e) => {
   if (!b) return;
   const d = b.dataset;
   if (b.id === 'detail-back') return previousPanel();
+  if (S.page === 'Guide' && (b.id === 'page-back' || d.exitGuide !== undefined)) return leaveGuide();
   if (b.id === 'page-back') {
     if (visits.has(visit.parent)) return history.back();
     return $('.brand').click();
   }
-  if (!dialog.open) remember(b);
+  if (!dialog.open || b.closest('.gap-ideas')) remember(b);
   if (b.id === 'open-menu') {
     b.setAttribute('aria-expanded', 'true');
     menu.showModal();
@@ -307,6 +354,47 @@ document.addEventListener('click', async (e) => {
   }
   if (b.id === 'close-menu') return menu.close();
   if (!D.garden) return;
+  if (d.turn) return turnPage(Number(d.turn));
+  if (d.zoom !== undefined) {
+    S.bookZoom = S.bookZoom % 3 + 1;
+    main.querySelector('.paper').style.width = S.bookZoom * 100 + '%';
+    main.querySelector('.page-scroller').setAttribute('aria-label', 'Scrollable page · ' + S.bookZoom + '×');
+    b.textContent = S.bookZoom === 3 ? 'Fit' : S.bookZoom + 1 + '×';
+    b.setAttribute('aria-label', 'Zoom page, currently ' + S.bookZoom + ' times');
+    return;
+  }
+  if (d.saveOrder) {
+    const selected = !onList(d.saveOrder);
+    local.checks['list-' + d.saveOrder] = selected;
+    save(selected ? 'Added to Shopping → My list' : 'Removed from My list');
+    if (dialog.open) {
+      b.setAttribute('aria-pressed', selected);
+      const name = b.closest('article').querySelector('b').textContent;
+      b.setAttribute('aria-label', (selected ? 'Remove from my list' : 'Add to my list') + ' · ' + name);
+      b.innerHTML = icon(selected ? 'Check' : 'Plus',15) + (selected ? ' On my list' : ' Add to list');
+      return;
+    }
+    const paper = main.querySelector('.page-scroller');
+    const pan = paper && [paper.scrollLeft, paper.scrollTop];
+    render();
+    if (pan) main.querySelector('.page-scroller')?.scrollTo(...pan);
+    main.querySelector('[data-save-order="' + CSS.escape(d.saveOrder) + '"]')?.focus({ preventScroll: true });
+    return;
+  }
+  if (d.myList !== undefined) {
+    Object.assign(S, { shop: 'buying', buySource: 'all', buyStatus: 'saved', calendarArea: 'all',
+      buyZone: 'all', calendarMonth: 0, calendarYear: Number(d.listYear || D.guide_orders.year) });
+    return go('Shopping List');
+  }
+  if (d.checkSite) {
+    S.year = Number(d.forYear);
+    S.metric = d.measure;
+    area(d.checkSite, Number(d.when));
+    const detail = main.querySelector('[data-dimension="' + S.metric + '"]');
+    detail.open = true;
+    detail.scrollIntoView({ block: 'start' });
+    return;
+  }
   if (d.resetLibrary !== undefined) {
     Object.assign(S, { search: '', trait: 'all', facet: 'all', scope: 'all' });
     render();
@@ -475,8 +563,8 @@ document.addEventListener('click', async (e) => {
     S.buySource = Object.hasOwn(D.guide_orders.guides, d.guidePlan) ? d.guidePlan : 'all';
     S.buyZone = d.buyZone || 'all';
     S.calendarArea = primaryArea(S.buyZone);
-    S.buyStatus = d.buyPeriod ? 'needed' : 'all';
-    S.calendarYear = d.buyPeriod ? S.year : D.guide_orders.year;
+    S.buyStatus = d.onlySaved ? 'saved' : d.buyPeriod ? 'needed' : 'all';
+    if (d.resetBuying === undefined) S.calendarYear = d.buyPeriod ? S.year : D.guide_orders.year;
     S.calendarMonth = Number(d.buyPeriod || 0);
     if (d.resetBuying !== undefined) return render();
     S.shop = 'buying';
@@ -758,9 +846,15 @@ document.addEventListener('change', async (e) => {
   if (id === 'notebook') return importNotebook(e.target);
   if (dataset.check) {
     local.checks[dataset.check] = checked;
-    save();
+    const purchase = dataset.check.startsWith('guide-') && guideRows().find(r => r.key === dataset.check);
+    let message = '';
+    if (purchase) {
+      const reminder = purchase.plantMonths.length ? ' · See Plant & sow' : '';
+      message = checked ? 'Purchased · ' + purchase.plant + reminder : 'Purchase undone';
+    }
+    save(message);
     if (S.page === 'Dashboard' || dataset.check.startsWith('care-')) return render();
-    if (/^(guide|buy)-/.test(dataset.check) && S.buyStatus !== 'all') render();
+    if (/^(guide|buy)-/.test(dataset.check)) render();
     return;
   }
   if (dataset.method) {
@@ -777,6 +871,7 @@ document.addEventListener('change', async (e) => {
     dialog.scrollTop = 0;
     return;
   }
+  if (id === 'bookPage') return turnPage(Number(value));
   if (id === 'preview-calendar') {
     S.calendarMode = checked ? 'planned' : 'planted';
     return render();
@@ -842,9 +937,15 @@ function isJournalLink() {
 }
 function openAppLink() {
   if (!D.garden) return;
+  const sheet = location.hash.match(/^#journal\/([a-z0-9-]+)\/page\/(\d+)$/);
+  if (sheet && Object.hasOwn(D.guide_pages, sheet[1]) && D.guide_pages[sheet[1]][Number(sheet[2])-1]) {
+    Object.assign(S, { bookId: sheet[1], bookPage: Number(sheet[2]), bookZoom: 1 });
+    return go('Guide', true);
+  }
   if (!isJournalLink()) {
     const page = Object.keys(routes).find(k => routes[k][3] === (location.hash.slice(1) || 'month'));
     if (!page) return;
+    if (page === 'Guide') return go('Journal', true);
     if (page === 'Shopping List') S.shop = 'buying';
     if (page === 'Analysis') Object.assign(S, { tab: 'snapshot', mode: 'planted', focus: S.month });
     return go(page, true);

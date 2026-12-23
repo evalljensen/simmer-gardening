@@ -2,6 +2,7 @@
 export const files = [
   'garden',
   'guide_orders',
+  'guide_pages',
   'encyclopedia',
   'plantings',
   'bulb_inventory',

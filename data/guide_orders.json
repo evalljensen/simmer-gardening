@@ -397,6 +397,7 @@
           },
           "buy": "2 × 3",
           "plant": "Plant Mar–Apr",
+          "bloom": [4, 6],
           "plantMonths": [
             3,
             4
@@ -417,6 +418,7 @@
           },
           "buy": "3 × 1",
           "plant": "Plant Mar–Apr",
+          "bloom": [7, 8],
           "plantMonths": [
             3,
             4
@@ -436,6 +438,7 @@
           },
           "buy": "1 × 50",
           "plant": "Plant Oct–Nov",
+          "bloom": [3, 4],
           "plantMonths": [
             10,
             11
@@ -456,6 +459,7 @@
           },
           "buy": "1 × 25",
           "plant": "Plant Sep–Oct",
+          "bloom": [1, 3],
           "plantMonths": [
             9,
             10
@@ -475,6 +479,7 @@
           },
           "buy": "1 × 1",
           "plant": "Plant Mar–Apr",
+          "bloom": [4, 5],
           "plantMonths": [
             3,
             4
@@ -493,6 +498,7 @@
           },
           "buy": "1 × 3",
           "plant": "Plant Mar–Apr",
+          "bloom": [6, 7],
           "plantMonths": [
             3,
             4
@@ -511,6 +517,7 @@
           },
           "buy": "1 × 10",
           "plant": "Plant Oct–Nov",
+          "bloom": [5, 6],
           "plantMonths": [
             10,
             11
@@ -531,6 +538,7 @@
           },
           "buy": "3 × 1",
           "plant": "Plant Jul–Aug",
+          "bloom": [5, 6],
           "plantMonths": [
             7,
             8
@@ -550,6 +558,7 @@
           },
           "buy": "1 × 25",
           "plant": "Plant Apr–May",
+          "bloom": [7, 9],
           "plantMonths": [
             4,
             5
@@ -569,6 +578,7 @@
           },
           "buy": "1 × 12",
           "plant": "Plant Aug–Sep",
+          "bloom": [10, 11],
           "plantMonths": [
             8,
             9
@@ -590,6 +600,7 @@
           },
           "buy": "1 × 50",
           "plant": "Plant Oct–Nov",
+          "bloom": [6, 7],
           "plantMonths": [
             10,
             11
@@ -610,6 +621,7 @@
           },
           "buy": "1 × 3",
           "plant": "Plant May",
+          "bloom": [7, 10],
           "plantMonths": [
             5
           ],
@@ -628,6 +640,7 @@
           },
           "buy": "1 × 25",
           "plant": "Plant Oct–Nov",
+          "bloom": [2, 3],
           "plantMonths": [
             10,
             11
@@ -648,6 +661,7 @@
           },
           "buy": "1 × 20",
           "plant": "Plant Oct–Nov",
+          "bloom": [3, 4],
           "plantMonths": [
             10,
             11
@@ -672,6 +686,7 @@
           },
           "buy": "4 × ½ qt pot",
           "plant": "Plant Jan–Feb",
+          "bloom": [],
           "plantMonths": [
             1,
             2
@@ -691,6 +706,7 @@
           },
           "buy": "9 × ½ qt pot",
           "plant": "Plant after drip test",
+          "bloom": [5, 6],
           "plantMonths": [],
           "cents": 12150,
           "supplier": "Dancing Oaks",
@@ -707,6 +723,7 @@
           },
           "buy": "12 × Soil-free by mail",
           "plant": "Plant Feb–Mar",
+          "bloom": [4, 5],
           "plantMonths": [
             2,
             3
@@ -726,6 +743,7 @@
           },
           "buy": "12 × 4″ pot",
           "plant": "Plant Feb–Mar",
+          "bloom": [5, 6],
           "plantMonths": [
             2,
             3
@@ -745,6 +763,7 @@
           },
           "buy": "3 × 3″ pot",
           "plant": "Plant Feb–Apr",
+          "bloom": [8, 9],
           "plantMonths": [
             2,
             3,
@@ -765,6 +784,7 @@
           },
           "buy": "3 × 1 pint pot",
           "plant": "Plant Feb or Apr delivery",
+          "bloom": [8, 10],
           "plantMonths": [
             2,
             4
@@ -784,6 +804,7 @@
           },
           "buy": "3 × 1 gallon pot",
           "plant": "Plant Mar–Apr",
+          "bloom": [7, 8],
           "plantMonths": [
             3,
             4
@@ -803,6 +824,7 @@
           },
           "buy": "3 × 1 pint comparison",
           "plant": "Plant Mar–Apr",
+          "bloom": [6, 7],
           "plantMonths": [
             3,
             4
@@ -822,6 +844,7 @@
           },
           "buy": "4 × 1 quart comparison",
           "plant": "Plant Apr–May",
+          "bloom": [7, 8],
           "plantMonths": [
             4,
             5
@@ -841,6 +864,7 @@
           },
           "buy": "3 × 3″ pot",
           "plant": "Plant Feb–Apr",
+          "bloom": [6, 7],
           "plantMonths": [
             2,
             3,
@@ -861,6 +885,7 @@
           },
           "buy": "5 × 4″ pot",
           "plant": "Plant Jan–Feb",
+          "bloom": [4, 5],
           "plantMonths": [
             1,
             2
@@ -880,6 +905,7 @@
           },
           "buy": "1 × ½ qt pot",
           "plant": "Plant Jan–Feb",
+          "bloom": [],
           "plantMonths": [
             1,
             2
@@ -899,6 +925,7 @@
           },
           "buy": "3 × 4″ pansy comparison",
           "plant": "Plant Jan–Feb",
+          "bloom": [3, 5],
           "plantMonths": [
             1,
             2
@@ -918,6 +945,7 @@
           },
           "buy": "3 × 1 gallon pot",
           "plant": "Plant Jan–Feb",
+          "bloom": [1, 4],
           "plantMonths": [
             1,
             2
@@ -942,6 +970,7 @@
           },
           "buy": "1 starts",
           "plant": "Plant Mar–May",
+          "bloom": [8, 10],
           "plantMonths": [
             3,
             4,
@@ -957,6 +986,7 @@
           },
           "buy": "2 starts",
           "plant": "Plant Mar–May",
+          "bloom": [6, 10],
           "plantMonths": [
             3,
             4,
@@ -972,6 +1002,7 @@
           },
           "buy": "1 starts",
           "plant": "Plant Mar–May",
+          "bloom": [4, 5],
           "plantMonths": [
             3,
             4,
@@ -987,6 +1018,7 @@
           },
           "buy": "5 starts",
           "plant": "Plant Mar–May",
+          "bloom": [5, 8],
           "plantMonths": [
             3,
             4,
@@ -1003,6 +1035,7 @@
           },
           "buy": "3 starts",
           "plant": "Plant Mar–May",
+          "bloom": [7, 9],
           "plantMonths": [
             3,
             4,
@@ -1018,6 +1051,7 @@
           },
           "buy": "2 starts",
           "plant": "Plant Mar–May",
+          "bloom": [6, 8],
           "plantMonths": [
             3,
             4,
@@ -1034,6 +1068,7 @@
           },
           "buy": "1 starts",
           "plant": "Plant Mar–May",
+          "bloom": [5, 7],
           "plantMonths": [
             3,
             4,
@@ -1049,6 +1084,7 @@
           },
           "buy": "1 starts",
           "plant": "Plant Mar–May",
+          "bloom": [9, 10],
           "plantMonths": [
             3,
             4,
@@ -1064,6 +1100,7 @@
           },
           "buy": "1 starts",
           "plant": "Plant Mar–May",
+          "bloom": [9, 10],
           "plantMonths": [
             3,
             4,
@@ -1080,6 +1117,7 @@
           },
           "buy": "2 potted",
           "plant": "Plant May",
+          "bloom": [5, 6],
           "plantMonths": [
             5
           ],
@@ -1095,6 +1133,7 @@
           },
           "buy": "1 potted",
           "plant": "Plant May",
+          "bloom": [5, 6],
           "plantMonths": [
             5
           ],
@@ -1109,6 +1148,7 @@
           },
           "buy": "30 bulbs or corms",
           "plant": "Plant Oct–Nov",
+          "bloom": [5, 6],
           "plantMonths": [
             10,
             11
@@ -1124,6 +1164,7 @@
           },
           "buy": "30 bulbs or corms",
           "plant": "Plant Oct–Nov",
+          "bloom": [5, 6],
           "plantMonths": [
             10,
             11
@@ -1139,6 +1180,7 @@
           },
           "buy": "45 bulbs or corms",
           "plant": "Plant Oct–Nov",
+          "bloom": [6, 7],
           "plantMonths": [
             10,
             11

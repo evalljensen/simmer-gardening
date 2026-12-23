@@ -1312,3 +1312,103 @@ test('note PR helper accepts only one reviewed note, commits to a branch and ope
   assert.equal(published.journal_notes.shift().note, note.note);
   assert.deepEqual(published, d.garden);
 });
+
+import { reader, comparisonHint } from '../guidebook.js';
+import { pageFor, pageOrders, hasWindow, benefit } from '../orders.js';
+
+test('each Journal page has a readable local copy, valid links and an exit to the app', () => {
+  Object.assign(D, d);
+  const prev = { ...state };
+  const books = Object.entries(d.guide_pages);
+  assert.equal(books.length, 5);
+  assert.equal(books.flatMap(([,pages]) => pages).length, 44);
+  try {
+    for (const [id, pages] of books) {
+      for (const [i, page] of pages.entries()) {
+        Object.assign(state, { bookId: id, bookPage: i+1, bookZoom: 1 });
+        const html = reader(path => 'bundle/' + path);
+        assert.ok(html.includes('bundle/' + page.image));
+        assert.ok(html.includes('bundle/plans/' + id + '.pdf'));
+        assert.match(html, /data-exit-guide/);
+        assert.match(html, /Read as text/);
+        assert.ok(page.text.length > 100);
+        const image = readFileSync(new URL('../' + page.image, import.meta.url));
+        assert.equal(image.toString('ascii', 8, 12), 'WEBP');
+        for (const [to,,x,y,w,h] of page.links) {
+          assert.ok(typeof to === 'number' ? !!pages[to - 1] : to.startsWith('https://'));
+          assert.ok(x >= 0 && y >= 0 && w > 0 && h > 0 && x+w <= 100.01 && y+h <= 100.01);
+        }
+      }
+    }
+  } finally {
+    Object.assign(state, prev);
+  }
+});
+
+test('every shopping split links to its actual layout and winter chapters reuse the same orders', () => {
+  Object.assign(D, d);
+  for (const row of guideRows()) {
+    for (const zone of Object.keys(row.zones)) {
+      const n = pageFor(row.guide, zone);
+      const list = pageOrders(row.guide, n);
+      assert.equal(list.filter(r => r.key === row.key).length, 1, row.name + ' #' + zone);
+      assert.ok(d.guide_pages[row.guide][n - 1]);
+      if (row.guide !== 'after-the-crocuses') {
+        const text = d.guide_pages[row.guide][n - 1].text.split('WAYS TO SAVE')[1];
+        assert.match(text, new RegExp('^' + row.id + '( |$)', 'm'));
+      }
+      assert.ok(comparisonHint(row,zone));
+    }
+  }
+  const keys = rows => rows.map(r => r.key).sort();
+  const portraits = d.guide_pages['winter-buying'].flatMap((_,i) => pageOrders('winter-buying',i+1));
+  assert.deepEqual(keys(portraits), keys(guideRows({plan: 'winter-by-area'})));
+  assert.equal(pageOrders('edibles-2027',12).map(r => r.id).join(''), 'REH');
+});
+
+test('Journal ideas match the target bed and season, with spring after autumn planting', () => {
+  Object.assign(D, d);
+  const snowdrop = guideRows().find(r => r.id === 'P' && r.guide === 'mail-order-2027');
+  assert.match(benefit(snowdrop), /Jan–Mar 2028/);
+  assert.ok(hasWindow(snowdrop, 2));
+  assert.ok(!hasWindow(snowdrop, 4));
+  assert.match(gapIdeas('bloom', 2, 'Full-shade side yard'), /Giant snowdrop/);
+  assert.doesNotMatch(gapIdeas('bloom', 8, 'Full-shade side yard'), /Giant snowdrop/);
+  assert.doesNotMatch(gapIdeas('bloom', 2, 'Carport baskets'), /data-save-order/);
+  assert.match(gapIdeas('food', 7, 'Backyard'), /data-book="edibles-2027" data-sheet="12"/);
+  assert.doesNotMatch(gapIdeas('food', 3, 'Backyard'), /Swiss chard/);
+});
+
+test('My list is a portable choice distinct from a purchase, planting job and inventory', () => {
+  Object.assign(D, d);
+  const prev = { ...state }, checks = local.checks;
+  const before = inventory(d).plants.length;
+  const row = guideRows().find(r => r.key === 'guide-2027-edibles-2027-R');
+  const selected = () => buyingRows([], { source: 'all', year: 2027, zone: 'all', month: 0, status: 'saved' }).rows;
+  const reminders = () => agenda(4, 2027).jobs.filter(t => t.key === 'sow-' + row.key);
+  try {
+    local.checks = {};
+    Object.assign(state, { month: 2, year: 2027, calendarYear: 2027, calendarMonth: 0, buySource: 'all',
+      buyZone: 'all', buyStatus: 'saved', shop: 'buying' });
+    assert.equal(selected().length, 0);
+    assert.doesNotMatch(dashboard(), /data-only-saved/);
+    local.checks['list-' + row.key] = true;
+    local.checks = notebook(d, local).checks;
+    assert.deepEqual(selected().map(r => r.key), [row.key]);
+    assert.match(dashboard(), /data-only-saved/);
+    assert.match(shopping(), /1 item · \$4.99 for full packs/);
+    assert.match(shopping(), /data-sheet="12"/);
+    assert.match(shopping(), /data-sheet="8"/);
+    assert.equal(reminders().length, 0);
+    local.checks[row.key] = true;
+    assert.equal(selected().length, 0);
+    assert.equal(reminders().length, 1);
+    assert.equal(inventory(d).plants.length, before);
+    local.checks[row.key] = false;
+    assert.equal(selected().length, 1);
+    assert.equal(reminders().length, 0);
+  } finally {
+    local.checks = checks;
+    Object.assign(state, prev);
+  }
+});

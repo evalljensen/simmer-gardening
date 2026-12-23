@@ -89,6 +89,9 @@ export const now = () => {
 const today = now();
 export const state = {
   page: 'Dashboard',
+  bookId: '',
+  bookPage: 1,
+  bookZoom: 1,
   walkMonth: today.month,
   walkYear: today.year,
   nurseryArea: 0,

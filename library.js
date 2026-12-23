@@ -1,3 +1,4 @@
+import { guideSummary } from './guidebook.js';
 import { hues } from './metrics.js';
 import { level, layers } from './balance.js';
 import { readingNotes } from './reading.js';
@@ -326,10 +327,10 @@ function illustratedGuides(plan, date, fileUrl) {
 function pdfCover(entry, fileUrl) {
   const path = fileUrl('plans/' + entry.id + '.pdf');
   const image = fileUrl('plans/covers/' + entry.id + '.jpg');
-  return `<a class="pdf-cover" href="${esc(path)}" target="_blank" rel="noopener"
+  return `<a class="pdf-cover" href="${esc(path)}" data-book="${esc(entry.id)}"
     aria-label="Open ${esc(entry.title || 'journal guide')} (PDF)">
     <img src="${esc(image)}" alt="">
-    <span>PDF ${icon('ArrowUpRight', 12)}</span>
+    <span>PDF ${icon('ArrowRight', 12)}</span>
   </a>`;
 }
 function journalPlan(plan, fileUrl) {
@@ -349,11 +350,12 @@ function journalPlan(plan, fileUrl) {
       <h2 id="title-${esc(plan.id)}"><a href="#journal/${esc(plan.id)}" title="Link to this journal entry">${esc(plan.title)}</a></h2>
       <b>${esc(plan.area)}</b>
       <p>${esc(plan.note)}</p>
+      ${guideSummary(plan.id)}
       ${maps ? `<a href="#journal/${esc(maps.id)}">Seasonal planting maps and updated quantities ↑</a>` : ''}
       <div class="controls">
         <a class="primary" href="${esc(fileUrl(path + '.html'))}" target="_blank" rel="noopener">Interactive plan ${icon('ArrowUpRight', 16)}</a>
-        <a class="outline" href="${esc(fileUrl(path + '.pdf'))}" target="_blank" rel="noopener">Printable guide (PDF) ${icon('ArrowUpRight', 16)}</a>
-        ${D.guide_orders.guides[plan.id] ? `<button class="outline" data-guide-plan="${esc(plan.id)}">Buying by zone</button>` : ''}
+        <a class="outline" href="${esc(fileUrl(path + '.pdf'))}" data-book="${esc(plan.id)}">Read guide (PDF) ${icon('ArrowRight', 16)}</a>
+        ${D.guide_orders.guides[plan.id] ? `<button class="outline" data-guide-plan="${esc(plan.id)}">Browse options</button>` : ''}
         <a class="outline" href="${esc(fileUrl(path + '.csv'))}" download="${esc(plan.id)}-shopping.csv">Shopping list (CSV) ${icon('Download', 16)}</a>
       </div>
     </div>
@@ -371,14 +373,16 @@ function journalNotes(fileUrl) {
         <small>${esc(n.kind)} · ${index === -1 ? 'Published' : 'This browser'}${n.area && n.area !== 'all' ? ' · ' + esc(areaName(n.area)) : ''}</small></div>
       <div>${index === -1 && (n.pdfPages || n.guide) ? pdfCover(n, fileUrl) : ''}
         ${n.title ? `<h3>${esc(n.title)}</h3>` : ''}<p>${esc(n.note)}</p>
+        ${index === -1 ? guideSummary(n.id) : ''}
         ${n.pdfPages ? `<div class="controls">
-          <a class="primary" target="_blank" rel="noopener" href="${esc(fileUrl('plans/' + n.id + '.pdf'))}">Open ${esc(n.pdfPages)}-page PDF ${icon('ArrowUpRight', 15)}</a>
-          ${D.guide_orders.guides[n.id] ? `<button type="button" class="outline" data-guide-plan="${esc(n.id)}">Buying by zone</button>` : ''}
+          <a class="primary" data-book="${esc(n.id)}" href="${esc(fileUrl('plans/' + n.id + '.pdf'))}">Open ${esc(n.pdfPages)}-page PDF ${icon('ArrowRight', 15)}</a>
+          ${D.guide_orders.guides[n.id] ? `<button type="button" class="outline" data-guide-plan="${esc(n.id)}">Browse options</button>` : ''}
           ${n.workbook ? `<a class="outline" download="${esc(n.id)}.xlsx" href="${esc(fileUrl('plans/' + n.id + '.xlsx'))}">${icon('Download', 15)} Orders &amp; calendar (Excel)</a>` : ''}
         </div>` : ''}
         ${n.guide ? `<div class="controls">
           <a class="primary" target="_blank" rel="noopener" href="${esc(fileUrl('plans/' + n.id + '.html'))}">Guide &amp; calculator ${icon('ArrowUpRight', 15)}</a>
-          <a class="outline" target="_blank" rel="noopener" href="${esc(fileUrl('plans/' + n.id + '.pdf'))}">14-page PDF ${icon('ArrowUpRight', 15)}</a>
+          <a class="outline" data-book="${esc(n.id)}" href="${esc(fileUrl('plans/' + n.id + '.pdf'))}">14-page PDF ${icon('ArrowRight', 15)}</a>
+          <button type="button" class="outline" data-guide-plan="winter-by-area">Browse options</button>
           <a class="outline" download="Simmer-winter-prices.csv" href="${esc(fileUrl('plans/' + n.id + '.csv'))}">${icon('Download', 15)} Price list</a>
         </div>` : ''}
         ${n.plants?.map((id) => link(plant(id))).join(' · ') || ''}

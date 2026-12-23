@@ -1,4 +1,4 @@
-import { buyingList, buyingRows, guideRows, buyingFilters, calendarHeader, calendarYear, zoneFor } from './orders.js';
+import { onList, buyingList, buyingRows, guideRows, buyingFilters, calendarHeader, calendarYear, zoneFor } from './orders.js';
 import { readingPreview } from './reading.js';
 import { monthlyPruning, pruningCalendar, careChecks, generalCalendar } from './care.js';
 import {
@@ -191,6 +191,7 @@ function nextJob({ jobs, todo, pending }) {
 
 function checklist(data) {
   const { care, pruning, pending, purchases, options, jobs, todo } = data;
+  const saved = purchases.filter(r => onList(r.key));
   const fold = (id, symbol, label, count, hint, content) =>
     `<details class="job-group" data-keep="${id}">
        <summary>${icon(symbol, 20)}<span><b>${label}</b><small>${esc(hint)}</small></span>
@@ -247,18 +248,12 @@ function checklist(data) {
     )}
     <small class="work-note">Checks stay on this device. Update planted inventory separately.</small>
     <h2>Decisions</h2>
-    <button class="decision" data-buy-period="${S.month}">${icon('ShoppingBasket', 20)}
-      <span><b>Shopping</b><small>${
-        purchases.length
-          ? esc(
-              purchases
-                .slice(0, 3)
-                .map((r) => r.name)
-                .join(' · '),
-            )
-          : 'No open orders for this month'
+    <button class="decision" data-buy-period="${S.month}" ${saved.length ? 'data-only-saved="yes"' : ''}>${icon('ShoppingBasket', 20)}
+      <span><b>${saved.length ? 'Shopping · My list' : 'Shopping ideas'}</b><small>${
+        saved.length ? esc(saved.slice(0, 3).map(r => r.name).join(' · ')) :
+        purchases.length ? 'None saved for this month' : 'No open orders for this month'
       }</small></span>
-      <span class="job-total">${purchases.length}</span>${icon('ChevronRight', 16)}
+      <span class="job-total">${saved.length || purchases.length}</span>${icon('ChevronRight', 16)}
     </button>
     <button class="decision" data-review="food" data-period="${S.month}">${icon('Droplets', 20)}
       <span><b>Feeding</b><small>${pending.length ? 'Annual review · Feed only if needed' : 'No annual reviews left this month'}</small></span>
@@ -305,7 +300,7 @@ function plantingCalendar({ plans, includeCalendar }) {
     const name = `<a href="#journal/${esc(r.guide)}">${esc(r.name)}</a>`;
     add(name, r.plant, r.plantMonths, '#57856e');
   }
-  if (includeCalendar && S.buyStatus !== 'purchased') {
+  if (includeCalendar && !['purchased','saved'].includes(S.buyStatus)) {
     const paths = D.growing_methods.pathways;
     const colors = {
       starts: '#c79966', direct: '#5ea197', seed_starting: '#9283ab',

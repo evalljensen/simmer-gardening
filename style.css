@@ -1247,6 +1247,7 @@ figcaption {
   color: white;
   border-radius: 12px;
   z-index: 4;
+  pointer-events: none;
   width: max-content;
   max-width: 90%;
   padding: 12px 20px;
@@ -3648,6 +3649,9 @@ dialog h2 {
   align-items: center;
   font-size: 13px;
 }
+.order-zones { display: grid; gap: 2px; }
+.order-zones > div { display: flex; align-items: center; flex-wrap: wrap; gap: 0 10px; }
+.order-zones .text { display: inline-flex; align-items: center; gap: 3px; min-height: 36px; }
 .order-zones span {
   background: var(--pale);
   color: var(--green);
@@ -3845,7 +3849,7 @@ nav small { font-weight: 400; color: var(--text); }
   :root { --mast: 100px; }
   .mast-inner { display: grid; grid-template-columns: 36px minmax(0,1fr) 40px auto; gap: 0 5px; grid-template-rows: 56px 44px; }
   .brand { font-size: 17px; gap: 7px; }
-  .brand img { width: 27px; height: 27px; }
+  .brand img { width: 32px; height: 32px; }
   #quick-note { min-height: 36px; padding: 0 12px; gap: 5px; font-size: 13px; }
   #shortcuts { grid-row: 2; grid-column: 1 / -1; gap: 0; margin: 0; }
   #shortcuts button { width: 50%; justify-content: center; }
@@ -4152,7 +4156,7 @@ nav small { font-weight: 400; color: var(--text); }
 #refresh-app:hover { background: var(--wash); }
 @media (max-width: 384px) {
   .brand { font-size: 15px; gap: 4px; }
-  .brand img { width: 23px; height: 23px; }
+  .brand img { width: 28px; height: 28px; }
   #quick-note { padding-inline: 7px; }
 }
 @media (max-width: 340px) {
@@ -4193,5 +4197,53 @@ nav small { font-weight: 400; color: var(--text); }
   .pdf-order .order-links { grid-column: 1; grid-row: 2; padding-left: 27px; }
 }
 .guide-harvest { margin-top: 18px; }
-.guide-harvest article p { margin-bottom: 0; }
+.guide-harvest article p { margin-bottom: 6px; }
+.guide-harvest .order-links { margin: 6px 0; align-items: center; }
 .guide-harvest .outline { margin-top: 6px; }
+
+/* Public guides stay inside the app, including on installed mobile browsers. */
+.guide-summary { display: grid; gap: 4px; margin: 12px 0; color: var(--text); font: 14px/1.45 Arial, sans-serif; }
+.guide-summary b { color: var(--green); }
+.book-head, .book-controls, .page-decisions > div:first-child, .list-intro, .guide-choice > div {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.book-head { margin-block: 5px 10px; }
+.book-head h1 { font-size: clamp(21px, 3vw, 30px); }
+.book-head a { font-size: 13px; flex-shrink: 0; padding-block: 10px; }
+.book-controls { gap: 5px; position: sticky; top: var(--mast); z-index: 3; background: white; padding-block: 6px 10px; }
+.book-controls button { display: grid; place-items: center; flex: 0 0 42px; height: 42px; border-radius: 12px; color: var(--green); background: var(--wash); font-weight: 600; }
+.book-controls button:disabled { opacity: .35; cursor: default; }
+.book-controls select { min-width: 0; flex: 1; text-overflow: ellipsis; height: 42px; padding-inline: 6px; color: var(--green); font-weight: 600; }
+.book-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr); align-items: start; gap: 30px; }
+.page-column { min-width: 0; }
+.page-scroller { border: 1px solid var(--rule); border-radius: 10px; overflow: auto; max-height: calc(100dvh - var(--mast) - 78px); background: var(--wash); }
+.paper { position: relative; background: white; }
+.paper img { display: block; width: 100%; height: auto; }
+.paper :is(a,button) { display: block; position: absolute; }
+.paper :is(a,button):is(:hover,:focus-visible) { outline: 2px solid var(--green); background: #2164581f; }
+.page-text { padding: 14px 0; }
+.page-text summary { font-size: 13px; }
+.page-text p { white-space: pre-line; overflow-wrap: anywhere; }
+.page-decisions h3 { font-size: 16px; margin: 18px 0 6px; }
+.page-decisions > .outline, .page-decisions > .text { width: 100%; display: flex; align-items: center; gap: 6px; justify-content: center; min-height: 44px; }
+.page-decisions > .outline { color: white; background: var(--green); margin: 10px 0; }
+.guide-choice { display: grid; gap: 5px; padding-block: 13px; border-top: 1px solid var(--rule); }
+.guide-choice > b { display: flex; align-items: center; gap: 8px; }
+.guide-choice > b i { border-radius: 50%; flex: 0 0 22px; text-align: center; background: var(--green); color: white; font: 600 12px/22px Arial,sans-serif; }
+.guide-choice > span, .guide-choice > p { font-size: 14px; margin: 0; color: var(--text); }
+.guide-choice > p { color: var(--green); }
+.guide-choice > div { justify-content: flex-start; flex-wrap: wrap; gap: 6px 16px; margin-top: 4px; font-size: 13px; }
+.choose-item, .bought-label { color: var(--green); font-weight: 600; display: inline-flex; align-items: center; gap: 5px; border-radius: 9px; background: var(--wash); font-size: 13px; padding-inline: 11px; min-height: 39px; }
+.choose-item[aria-pressed=true] { background: var(--green); color: white; }
+.list-intro { font-size: 13px; color: var(--text); border-bottom: 1px solid var(--rule); padding-bottom: 6px; }
+.list-intro button { flex-shrink: 0; min-height: 40px; }
+@media (max-width: 780px) {
+  .book-layout { grid-template-columns: minmax(0,1fr); gap: 4px; }
+  .reading-guide main { padding-top: 5px; }
+  .book-head { margin-block: 4px; }
+  .page-decisions > div button { min-height: 40px; }
+  .book-controls button { flex-basis: 39px; }
+}
+@media (min-width: 781px) {
+  .page-column { position: sticky; top: calc(var(--mast) + 59px); }
+}

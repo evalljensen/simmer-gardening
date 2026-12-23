@@ -10,12 +10,21 @@ Start at [This month](https://evalljensen.github.io/simmer-gardening/#month) for
 | See what’s happening next month | Next month arrow → Analysis | The date follows you. Pick a bed and open a row for its plants, a full year of estimates and any relevant observations. |
 | Decide if the azalea needs a companion | Analysis → Backyard → April or May → Flower colors | Look from the patio and record both plants on the same day. Choose Balance for evidence or Planting plan for possible changes. |
 | Check before cutting or feeding | This month → Pruning or Feeding | The pruning guide includes timing and limits. A feeding review can end with skipping fertilizer. |
-| Buy for a specific bed | This month → Shopping | Start with open items for the selected month. Filter by PDF and zone. Reset filters to see other months. |
+| Buy for a specific bed | This month → Shopping | The month shows your saved choices first. If you have none, browse suggestions for that month. Filter by PDF or zone in Shopping. |
 | Plant a packet bought earlier | This month → Plant & sow | A checked PDF order appears during its planting window in the guide year. The checklist and inventory stay separate. Optional ideas remain outside the count. |
 | Find a gap | Analysis → Across the year | Choose an area and select a month in Fragrance or Harvest. Open Ideas and pick a month without an estimate. Guide proposals stay separate from the inventory. |
 | Find a specific trait | Encyclopedia → Explore by | Select Edible, Scented or Flower color to get a second filter. The inventory selector keeps references separate from planted entries. |
 | Find a plant or a bed | Menu → Garden atlas or Encyclopedia | Choose an area to analyze, or search by plant name for care instructions. |
 | Remember a thought or record evidence | Note or Journal → Add observation | Use a note for a wish. Use an observation for a dated sighting, scent or harvest. Export the notebook to move personal records between browsers. |
+
+## From a garden question to a purchase
+
+1. In [Analysis](https://evalljensen.github.io/simmer-gardening/#analysis), pick an area and a month. Expand **Edibles to pick** or **In bloom** and open **Ideas**. A gap means there is no estimate for the recorded plants. Check the bed before buying.
+2. Open the matching layout from Ideas or a PDF cover in [Journal](https://evalljensen.github.io/simmer-gardening/#journal). Use the page selector, zoom or **Read as text**. **Close guide** returns to where you came from. **Save PDF** downloads the original.
+3. **Add to list** saves just that order. Open [Shopping](https://evalljensen.github.io/simmer-gardening/#buying) → **My list** for these choices by order month. Tap **On my list** to remove one. Check the box only after buying. To undo a purchase, choose **Purchased** and uncheck it.
+4. Look in **This month → Plant & sow** during the guide’s scheduled planting window. Saving, buying and completing a task leave the planted inventory unchanged. **Journal → Back up notebook** includes your list and checks on this device.
+
+For example, [Backyard, page 12](https://evalljensen.github.io/simmer-gardening/#journal/edibles-2027/page/12) proposes four chard plants at marker R. The February order is one $4.99 packet for the backyard and three more plants along the back path. Sow in April for an estimated June–October harvest. The packet appears once in My list and links to both layouts. Prices and stock in the guides are estimates at publication.
 
 See [the UX review](UX.md) for the navigation decisions and repeatable checks.
 

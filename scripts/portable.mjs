@@ -20,6 +20,10 @@ const images = Object.fromEntries(
   }),
 );
 const plans = {};
+for (const { image } of Object.values(data.guide_pages).flat()) {
+  if (!/^plans\/pages\/[a-z0-9-]+\.webp$/.test(image)) throw Error('Invalid page asset');
+  plans[image] = { type: 'image/webp', content: inline(image) };
+}
 const guides = (data.garden.journal_notes || []).filter((entry) => entry.guide || entry.pdfPages);
 for (const { id, sheets, order, pdfPages, workbook } of [...(data.garden.journal_plans || []), ...guides]) {
   if (!/^[a-z0-9-]+$/.test(id)) throw Error('Unexpected plan id');
@@ -76,6 +80,8 @@ const scripts = [
 const page = read('index.html')
   .replaceAll('icons.svg#', '#')
   .replace(/<link[^>]*rel="manifest"[^>]*>/, '')
+  .replaceAll('?v=april', '')
+  .replaceAll('garden-32.png', 'data:image/png;base64,' + inline('garden-32.png'))
   .replaceAll('favicon.svg', 'data:image/svg+xml;base64,' + inline('favicon.svg'))
   .replaceAll('apple-touch-icon.png', 'data:image/png;base64,' + inline('apple-touch-icon.png'))
   .replaceAll('icon.svg', 'data:image/svg+xml;base64,' + inline('icon.svg'))

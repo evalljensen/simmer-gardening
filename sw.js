@@ -1,10 +1,13 @@
-const CACHE = 'simmer-gardens-v24';
+const CACHE = 'simmer-gardens-v25';
 const files = [
   './',
   'index.html',
   'manifest.json',
   'style.css',
   'icon.svg',
+  'garden-32.png',
+  'garden-192.png',
+  'garden-512.png',
   'favicon.svg',
   'apple-touch-icon.png',
   'icons.svg',
@@ -27,6 +30,7 @@ const files = [
   'orders.js',
   'photos.js',
   'library.js',
+  'guidebook.js',
   'elevation.js',
   'flowers.js',
   'survey.js',
@@ -53,6 +57,7 @@ const covers = files
 const data = [
   'garden',
   'guide_orders',
+  'guide_pages',
   'encyclopedia',
   'plantings',
   'bulb_inventory',
@@ -79,6 +84,10 @@ self.addEventListener('install', (event) =>
           (f) => new Request(new URL(f, self.registration.scope), { cache: 'reload' }),
         ),
       );
+      const books = await (await c.match('data/guide_pages.json')).json();
+      const pages = Object.values(books).flat().map(p => p.image);
+      for (let start = 0; start < pages.length; start += 6)
+        await c.addAll(pages.slice(start, start + 6));
       const credits = await (await c.match('data/credits.json')).json();
       for (const key of Object.keys(credits)) await c.add('images/' + key + '.jpg').catch(() => {});
       const media = await (await c.match('data/media.json')).json();
@@ -106,7 +115,7 @@ self.addEventListener('fetch', (event) => {
     (async () => {
       const c = await caches.open(CACHE);
       const cached = await c.match(req, { ignoreSearch: true });
-      if (cached && /\/(images|yard|plans\/nursery)\//.test(req.url)) return cached;
+      if (cached && /\/(images|yard|plans\/(?:nursery|pages))\//.test(req.url)) return cached;
       try {
         const res = await fetch(req, { cache: 'no-store' });
         if (!res.ok && cached) return cached;

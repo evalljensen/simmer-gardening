@@ -1,3 +1,4 @@
+import { addButton, benefit, dollars, guideLink, guideRows, hasWindow } from './orders.js';
 import { areas, safety, areaName, D, esc, flowerPaint, icon, link, local, plant, state as S, view } from './ui.js';
 import {
   established,
@@ -158,6 +159,7 @@ export function metricReading(v, year, key, base = year) {
   }) : [];
   const later = seasonRows(v, year, key, row, true);
   const inPlan = S.tab === 'plan';
+  const count = matchingOrders(key, S.focus, S.area).length;
   const elsewhere = key === 'scent' ? 'Other scent sources' : key === 'food' ? 'Other harvests' : 'Other plants';
   const selected = row.count ? seasonRows(v, year, key, row, false)
     : `<p>No ${roles[key]} estimated here in ${current}.</p>`;
@@ -174,7 +176,7 @@ export function metricReading(v, year, key, base = year) {
       ${groupRows(row.other, v)}</details>` : ''}
     <div class="opportunity">
       <span>${gaps.length ? missing + ' · ' + range(gaps) : 'Estimates cover all 12 months'}</span>
-      ${inPlan ? '' : `<button class="text" data-ideas-for="${key}">Ideas for ${roles[key]} in ${current} ${icon('ArrowRight', 15)}</button>`}
+      ${inPlan ? '' : `<button class="text" data-ideas-for="${key}">Ideas for ${roles[key]} in ${current}${count ? ' · ' + count + ' from Journal' : ''} ${icon('ArrowRight', 15)}</button>`}
     </div>
     ${inPlan ? monthIdeas(v, row) + daphneTrial() : recordPanel(kind, notes)}
   </section>`;
@@ -263,28 +265,33 @@ const edibleSites = {
   'Raised retaining wall': [11, 'Use removable trays only on firm ground beyond the maple roots. Leave the wall cap and drainage clear.'],
   Backyard: [12, 'Use labeled boxes on the sunny side of the lawn, away from toxic azalea and rhododendron foliage and clear of dogwood roots.'],
 };
-function guideHarvest(area, m) {
+function matchingOrders(key, m, area) {
   const site = edibleSites[area];
-  const orders = D.guide_orders.guides['edibles-2027']?.orders;
-  if (!site || !orders) return '';
-  const [zone, caution] = site;
-  const matches = orders.filter(r => {
-    if (!r.zones[zone] || !r.pick) return false;
-    const [a, b = a] = r.pick;
-    return b < a ? m >= a || m <= b : m >= a && m <= b;
-  });
+  if (!site || !['food', 'bloom'].includes(key)) return [];
+  return guideRows({ zone: String(site[0]) })
+    .filter(r => (key === 'food' ? r.pick : r.bloom) && hasWindow(r, m));
+}
+
+function guideIdeas(key, m, area) {
+  const matches = matchingOrders(key, m, area);
   if (!matches.length) return '';
+  const [zone, caution] = edibleSites[area];
+  const food = key === 'food';
   const list = matches.map(r => {
-    const [a,b] = r.pick;
-    const year = r.followingYear ? '2028' : b < a ? '2027–28' : '2027';
+    const cost = r.cents == null ? 'Price open' : dollars(r.cents);
     return `<article><b>${esc(r.name)}</b>
-      <small>Pick ${months[a-1]}${b ? '–' + months[b-1] : ''} ${year} · Order ${months[r.month-1]} 2027</small>
-      <p>${esc(r.plant)}${r.id === 'D' ? ' · First-year crop may be light' : ''}</p></article>`;
+      <small>${benefit(r)} · Order ${months[r.month-1]} ${D.guide_orders.year} · ${cost}</small>
+      <p>${esc(r.plant)} · #${zone} × ${r.zones[zone]}${food && r.id === 'D' ? ' · First-year crop may be light' : ''}</p>
+      ${r.note || r.status ? `<small>${esc([r.note, r.status].filter(Boolean).join(' · '))}</small>` : ''}
+      <div class="order-links">${addButton(r)} ${guideLink(r, String(zone), esc(r.title) + ' PDF')}</div>
+    </article>`;
   }).join('');
-  return `<section class="guide-harvest"><h3>From your 2027 edible plan · #${zone}</h3>
-    <p>${esc(caution)}</p>${list}
-    <button class="outline" data-guide-plan="edibles-2027" data-buy-zone="${zone}">Shop the guide for #${zone} ${icon('ArrowRight',14)}</button>
-    <p><small>Proposed sowing dates and estimated harvests. Check the site and availability first.</small></p>
+  return `<section class="guide-harvest"><h3>Journal plans · #${zone}</h3>
+    <p>${food ? esc(caution) : 'Estimated bloom times. Check the site and compare overlapping bulb options before ordering.'}</p>
+    <small>Saving a proposal adds the full order to My list. Planted totals stay the same.</small>
+    ${list}
+    <div class="order-links"><button class="outline" ${food ? 'data-guide-plan="edibles-2027"' : ''} data-buy-zone="${zone}">Shop ${food ? 'edibles in ' : ''}#${zone}</button>
+    <button class="text" data-my-list>My list ${icon('ArrowRight',14)}</button></div>
     </section>`;
 }
 
@@ -292,20 +299,21 @@ export function gapIdeas(key, m, area = S.area) {
   const year = calendarMetrics(view(area, 'planted'), area);
   const row = year[m - 1][key];
   const gaps = missed(year, key);
-  const guide = key === 'food' ? guideHarvest(area, m) : '';
-  const ideas = guide ? '' : experiment(key, m, area);
-  return `<div class="gap-ideas">
+  const guide = guideIdeas(key, m, area);
+  const ideas = experiment(key, m, area);
+  return `<div class="gap-ideas" data-measure="${key}" data-when="${m}" data-site="${esc(area)}">
     <small class="kicker">Suggestions · ${esc(areaName(area))}</small>
     <h2>${monthName(m)} · ${roles[key]}</h2>
     <p>${row.count ? 'Estimated here · ' + esc([...row.profiles].map(p => p.name).join(', ')) :
       'No matching estimate. Check what’s actually here before you buy.'}</p>
     ${gaps.length ? `<h3>${key === 'scent' ? 'Months without a scented flower estimate' : 'Months without an estimate'}</h3>
       <div class="gap-months">${gaps.map(n => `<button data-site="${esc(area)}" data-gap="${key}" data-when="${n}" aria-pressed="${m === n}">${months[n-1]}</button>`).join('')}</div>` : ''}
-    ${guide || (ideas ? `<p>These ideas fit the estimated window. Trials change your plan and may add shopping suggestions. Your planted inventory stays the same.</p>${ideas}` :
+    ${guide}
+    ${ideas ? `<p>These ideas fit the estimated window. Trials change your plan and may add shopping suggestions. Your planted inventory stays the same.</p>${ideas}` : guide ? '' :
       `<h3>${area === 'all' ? 'Choose an area for planting trials' : 'A small test for this spot'}</h3>
       <p>${esc(fieldIdea(key,m,area))}</p>
       <small>Verify the plant, site and safety for children and pets. This idea is outside the forecast.</small>
-      ${area === 'all' ? `<label>Area<select id="ideaArea" data-measure="${key}" data-when="${m}">${areas('all')}</select></label>` : ''}`)}
+      ${area === 'all' ? `<label>Area<select id="ideaArea" data-measure="${key}" data-when="${m}">${areas('all')}</select></label>` : ''}`}
     </div>`;
 }
 

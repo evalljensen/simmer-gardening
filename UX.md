@@ -26,6 +26,7 @@ The first question on a garden walk is “What should I do now?” The next is �
 6. **I want a fragrant winter.** In Across the year, tap February in Fragrance. Look for scented blossom separately from aromatic leaves. A missing window means the inventory needs checking. Open Ideas for a test or a planting trial in that area.
 7. **I need to retrace my steps.** Open Shopping under Decisions, select a zone, then open a PDF entry. Go back twice. The zone filter, checklist, month and scroll position should return. Nested profiles and care guides have a separate Back button.
 8. **I want to share one thought.** Save and export one note. Check the four fields before sharing. The optional pull request helper runs outside the public app. Keep full notebook backups private.
+9. **Is this PDF suggestion worth buying?** Open Backyard in July and expand Edibles to pick. Open Ideas, then the chard layout. Close the guide and save the packet from Ideas. My list should show one order with links to pages 8 and 12. In February 2027 that saved choice should appear under Decisions. Marking the order purchased should add one April planting job and leave planted totals unchanged.
 
 ## Checks for future changes
 

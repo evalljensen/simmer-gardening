@@ -139,6 +139,7 @@ function metricDetail(k, v, year) {
     <summary class="signal">${caption(k, row)}
       <strong>${row.count || '–'}</strong>${icon('ChevronRight', 16)}</summary>
     <div class="measure-content">
+      <small>${esc(areaName(S.area))} · ${monthName(S.focus)} ${S.year} · Planted</small>
       ${yearStrip(k, year)}
       ${metricReading(v, year, k)}
       <button class="text more-link" data-snapshot="${k}" data-lens="seasons" data-site="${esc(S.area)}">Compare all months ${icon('ArrowRight', 14)}</button>
