@@ -961,7 +961,7 @@
         }
       ],
       "group": "soft",
-      "feed": "herbs",
+      "feed": "mint",
       "mulch": "mint"
     },
     {
@@ -1409,12 +1409,13 @@
       "id": "roses",
       "title": "English shrub roses",
       "month": 3,
-      "food": "Slow-release rose fertilizer with a spring application on the label. Choose low phosphorus if the soil already has enough.",
+      "food": "Use rose fertilizer labeled for a spring feed. If phosphorus is already sufficient, skip the blend and choose only the missing nutrient.",
       "when": "Check as the 13 bushes leaf out after winter pruning. If growth was weak and soil nutrients are low, use one label-rate feed on moist soil around the roots. Keep granules off the canes and water in.",
       "skip": "Skip vigorous bushes or ground already enriched with enough compost. No automatic feed after every flush. Check water, light and disease first if flowering disappoints.",
       "source": "rosesfood",
       "remind": true,
-      "summary": "At leaf-out after pruning, if growth was weak."
+      "summary": "At leaf-out after pruning, if growth was weak.",
+      "materialId": "rose"
     },
     {
       "id": "acid",
@@ -1425,7 +1426,8 @@
       "skip": "Healthy plants in suitable soil usually need none. Rule out poor drainage and high pH before feeding. Avoid lime and heavy summer nitrogen.",
       "source": "rhody",
       "remind": true,
-      "summary": "Check new growth and soil pH before feeding."
+      "summary": "Check new growth and soil pH before feeding.",
+      "materialId": "acid"
     },
     {
       "id": "hydrangea",
@@ -1436,29 +1438,32 @@
       "skip": "Skip when leaves are lush. Missing flowers can follow bud loss or deep shade. Extra nitrogen can favor leaves. Leave bloom color alone until the type and pH are known.",
       "source": "soil",
       "remind": true,
-      "summary": "At leaf-out, only for a confirmed shortage."
+      "summary": "At leaf-out, only for a confirmed shortage.",
+      "materialId": "shrub"
     },
     {
       "id": "orchard",
       "title": "Apples, pear, cherries & plum",
       "month": 3,
-      "food": "Fruit-tree fertilizer for the nutrient the soil is missing. For nitrogen alone, use a low-phosphorus product labeled for fruit trees.",
+      "food": "Use fruit-tree fertilizer for a confirmed need. If nitrogen alone is low, skip the blend and use only the indicated nutrient.",
       "when": "Check last year’s shoot growth and fruiting at bud break. If the tree needs feeding, use the product rate for its size once around the root zone. Count the entire grafted tree as one plant.",
       "skip": "Skip trees making long vigorous shoots. Count nearby lawn fertilizer too. For trees in planters, check the potting mix and use only a container rate. Poor pollination is a separate issue.",
       "source": "treefruit",
       "remind": true,
-      "summary": "At bud break, check last year’s shoot growth."
+      "summary": "At bud break, check last year’s shoot growth.",
+      "materialId": "fruit"
     },
     {
       "id": "blueberries",
       "title": "Blueberries",
       "month": 4,
-      "food": "Blueberry-specific slow-release food with ammonium or urea nitrogen. Choose a product labeled for the plant age and soil or pot.",
+      "food": "Use an acid-loving fertilizer labeled for blueberries. If the test calls for nitrogen alone, choose a blueberry nitrogen source with ammonium or urea and skip the complete blend.",
       "when": "Check at spring bud break for all five bushes, including the three by the road. Aim for acid soil around pH 4.5–5.5. Use a single spring release only if the label covers the season that way.",
       "skip": "These roots are sensitive to salts. A soluble or quick-release program may need small split applications. Never combine those doses into one. Skip new feed if the current product is still active.",
       "source": "bluefeed",
       "remind": true,
-      "summary": "At bud break, check soil acidity and the last feed."
+      "summary": "At bud break, check soil acidity and the last feed.",
+      "materialId": "acid"
     },
     {
       "id": "canes",
@@ -1469,7 +1474,8 @@
       "skip": "Skip excess nitrogen on lush, sprawling plants. Follow split directions for soluble feeds or heavily cropped container plants only when needed. Never repeat the full annual dose.",
       "source": "rasp",
       "remind": true,
-      "summary": "When new canes start to grow."
+      "summary": "When new canes start to grow.",
+      "materialId": "fruit"
     },
     {
       "id": "strawberries",
@@ -1480,18 +1486,20 @@
       "skip": "Confirm the type first. Never apply a whole season of soluble feed at once. Only split the seasonal amount when the crop or label needs it. Healthy wild patches can be left alone.",
       "source": "strawfeed",
       "remind": true,
-      "summary": "After the June crop. Check day-neutral pots at spring growth."
+      "summary": "After the June crop. Check day-neutral pots at spring growth.",
+      "materialId": "fruit"
     },
     {
       "id": "vines",
-      "title": "Grapes, kiwi & currants",
+      "title": "Grapes & kiwi",
       "month": 4,
       "food": "A thin surface layer of finished compost or a targeted fruit fertilizer if tests warrant it.",
-      "when": "Review at bud break. Where growth is weak and the soil is poor, choose one amendment. Keep compost off the trunks. Do not spread material on unstable ground.",
+      "when": "Review at bud break. For weak shoots on poor soil, choose one amendment. Keep it off trunks and avoid unstable ground.",
       "skip": "Skip if shoots are already vigorous. Check light, pollination and training first if fruiting is poor.",
       "source": "soil",
       "remind": true,
-      "summary": "At bud break, only if growth and soil tests warrant it."
+      "summary": "At bud break, only if growth and soil tests warrant it.",
+      "materialId": "fruit"
     },
     {
       "id": "native",
@@ -1502,18 +1510,20 @@
       "skip": "Leave healthy plants alone. Extra growth on the thorny fence line can create clearance problems.",
       "source": "soil",
       "remind": false,
-      "summary": "Check moisture and soil before adding nutrients."
+      "summary": "Check moisture and soil before adding nutrients.",
+      "materialId": "skip"
     },
     {
       "id": "ornamental",
       "title": "Maples, dogwood & established shrubs",
       "month": 4,
-      "food": "Usually no fertilizer. A light surface mulch of leaves or bark helps conserve moisture. Keep trunks clear.",
+      "food": "Usually no fertilizer. If a soil test confirms a deficiency, replace just the missing nutrient.",
       "when": "Check leaf-out and soil moisture. If a deficiency is confirmed, address that nutrient only. Use container-specific advice for a potted maple.",
       "skip": "Healthy in-ground maples and ceanothus need no routine feed. Do not force soft growth on a stressed tree.",
       "source": "soil",
       "remind": false,
-      "summary": "Healthy trees and shrubs usually need none."
+      "summary": "Healthy trees and shrubs usually need none.",
+      "materialId": "skip"
     },
     {
       "id": "conifers",
@@ -1524,18 +1534,20 @@
       "skip": "Avoid blanket lawn fertilizer around the screen. Brown interiors and bare wood cannot be repaired with more fertilizer.",
       "source": "trees",
       "remind": false,
-      "summary": "Check moisture and roots before considering fertilizer."
+      "summary": "Check moisture and roots before considering fertilizer.",
+      "materialId": "skip"
     },
     {
       "id": "herbs",
-      "title": "Mint & rosemary",
+      "title": "Rosemary",
       "month": 4,
-      "food": "Rosemary usually needs none. Mint in depleted potting mix can take a light, controlled-release feed labeled for edible herbs.",
-      "when": "Check new leaves in spring. Use separate treatments at the two ends of the wall. Confirm the mint’s identity before harvest.",
-      "skip": "Avoid rich feeding for established rosemary, or adding more to a pre-fertilized mix.",
+      "food": "Usually none. Rich soil can encourage soft, weak growth.",
+      "when": "Check new growth and drainage in spring.",
+      "skip": "Leave healthy rosemary alone. Address wet roots before considering a nutrient problem.",
       "source": "rosemary",
       "remind": false,
-      "summary": "Check the potting mix. Rosemary rarely needs feeding."
+      "summary": "Healthy rosemary needs no fertilizer.",
+      "materialId": "skip"
     },
     {
       "id": "foliage",
@@ -1546,7 +1558,8 @@
       "skip": "Skip fertile soil and avoid disturbing the fern bank. Do not apply fertilizer to steps or watercourses.",
       "source": "hostas",
       "remind": false,
-      "summary": "Keep natural leaf litter. Only enrich poor soil."
+      "summary": "Keep natural leaf litter. Only enrich poor soil.",
+      "materialId": "compost"
     },
     {
       "id": "moss",
@@ -1557,7 +1570,8 @@
       "skip": "Keep lawn products off the rocks and moss.",
       "source": "moss",
       "remind": false,
-      "summary": "Keep all fertilizers off moss."
+      "summary": "Keep all fertilizers off moss.",
+      "materialId": "skip"
     },
     {
       "id": "bulbs",
@@ -1568,7 +1582,20 @@
       "skip": "Do not add bone meal or phosphorus by default. Check what the flowering lawn already received.",
       "source": "bulbs",
       "remind": false,
-      "summary": "At leaf emergence, only for a confirmed deficiency."
+      "summary": "At leaf emergence, only for a confirmed deficiency.",
+      "materialId": "skip"
+    },
+    {
+      "id": "mint",
+      "title": "Mint",
+      "month": 4,
+      "remind": false,
+      "summary": "Only for depleted potting mix.",
+      "when": "Check once new shoots emerge. Confirm the mint’s identity before harvest.",
+      "food": "Choose a fertilizer labeled for edible herbs and containers. Use the pot rate.",
+      "skip": "Skip pre-fertilized mix or vigorous stems. Keep fertilizer away from the rosemary.",
+      "source": "mint",
+      "materialId": "herb"
     }
   ],
   "seasonal": [
@@ -1620,10 +1647,11 @@
         4,
         5
       ],
-      "material": "2 in of aged bark or coarse wood chips.",
+      "material": "2 in of arborist chips or aged bark.",
       "when": "After pruning, remove spotted leaves. Once the soil is moist and warming, spread a loose layer under the canopy. Leave 3 in clear around the canes and a hollow around each strawberry crown.",
       "skip": "Leave the wild rose alone where leaf litter already covers the soil. Avoid piling material on the steep bank.",
-      "source": "mulch"
+      "source": "mulch",
+      "materialId": "chips"
     },
     {
       "id": "hydrangea",
@@ -1634,10 +1662,11 @@
         10,
         11
       ],
-      "material": "2 in of shredded leaves or aged bark.",
+      "material": "2 in of shredded leaves from your yard or conifer bark.",
       "when": "Check under the backyard shrub as buds open. Cover bare soil out to the outer branches, leaving 3 in around the stems. In fall, fill gaps only after the rains return.",
       "skip": "If the ground is still soggy or the old layer is intact, leave it. Check moisture underneath in summer.",
-      "source": "mulch"
+      "source": "mulch",
+      "materialId": "bark"
     },
     {
       "id": "acid",
@@ -1648,10 +1677,11 @@
         10,
         11
       ],
-      "material": "2 in of pine bark or loose conifer needles.",
+      "material": "2 in of conifer bark or loose needles.",
       "when": "Check once spring soil warms or after the first fall rains. Remove blighted flowers, then spread by hand over shallow roots. Leave 3 in clear around stems. Keep needles and bark on the surface.",
       "skip": "Count the loose litter already under the canopy. Avoid digging, matted leaves and extra cover over saturated soil.",
-      "source": "rhody"
+      "source": "rhody",
+      "materialId": "bark"
     },
     {
       "id": "trees",
@@ -1665,7 +1695,8 @@
       "material": "2–3 in of coarse arborist chips on open ground.",
       "when": "Check before summer heat, then look for bare spots after leaf fall. Spread outward under the canopy. Keep the trunk flare visible and 6 in around trunks clear. Leave a few inches around shrub stems.",
       "skip": "Keep container rims and grafts clear. Skip wet pots and do not load the retaining wall or bury exposed maple roots under a mound.",
-      "source": "mulch"
+      "source": "mulch",
+      "materialId": "chips"
     },
     {
       "id": "conifers",
@@ -1679,7 +1710,8 @@
       "material": "2–3 in of coarse chips, counting fallen needles.",
       "when": "Check under the outer branches on moist soil in spring or fall. Leave 6 in around trunks, the root flare and low branches clear.",
       "skip": "Leave a natural needle layer in place. Skip where branches already cover damp soil.",
-      "source": "mulch"
+      "source": "mulch",
+      "materialId": "chips"
     },
     {
       "id": "orchard",
@@ -1693,7 +1725,8 @@
       "material": "2–3 in of wood chips in a wide, flat ring.",
       "when": "Check before dry weather. Pull weeds first, then cover the root zone, keeping the graft visible and at least 6 in around the trunk bare. In fall remove dropped fruit and check for rodents before topping up.",
       "skip": "Leave the ring thin near the trunk. Skip waterlogged ground and full planters. Never cover the graft or tree ties.",
-      "source": "treefruit"
+      "source": "treefruit",
+      "materialId": "chips"
     },
     {
       "id": "blueberries",
@@ -1704,10 +1737,11 @@
         10,
         11
       ],
-      "material": "2–3 in of aged conifer bark or pine chips.",
+      "material": "2–3 in of conifer bark on the surface.",
       "when": "Check all five bushes as buds open and after the first fall rains. Spread across the shallow root zone, leaving 3 in around the stems. Keep drip emitters in contact with soil.",
       "skip": "Skip if the layer is intact. Avoid manure, alkaline amendments and mixing fresh sawdust into the soil. Use a thinner surface cover in pots.",
-      "source": "bluefeed"
+      "source": "bluefeed",
+      "materialId": "bark"
     },
     {
       "id": "canes",
@@ -1716,10 +1750,11 @@
         4,
         5
       ],
-      "material": "2 in of clean straw or aged chips between rows.",
+      "material": "2 in of clean straw between rows.",
       "when": "Wait until new shoots are visible and the ground has warmed. Leave openings for new canes and a few inches around existing ones. Keep the path clear.",
       "skip": "Skip wet or poorly drained rows, especially if roots have been rotting.",
-      "source": "rasp"
+      "source": "rasp",
+      "materialId": "straw"
     },
     {
       "id": "strawberries",
@@ -1731,19 +1766,21 @@
       "material": "1–2 in of clean, weed-free straw under the fruit.",
       "when": "As flowers set fruit, tuck loose straw between plants to keep berries off wet soil. Leave the point where the leaves meet the roots uncovered. Remove spoiled fruit and matted straw after harvest.",
       "skip": "Skip in raised pots where berries already hang clear. Thin the straw if slugs are hiding beneath it.",
-      "source": "strawberry"
+      "source": "strawberry",
+      "materialId": "straw"
     },
     {
       "id": "vines",
-      "title": "Grapes, kiwi & currants",
+      "title": "Grapes & kiwi",
       "months": [
         4,
         5
       ],
-      "material": "2 in of aged chips on exposed, well-drained soil.",
-      "when": "After bud break, weed by hand and check the drip line. Cover bare roots lightly, keeping mulch 6 in from vine trunks and clear of currant stems.",
+      "material": "2 in of arborist chips on open, well-drained soil.",
+      "when": "After bud break, weed by hand and check the drip line. Spread on open soil, leaving 6 in clear around vine trunks.",
       "skip": "Favor a cool root zone for kiwi. Skip damp grape rows and any unstable bank.",
-      "source": "mulch"
+      "source": "mulch",
+      "materialId": "chips"
     },
     {
       "id": "shade",
@@ -1757,7 +1794,8 @@
       "material": "1–2 in of loose leaf mold between clumps.",
       "when": "Check as shoots emerge or after fall dieback. Leave healthy litter where it lies. Keep the center of each fern and the growing tips of hostas and acanthus uncovered.",
       "skip": "Skip slug-prone wet pockets. Keep mulch off moss and steps.",
-      "source": "hostas"
+      "source": "hostas",
+      "materialId": "mold"
     },
     {
       "id": "mint",
@@ -1769,7 +1807,8 @@
       "material": "Up to 1 in of leaf mold in a pot that dries quickly.",
       "when": "Once shoots are visible, check the planter beside the patio. Leave the stems clear and room for water below the rim.",
       "skip": "Skip if the pot stays damp or has little headroom. Keep mulch away from the rosemary.",
-      "source": "mulch"
+      "source": "mulch",
+      "materialId": "mold"
     },
     {
       "id": "bulbs",
@@ -1778,10 +1817,11 @@
         10,
         11
       ],
-      "material": "In beds only, up to 1 in of loose shredded leaves.",
+      "material": "Beds only · up to 1 in of loose shredded leaves. Leave the lawn clear.",
       "when": "After fall rain, lightly cover bare bed soil between marked patches. Keep shoots and new muscari leaves free. Let green leaves recharge the bulbs.",
       "skip": "Leave the flowering lawn unmulched. Skip poorly drained patches and established drifts under a natural leaf layer.",
-      "source": "bulbs"
+      "source": "bulbs",
+      "materialId": "leaves"
     },
     {
       "id": "dry",
@@ -1790,7 +1830,8 @@
       "material": "Leave the woody base open and dry.",
       "when": "Check drainage before winter rain. Pull wet leaves away from the stems. On freely draining soil, a little gravel between plants can limit splash.",
       "skip": "Skip the annual bark layer around the crown, especially beside the herb wall.",
-      "source": "mulch"
+      "source": "mulch",
+      "materialId": "skip"
     },
     {
       "id": "iris",
@@ -1799,7 +1840,8 @@
       "material": "Keep exposed rhizomes clear.",
       "when": "Identify the two side-yard irises first. Bearded iris needs light and air on the rhizome surface. Leave bulbous or moisture-loving irises at their existing depth until identified.",
       "skip": "Skip a blanket of bark. Never uncover a buried bulb to imitate a bearded iris.",
-      "source": "iris"
+      "source": "iris",
+      "materialId": "skip"
     },
     {
       "id": "moss",
@@ -1808,7 +1850,77 @@
       "material": "Keep the living moss exposed.",
       "when": "Gently lift smothering leaves by hand after fall leaf drop. Work from stable ground.",
       "skip": "Skip bark, chips and compost on the green mat. Keep steps clear.",
-      "source": "mulch"
+      "source": "mulch",
+      "materialId": "skip"
     }
-  ]
+  ],
+  "shops": {
+    "sky": {
+      "name": "Sky Nursery",
+      "url": "https://www.skynursery.com/garden-supplies/",
+      "note": "Sky carries the brand. Call the Shoreline store at 206-546-4851 to check this formula and size."
+    },
+    "bags": {
+      "name": "Sky Nursery",
+      "url": "https://www.skynursery.com/bagged-soils-mulches-amendments-more/",
+      "note": "Listed in the bagged materials guide. Check stock before visiting Shoreline."
+    },
+    "chips": {
+      "name": "Dirt Exchange",
+      "url": "https://dirtexchange.us/products/arborist-chips",
+      "note": "Check the Seattle pickup or delivery options. Measure the bare patches before ordering bulk chips."
+    }
+  },
+  "materials": {
+    "rose": {
+      "name": "E.B. Stone Rose & Flower Food 5‑6‑3",
+      "shop": "sky",
+      "url": "https://www.ebstone.org/product/e-b-stone-rose-flower-food/"
+    },
+    "acid": {
+      "name": "Dr. Earth Acid Lovers 3‑4‑3",
+      "shop": "sky",
+      "url": "https://drearth.com/product/acid-lovers-dry-fert/"
+    },
+    "shrub": {
+      "name": "E.B. Stone Tree & Shrub Food 7‑3‑2",
+      "shop": "sky",
+      "url": "https://www.ebstone.org/product/tree-shrub-food/"
+    },
+    "fruit": {
+      "name": "E.B. Stone Fruit, Berry & Vine Food",
+      "shop": "sky",
+      "url": "https://www.ebstone.org/product/fruit-berry-vine-food/"
+    },
+    "herb": {
+      "name": "Dr. Earth Home Grown 4‑6‑3",
+      "shop": "sky",
+      "url": "https://drearth.com/product/home-grown/"
+    },
+    "compost": {
+      "name": "E.B. Stone Planting Compost",
+      "shop": "bags"
+    },
+    "bark": {
+      "name": "North Country Medium Fine Bark",
+      "shop": "bags"
+    },
+    "chips": {
+      "name": "Arborist chips",
+      "shop": "chips"
+    },
+    "straw": {
+      "name": "HealthiStraw Garden Straw",
+      "shop": "bags"
+    },
+    "leaves": {
+      "name": "Use healthy fallen leaves from your yard."
+    },
+    "mold": {
+      "name": "Use crumbly, decomposed leaves from your own leaf pile."
+    },
+    "skip": {
+      "name": "No purchase needed."
+    }
+  }
 }

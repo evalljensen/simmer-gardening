@@ -1,4 +1,5 @@
-import { D, esc, rule, icon, link, plant } from './ui.js';
+import { D, esc, rule, icon, link, plant, picture, colorInfo } from './ui.js';
+import { lawnPalette, lawnFlowerIcon } from './flowers.js';
 
 export const frames = (area) =>
   D.media.filter((f) => f.kind === 'survey' && (area === 'all' || f.areas.includes(area)));
@@ -8,6 +9,47 @@ export function areaPhoto(area) {
 }
 export const plantFrame = (id, bloom = false) =>
   D.media.find((f) => f.kind === 'survey' && f.path && (bloom ? f.blooms : f.plants)?.includes(id));
+export function plantPhoto(p, bloom = false) {
+  const frame = plantFrame(p.id, bloom);
+  if (frame)
+    return `<img src="${esc(frame.path)}" alt="${esc(frame.title)} · Your garden" loading="lazy">`;
+  const id = photoKey(p.id);
+  if (
+    D.credits[id] &&
+    !(
+      bloom &&
+      [
+        'strawberry',
+        'raspberry',
+        'sweet-box',
+        'pear',
+        'tomatoes',
+        'cucumbers',
+        'climbing-beans',
+        'evergreen-huckleberry',
+        'basil',
+        'japanese-maple',
+        'grape',
+        'currant',
+        'dappled-willow',
+      ].includes(id)
+    )
+  )
+    return picture(id, p.name + ' reference');
+  return `<span class="placeholder" style="--tint:${colorInfo(p)[1]}">${lawnPalette[p.id] ? lawnFlowerIcon({ plant_id: p.id }) : icon('Flower2', 30)}</span>`;
+}
+export const photoKey = (id) =>
+  id === 'trailing-fuchsia'
+    ? 'hardy-fuchsias'
+    : D.credits[id]
+      ? id
+      : id.startsWith('crocus-')
+        ? id === 'crocus-jeanne-d-arc'
+          ? 'crocus-white'
+          : 'crocus'
+        : id === 'english-daisy'
+          ? 'daisy'
+          : id;
 export const stamp = (f) =>
   f.date +
   (Number.isFinite(f.seconds)

@@ -1605,12 +1605,12 @@ test('care icons expose filtered schedules, review year and links from calendar 
   const old = { ...state };
   try {
     Object.assign(state, { page:'Care', careSearch:'hydrangea', reviewMonth:4, reviewArea:'Backyard', reviewYear:2028, year:2027 });
-    for (const pane of ['prune','food','mulch','season','library']) {
+    for (const pane of ['all','prune','food','mulch','season','library']) {
       state.carePane = pane;
       const html = gardenCare();
-      assert.equal((html.match(/data-care-view=/g) || []).length, 5);
+      assert.equal((html.match(/data-care-view=/g) || []).length, 6);
       assert.ok(html.includes('data-care-view="' + pane + '" aria-pressed="true"'));
-      assert.doesNotMatch(html, /id="carePane"|undefined|NaN/);
+      assert.doesNotMatch(html, /id="(?:carePane|careKind|careArea|reviewArea)"|data-care-group|Whole garden|All work|undefined|NaN/);
       if (pane === 'food' || pane === 'mulch') {
         assert.match(html, /Hydrangea/);
         assert.doesNotMatch(html, /data-for-plant="camellia"/);
@@ -1623,4 +1623,61 @@ test('care icons expose filtered schedules, review year and links from calendar 
     state.month = 4;
     assert.match(dashboard(), /data-review="mulch" data-period="4"/);
   } finally { Object.assign(state, old); }
+});
+
+test('All puts each established plant first and combines only the care in the selected month', () => {
+  Object.assign(D, d);
+  const old = { ...state };
+  try {
+    Object.assign(state, { page:'Care', carePane:'all', careSearch:'', reviewMonth:0, reviewArea:'all' });
+    const html = gardenCare();
+    const ids = h => [...h.matchAll(/data-care-plant="([^"]+)"/g)].map(m=>m[1]).sort();
+    assert.deepEqual(ids(html), [...new Set(established(d).map(e=>e.plant_id))].sort());
+    assert.equal((html.match(/class="reading-preview"/g) || []).length, 12);
+    for (const t of d.care.seasonal) assert.ok(html.includes(t.title));
+    assert.match(html, /<strong>Hydrangea<\/strong>.*cut-hydrangea.*food-hydrangea.*mulch-hydrangea/s);
+    assert.doesNotMatch(html, /data-care-plant="currant"|data-care-group|trim-feature|trim-filters/);
+    state.reviewArea = 'Backyard';
+    state.careSearch = 'hydrangea';
+    for (const [month, pruning, food, mulch] of [[4,true,true,true],[7,true,false,false],[10,false,false,true],[1,false,false,false]]) {
+      state.reviewMonth = month;
+      const text = gardenCare();
+      assert.equal(text.includes('cut-hydrangea'),pruning);
+      assert.equal(text.includes('food-hydrangea'),food);
+      assert.equal(text.includes('mulch-hydrangea'),mulch);
+      assert.match(text,/data-clear-area/);
+      assert.doesNotMatch(text,/class="care-extras"/);
+    }
+    state.careSearch = '';
+    state.reviewArea = 'all';
+    for (let month=1;month<=12;month++) {
+      state.reviewMonth=month;
+      const h=gardenCare();
+      const expected = new Set([
+        ...careRows(d,{month}).flatMap(row=>row.profiles.map(x=>x.p.id)),
+        ...feedingRows(d,'all',month).flatMap(r=>r.plants),
+        ...mulchRows(d,'all',month).flatMap(r=>r.plants),
+      ]);
+      assert.deepEqual(ids(h),[...expected].sort());
+      assert.equal((h.match(/class="reading-preview"/g) || []).length, 1);
+    }
+  } finally { Object.assign(state, old); }
+});
+
+test('products and local suppliers are linked only where a purchase makes sense', () => {
+  Object.assign(D,d);
+  const { feeding, mulching, materials, shops } = d.care;
+  for (const item of [...feeding,...mulching]) {
+    const product = materials[item.materialId];
+    assert.ok(product?.name);
+    if (product.shop) assert.match(shops[product.shop].url, /^https:\/\//);
+    if (product.url) assert.match(product.url, /^https:\/\//);
+  }
+  assert.match(careGuide('english-shrub-roses'),/Rose &amp; Flower Food 5‑6‑3.*skynursery.com.*dirtexchange.us\/products\/arborist-chips/s);
+  assert.match(careGuide('blueberry'),/Acid Lovers 3‑4‑3.*Medium Fine Bark/s);
+  assert.match(careGuide('strawberry'),/Fruit, Berry &amp; Vine Food.*HealthiStraw Garden Straw/s);
+  for (const id of ['iris','moss','rosemary']) {
+    assert.match(careGuide(id),/No purchase needed/);
+    assert.doesNotMatch(careGuide(id),/skynursery.com|dirtexchange.us|drearth.com/);
+  }
 });

@@ -3,7 +3,7 @@ import { analytics } from './analytics.js';
 import { balance, inventoryList } from './balance.js';
 import { vision } from './vision.js';
 import { repeatViews, cameraPlan } from './timeline.js';
-import { frames, album, areaPhoto, plantFrame } from './survey.js';
+import { frames, album, areaPhoto, plantPhoto } from './survey.js';
 import { months, monthName, range, trialOptions, located, comparison } from './garden.js';
 import {
   D,
@@ -14,7 +14,6 @@ import {
   icon,
   link,
   rule,
-  picture,
   tabs,
   dimensions,
   size,
@@ -32,7 +31,6 @@ import {
   actionCheck,
   options,
 } from './ui.js';
-import { lawnPalette, lawnFlowerIcon } from './flowers.js';
 import { elevation } from './elevation.js';
 const guide = () => D.design.areas[S.area];
 
@@ -147,47 +145,7 @@ function chart(v) {
 }
 export const empty = (title, msg = '') =>
   `<div class="empty">${icon('Leaf', 22)}<p>${esc(title)}</p><small>${esc(msg)}</small></div>`;
-export function plantPhoto(p, bloom = false) {
-  const frame = plantFrame(p.id, bloom);
-  if (frame)
-    return `<img src="${esc(frame.path)}" alt="${esc(frame.title)} · Your garden" loading="lazy">`;
-  const id = photoKey(p.id);
-  if (
-    D.credits[id] &&
-    !(
-      bloom &&
-      [
-        'strawberry',
-        'raspberry',
-        'sweet-box',
-        'pear',
-        'tomatoes',
-        'cucumbers',
-        'climbing-beans',
-        'evergreen-huckleberry',
-        'basil',
-        'japanese-maple',
-        'grape',
-        'currant',
-        'dappled-willow',
-      ].includes(id)
-    )
-  )
-    return picture(id, p.name + ' reference');
-  return `<span class="placeholder" style="--tint:${colorInfo(p)[1]}">${lawnPalette[p.id] ? lawnFlowerIcon({ plant_id: p.id }) : icon('Flower2', 30)}</span>`;
-}
-export const photoKey = (id) =>
-  id === 'trailing-fuchsia'
-    ? 'hardy-fuchsias'
-    : D.credits[id]
-      ? id
-      : id.startsWith('crocus-')
-        ? id === 'crocus-jeanne-d-arc'
-          ? 'crocus-white'
-          : 'crocus'
-        : id === 'english-daisy'
-          ? 'daisy'
-          : id;
+export { plantPhoto, photoKey } from './survey.js';
 function insight(v) {
   if (S.area === 'Vegetable garden' || guide()?.focus === 'harvest')
     return 'Harvest windows cover ' + range(windowOf(v.harvest)) + '. ' + guide().review;

@@ -1,4 +1,4 @@
-import { gardenLibrary } from './reading.js';
+import { gardenLibrary, readingPreview } from './reading.js';
 import { isCareNote, established, fullyMapped, months, monthName, range, byId, plantedHere } from './garden.js';
 import {
   D,
@@ -7,10 +7,8 @@ import {
   now,
   monthOptions,
   areaName,
-  areas,
   esc,
   options,
-  rule,
   icon,
   calendarHead,
   track,
@@ -18,7 +16,7 @@ import {
   link,
   plant,
 } from './ui.js';
-import { plantFrame, frameLink } from './survey.js';
+import { plantFrame, frameLink, plantPhoto } from './survey.js';
 
 const kinds = { main: 'Main prune', light: 'Light trim', clean: 'Cleanup', check: 'Inspect first' };
 const kindLabel = (k) => `<span class="trim-label trim-${k}">${kinds[k]}</span>`;
@@ -100,18 +98,12 @@ function fieldTips() {
  <p><b>Stop early.</b> Use sharp, clean tools and eye protection. Clean tools between plants and disinfect between suspect cuts. Pause for active nests, severe frost, drought stress or signs of disease. Leave large limbs, overhead cuts and steep banks to professionals. Keep away from power lines.</p></details>`;
 }
 
-function feature(id, question, answer) {
-  const f = plantFrame(id, true);
-  return `<button class="trim-feature" data-guide="${id}">${f ? `<img src="${esc(f.path)}" alt="${esc(f.title)}">` : ''}
- <span><small>${esc(plant(id).name)}</small><strong>${question}</strong><span>${answer}</span></span>${icon('ArrowUpRight', 18)}</button>`;
-}
-
 function chart(rows) {
   const year = months.map((_, i) => rows.filter((r) => r.w.months.includes(i + 1)));
   const max = Math.max(1, ...year.map((rs) => rs.length));
   return `<div class="trim-chart">${year
     .map((rs, i) => {
-      const pressed = S.careMonth === i + 1;
+      const pressed = S.reviewMonth === i + 1;
       return `<button data-care-month="${i + 1}" aria-pressed="${pressed}" aria-label="${monthName(i + 1)} · ${rs.length} tasks"><strong>${rs.length}</strong><span>${Object.keys(
         kinds,
       )
@@ -126,21 +118,8 @@ function chart(rows) {
 
 const guideButton = (id, title) =>
   `<button class="text" data-guide="${id}">${esc(title)} ${icon('ArrowUpRight', 14)}</button>`;
-function row({ name, profiles, sites, w }) {
-  const first = profiles[0].p;
-  const recent = careNotes(profiles.map((x) => x.p.id)).find(
-    (n) =>
-      n.kind === 'Pruning' && (S.careArea === 'all' || n.area === S.careArea || n.area === 'all'),
-  );
-  return `<article class="trim-row"><div class="trim-identity">${kindLabel(w.kind)}<b>${range(w.months)}</b><h3>${esc(name)}</h3><small>${esc(sitesText(sites))}</small></div>
- <div><strong>${esc(w.title)}</strong><p>${esc(w.when)}</p>
- <p class="trim-limit"><b>How much</b> · ${esc(w.limit)}</p>
- ${recent ? `<p class="trim-previous">Last log · ${esc(plant(recent.plant).name)} · ${esc(areaName(recent.area))} · ${esc(recent.date)}${recent.specimen ? ' · ' + esc(recent.specimen) : ''}<br>${esc(recent.note)}</p>` : ''}
- ${profiles.length === 1 ? guideButton(first.id, 'How to prune & care') : `<details><summary>Care for ${profiles.length} plant profiles</summary>${profiles.map(({ p }) => guideButton(p.id, p.name)).join(' ')}</details>`}
- </div></article>`;
-}
-
 const careViews = [
+  ['all', 'ListChecks', 'All'],
   ['prune', 'Scissors', 'Pruning'],
   ['food', 'Sprout', 'Fertilizer'],
   ['mulch', 'Shovel', 'Mulch'],
@@ -148,38 +127,114 @@ const careViews = [
   ['library', 'BookOpen', 'Reading'],
 ];
 
+// Build each plant once. Month selection applies separately to each kind of care.
+function carePlants(rows, pane, month) {
+  const entries = new Map();
+  for (const { guide, profiles, w } of rows) {
+    for (const { p, sites } of profiles) {
+      if (!entries.has(p.id)) {
+        const food = D.care.feeding.find(f => f.id === guide.feed);
+        const mulch = D.care.mulching.find(m => m.id === guide.mulch);
+        entries.set(p.id, {
+          p, sites, cuts: [],
+          food: (pane === 'all' || pane === 'food') && (!month || food.month === month) && food,
+          mulch: (pane === 'all' || pane === 'mulch') && (!month || mulch.months.includes(month)) && mulch,
+        });
+      }
+      if ((pane === 'all' || pane === 'prune') && (!month || w.months.includes(month)))
+        entries.get(p.id).cuts.push(w);
+    }
+  }
+  return D.care.guides.flatMap(g => g.plants.map(id => entries.get(id)))
+    .filter(e => e && (e.cuts.length || e.food || e.mulch));
+}
+
+function cutTimes(p, cuts) {
+  const recent = careNotes([p.id]).find(n => n.kind === 'Pruning' &&
+    (S.reviewArea === 'all' || n.area === S.reviewArea || n.area === 'all'));
+  return `<details class="care-task" data-keep="cut-${p.id}">
+    <summary>${icon('Scissors', 15)}<span>Pruning</span><span>${cuts.map(w =>
+      `<span><b>${range(w.months)}</b> · ${esc(w.title)}</span>`).join('')}</span>${icon('ChevronRight', 15)}</summary>
+    <div>${cuts.map(w => `<p>${kindLabel(w.kind)} · ${range(w.months)}</p>
+      <p>${esc(w.when)} ${esc(w.how)}</p><p><b>Limit</b> · ${esc(w.limit)}</p>`).join('')}
+      ${recent ? `<small>Last cut · ${esc(recent.date)} · ${esc(recent.specimen || areaName(recent.area))} · ${esc(recent.note)}</small>` : ''}
+      ${guideButton(p.id, 'Pruning guide & reminders')}
+    </div></details>`;
+}
+
+function soilTask(p, item, feed) {
+  const type = feed ? 'food' : 'mulch';
+  const material = D.care.materials[item.materialId];
+  const shop = D.care.shops[material.shop];
+  const year = S.reviewYear || S.year;
+  const reviewed = feed && reviewDone(year, p.id);
+  const cue = feed ? (shop ? material.name : item.summary) : item.material;
+  const date = feed && item.remind ? monthName(item.month) + ' if needed' : feed ? feedWindow(item) : mulchWindow(item);
+  return `<details class="care-task" data-keep="${type}-${p.id}">
+    <summary>${icon(feed ? 'Sprout' : 'Shovel', 15)}<span>${feed ? 'Fertilizer' : 'Mulch'}</span>
+      <span><b>${date}</b> · ${esc(cue)}
+        ${shop ? `<span class="care-store">${external(shop.url, (feed ? 'Ask ' : '') + shop.name)}</span>` : ''}
+        ${!feed && !shop && item.months.length ? `<small>${esc(material.name)}</small>` : ''}
+        ${reviewed ? `<small>Reviewed for ${year}</small>` : ''}
+      </span>${icon('ChevronRight', 15)}</summary>
+    <div>${soilAdvice(item, feed)}${careActions(p.id, S.reviewArea, feed)}</div>
+  </details>`;
+}
+
+function carePlant({ p, sites, cuts, food, mulch }) {
+  return `<article class="care-plant${S.carePane === 'all' ? '' : ' single-care'}" data-care-plant="${p.id}">
+    <button class="care-name" data-guide="${p.id}">
+      ${plantPhoto(p)}
+      <span><strong>${esc(p.name)}</strong><small>${esc(sitesText(sites))}</small></span>${icon('ChevronRight', 18)}
+    </button>
+    ${cuts.length ? cutTimes(p, cuts) : ''}
+    ${food ? soilTask(p, food, true) : ''}
+    ${mulch ? soilTask(p, mulch, false) : ''}
+  </article>`;
+}
+
+function careExtras(month) {
+  const dates = month ? [month] : months.map((_,i) => i+1);
+  return `<section class="care-extras">
+    <h2>Seasonal care</h2>${seasonal(month)}
+    <h2>Reading</h2>${dates.map(readingPreview).join('')}
+  </section>`;
+}
+
 export function gardenCare() {
+  const { carePane: pane, reviewMonth: month, reviewArea: area, careSearch: query } = S;
   const header = `<section class="pruning"><h1>Garden care</h1>
     <div class="care-views" role="group" aria-label="Garden care view">
       ${careViews.map(([key, symbol, name]) =>
-        `<button data-care-view="${key}" aria-pressed="${S.carePane === key}">${icon(symbol, 20)}${name}</button>`).join('')}
+        `<button data-care-view="${key}" aria-pressed="${pane === key}">${icon(symbol, 20)}${name}</button>`).join('')}
     </div>`;
-  if (S.carePane === 'library') return header + gardenLibrary() + '</section>';
-  if (S.carePane !== 'prune') return header + carePane() + '</section>';
-  const base = careRows(D, {
-    area: S.careArea,
-    kind: S.careKind,
-    group: S.careGroup,
-    search: S.careSearch,
-  });
-  const shown = base.filter((r) => !S.careMonth || r.w.months.includes(S.careMonth));
-  const filtered =
-    S.careGroup !== 'all' || S.careKind !== 'all' || S.careArea !== 'all' || S.careSearch;
+  if (pane === 'library') return header + gardenLibrary() + '</section>';
+  const picker = `<select aria-label="Care month" id="reviewMonth">${monthOptions(month)}</select>`;
+  if (pane === 'season') return header + picker + seasonal(month) + '</section>';
+  const rows = careRows(D, { area, search: query });
+  const plants = carePlants(rows, pane, month);
+  const extras = pane === 'all' && !query.trim() && area === 'all';
   return `${header}
- <div class="trim-filters"><input type="search" id="careSearch" aria-label="Find plant" placeholder="Find a plant" value="${esc(S.careSearch)}">
- <select id="careArea" aria-label="Pruning area">${areas(S.careArea, true)}</select>
- <select id="careKind" aria-label="Type of work">${options([['all', 'All work'], ...Object.entries(kinds)], S.careKind)}</select>
- <button class="text" data-clear-pruning>Reset</button></div>
- ${collection(base)}<div class="trim-year"><div class="bar"><h2>Seasonal schedule</h2><div class="trim-shortcuts"><button data-care-month="0" aria-pressed="${S.careMonth === 0}">All year</button><button data-care-month="${now().month}" aria-pressed="${S.careMonth === now().month}">This month</button></div></div>
- ${chart(base)}
- <div class="trim-legend">${Object.keys(kinds).map(kindLabel).join('')}</div></div>
- <p class="muted">Select a month to see what to check. Each bar counts tasks in season. Do a main prune once within its window, only if needed.</p>
- ${fieldTips()}
- ${!filtered ? `<div class="trim-features">${feature('hydrangea', 'Cut it way back?', 'Keep live stems until you know the type.')}${feature('english-shrub-roses', 'Shape or deadhead?', 'When to cut the 13 roses by the wall.')}</div>` : ''}
- <div aria-live="polite">${rule(S.careMonth ? monthName(S.careMonth) : 'All year', `<span class="count">${shown.length} ${shown.length === 1 ? 'task' : 'tasks'}</span>`)}</div>
- ${shown.length ? shown.map(row).join('') : `<div class="empty"><h3>No scheduled work for this selection</h3><p>${base.length ? 'Leave healthy growth alone. You can still check care instructions for the rest of the year.' : 'Only identified inventory profiles have care guides. Try another area or search.'}</p>${base.length ? '<button class="outline" data-care-month="0">Show all months</button>' : '<button class="outline" data-clear-pruning>Clear filters</button>'}</div>`}
- <button class="inline" data-page="Plant Encyclopedia">Explore the encyclopedia →</button></section>`;
+    <div class="care-tools">
+      <label>${icon('Search', 17)}<input type="search" id="careSearch" aria-label="Find a plant" placeholder="Find a plant" value="${esc(query)}"></label>
+      ${picker}
+    </div>
+    ${area !== 'all' ? `<button class="care-context" data-clear-area aria-label="Clear area · ${esc(areaName(area))}">${esc(areaName(area))} ${icon('X',14)}</button>` : ''}
+    ${pane === 'prune' ? `<details class="care-calendar" data-keep="prune-chart">
+      <summary>Pruning calendar</summary>${chart(rows)}
+      <div class="trim-legend">${Object.keys(kinds).map(kindLabel).join('')}</div>
+      <p>Pick a month to see the work in season. Make a main cut once within its window, only if needed.</p>
+      ${fieldTips()}</details>` : ''}
+    ${pane === 'food' ? feedingHelp() : ''}
+    ${pane === 'mulch' ? '<p class="care-tip">Depths include existing mulch. Top up only where it’s thin.</p>' : ''}
+    ${extras ? `<details class="care-calendar" data-keep="extras-${month}" ${!plants.length ? 'open' : ''}>
+      <summary>Seasonal care &amp; reading${month ? ' · '+monthName(month) : ''}</summary>${careExtras(month)}</details>` : ''}
+    ${plants.length ? plants.map(carePlant).join('') : `<div class="empty">
+      <h3>${month ? 'No plant care scheduled this month' : 'No matching plants'}</h3>
+      <button class="text" data-clear-care>${month ? 'Show all year' : 'Clear search and area'}</button></div>`}
+  </section>`;
 }
+
 
 // One completion covers a full seasonal window, including both months of a rose prune.
 const reminderKey = (g, w) => 'care-remind-' + g.plants[0] + '-' + w.kind;
@@ -221,33 +276,6 @@ export function pruningCalendar(month, area) {
      : '<p class="empty">No pruning window here for this selection.</p>'
  }`;
 }
-function plantIndex(rows) {
-  const entries = new Map(rows.flatMap(({ profiles }) => profiles.map(({ p }) => [p.id, p])));
-  if (!entries.size) return '';
-  return `<div class="trim-index">${[...entries.values()]
-    .sort((a, b) => a.name.localeCompare(b.name))
-    .map((p) => guideButton(p.id, p.name))
-    .join('')}</div>`;
-}
-function collection(rows) {
-  const labels = {
-    all: 'All plants',
-    fruit: 'Fruit & berries',
-    woody: 'Trees & shrubs',
-    soft: 'Herbs, bulbs & more',
-  };
-  const fruit = S.careGroup === 'fruit',
-    trees = S.careGroup === 'woody';
-  return `<div class="trim-groups">${Object.entries(labels)
-    .map(
-      ([key, label]) =>
-        `<button data-care-group="${key}" aria-pressed="${S.careGroup === key}">${label}</button>`,
-    )
-    .join('')}</div>
- ${fruit ? `<p>About ${D.care.fruit_estimate} fruit plants across the garden, by your estimate. Individual counts and some locations are still open. Check each graft, cane or vine before cutting.</p>` : ''}
- ${trees ? '<p>Ornamental trees and shrubs include your pink dogwood, Japanese maples and camellias. Fruit trees have their own filter.</p>' : ''}
- ${S.careSearch || S.careGroup !== 'all' ? plantIndex(rows) : ''}`;
-}
 // Show the cut relative to the buds, with the retained stem below the dashed line.
 function cutDiagram(rose) {
   const bud = `<path d="M99 103Q74 92 78 74Q98 77 99 103" fill="#527a47"/>`;
@@ -287,7 +315,7 @@ export function careGuide(id) {
     records = careNotes([id]);
   const sites = locations(D, id);
   const current = sites.length > 0;
-  const area = S.page === 'Calendar' ? S.calendarArea : S.page === 'Care' ? (S.carePane === 'prune' ? S.careArea : S.reviewArea) : 'all';
+  const area = S.page === 'Calendar' ? S.calendarArea : S.page === 'Care' ? S.reviewArea : 'all';
   const chosen =
     sites.find((s) => s.area === area)?.area || (sites.length === 1 ? sites[0].area : 'all');
   return `<div class="care-guide" data-care-id="${esc(id)}">
@@ -458,9 +486,14 @@ function soilDates(g) {
   const m = D.care.mulching.find(m => m.id === g.mulch);
   return `<p class="soil-dates"><b>Fertilizer</b> · ${feedWindow(f)}<br><b>Mulch</b> · ${mulchWindow(m)}</p>`;
 }
-function instructions(item) {
+function soilAdvice(item, feed) {
+  const material = D.care.materials[item.materialId];
+  const shop = D.care.shops[material.shop];
   const source = D.care.sources[item.source];
-  return `<p><b>When</b> · ${esc(item.when)}</p>
+  const product = material.url ? external(material.url, material.name) : esc(material.name);
+  return `<p><b>What to use</b> · ${esc(feed ? item.food : item.material)}${!feed && item.months.length ? ' Count existing mulch toward this depth.' : ''}</p>
+    <div class="supply-note">${shop ? `<b>${feed ? 'If needed' : 'Where to get it'}</b> · ${product} · ${external(shop.url,shop.name)}<small>${esc(shop.note)}${feed ? ' Match nutrients to your soil test and follow the label.' : ''}</small>` : product}</div>
+    <p><b>When</b> · ${esc(item.when)}</p>
     <p><b>When to skip</b> · ${esc(item.skip)}</p>${external(source.url, source.label)}`;
 }
 function careActions(id, area, feed) {
@@ -478,56 +511,22 @@ function plantSoilCare(g, id, area) {
   const mulch = D.care.mulching.find(m => m.id === g.mulch);
   return `<div class="plant-soil">
     <details><summary>${icon('Sprout',16)} Fertilizer · ${feedWindow(food)}</summary>
-      <p>${esc(food.food)}</p>${instructions(food)}
+      ${soilAdvice(food, true)}
       ${area ? `<small>Check after reviewing all plants in this profile, even if you skipped feeding.</small>${careActions(id, area, true)}` : ''}
     </details>
     <details><summary>${icon('Shovel',16)} Mulch · ${mulchWindow(mulch)}</summary>
-      <p>${esc(mulch.material)}${mulch.months.length ? ' Count any mulch already there.' : ''}</p>${instructions(mulch)}
+      ${soilAdvice(mulch, false)}
       ${area ? careActions(id, area, false) : ''}
     </details>
   </div>`;
 }
 
-function soilSchedule(feed) {
-  const { reviewMonth: month, reviewArea: area, careSearch: query } = S;
-  const rows = (feed ? feedingRows : mulchRows)(D, area, month, query);
+function feedingHelp() {
   const year = S.reviewYear || S.year;
-  const yearOptions = [...new Set([now().year - 1, now().year, now().year + 1, year])].sort();
-  const help = feed
-    ? `<b>Check once a year. Fertilize only if needed.</b>
-       <details><summary>How to decide</summary>
-         <p>Check last season’s growth, soil tests and anything already added, including compost. Use the label rate on moist soil. Avoid stressed plants and heavy rain.</p>
-         <p>If a product needs split doses, divide the seasonal amount as directed. Never combine doses. Mark a plant reviewed after checking all its locations, even if you skip feeding.</p>
-       </details>`
-    : `<b>Measure what’s already there.</b>
-       <p>Depths include existing mulch. Top up bare spots on moist, drained soil. Spring and fall are alternative windows.</p>`;
-  return `<div class="soil-filters">
-    <input type="search" id="careSearch" aria-label="Find plant" placeholder="Find a plant" value="${esc(query)}">
-    <select aria-label="Care month" id="reviewMonth">${monthOptions(month)}</select>
-    <select aria-label="Care area" id="reviewArea">${areas(area, true)}</select>
-    ${feed ? `<select aria-label="Review year" id="reviewYear">${options(yearOptions.map(y => [y, y]), year)}</select>` : ''}
-  </div>
-  <div class="soil-help">${help}</div>
-  ${rows.length ? rows.map(item => {
-    const reviewed = feed && item.plants.filter(id => reviewDone(year, id)).length;
-    return `<details class="soil-row" data-keep="${S.carePane}-${item.id}" ${rows.length === 1 ? 'open' : ''}>
-      <summary>
-        <span class="soil-date">${feed ? feedWindow(item) : mulchWindow(item)}</span>
-        <span><b>${esc(item.title)}</b><span>${esc(feed ? item.summary : item.material)}</span>
-          ${reviewed ? `<small>${reviewed} of ${item.plants.length} reviewed for ${year}</small>` : ''}</span>
-        ${icon('ChevronRight',17)}
-      </summary>
-      <div>${feed ? `<p><b>What to use</b> · ${esc(item.food)}</p>` : ''}
-        ${instructions(item)}
-        ${item.plants.map(id => careActions(id, area, feed)).join('')}
-      </div>
-    </details>`;
-  }).join('') : `<div class="empty"><h3>${month ? 'No scheduled check this month' : 'No matching plants'}</h3>
-    <button class="text" data-review="${S.carePane}" data-period="0" ${month ? `data-review-area="${esc(area)}"` : 'data-reset-care'}>${month ? 'Show all year' : 'Clear filters'}</button></div>`}`;
-}
-function carePane() {
-  if (S.carePane !== 'season') return soilSchedule(S.carePane === 'food');
-  return `<div class="controls"><select aria-label="Care month" id="reviewMonth">${monthOptions(S.reviewMonth)}</select>
-    <button class="outline" data-review="season" data-period="0">Show all year</button></div>
-    ${seasonal(S.reviewMonth)}`;
+  const years = [...new Set([now().year - 1, now().year, now().year + 1, year])].sort();
+  return `<details class="care-calendar" data-keep="feeding-help"><summary>Annual check · ${year} · Fertilize only if needed</summary>
+    <p>Check last season’s growth, soil tests and what you already added, including compost. Use the label rate on moist soil. Avoid stressed plants and heavy rain.</p>
+    <p>If the label calls for split doses, divide the seasonal amount as directed. Mark a plant reviewed after checking all its locations, even if you skip feeding.</p>
+    <label>Review year <select id="reviewYear">${options(years.map(y => [y, y]), year)}</select></label>
+  </details>`;
 }

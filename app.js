@@ -567,12 +567,7 @@ document.addEventListener('click', async (e) => {
   }
   if (d.careView) {
     if (d.careView === S.carePane) return;
-    if (S.carePane === 'prune') {
-      S.reviewArea = S.careArea;
-      S.reviewMonth = 0;
-    }
-    if (d.careView === 'prune') S.careArea = S.reviewArea;
-    if (d.careView === 'library') S.readingMonth = S.month;
+    if (d.careView === 'library') S.readingMonth = S.reviewMonth || S.month;
     S.carePane = d.careView;
     render();
     main.querySelector(`[data-care-view="${S.carePane}"]`)?.focus({ preventScroll: true });
@@ -586,17 +581,18 @@ document.addEventListener('click', async (e) => {
     } else if (d.review !== 'prune') {
       S.reviewMonth = Number(d.period ?? S.month);
       S.reviewArea = d.reviewArea || 'all';
-      if (S.page !== 'Care' || d.resetCare !== undefined) S.careSearch = '';
+      S.careSearch = '';
     }
-    if (S.page !== 'Care') return go('Care');
-    render();
-    main.querySelector(`[data-care-view="${S.carePane}"]`)?.focus({ preventScroll: true });
-    return;
+    return go('Care');
   }
-  if (d.careGroup) {
-    S.careGroup = d.careGroup;
+  if (d.clearArea !== undefined || d.clearCare !== undefined) {
+    if (d.clearCare !== undefined && S.reviewMonth) S.reviewMonth = 0;
+    else {
+      S.reviewArea = 'all';
+      if (d.clearCare !== undefined) S.careSearch = '';
+    }
     render();
-    main.querySelector('[data-care-group="' + S.careGroup + '"]').focus({ preventScroll: true });
+    $('#careSearch')?.focus({ preventScroll: true });
     return;
   }
   if (d.guide) {
@@ -605,23 +601,14 @@ document.addEventListener('click', async (e) => {
     return modal(careGuide(d.guide));
   }
   if (d.careMonth !== undefined) {
-    S.careMonth = Number(d.careMonth);
+    S.reviewMonth = Number(d.careMonth);
     render();
-    const selector = S.careMonth ? '.trim-chart ' : '.trim-shortcuts ';
-    main
-      .querySelector(selector + '[data-care-month="' + S.careMonth + '"]')
-      ?.focus({ preventScroll: true });
+    main.querySelector(`[data-care-month="${S.reviewMonth}"]`)?.focus({ preventScroll: true });
     return;
   }
-  if (d.pruning || d.clearPruning !== undefined) {
-    if (S.page !== 'Care') S.reviewYear = S.year;
-    S.carePane = 'prune';
-    S.careMonth = Number(d.period ?? now().month);
-    S.careArea = d.pruning || 'all';
-    S.careKind = 'all';
-    S.careGroup = 'all';
-    S.careSearch = '';
-    if (dialog.open) dialog.close();
+  if (d.pruning) {
+    Object.assign(S, { carePane: 'prune', reviewYear: S.year, reviewMonth: Number(d.period ?? now().month),
+      reviewArea: d.pruning, careSearch: '' });
     return go('Care');
   }
   if (d.buyYear) {
@@ -654,8 +641,7 @@ document.addEventListener('click', async (e) => {
     }
     if (d.page === 'Analysis') return area(S.area);
     if (d.page === 'Care') {
-      S.carePane = 'prune';
-      S.careMonth = S.month;
+      Object.assign(S, { carePane:'all', reviewMonth:0, reviewYear:S.year, reviewArea:'all', careSearch:'' });
     }
     if (d.page === 'Shopping List') Object.assign(S, {
       shop: 'buying', buyPane: 'guides', buyTiming: 'buy', buySource: 'all', buyZone: 'all',
@@ -1023,8 +1009,6 @@ document.addEventListener('change', async (e) => {
       'buyZone',
       'calendarYear',
       'calendarMonth',
-      'careArea',
-      'careKind',
       'nurseryArea',
       'reviewMonth',
       'reviewArea',

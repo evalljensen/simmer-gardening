@@ -2318,112 +2318,6 @@ dialog h2 {
 .pruning h1 {
   margin-top: 5px;
 }
-.trim-features {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-.trim-feature {
-  display: flex;
-  position: relative;
-  align-items: center;
-  text-align: left;
-  overflow: hidden;
-  isolation: isolate;
-  min-height: 148px;
-  padding: 18px 23px;
-  color: white;
-  border-radius: 15px;
-  background: #194635;
-}
-.trim-feature img,
-.trim-feature:after {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -2;
-  transition: transform 0.2s ease-out;
-}
-.trim-feature:hover img {
-  transform: scale(1.025);
-}
-.trim-feature:after {
-  content: '';
-  z-index: -1;
-  background: linear-gradient(90deg, #102a22f5 0%, #0f281ebd 56%, #132b253d);
-}
-.trim-feature > span {
-  max-width: 85%;
-}
-.trim-feature small {
-  font-size: 11px;
-  letter-spacing: 0.09em;
-  color: #eff9e9;
-  text-transform: uppercase;
-  font-weight: 600;
-}
-.trim-feature strong {
-  display: block;
-  font:
-    400 clamp(23px, 2.3vw, 33px)/1.1 Georgia,
-    serif;
-  letter-spacing: -0.023em;
-  margin: 10px 0 6px;
-}
-.trim-feature .icon {
-  position: absolute;
-  right: 14px;
-  top: 14px;
-  background: #183228a3;
-  border-radius: 30px;
-  width: 28px;
-  height: 28px;
-  padding: 5px;
-}
-.trim-filters {
-  display: grid;
-  grid-template-columns: minmax(150px, 1fr) minmax(130px, auto) auto auto;
-  gap: 10px;
-  margin: 22px 0 15px;
-}
-.trim-filters > input,
-.trim-filters > select {
-  min-width: 0;
-  width: 100%;
-}
-.trim-filters .text {
-  padding-inline: 5px;
-}
-.trim-year {
-  padding: 18px 22px;
-  background: #f6f7f1;
-  border: 1px solid #e4e9de;
-  border-radius: 14px;
-}
-.trim-year .bar {
-  margin-bottom: 12px;
-}
-.trim-year h2 {
-  font-size: 18px;
-}
-.trim-shortcuts {
-  display: flex;
-  gap: 4px;
-  font-size: 13px;
-}
-.trim-shortcuts button {
-  padding: 6px 10px;
-  border-radius: 9px;
-  color: var(--green);
-}
-.trim-shortcuts button[aria-pressed='true'] {
-  background: #dce9da;
-  font-weight: 600;
-}
-.trim-shortcuts button:hover {
-  text-decoration: underline;
-}
 .trim-chart {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -2503,37 +2397,7 @@ dialog h2 {
   border-bottom: 1px solid var(--rule);
   color: var(--green);
 }
-.trim-basics p,
-.care-guide p,
-.trim-row p {
-  margin: 7px 0;
-}
-.trim-row {
-  display: grid;
-  grid-template-columns: minmax(180px, 0.42fr) 1fr;
-  column-gap: 24px;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--rule);
-}
-.trim-row strong {
-  font-size: 16px;
-}
-.trim-identity > b {
-  margin-left: 10px;
-  font-size: 12px;
-  color: var(--muted);
-}
-.trim-identity h3 {
-  font-size: 21px;
-  letter-spacing: -0.03em;
-  margin: 9px 0 6px;
-}
-.trim-row details button {
-  display: block;
-}
-.trim-row .text {
-  padding: 4px 0;
-}
+.trim-basics p, .care-guide p { margin: 7px 0; }
 .trim-limit {
   padding-left: 12px;
   border-left: 3px solid #c0cfa8;
@@ -2640,92 +2504,7 @@ dialog h2 {
   gap: 8px;
   margin-top: 18px;
 }
-@media (max-width: 900px) {
-  .trim-feature {
-    padding: 15px;
-    min-height: 135px;
-    font-size: 13px;
-  }
-  .trim-feature small {
-    font-size: 10px;
-  }
-  .trim-feature .icon {
-    width: 22px;
-    height: 22px;
-    top: 9px;
-    right: 9px;
-  }
-}
 @media (max-width: 720px) {
-  .pruning > .bar {
-    margin: 10px 0 14px;
-  }
-  .pruning > .bar > .outline {
-    font-size: 12px;
-    padding: 5px 8px;
-    min-height: 34px;
-  }
-  .pruning h1 {
-    font-size: 25px;
-  }
-  .trim-features {
-    gap: 8px;
-  }
-  .trim-feature {
-    padding: 13px;
-    min-height: 158px;
-    align-items: flex-end;
-    border-radius: 12px;
-    font-size: 12px;
-    line-height: 1.32;
-  }
-  .trim-feature strong {
-    font-size: 21px;
-    margin: 5px 0;
-  }
-  .trim-feature small {
-    font-size: 9px;
-    letter-spacing: 0.04em;
-  }
-  .trim-feature > span {
-    max-width: 100%;
-  }
-  .trim-feature:after {
-    background: linear-gradient(0deg, #0c261df7, #0c251fc7 64%, #0b281517);
-  }
-  .trim-filters {
-    margin: 14px 0;
-    grid-template-columns: 1.4fr 1fr auto;
-    gap: 7px;
-  }
-  .trim-filters > input {
-    grid-column: 1/3;
-    grid-row: 1;
-    font-size: 16px;
-  }
-  .trim-filters > select {
-    padding-inline: 7px;
-    font-size: 13px;
-  }
-  .trim-filters > select:last-of-type {
-    grid-column: 2/4;
-  }
-  .trim-filters .text {
-    grid-column: 3;
-    grid-row: 1;
-  }
-  .trim-year {
-    padding: 12px 9px;
-  }
-  .trim-year h2 {
-    font-size: 15px;
-  }
-  .trim-shortcuts {
-    font-size: 12px;
-  }
-  .trim-shortcuts button {
-    padding: 6px;
-  }
   .trim-chart {
     gap: 1px;
   }
@@ -2740,57 +2519,17 @@ dialog h2 {
     grid-template-columns: repeat(2, auto);
     margin-top: 10px;
   }
-  .trim-row {
-    grid-template-columns: 1fr;
-    row-gap: 12px;
-    padding: 17px 0;
-  }
-  .trim-identity h3 {
-    margin: 6px 0 1px;
-  }
-  .trim-row .text {
-    min-height: 36px;
-  }
   dialog:has(.care-guide) {
     padding: 22px;
   }
 }
 
-.trim-groups,
-.trim-index,
 .trim-general,
 .trim-general > div {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 6px 9px;
-}
-.trim-groups,
-.trim-index {
-  margin: 12px 0 17px;
-}
-.trim-groups button {
-  border: 1px solid var(--rule);
-  padding: 9px 16px;
-  line-height: 1.2;
-  border-radius: 24px;
-  font-size: 14px;
-  color: var(--green);
-}
-.trim-groups button:hover {
-  background: #e7ecde;
-}
-.trim-groups button[aria-pressed='true'] {
-  background: var(--green);
-  color: white;
-  border-color: var(--green);
-}
-.trim-index {
-  gap: 2px 16px;
-}
-.trim-index .text {
-  font-size: 14px;
-  min-height: 36px;
 }
 .trim-general > div:has(input:checked) button {
   color: var(--muted);
@@ -2836,16 +2575,6 @@ dialog h2 {
 .trim-preview > h3 { margin-top: 10px; }
 .trim-preview > button + button { margin-left: 12px; }
 @media (max-width: 720px) {
-  .trim-groups {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 6px;
-  }
-  .trim-groups button {
-    font-size: 13px;
-    padding: 8px 4px;
-    min-height: 37px;
-  }
   .trim-general {
     margin: 15px 0;
   }
@@ -2882,9 +2611,6 @@ dialog h2 {
   overflow-wrap: anywhere;
 }
 @media (max-width: 720px) {
-  .trim-groups button {
-    text-align: center;
-  }
   .tabs:has([data-calendar]) {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -3951,7 +3677,7 @@ nav small { font-weight: 400; color: var(--text); }
   min-height: 42px; padding-inline: 8px; font-weight: 450; font-size: 14px; text-overflow: ellipsis; }
 .plan-summary { margin-block: 8px 14px; color: var(--text); font-size: 13px; }
 .plan-summary label { display: flex; gap: 7px; align-items: center; min-height: 38px; }
-.pruning .trim-filters { margin-top: 0; }
+
 @media (max-width: 680px) {
   :root.secondary-page { --mast: 56px; }
   .secondary-page .mast-inner { grid-template-rows: 56px; }
@@ -4230,10 +3956,10 @@ nav small { font-weight: 400; color: var(--text); }
 .brand:has(.garden-name) { min-width: 0; max-width: 320px; }
 .first-atlas [hidden] { display:none; }
 
-/* Keep the five care views visible together, including on narrow phones. */
+/* Keep the care views visible together, including on narrow phones. */
 .care-views {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 4px;
   padding: 4px;
   margin: 15px 0 20px;
@@ -4257,56 +3983,89 @@ nav small { font-weight: 400; color: var(--text); }
 }
 .care-links { display: flex; gap: 4px 20px; flex-wrap: wrap; }
 .care-links button { min-height: 40px; }
-.soil-filters { display: flex; gap: 8px; }
-.soil-filters input, .soil-filters #reviewArea { flex: 1; min-width: 0; }
-.soil-filters select { text-overflow: ellipsis; }
-.soil-help, .plant-soil {
+.plant-soil {
   background: var(--wash);
   color: #284e3c;
   padding: 13px 16px;
   margin: 16px 0 6px;
   border-radius: 12px;
 }
-.soil-help p { margin: 3px 0 0; }
-.soil-help summary { margin-top: 4px; font-weight: 500; }
-.soil-row { border-bottom: 1px solid var(--rule); }
-.soil-row > summary {
-  display: grid;
-  grid-template-columns: 175px minmax(0, 1fr) auto;
-  gap: 4px 14px;
-  padding: 17px 0;
-  align-items: center;
-  color: var(--text);
-  font-weight: 400;
-  list-style: none;
-}
-.soil-row > summary::-webkit-details-marker { display: none; }
-.soil-row > summary b { display: block; color: var(--ink); font-size: 15px; line-height: 1.3; margin-bottom: 3px; }
-.soil-date { color: var(--green); font-size: 13px; font-weight: 600; }
-.soil-row > summary .icon { color: var(--green); }
-.soil-row[open] > summary .icon { transform: rotate(90deg); }
-.soil-row > div { margin: -6px 28px 15px 189px; }
-.soil-row a, .plant-soil a { display: inline-block; margin: 4px 0 12px; }
+.plant-soil a { display: inline-block; margin: 4px 0 12px; }
 .plant-soil { padding-block: 3px; margin: 12px 0 18px; }
 .plant-soil details + details { border-top: 1px solid #d8e2d6; }
 .plant-soil summary { padding-block: 12px; }
 .plant-soil summary .icon { vertical-align: middle; margin: 0 3px; }
 .soil-dates { background: var(--wash); padding: 9px 12px; border-radius: 8px; }
-@media (max-width: 720px) {
-  .care-views { gap: 1px; margin-block: 12px 16px; }
-  .care-views button { flex-direction: column; gap: 4px; min-height: 57px; font-size: clamp(11px, 3.1vw, 13px); }
-  .soil-filters { flex-wrap: wrap; gap: 7px; }
-  .soil-filters input { flex: 1 1 100%; font-size: 16px; }
-  .soil-filters select { padding-inline: 5px; font-size: 13px; min-height: 41px; }
-  .soil-row > summary { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; padding: 14px 0; }
-  .soil-row > summary .icon { grid-row: 1/3; grid-column: 2; }
-  .soil-row > div { margin: -5px 0 15px; }
-  .soil-help { padding: 12px; }
+.secondary-page main .pruning > h1 { font-size: 21px; }
+.care-tools { display: flex; gap: 9px; }
+.care-tools label { position: relative; min-width: 0; flex: 1; }
+.care-tools .icon { position: absolute; top: 50%; left: 12px; transform: translateY(-50%); color: var(--muted); }
+.care-tools input[type=search] { width: 100%; padding-left: 37px; }
+.care-tools :is(input, select) { min-height: 42px; }
+.care-tools select { color: var(--green); font-weight: 550; }
+.care-context { display: flex; gap: 8px; align-items: center; color: var(--green); background: var(--wash); padding: 7px 10px; border-radius: 8px; margin-top: 9px; }
+.care-calendar { margin: 9px 0 0; color: var(--text); }
+.care-calendar > summary { color: var(--green); padding-block: 9px; font-weight: 550; }
+.care-calendar[open] { margin-bottom: 18px; }
+.care-tip { font-size: 13px; margin-block: 14px; }
+.care-extras .reading-preview { margin-top: 8px; }
+.care-extras h2 { margin-top: 16px; }
+.care-plant { padding: 17px 0 12px; border-bottom: 1px solid #d6ded8; }
+.care-name {
+  display: grid;
+  width: 100%;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 7px;
 }
-@media (max-width: 365px) {
-  .soil-filters { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
-  .soil-filters #reviewYear { grid-area: 1/2; }
-  .soil-filters #reviewMonth { grid-area: 2/2; }
-  .soil-filters #reviewArea { grid-area: 2/1; }
-  .soil-filters:not(:has(#reviewYear)) input { grid-column: span 2; }
+.care-name img, .care-name .placeholder { display: grid; place-items: center; width: 59px; height: 59px; border-radius: 12px; aspect-ratio: 1; }
+.care-name strong { display: block; font-size: 24px; font-weight: 600; line-height: 1.13; letter-spacing: -.035em; }
+.care-name small { font-size: 13px; margin-top: 4px; }
+.care-name:hover strong, .care-name > .icon { color: var(--green); }
+.care-task > summary {
+  display: grid; grid-template-columns: 16px 78px minmax(0,1fr) 16px;
+  align-items: baseline; gap: 8px; padding-block: 11px;
+  min-height: 43px; color: var(--text); font-weight: 400;
+  list-style: none; line-height: 1.45;
+}
+.single-care .care-task > summary { grid-template-columns: minmax(0,1fr) 16px; }
+.single-care .care-task > summary > :is(.icon:first-child, span:first-of-type) { display: none; }
+.care-task > summary::-webkit-details-marker { display: none; }
+.care-task > summary > .icon { align-self: start; margin-top: 2px; color: var(--green); }
+.care-task > summary > span:first-of-type { color: var(--ink); font-weight: 550; }
+.care-task > summary > span, .supply-note { text-wrap: pretty; }
+.care-task > summary > span > span { display: block; }
+.care-task > summary b { color: #35453b; font-weight: 550; }
+.care-task[open] > summary > .icon:last-child { transform: rotate(90deg); }
+.care-task + .care-task { border-top: 1px solid #edf0ed; }
+.care-task > div { border-radius: 12px; background: var(--wash); padding: 10px 15px; margin-bottom: 10px; }
+.care-task > div > a { display: inline-block; padding-block: 9px; }
+.care-task > div > button { min-height: 40px; }
+.care-store a { display: inline-block; padding-top: 3px; font-size: 13px; }
+.supply-note { background: white; padding: 10px 13px; border-radius: 8px; }
+.supply-note small { margin-top: 5px; }
+.plant-soil .supply-note a { margin: 0; }
+@media (min-width: 850px) {
+  .care-plant { display: grid; grid-template-columns: minmax(240px, 33%) 1fr; gap: 0 32px; }
+  .care-name { grid-row: 1 / span 3; align-self: start; }
+  .care-name img, .care-name .placeholder { width: 70px; height: 70px; }
+  .care-task { grid-column: 2; }
+}
+@media (max-width: 760px) {
+  .care-views { gap: 1px; margin-block: 12px 15px; grid-template-columns: .77fr 1fr 1.15fr .91fr 1.12fr 1.06fr; }
+  .care-views button { flex-direction: column; gap: 4px; min-height: 56px; font-size: clamp(11px, 3vw, 13px); }
+  .care-tools input { font-size: 16px; }
+  .care-tools select { padding-inline: 8px; }
+  .care-name strong { font-size: 22px; }
+  .single-care .care-task > summary { padding-block: 6px; }
+  .care-name img, .care-name .placeholder { width: 51px; height: 51px; }
+  .care-plant { padding-top: 15px; }
+  .care-task > summary { grid-template-columns: 15px 60px minmax(0, 1fr) 15px; gap: 6px; }
+}
+@media (max-width: 366px) {
+  .care-views { margin-inline: -7px; }
+  .care-views button { font-size: 10.5px; }
+  .care-task > summary { grid-template-columns: 60px minmax(0, 1fr) 15px; }
+  .care-task > summary > .icon:first-child { display: none; }
 }
