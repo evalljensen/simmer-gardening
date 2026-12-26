@@ -1345,8 +1345,8 @@ test('each Journal page has a readable local copy, valid links and an exit to th
   Object.assign(D, d);
   const prev = { ...state };
   const books = Object.entries(d.guide_pages);
-  assert.equal(books.length, 5);
-  assert.equal(books.flatMap(([,pages]) => pages).length, 44);
+  assert.equal(books.length, 7);
+  assert.equal(books.flatMap(([,pages]) => pages).length, 52);
   try {
     for (const [id, pages] of books) {
       for (const [i, page] of pages.entries()) {
@@ -1368,6 +1368,28 @@ test('each Journal page has a readable local copy, valid links and an exit to th
   } finally {
     Object.assign(state, prev);
   }
+});
+
+test('reference PDFs use named chapters and atlas links without adding shopping decisions', () => {
+  Object.assign(D, d);
+  const prev = { ...state };
+  try {
+    for (const [id, count] of [['jasmine', 3], ['dried-flowers', 5]]) {
+      const note = d.garden.journal_notes.find(n => n.id === id);
+      assert.equal(note.pdfPages, count);
+      const chapters = d.guide_orders.references[id].pages;
+      assert.equal(chapters.length, count);
+      assert.equal(d.guide_pages[id].length, count);
+      assert.deepEqual(guideRows({ plan: id }), []);
+      for (const [i, chapter] of chapters.entries()) {
+        Object.assign(state, { bookId: id, bookPage: i + 1, bookZoom: 1 });
+        const html = reader(path => path);
+        assert.ok(html.includes(chapter.title));
+        for (const z of chapter.zones) assert.ok(html.includes('data-atlas-area="' + places[z - 1][2] + '"'));
+        assert.doesNotMatch(html, /data-my-list|data-guide-plan|shopping items|data-save-order/);
+      }
+    }
+  } finally { Object.assign(state, prev); }
 });
 
 test('every shopping split links to its actual layout and winter chapters reuse the same orders', () => {
@@ -1404,7 +1426,7 @@ test('Journal ideas match the target bed and season, with spring after autumn pl
   assert.doesNotMatch(gapIdeas('food', 3, 'Backyard'), /Swiss chard/);
 });
 
-test('Shopping opens the five readable guides directly without buying filters', () => {
+test('Shopping opens all readable guides directly without buying filters', () => {
   Object.assign(D, d);
   const prev = { ...state };
   try {

@@ -1,5 +1,23 @@
 {
   "year": 2027,
+  "references": {
+    "jasmine": {
+      "pages": [
+        { "title": "Bloom calendar", "zones": ["6", "7"], "items": [] },
+        { "title": "Scented whites", "zones": ["2", "6", "9"], "items": [] },
+        { "title": "Yellow and pink", "zones": ["8", "9"], "items": [] }
+      ]
+    },
+    "dried-flowers": {
+      "pages": [
+        { "title": "Tree photo key", "tip": "Tap a number on the tree to compare the dried flowers with a reference photo.", "zones": [], "items": [] },
+        { "title": "Flower heads", "zones": ["12"], "items": [] },
+        { "title": "Small grasses", "zones": ["7"], "items": [] },
+        { "title": "Plumes and silver", "zones": ["5"], "items": [] },
+        { "title": "From your garden", "zones": ["5", "9"], "items": [] }
+      ]
+    }
+  },
   "guides": {
     "edibles-2027": {
       "title": "Edibles",

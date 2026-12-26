@@ -9,6 +9,8 @@ const winterChapters = ['Winter shopping', 'Full order', 'Suppliers', 'Planting 
 const seasonalChapters = ['The five areas', '#1 · Lawn curve', '#7 & #2 · Shade', '#3 & #10 · Carport & road',
   'Quantities', 'Season comparison', 'Schedule'];
 const chapter = (id, n) => {
+  const reference = D.guide_orders.references?.[id]?.pages[n-1];
+  if (reference) return reference.title;
   if (D.garden.starter) return pageZones(id,n).map(zoneName).join(' · ') || 'Guide';
   if (id === 'winter-buying') return winterChapters[n-1];
   if (id === 'after-the-crocuses') return seasonalChapters[n-1];
@@ -72,6 +74,13 @@ function decision(row, zone) {
     <div><p>${esc(comparisonHint(row, zone))}</p>${areaCheck(row, zone)}</div></article>`;
 }
 
+function referenceLinks(page) {
+  const areas = page.zones.filter(z => primaryArea(z) !== 'all').map(z =>
+    `<button class="text" data-atlas-area="${esc(primaryArea(z))}">${esc(zoneName(z))} ${icon('ArrowRight', 15)}</button>`);
+  return `${page.tip ? `<p>${esc(page.tip)}</p>` : ''}
+    ${areas.length ? `<div><h2>Related areas in the atlas</h2></div>${areas.join('')}` : ''}`;
+}
+
 export function reader(fileUrl) {
   const { bookId: id, bookPage: n, bookZoom: zoom } = S;
   const pages = D.guide_pages[id];
@@ -88,6 +97,7 @@ export function reader(fileUrl) {
   const title = !D.garden.starter && id === 'winter-buying' ? 'Winter buying guide' :
     !D.garden.starter && id === 'after-the-crocuses' ? 'After the crocuses' : guide?.title || D.garden.journal_notes?.find(n => n.id === id)?.title || 'Journal PDF';
   const label = chapter(id,n);
+  const reference = D.guide_orders.references?.[id]?.pages[n-1];
   const count = rows.length;
   const saved = rows.filter(r => onList(r.key)).length;
   const turn = (step,arrow,text)=>`<button data-turn="${n+step}" aria-label="${text} page" ${!pages[n+step-1]?'disabled':''}>${icon(arrow,18)}</button>`;
@@ -110,13 +120,13 @@ export function reader(fileUrl) {
         <details class="page-text"><summary>Read as text</summary><p>${esc(page.text)}</p></details>
       </div>
       <section class="page-decisions">
-        <div><h2>${choices ? zones.length === 1 ? esc(zoneName(zones[0])) : 'On this page' : 'Shopping options'}</h2>
+        ${reference ? referenceLinks(reference) : `<div><h2>${choices ? zones.length === 1 ? esc(zoneName(zones[0])) : 'On this page' : 'Shopping options'}</h2>
           <button class="text" data-my-list>My lists ${icon('ArrowRight',15)}</button></div>
         ${choices ? `<p class="guide-summary">${count} ${count === 1 ? 'option' : 'options'} · ${saved} saved${rows.some(r=>Object.keys(r.zones).length>1) ? ' · Shared packs count once' : ''}</p>` : guideSummary(id)}
         ${choices || (guide ? '<p>Select an area page above to compare the suggested plants with your garden.</p>' :
           '<p>This PDF has no linked shopping items yet. Ask your agent to connect its orders to your atlas.</p>')}
         ${saved ? `<button class="outline" data-my-list>${icon('ShoppingBasket',16)} View my lists</button>` : ''}
-        ${guide ? `<button class="${saved ? 'text' : 'outline'}" data-guide-plan="${source}" ${zones.length === 1 ? 'data-buy-zone="'+zones[0]+'"' : ''}>${zones.length===1 ? 'Browse all options for this area' : 'Browse all options in this guide'}</button>` : ''}
+        ${guide ? `<button class="${saved ? 'text' : 'outline'}" data-guide-plan="${source}" ${zones.length === 1 ? 'data-buy-zone="'+zones[0]+'"' : ''}>${zones.length===1 ? 'Browse all options for this area' : 'Browse all options in this guide'}</button>` : ''}`}
         <button class="text" data-exit-guide>${icon('X',16)} Close guide</button>
       </section>
     </div>`;

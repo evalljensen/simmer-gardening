@@ -268,6 +268,24 @@
   "source": "Planting reports and June, July and December surveys. Check provisional identifications and placements in the garden.",
   "journal_notes": [
     {
+      "id": "jasmine",
+      "date": "2026-12-26",
+      "kind": "Reference guide",
+      "title": "Jasmine for your garden",
+      "summary": "Compare six jasmines by scent, bloom time and light.",
+      "note": "I want to know which jasmines will work in my yard. The bloom calendar compares six options, from winter yellow on the bank to fragrant white flowers by the patio. Before choosing a vine, I’ll check how much sun reaches the trellis when the trees are in leaf.",
+      "pdfPages": 3
+    },
+    {
+      "id": "dried-flowers",
+      "date": "2026-12-26",
+      "kind": "Reference guide",
+      "title": "Dried Flowers",
+      "summary": "A photo key to the holiday tree, with safety notes and garden alternatives.",
+      "note": "I already have a hydrangea in the backyard, and I want to avoid noxious weeds. The numbered tree photo shows six possible matches. The guide covers how they grow, which ones may harm people or pets and what I can use from my garden. Keep the dried decorations out of food.",
+      "pdfPages": 5
+    },
+    {
       "id": "edibles-2027",
       "date": "2026-12-21",
       "kind": "Planting guide",

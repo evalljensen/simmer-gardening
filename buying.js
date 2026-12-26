@@ -31,7 +31,7 @@ function bookshelf(fileUrl) {
   </section>`;
   const order = Object.keys(captions);
   entries.sort((a,b) => order.indexOf(a.id) - order.indexOf(b.id));
-  return `<p class="shop-intro">Open a PDF and save plants to <b>Will buy</b>, <b>Maybe</b> or <b>Sounds cool</b>.</p>
+  return `<p class="shop-intro">Open a buying guide to save plants to <b>Will buy</b>, <b>Maybe</b> or <b>Sounds cool</b>.</p>
     <div class="guide-shelf">${entries.map(entry => {
       const { id } = entry;
       const [title, note] = (!D.garden.starter && Object.hasOwn(captions,id) && captions[id]) || [entry.title || D.guide_orders.guides[id]?.title || 'Garden guide', entry.summary || entry.date];
@@ -40,7 +40,7 @@ function bookshelf(fileUrl) {
         <a href="${esc(fileUrl('plans/' + id + '.pdf'))}" data-book="${id}" aria-label="Open ${esc(title)} PDF">
           <span class="shelf-paper"><img alt="" src="${esc(fileUrl('plans/covers/' + id + '.jpg'))}"></span>
           <span class="shelf-caption">
-            <small>PDF · ${pages.length} ${pages.length === 1 ? 'page' : 'pages'}</small><b>${esc(title)}</b><span>${esc(note)}</span>
+            <small>${D.guide_orders.references?.[id] ? 'Reference PDF' : 'PDF'} · ${pages.length} ${pages.length === 1 ? 'page' : 'pages'}</small><b>${esc(title)}</b><span>${esc(note)}</span>
           </span>${icon('ChevronRight', 18)}
         </a>
       </article>`;
