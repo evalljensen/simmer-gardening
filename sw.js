@@ -1,4 +1,4 @@
-const CACHE = 'simmer-gardens-v37';
+const CACHE = 'simmer-gardens-v38';
 const files = [
   './',
   'index.html',
@@ -38,6 +38,7 @@ const files = [
   'survey.js',
   'timeline.js',
   // Example attachments
+  'plans/scatter-seeds.pdf',
   'plans/jasmine.pdf',
   'plans/dried-flowers.pdf',
   'plans/after-the-crocuses.html',

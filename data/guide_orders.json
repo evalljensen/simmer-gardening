@@ -19,6 +19,290 @@
     }
   },
   "guides": {
+    "scatter-seeds": {
+      "title": "Poppies & shade flowers",
+      "description": "The nine packets total $56.05 before tax and delivery. Check your Edibles packet first. If you have enough miner’s lettuce seed, the other eight cost $49.08.",
+      "pages": [
+        {
+          "title": "Bloom calendar"
+        },
+        {
+          "title": "Poppies & alyssum"
+        },
+        {
+          "title": "Clarkia & spring blues"
+        },
+        {
+          "title": "Woodland flowers & greens"
+        },
+        {
+          "zone": "7",
+          "items": [
+            "G",
+            "H",
+            "F",
+            "E",
+            "I"
+          ]
+        },
+        {
+          "zone": "2",
+          "items": [
+            "D",
+            "H",
+            "F",
+            "E",
+            "C"
+          ]
+        },
+        {
+          "zone": "1",
+          "items": [
+            "D",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "zone": "3",
+          "items": [
+            "E",
+            "C"
+          ]
+        },
+        {
+          "zone": "10",
+          "items": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "title": "Seed packets & safety"
+        },
+        {
+          "title": "Which daisy fits?"
+        }
+      ],
+      "orders": [
+        {
+          "id": "A",
+          "name": "Shirley poppy · Amazing Grey",
+          "month": 1,
+          "zones": {
+            "1": 8,
+            "10": 4
+          },
+          "buy": "1 packet · ~225 seeds",
+          "plant": "Sow Feb–Mar outdoors",
+          "plantMonths": [
+            2,
+            3
+          ],
+          "bloom": [
+            5,
+            7
+          ],
+          "cents": 455,
+          "supplier": "Select Seeds",
+          "url": "https://www.selectseeds.com/products/shirley-poppy-amazing-grey-seeds",
+          "note": "Surface sow. Use sunny, unmown openings away from grazers. Colors vary."
+        },
+        {
+          "id": "B",
+          "name": "California poppy · Appleblossom Chiffon",
+          "month": 1,
+          "zones": {
+            "1": 8,
+            "10": 6
+          },
+          "buy": "1 packet · ~340 seeds",
+          "plant": "Sow Feb–Mar outdoors",
+          "plantMonths": [
+            2,
+            3
+          ],
+          "bloom": [
+            6,
+            8
+          ],
+          "cents": 455,
+          "supplier": "Select Seeds",
+          "url": "https://www.selectseeds.com/products/california-poppy-appleblossom-chiffon-seeds",
+          "note": "Direct sow. Use the dry, sunny lip. Keep out of edible and pet areas."
+        },
+        {
+          "id": "C",
+          "name": "Sweet alyssum · Benthamii",
+          "month": 2,
+          "zones": {
+            "1": 6,
+            "2": 6,
+            "3": 5,
+            "10": 4
+          },
+          "buy": "1 packet · ~1,250 seeds",
+          "plant": "Sow Mar–Apr outdoors",
+          "plantMonths": [
+            3,
+            4
+          ],
+          "bloom": [
+            5,
+            10
+          ],
+          "cents": 355,
+          "supplier": "Select Seeds",
+          "url": "https://www.selectseeds.com/products/sweet-alyssum-benthamii-seeds",
+          "note": "One packet for four beds. Surface sow in March and repeat in April."
+        },
+        {
+          "id": "D",
+          "name": "Clarkia · Rosy Cheek to Cheek Mix",
+          "month": 2,
+          "zones": {
+            "1": 5,
+            "2": 3
+          },
+          "buy": "1 packet · ~920 seeds",
+          "plant": "Sow Mar–Apr outdoors",
+          "plantMonths": [
+            3,
+            4
+          ],
+          "bloom": [
+            6,
+            7
+          ],
+          "cents": 355,
+          "supplier": "Select Seeds",
+          "url": "https://www.selectseeds.com/products/clarkia-rosy-cheek-to-cheek-mix-seeds",
+          "note": "Cover very lightly. Use at the back of the bright border for height."
+        },
+        {
+          "id": "E",
+          "name": "Baby blue eyes · Nemophila menziesii",
+          "month": 1,
+          "zones": {
+            "2": 8,
+            "7": 10,
+            "3": 4
+          },
+          "buy": "1 packet · ~6,000+ seeds",
+          "plant": "Sow Feb–Mar outdoors",
+          "plantMonths": [
+            2,
+            3
+          ],
+          "bloom": [
+            4,
+            6
+          ],
+          "cents": 797,
+          "supplier": "NW Meadowscapes",
+          "url": "https://northwestmeadowscapes.com/products/baby-blue-eyes-seeds-nemophila-menziesii-large-pack",
+          "note": "Thin scatter, then dust with soil. Use the brighter gaps in partial shade."
+        },
+        {
+          "id": "F",
+          "name": "Blue-eyed Mary · Collinsia grandiflora",
+          "month": 1,
+          "zones": {
+            "2": 8,
+            "7": 6
+          },
+          "buy": "1 packet · ~800 seeds",
+          "plant": "Sow Feb–Mar outdoors",
+          "plantMonths": [
+            2,
+            3
+          ],
+          "bloom": [
+            4,
+            6
+          ],
+          "cents": 697,
+          "supplier": "NW Meadowscapes",
+          "url": "https://northwestmeadowscapes.com/products/blue-eyed-mary-seeds-collinsia-grandiflora",
+          "note": "Spring moisture matters. Trial near a drip line and keep spare seed for fall."
+        },
+        {
+          "id": "G",
+          "name": "Oregon phacelia · Phacelia nemoralis",
+          "month": 1,
+          "zones": {
+            "7": 3
+          },
+          "buy": "1 packet · ~200 seeds",
+          "plant": "Sow Feb–Mar outdoors",
+          "plantMonths": [
+            2,
+            3
+          ],
+          "bloom": [
+            4,
+            7
+          ],
+          "cents": 897,
+          "supplier": "NW Meadowscapes",
+          "url": "https://northwestmeadowscapes.com/products/oregon-phacelia-phacelia-nemoralis",
+          "note": "Dry-shade trial. Water to establish. Flowering may wait for the second year.",
+          "followingYear": true
+        },
+        {
+          "id": "H",
+          "name": "Fringecup · Tellima grandiflora",
+          "month": 1,
+          "zones": {
+            "7": 4,
+            "2": 2
+          },
+          "buy": "1 packet · 2,000–3,000 seeds",
+          "plant": "Sow Feb–Mar outdoors",
+          "plantMonths": [
+            2,
+            3
+          ],
+          "bloom": [
+            4,
+            7
+          ],
+          "cents": 897,
+          "supplier": "NW Meadowscapes",
+          "url": "https://northwestmeadowscapes.com/products/fringecup-seeds-tellima-grandiflora",
+          "note": "Use only in cool, irrigated pockets. Flowering may wait for the second year.",
+          "followingYear": true
+        },
+        {
+          "id": "I",
+          "name": "Miner’s lettuce · Claytonia perfoliata",
+          "month": 1,
+          "zones": {
+            "7": 8
+          },
+          "buy": "1 packet · ¼ g · 100+ seeds",
+          "plant": "Sow Feb–Mar in a separate box",
+          "plantMonths": [
+            2,
+            3
+          ],
+          "bloom": [
+            4,
+            6
+          ],
+          "cents": 697,
+          "supplier": "NW Meadowscapes",
+          "url": "https://northwestmeadowscapes.com/products/miner-s-lettuce-seeds-claytonia-perfoliata",
+          "note": "Spring trial in a separate clean box. Check Edibles item Q before ordering. One packet can serve both.",
+          "pick": [
+            3,
+            5
+          ]
+        }
+      ]
+    },
     "edibles-2027": {
       "title": "Edibles",
       "orders": [

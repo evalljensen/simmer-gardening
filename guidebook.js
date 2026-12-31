@@ -9,8 +9,9 @@ const winterChapters = ['Winter shopping', 'Full order', 'Suppliers', 'Planting 
 const seasonalChapters = ['The five areas', '#1 · Lawn curve', '#7 & #2 · Shade', '#3 & #10 · Carport & road',
   'Quantities', 'Season comparison', 'Schedule'];
 const chapter = (id, n) => {
-  const reference = D.guide_orders.references?.[id]?.pages[n-1];
-  if (reference) return reference.title;
+  const title = D.guide_orders.references?.[id]?.pages[n-1]?.title ||
+    D.guide_orders.guides[id]?.pages?.[n-1]?.title;
+  if (title) return title;
   if (D.garden.starter) return pageZones(id,n).map(zoneName).join(' · ') || 'Guide';
   if (id === 'winter-buying') return winterChapters[n-1];
   if (id === 'after-the-crocuses') return seasonalChapters[n-1];
@@ -24,7 +25,7 @@ export function guideSummary(id) {
   const rows = guideRows({ plan: key });
   const saved = rows.filter(r => onList(r.key)).length;
   const bought = rows.filter(r => r.checked).length;
-  const description = !D.garden.starter && {
+  const description = guide.description || !D.garden.starter && {
     'winter-buying': 'How to choose and plant the same 68 plants as the area guide. Both use one list.',
     'winter-by-area': 'The 68-plant layout. The winter buying guide explains the same order.',
     'after-the-crocuses': 'Only seasonal extras are listed. Use the newer winter guide for the first order.',

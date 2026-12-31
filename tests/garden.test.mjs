@@ -998,6 +998,7 @@ import { places, selectArea, atlas } from '../atlas.js';
 test('the 2027 guide orders reconcile to each journal plan and every atlas number', () => {
   Object.assign(D, d);
   const expected = {
+    'scatter-seeds': [9, 108, 5605],
     'edibles-2027': [20, 173, 6918],
     'mail-order-2027': [14, 236, 26850],
     'winter-by-area': [14, 68, 101764],
@@ -1020,7 +1021,7 @@ test('the 2027 guide orders reconcile to each journal plan and every atlas numbe
     }
   }
   for (const zone of zones) assert.ok(guideRows({ plan: 'edibles-2027', zone }).length);
-  assert.equal(new Set(guideRows().map((row) => row.key)).size, 62);
+  assert.equal(new Set(guideRows().map((row) => row.key)).size, guideRows().length);
   const path = 'plans/edibles-2027.pdf';
   const html = journal((name) => 'bundle/' + name);
   assert.match(html, /id="journal\/edibles-2027"[\s\S]*?datetime="2026-12-21"/);
@@ -1079,7 +1080,7 @@ test('Buying combines calendar and PDF orders before filtering and preserves sep
     Object.assign(state, { calendar: 'buying', shop: 'buying', calendarMonth: 0, buyZone: 'all',
       buySource: 'all', calendarYear: 2027, buyStatus: 'all' });
     const all = buyingRows([]).rows;
-    assert.equal(all.filter((r) => r.guide).length, 62);
+    assert.equal(all.filter((r) => r.guide).length, guideRows().length);
     assert.equal(all.filter((r) => r.plant_id === 'peas').length, 1);
     assert.ok(all.some((r) => !r.guide && r.plant_id === 'edible-flowering-onions'));
     assert.equal(new Set(all.map((r) => r.key)).size, all.length);
@@ -1089,7 +1090,7 @@ test('Buying combines calendar and PDF orders before filtering and preserves sep
     local.checks[pea.key] = true;
     assert.ok(!buyingRows([], { status: 'needed' }).rows.some((r) => r.plant_id === 'peas'));
     assert.equal(buyingRows([], { source: 'calendar', status: 'purchased' }).rows[0].linked[0].key, pea.key);
-    assert.equal(buyingRows([], { source: 'pdf' }).rows.length, 62);
+    assert.equal(buyingRows([], { source: 'pdf' }).rows.length, guideRows().length);
     assert.equal(buyingRows([], { source: 'edibles-2027' }).rows.length, 20);
     assert.equal(buyingRows([], { year: 2026 }).rows.filter((r) => r.guide).length, 0);
     assert.equal(buyingRows([], { month: 2, zone: 'dog' }).rows.length, 2);
@@ -1345,8 +1346,8 @@ test('each Journal page has a readable local copy, valid links and an exit to th
   Object.assign(D, d);
   const prev = { ...state };
   const books = Object.entries(d.guide_pages);
-  assert.equal(books.length, 7);
-  assert.equal(books.flatMap(([,pages]) => pages).length, 52);
+  assert.equal(books.length, 8);
+  assert.equal(books.flatMap(([,pages]) => pages).length, 63);
   try {
     for (const [id, pages] of books) {
       for (const [i, page] of pages.entries()) {
@@ -1389,6 +1390,29 @@ test('reference PDFs use named chapters and atlas links without adding shopping 
         assert.doesNotMatch(html, /data-my-list|data-guide-plan|shopping items|data-save-order/);
       }
     }
+  } finally { Object.assign(state, prev); }
+});
+
+test('scatter seeds separates regional planting maps, packet orders and the daisy comparison', () => {
+  Object.assign(D, d);
+  const prev = { ...state };
+  const plan = 'scatter-seeds';
+  try {
+    const pages = d.guide_pages[plan];
+    assert.equal(pages.length, d.garden.journal_notes.find(n => n.id === plan).pdfPages);
+    assert.deepEqual(pages.map((_, i) => pageOrders(plan, i+1).map(r => r.id).join('')),
+      ['', '', '', '', 'GHFEI', 'DHFEC', 'DABC', 'EC', 'ABC', '', '']);
+    const rows = guideRows({ plan });
+    assert.equal(rows.filter(r => r.month === 1).length, 7);
+    assert.equal(rows.filter(r => r.month === 2).length, 2);
+    assert.equal(rows.filter(r => r.plantMonths.includes(3)).length, 9);
+    assert.equal(rows.filter(r => r.id === 'C').length, 1);
+    assert.deepEqual(rows.find(r => r.id === 'C').zones, {1: 6, 2: 6, 3: 5, 10: 4});
+    Object.assign(state, { bookId: plan, bookPage: 11, bookZoom: 1 });
+    const html = reader(path => path);
+    assert.match(html, /11 \/ 11 · Which daisy fits/);
+    assert.match(html, /Check your Edibles packet/);
+    assert.doesNotMatch(html, /data-save-order/);
   } finally { Object.assign(state, prev); }
 });
 
