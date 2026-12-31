@@ -1347,7 +1347,7 @@ test('each Journal page has a readable local copy, valid links and an exit to th
   const prev = { ...state };
   const books = Object.entries(d.guide_pages);
   assert.equal(books.length, 8);
-  assert.equal(books.flatMap(([,pages]) => pages).length, 63);
+  assert.equal(books.flatMap(([,pages]) => pages).length, 69);
   try {
     for (const [id, pages] of books) {
       for (const [i, page] of pages.entries()) {
@@ -1400,19 +1400,31 @@ test('scatter seeds separates regional planting maps, packet orders and the dais
   try {
     const pages = d.guide_pages[plan];
     assert.equal(pages.length, d.garden.journal_notes.find(n => n.id === plan).pdfPages);
-    assert.deepEqual(pages.map((_, i) => pageOrders(plan, i+1).map(r => r.id).join('')),
-      ['', '', '', '', 'GHFEI', 'DHFEC', 'DABC', 'EC', 'ABC', '', '']);
+    const maps = pages.map((_, i) => pageOrders(plan, i+1).map(r => r.id).join(''));
+    assert.deepEqual(maps.slice(0, 9), ['', '', '', '', 'GHFEI', 'DHFEC', 'DABC', 'EC', 'ABC']);
+    assert.ok(maps.slice(9).every(ids => !ids));
     const rows = guideRows({ plan });
     assert.equal(rows.filter(r => r.month === 1).length, 7);
     assert.equal(rows.filter(r => r.month === 2).length, 2);
     assert.equal(rows.filter(r => r.plantMonths.includes(3)).length, 9);
     assert.equal(rows.filter(r => r.id === 'C').length, 1);
     assert.deepEqual(rows.find(r => r.id === 'C').zones, {1: 6, 2: 6, 3: 5, 10: 4});
-    Object.assign(state, { bookId: plan, bookPage: 11, bookZoom: 1 });
-    const html = reader(path => path);
-    assert.match(html, /11 \/ 11 · Which daisy fits/);
-    assert.match(html, /Check your Edibles packet/);
-    assert.doesNotMatch(html, /data-save-order/);
+    assert.match(journal(), /href="#journal\/scatter-seeds\/page\/11">Daisies by color/);
+    Object.assign(state, { bookId: plan, bookPage: 1, bookZoom: 1 });
+    assert.match(reader(path => path), /data-turn="11">Daisies by color/);
+    assert.equal(pages.length, 17);
+    for (let n = 11; n <= pages.length; n++) {
+      state.bookPage = n;
+      const html = reader(path => path);
+      assert.match(html, /11 \/ 17 · Daisies by color/);
+      assert.doesNotMatch(html, /data-save-order|data-my-list|data-guide-plan/);
+      assert.match(html, /data-atlas-area=/);
+      if (n === 11) assert.match(html, /aria-label="Page 12 · Painted daisy/);
+      if (n > 11) {
+        assert.equal(pages[10].links.filter(([to]) => to === n).length, 3);
+        assert.ok(pages[n-1].links.some(([to]) => to === 11));
+      }
+    }
   } finally { Object.assign(state, prev); }
 });
 

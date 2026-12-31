@@ -20,7 +20,7 @@
   },
   "guides": {
     "scatter-seeds": {
-      "title": "Poppies & shade flowers",
+      "title": "Poppies, shade & daisies",
       "description": "The nine packets total $56.05 before tax and delivery. Check your Edibles packet first. If you have enough miner’s lettuce seed, the other eight cost $49.08.",
       "pages": [
         {
@@ -83,7 +83,77 @@
           "title": "Seed packets & safety"
         },
         {
-          "title": "Which daisy fits?"
+          "title": "Daisies by color",
+          "reference": {
+            "tip": "Tap a photo to compare varieties and planting requirements. These 18 choices are outside the nine-packet order.",
+            "zones": [
+              "1",
+              "2",
+              "7"
+            ]
+          },
+          "shortcut": true
+        },
+        {
+          "title": "Blush, crimson & pink",
+          "reference": {
+            "tip": "Look for a flowering pink pot when the backyard azalea peaks. Cosmos will be later.",
+            "zones": [
+              "1",
+              "12"
+            ]
+          }
+        },
+        {
+          "title": "Scarlet, sunset & wine",
+          "reference": {
+            "tip": "Look for a blooming African daisy for exact color. Try ‘Cherry Brandy’ from seed for burgundy later in summer.",
+            "zones": [
+              "1"
+            ]
+          }
+        },
+        {
+          "title": "Orange, amber & gold",
+          "reference": {
+            "tip": "Try calendula in open sun. Give blanketflower the best winter drainage you can.",
+            "zones": [
+              "1",
+              "10"
+            ]
+          }
+        },
+        {
+          "title": "Blue, lilac & lavender",
+          "reference": {
+            "tip": "Look for ‘Sea Breeze’ at the sunny edge of the cherry border. Blue marguerite needs more sun than the covered trough gets.",
+            "zones": [
+              "1",
+              "2",
+              "3"
+            ]
+          }
+        },
+        {
+          "title": "Fall violet, mist & white",
+          "reference": {
+            "tip": "Try white wood aster in the brighter part of the dry side yard. Keep its spreading roots clear of the bulbs.",
+            "zones": [
+              "1",
+              "2",
+              "7"
+            ]
+          }
+        },
+        {
+          "title": "White, lemon & sunshine",
+          "reference": {
+            "tip": "For scent, try chocolate daisy on a sunny walk. Shelter the pot from winter rain.",
+            "zones": [
+              "1",
+              "10"
+            ]
+          }
         }
       ],
       "orders": [

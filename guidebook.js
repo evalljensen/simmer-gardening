@@ -18,13 +18,17 @@ const chapter = (id, n) => {
   return pageZones(id, n).map(zoneName).join(' · ') || 'Guide';
 };
 
-export function guideSummary(id) {
+export function guideSummary(id, inReader = false) {
   const key = orderSource(id);
   const guide = D.guide_orders.guides[key];
   if (!guide) return '';
   const rows = guideRows({ plan: key });
   const saved = rows.filter(r => onList(r.key)).length;
   const bought = rows.filter(r => r.checked).length;
+  const shortcut = guide.pages?.findIndex(p => p?.shortcut && p.title) ?? -1;
+  const jump = shortcut < 0 ? '' : inReader
+    ? `<button class="text" data-turn="${shortcut+1}">${esc(guide.pages[shortcut].title)} ${icon('ArrowRight', 15)}</button>`
+    : `<a href="#journal/${esc(id)}/page/${shortcut+1}">${esc(guide.pages[shortcut].title)} ${icon('ArrowRight', 15)}</a>`;
   const description = guide.description || !D.garden.starter && {
     'winter-buying': 'How to choose and plant the same 68 plants as the area guide. Both use one list.',
     'winter-by-area': 'The 68-plant layout. The winter buying guide explains the same order.',
@@ -33,14 +37,14 @@ export function guideSummary(id) {
     'mail-order-2027': 'Compare flower windows. Check the seasonal plan for overlapping bulb orders.',
   }[id] || 'These are suggestions. Save a plant to consider it for this bed.';
   return `<div class="guide-summary"><b>${esc(guide.title)} · ${rows.length} options</b>
-    <span>${esc(description)}</span>${saved || bought ? `<small>${saved} saved · ${bought} purchased</small>` : ''}</div>`;
+    <span>${esc(description)}</span>${jump}${saved || bought ? `<small>${saved} saved · ${bought} purchased</small>` : ''}</div>`;
 }
 
 function pageLinks(page) {
   return page.links.map(([to,label,x,y,w,h]) => {
     const style = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
     if (typeof to === 'number')
-      return `<button style="${style}" data-turn="${to}" aria-label="Page ${to}"></button>`;
+      return `<button style="${style}" data-turn="${to}" aria-label="Page ${to}${label ? ' · ' + esc(label) : ''}"></button>`;
     if (!to.startsWith('https://')) return '';
     return `<a style="${style}" href="${esc(to)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(label || new URL(to).hostname)}"></a>`;
   }).join('');
@@ -98,7 +102,8 @@ export function reader(fileUrl) {
   const title = !D.garden.starter && id === 'winter-buying' ? 'Winter buying guide' :
     !D.garden.starter && id === 'after-the-crocuses' ? 'After the crocuses' : guide?.title || D.garden.journal_notes?.find(n => n.id === id)?.title || 'Journal PDF';
   const label = chapter(id,n);
-  const reference = D.guide_orders.references?.[id]?.pages[n-1];
+  const reference = D.guide_orders.references?.[id]?.pages[n-1] ||
+    guide?.pages?.[n-1]?.reference;
   const count = rows.length;
   const saved = rows.filter(r => onList(r.key)).length;
   const turn = (step,arrow,text)=>`<button data-turn="${n+step}" aria-label="${text} page" ${!pages[n+step-1]?'disabled':''}>${icon(arrow,18)}</button>`;
@@ -123,7 +128,7 @@ export function reader(fileUrl) {
       <section class="page-decisions">
         ${reference ? referenceLinks(reference) : `<div><h2>${choices ? zones.length === 1 ? esc(zoneName(zones[0])) : 'On this page' : 'Shopping options'}</h2>
           <button class="text" data-my-list>My lists ${icon('ArrowRight',15)}</button></div>
-        ${choices ? `<p class="guide-summary">${count} ${count === 1 ? 'option' : 'options'} · ${saved} saved${rows.some(r=>Object.keys(r.zones).length>1) ? ' · Shared packs count once' : ''}</p>` : guideSummary(id)}
+        ${choices ? `<p class="guide-summary">${count} ${count === 1 ? 'option' : 'options'} · ${saved} saved${rows.some(r=>Object.keys(r.zones).length>1) ? ' · Shared packs count once' : ''}</p>` : guideSummary(id, true)}
         ${choices || (guide ? '<p>Select an area page above to compare the suggested plants with your garden.</p>' :
           '<p>This PDF has no linked shopping items yet. Ask your agent to connect its orders to your atlas.</p>')}
         ${saved ? `<button class="outline" data-my-list>${icon('ShoppingBasket',16)} View my lists</button>` : ''}
