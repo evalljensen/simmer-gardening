@@ -161,6 +161,29 @@ function detail(p){
  ${p.guide?ext(gardenURL+'#journal/'+p.guide+'/page/'+page,'Open guide · '+garden.guides[p.guide]):''}
  </div></section>`,true);
 }
+// A guide or chat link previews the choice. Only submitting the form writes it.
+function openLink(){
+ const params=new URLSearchParams(location.search||'');
+ const sku=params.get('item');
+ if(sku){
+   const match=garden.items.find(p=>p.id===sku);
+   history.replaceState(null,'','/#shop');
+   if(match)detail(match);else toast('This guide item is no longer available.');
+ }
+ if(location.hash==='#due'){alerts();return}
+ if(!location.hash.startsWith('#want/'))return;
+ try{term=cleanQuery(decodeURIComponent(location.hash.slice(6))).slice(0,80)}
+ catch{toast('Check the plant name.');return}
+ if(!term)return;
+ const found=products().filter(p=>matches(p,term));
+ history.replaceState(null,'','/#shop');
+ discover();
+ if(found.length<=1)edit(found[0],true);
+ else if(!selection().length)chooseMatches(found);
+}
+function chooseMatches(found){
+ show(`<section class="inner"><h2>Which plant?</h2><p>These matches are outside your current filters.</p>${found.map(p=>`<button class="watch" data-id="${p.id}" data-do="edit">${esc(p.name)}</button>`).join('')}</section>`);
+}
 function edit(p,intent=false){
  const old=state.list[p?.id],custom=!p||p.custom;
  const zone=old?.zone||(!p||p.zones.includes(state.prefs.area)?state.prefs.area:p.zones[0]);
@@ -238,8 +261,10 @@ async function preparePush(){
 }
 function alerts(){
  const enabled=!!sub;
- const wishes=products().filter(p=>state.list[p.id]?.remind);
+ const wishes=products().filter(p=>state.list[p.id]?.remind).sort((a,b)=>monthDistance(watchMonths(a,state.list[a.id]),now.month)-monthDistance(watchMonths(b,state.list[b.id]),now.month));
+ const current=due(products(),state,now);
  show(`<section class="inner"><span class="tag">Private reminders</span><h2>Buying windows</h2>
+ ${current.length?`<h3>In your window now</h3>${current.map(r=>`<button class="watch" data-do="detail" data-id="${r.id}">${esc(r.name)} ${icon('ChevronRight',16)}</button>`).join('')}`:''}
  <p>Get a single alert per saved plant’s order window on each enabled device. Timing comes from the guides or your chosen month. Stock can change.</p>
  ${problem?`<p>${problem}</p>`:supportsPush?`<button class="primary" data-do="push" ${key?'':'disabled'}>${key?enabled?'Turn off on this device':'Enable notifications':'Checking device…'}</button>`:'<p>This browser does not support push here.</p>'}
  <p>On iPhone, open the shop in Safari. Tap Share → View More → Add to Home Screen. Open the new icon, sign in and enable notifications here.</p>
@@ -334,15 +359,15 @@ document.addEventListener('submit',e=>{
    const found=products().filter(p=>matches(p,term));
    if(!found.length)return edit(null,true);
    if(found.length===1)return edit(found[0],true);
-   if(!selection().length)return show(`<section class="inner"><h2>Which plant?</h2><p>These matches are outside your current filters.</p>${found.map(p=>`<button class="watch" data-id="${p.id}" data-do="edit">${esc(p.name)}</button>`).join('')}</section>`);
+   if(!selection().length)return chooseMatches(found);
    return $('#results').scrollIntoView({behavior:'smooth'});
  }
  if(form.id==='personal')setPrefs({...f,month:+f.month,budget:Math.round(+f.budget*100)}).catch(error);
  if(form.id==='decision')save({...f,id:form.dataset.id||undefined,type:'save',qty:+f.qty,month:+f.month,remind:f.remind==='on'},'Saved to '+labels[f.tier],()=>tier=f.tier).catch(error);
 });
-window.addEventListener('hashchange',()=>{if(!state)return;modal.close();if(location.hash==='#list'&&!Object.values(state.list).some(r=>r.tier===tier))tier=Object.keys(labels).find(k=>Object.values(state.list).some(r=>r.tier===k))||'will';render();scrollTo(0,0)});
+window.addEventListener('hashchange',()=>{if(!state)return;modal.close();if(location.hash==='#list'&&!Object.values(state.list).some(r=>r.tier===tier))tier=Object.keys(labels).find(k=>Object.values(state.list).some(r=>r.tier===k))||'will';render();openLink();scrollTo(0,0)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state&&!modal.open)sync().catch(error)});
 api('market').then(data=>{
- ({garden,state}=data);render();
+ ({garden,state}=data);render();openLink();
  preparePush().then(()=>{if(modal.open&&modal.querySelector('[data-do=push]'))alerts()});
 }).catch(e=>{main.innerHTML=`<div class="empty"><h2>Can’t open your shop</h2><p>${esc(e.message)}</p><a href="/">Sign in again</a></div>`});

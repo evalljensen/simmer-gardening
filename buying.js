@@ -3,7 +3,7 @@ import { months, monthName, range, shoppingLists } from './garden.js';
 import { places } from './atlas.js';
 import {
   addButton, areaCheck, benefit, buyingRows, calendarYear, dollars, guideLink,
-  onList, priority, zoneName,
+  onList, priority, zoneName, privateChoice, privateShopURL,
 } from './orders.js';
 
 const captions = {
@@ -151,6 +151,7 @@ function orderCard(row, list = false) {
           ${row.url ? external(row.url, row.supplier) : ''}
           ${row.alternative ? external(row.alternative, 'Brent & Becky’s') : ''}
           ${vendor ? external(vendor.products[id], vendor.name) : ''}
+          ${privateChoice(row)}
           ${p ? link(p, 'Plant profile') : ''}
           ${guide ? `<a href="#journal/${guide}">Journal · ${esc(row.title)}</a>` : ''}
         </div>
@@ -227,7 +228,7 @@ export function buying(trials, fileUrl) {
   const rows = buyingRows(trials, { month: 0, status: 'all', source: 'all', zone: 'all' }).rows;
   const saved = rows.filter(r => onList(r.key)).length;
   const tabs = [['guides','PDF guides'], ['month','By month'], ['lists','My lists']];
-  const shop = !D.garden.starter && /^https:\/\/[a-z0-9.-]+\.chatgpt\.site\/$/.test(D.garden.private_shop || '')
+  const shop = privateShopURL()
     ? `<a class="private-shop" href="${esc(D.garden.private_shop)}" rel="noopener noreferrer" target="_blank">
        ${icon('ShoppingBasket', 21)}<span><b>Open private shop</b><small>Sign in for recommendations, synced lists and alerts. Lists below stay on this device.</small></span>${icon('ArrowUpRight', 17)}
      </a>` : '';

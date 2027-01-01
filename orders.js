@@ -141,6 +141,17 @@ export function benefit(r) {
   const season = nextSeason(r) ? year + 1 : b < a ? year + '–' + String(year + 1).slice(-2) : year;
   return r.pick ? 'Pick ' + time + ' ' + season : 'Bloom ' + time + (nextSeason(r) ? ' ' + season : '');
 }
+export function privateShopURL() {
+  const url = D.garden?.private_shop;
+  return !D.garden?.starter && /^https:\/\/[a-z0-9.-]+\.chatgpt\.site\/$/.test(url || '') ? url : '';
+}
+// Only the existing public guide SKU travels to the owner-private shop.
+export function privateChoice(row) {
+  const base = privateShopURL();
+  if (!base || !row.guide || !row.id) return '';
+  return `<a class="text" rel="noopener noreferrer" target="_blank"
+    href="${esc(base)}?item=${encodeURIComponent(row.guide + '-' + row.id)}">View in private shop ${icon('ArrowUpRight', 14)}</a>`;
+}
 export function addButton(row) {
   if (row.checked) return `<span class="bought-label">${icon('Check', 15)} Purchased</span>`;
   const choice = priority(row.key);

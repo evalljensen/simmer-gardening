@@ -6,5 +6,5 @@ self.addEventListener('push',e=>{
 });
 self.addEventListener('notificationclick',e=>{
  e.notification.close();
- e.waitUntil(clients.openWindow('/#list'));
+ e.waitUntil(clients.openWindow('/#due'));
 });

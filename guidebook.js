@@ -1,7 +1,7 @@
 import { D, state as S, view, options, esc, icon } from './ui.js';
 import { monthName, months, range } from './garden.js';
 import { addButton, areaCheck, benefit, dollars, guideRows, hasWindow, onList,
-  orderSource, pageOrders, pageZones, primaryArea, zoneName } from './orders.js';
+  orderSource, privateChoice, pageOrders, pageZones, primaryArea, zoneName } from './orders.js';
 
 const winterChapters = ['Winter shopping', 'Full order', 'Suppliers', 'Planting depths',
   'Map key', '#7 · Fern & inside-out flower', '#7 · White flowers', '#7 · Brighter edge',
@@ -76,7 +76,7 @@ function decision(row, zone) {
     <small>${esc(row.buy)} · ${benefit(row)}</small>
     <small>${parts.map(([z,n]) => esc(zoneName(z)) + ' × ' + n).join(' · ')}</small>
     ${row.status || row.note ? `<small>${esc([row.status,row.note].filter(Boolean).join(' · '))}</small>` : ''}
-    <div><p>${esc(comparisonHint(row, zone))}</p>${areaCheck(row, zone)}</div></article>`;
+    <div><p>${esc(comparisonHint(row, zone))}</p>${areaCheck(row, zone)} ${privateChoice(row)}</div></article>`;
 }
 
 function referenceLinks(page) {

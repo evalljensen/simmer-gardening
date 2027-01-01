@@ -19,7 +19,7 @@ test('Browse, save a wish, reload, mark purchased and select a chart cell using 
  const flush=()=>new Promise(resolve=>setImmediate(resolve));
  let inputs={};
  class MockForm{entries(){return Object.entries(inputs)}[Symbol.iterator](){return this.entries()[Symbol.iterator]()}}
- const context=vm.createContext({document,window,location,fetch,navigator:{},console,setTimeout:()=>0,clearTimeout(){},scrollTo(){},FormData:MockForm});
+ const context=vm.createContext({document,window,location,URLSearchParams,history:{replaceState(a,b,c){location.hash=c.slice(1);location.search=''}},fetch,navigator:{},console,setTimeout:()=>0,clearTimeout(){},scrollTo(){},FormData:MockForm});
  vm.runInContext(await (await fetch('/shop.js')).text(),context);
  await flush();
  assert.equal(document.querySelectorAll('.card').length,24,q('main').textContent.slice(0,100));
@@ -40,4 +40,10 @@ test('Browse, save a wish, reload, mark purchased and select a chart cell using 
  assert(q('.card'));
  tap('[data-do="prefs"]');assert(q('#personal'));tap('dialog [data-do="close"]');
  tap('[data-do="alerts"]');assert.match(modal.textContent,/Home Screen/);
+ const rev=(await read(DB,'demo')).rev;
+ location.hash='#shop';location.search='?item=scatter-seeds-A';load();
+ assert.match(q('dialog h2').textContent,/Shirley poppy/);
+ location.hash='#want/Let%E2%80%99s%20get%20Meyer%20lemon';load();
+ assert.equal(q('input[name="custom"]').value,'Meyer lemon');
+ assert.equal((await read(DB,'demo')).rev,rev);
 });
