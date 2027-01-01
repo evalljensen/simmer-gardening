@@ -1,0 +1,602 @@
+{
+ "peonies": {
+  "author": "Julie Anne Workman",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Paeonia_lactiflora_%27Bowl_of_Beauty%27-2459.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "camellia": {
+  "author": "Krzysztof Golik",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Camellia_japonica_%27In_the_Pink%27_in_Dunedin_Botanic_Garden.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "apple": {
+  "author": "Relativity",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Malus_domestica_(Apple)_flowers_3.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "pear": {
+  "author": "Uoaei1",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Pyrus_communis_mit_geborstenem_Stamm_01.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "sweet-cherry": {
+  "author": "H. Zell",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Prunus_avium_duracina_-_flowers_-_Sasbach.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "sour-cherry": {
+  "author": "Jörg Hempel",
+  "license": "CC BY-SA 2.0 de",
+  "url": "https://commons.wikimedia.org/wiki/File:Prunus_cerasus_LC0133.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en"
+ },
+ "plum": {
+  "author": "PROPOLI87",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Fiori_di_Prugno_in_marzo_(Prunus_domestica).jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "japanese-maple": {
+  "author": "EgorovaSvetlana",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Acer_Palmatum_Japanese_Maple_Tree_Spring_Newton_Massachusetts.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "sweet-box": {
+  "author": "Denis.prévôt",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Sarcococca_confusa_-_Feuillage.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "edible-flowering-onions": {
+  "author": "Agnes Monkelbaan",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Allium_schoenoprasum_(Bieslook)._actm.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "asparagus": {
+  "author": "Averater",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Asparagus_officinalis_flowers_02.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "blueberry": {
+  "author": "Photo by David J. Stang",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Vaccinium_corymbosum_Bluecrop_0zz.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "japanese-anemones": {
+  "author": "JJ Harrison (https://www.jjharrison.com.au/)",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Anemone_hupehensis_var._japonica_1.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "hardy-fuchsias": {
+  "author": "Alvesgaspar",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Fuchsia_October_2014-1a.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "english-shrub-roses": {
+  "author": "Salicyna",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Rosa_Gertrude_Jekyll_2019-06-07_1366.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "sword-fern": {
+  "author": "Jami Dwyer",
+  "license": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Polystichum_munitum_(Jami_Dwyer)_001.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "salvia": {
+  "author": "C T Johansson",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Salvia_nemorosa-IMG_3624.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "geranium": {
+  "author": "Dominicus Johannes Bergsma",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Geranium_%27Rozanne%27.JPG",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "brunnera": {
+  "author": "Didier Descouens",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:(MHNT)_Brunnera_macrophylla,_flowers_-_Les_Martels,_Giroussens_Tarn.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "narcissus-pueblo": {
+  "author": "Edward Orde",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Narcissus_Jonquilla_Pueblo.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "thyme": {
+  "author": "Christian Ferrer",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Eristalinus_aeneus_on_Thymus_vulgaris,_S%C3%A8te_03.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "strawberry": {
+  "author": "Ivar Leidus",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Fragaria_vesca_fruit_-_Keila.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "dogwood": {
+  "author": "Eric Hunt",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Cornus_florida_Arkansas.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "cherry": {
+  "author": "Colin Smith",
+  "license": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Cherry_Blossom,_Valley_Gardens_-_geograph.org.uk_-_1801350.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "evergreen-huckleberry": {
+  "author": "Awinch1001",
+  "license": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Vaccinium_ovatum_Huckleberry_Preserve_01.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "saffron-crocus": {
+  "author": "KENPEI",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Crocus_sativus2.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "summer": {
+  "author": "David Tranter",
+  "license": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Arley_Hall_Herbaceous_Border.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "hostas": {
+  "author": "Dominicus Johannes Bergsma",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Ontluikende_bloemknoppen_van_een_Hosta_%27June%27._21-07-2020_(d.j.b.)_01.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "lawn": {
+  "author": "Amandajm",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:AJM_Colchester_Castle_Park_Spring_002_crocuses.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "poppy-A": {
+  "author": "AI illustration",
+  "license": "From the seed guide",
+  "url": "",
+  "licenseURL": ""
+ },
+ "poppy-B": {
+  "author": "AI illustration",
+  "license": "From the seed guide",
+  "url": "",
+  "licenseURL": ""
+ },
+ "caly-4": {
+  "author": "Martina Vella 2002",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Beautiful_Sweet_Alyssum.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ "ccla-4": {
+  "author": "Salicyna",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Clarkia_elegans_2019-07-01_2644.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ "cblue-5": {
+  "author": "Terry Lucas",
+  "license": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Baby_Blue_Eyes_(203216239).jpeg",
+  "licenseURL": "https://creativecommons.org/licenses/by/3.0/"
+ },
+ "cmary-4": {
+  "author": "Dianne Fristrom",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Collinsia_grandiflora.jpeg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "cpha-4": {
+  "author": "Alex Abair",
+  "license": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Phacelia_nemoralis_oregonensis_8408184.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "cfri-6": {
+  "author": "Walter Siegmund (talk)",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Tellima_grandiflora_0776.JPG",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "cmin-6": {
+  "author": "Walter Siegmund (talk)",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Claytonia_perfoliata_2713.JPG",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "artichokes": {
+  "author": "Krzysztof Golik",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Cynara_scolymus_in_Jardin_des_5_sens_(2).jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "nasturtium": {
+  "author": "George Chernilevsky",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Tropaeolum_majus_2005_G1.jpg",
+  "licenseURL": ""
+ },
+ "greenleaf": {
+  "author": "SuSanA Secretariat",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Healthy_grown_Spinach_in_a_school_garden_(5568156752).jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "corn": {
+  "author": "Schwäbin",
+  "license": "CC BY-SA 3.0 de",
+  "url": "https://commons.wikimedia.org/wiki/File:Ackersalat02.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+ },
+ "rocket": {
+  "author": "Peter Burka",
+  "license": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Arugula_(51107429934).jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "root": {
+  "author": "TeWeBs",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:A_Bunch_of_Radishes.JPG",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "peas": {
+  "author": "Zenon Sych",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Pisum_sativum_subsp_sativum_var_macrocarpon_-_Flowers.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "climbing-beans": {
+  "author": "Rasbak",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Snijboon_peulen_Phaseolus_vulgaris.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "garlic": {
+  "author": "Billjones94",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:A_garlic_clove_and_its_head.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "sage": {
+  "author": "Flocci Nivis",
+  "license": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:20260614_Salvia_officinalis_02.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "chives": {
+  "author": "Ivar Leidus",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Allium_schoenoprasum_-_Bombus_lapidarius_-_Tootsi.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "tomatoes": {
+  "author": "Softeis",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "basil": {
+  "author": "Photo by David J. Stang",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Ocimum_basilicum_8zz.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "cucumbers": {
+  "author": "Stephen Ausmus, USDA ARS",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg",
+  "licenseURL": ""
+ },
+ "miner": {
+  "author": "Walter Siegmund (talk)",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Claytonia_perfoliata_6641.JPG",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "chard": {
+  "author": "Neelix at English Wikipedia",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Chard_(Beta_vulgaris_var_cicla).jpg",
+  "licenseURL": ""
+ },
+ "kale": {
+  "author": "Rasbak",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Boerenkool.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "carrots": {
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg",
+  "licenseURL": ""
+ },
+ "mail-B": {
+  "author": "Myrabella",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Angular_solomons-seal_Polygonatum_odoratum.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "mail-R": {
+  "author": "peganum from Small Dole, England",
+  "license": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Hosta_Halcyon_-_Flickr_-_peganum_(1).jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "mail-T": {
+  "author": "GrooverFW",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Anemone_blanda1GrooverFW.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "mail-P": {
+  "author": "Schnobby",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Galanthus_elwesii,_flower.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "mail-E": {
+  "author": "Photo by David J. Stang",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Dicentra_spectabilis_Alba_0zz.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "mail-Z": {
+  "author": "Agnieszka Kwiecień, Nova",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Astilbe_%27Deutschland%27_Tawu%C5%82ka_2010-06-20_01.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "mail-F": {
+  "author": "阿橋 HQ",
+  "license": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:%E9%9C%9E%E8%8A%B1%E5%B1%AC_Camassia_leichtlinii_v_alba_-%E8%8F%AF%E6%B2%99%E5%A4%A7%E5%AD%B8%E6%A4%8D%E7%89%A9%E5%9C%92_Warsaw_University_Botanic_Garden-_(36423086405).jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "mail-G": {
+  "author": "Famartin",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:2024-05-03_17_26_08_Flower_on_an_Immortality_Iris_along_Aquetong_Lane_in_the_Mountainview_section_of_Ewing_Township,_Mercer_County,_New_Jersey.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "mail-H": {
+  "author": "H. Zell",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Liatris_spicata_003.JPG",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "mail-I": {
+  "author": "KENPEI",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Crocus_sativus2.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "mail-J": {
+  "author": "First Light (talk)",
+  "license": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Triteleia_laxa_flower_in_bloom.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by/3.0"
+ },
+ "mail-K": {
+  "author": "Photo by David J. Stang",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Begonia_x_tuberhybrida_Non-Stop_AppleBlossom_0zz.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "mail-L": {
+  "author": "Alex Lomas",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Iris_reticulata_%27Harmony%27_(3307536106).jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "mail-N": {
+  "author": "Francine Riez",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Narcissus_cyclamineus01.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "winter-B": {
+  "author": "Walter Siegmund (talk)",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Vancouveria_hexandra_6350.JPG",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "winter-C": {
+  "author": "Dinkum",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Epimedium_x_youngianum_%27Niveum%27.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "winter-D": {
+  "author": "Meneerke bloem",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Geranium_macrorrhizum_white.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "winter-E": {
+  "author": "Qwert1234",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Liriope_muscari_4.JPG",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "winter-F": {
+  "author": "peganum",
+  "license": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Heuchera_villosa_-_Flickr_-_peganum_(2).jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "winter-G": {
+  "author": "Eddie Johnston",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Astilbe_x_arendsii_Weisse_Gloria.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "winter-H": {
+  "author": "Dendrofil",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Campanula_persicifolia_(alb.)_Podkomorsk%C3%A9_lesy.JPG",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "winter-I": {
+  "author": "Ogiyoshisan",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Motsuji_Garden_Kikyo_DSCN5315_20080822.JPG",
+  "licenseURL": ""
+ },
+ "winter-K": {
+  "author": "Didier Descouens",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:(MHNT)_Iberis_sempervirens_with_Ectophasia_crassipennis_male.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "winter-L": {
+  "author": "Photo by David J. Stang",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Carex_oshimensis_Evergold_3zz.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "winter-M": {
+  "author": "Xemenendura",
+  "license": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Viola_cornuta_pineta.JPG",
+  "licenseURL": "https://creativecommons.org/licenses/by/3.0"
+ },
+ "winter-N": {
+  "author": "Don McCulley",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Erica_carnea_%27Springwood_White%27_IMG_2587.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "denglishimg-12": {
+  "author": "Marc Ryckaert (MJJR)",
+  "license": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Madeliefjes_R01.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by/3.0/"
+ },
+ "impaint-10": {
+  "author": "Anneli Salo",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Tanacetum_coccineum_-_Punap%C3%A4iv%C3%A4nkakkara,_Painted_Daisy,_Rosenkrage_C_HPIM1434.JPG",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "impink-3": {
+  "author": "Carol VanHook",
+  "license": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:-38_100_Focus_on_Rose_Pink_Petals_of_Cosmos_(50055632866).jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0/"
+ },
+ "imgerb-8": {
+  "author": "Bernard DUPONT from FRANCE",
+  "license": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Barberton_Daisy_(Gerbera_jamesonii)_(32372962303).jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0/"
+ },
+ "imostd-157": {
+  "author": "Waithamai",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Osteospermum_ecklonis_Purple_Sun.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ "imshard-155": {
+  "author": "Hardyplants",
+  "license": "CC0 1.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Rudbeckia_Cherry_Brandy.jpg",
+  "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/"
+ },
+ "dcalimg-7": {
+  "author": "Aiwok",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Calendula_officinalis_1a.JPG",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "imdimo-3": {
+  "author": "Winfried Bruenken (Amrum)",
+  "license": "CC BY-SA 2.5",
+  "url": "https://commons.wikimedia.org/wiki/File:Dimorphotheca_sinuata_01.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/2.5/"
+ },
+ "imblank-9": {
+  "author": "Craig Franklin",
+  "license": "CC BY-SA 3.0 au",
+  "url": "https://commons.wikimedia.org/wiki/File:BCBG_Flowers_19.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/au/"
+ },
+ "imfel-2": {
+  "author": "George E. Koronaios",
+  "license": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Blue_Felicia_(Felicia_Amelloides)_in_Athens_on_May_23,_2023.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0/"
+ },
+ "imswan-4": {
+  "author": "Kevin Thiele from Perth, Australia",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Brachyscome_iberidifolia_-_Flickr_-_Kevin_Thiele.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ "imcoast-0": {
+  "author": "Peter D. Tillman from USA",
+  "license": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:3_seaside_daisies_(Erigeron_glaucus)_%26_a_Dudleya_cymosa_(I_think)_(51311031259).jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0/"
+ },
+ "imneweng-48": {
+  "author": "Johnathan Nightingale",
+  "license": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Purple_Daisies.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0/"
+ },
+ "imheart-4": {
+  "author": "Chris Light",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Blue_wood_aster_7865.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ "imwood-10": {
+  "author": "Dendroica cerulea",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Eurybia_divaricata_(6212567430).jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ "dshastaimg-4": {
+  "author": "Acabashi",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Leucanthemum_%C3%97_superbum_Shasta_daisy_at_Easton_Lodge_Gardens,_Little_Easton,_Essex,_England.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ "imchoc-6": {
+  "author": "Cephas",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Berlandiera_lyrata_JRVdH_02.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ "immoon-1": {
+  "author": "Sten Porse",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:2019-07-24_Coreopsis-verticillata-flower.jpg",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/"
+ }
+}

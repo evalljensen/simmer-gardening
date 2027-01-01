@@ -1,5 +1,9 @@
 # Simmer Gardens
 
+**[Open the private garden shop](https://simmer-garden-shop.rainyflour256.chatgpt.site/)** · Owner sign-in required. Browse by plant form, target a seasonal gap in an atlas bed and save buying priorities and alerts. [Shop source and setup](_shop/README.md) are here. Your saved shop data stays in the private hosted database.
+
+The original garden below remains public. Its existing notebook and shopping decisions stay in that browser. To copy matching PDF guide choices, go to Journal → Back up notebook, then open the private shop → My list → Import garden choices.
+
 **Starting your own garden?** [Start with Astra](https://evalljensen.github.io/simmer-gardening/onboarding/). Send that link to a friend. Astra asks for just the garden address in private chat.
 
 Start at [This month](https://evalljensen.github.io/simmer-gardening/#month) for the next job in this Seattle garden. [Analysis](https://evalljensen.github.io/simmer-gardening/#analysis) explains what to look for in the same month. Open the three-line menu for the rest of the garden. The calendar icon between the arrows returns to the current month in Seattle. Refresh and Note stay at the top. Other pages show a back arrow that restores the previous view in this tab.

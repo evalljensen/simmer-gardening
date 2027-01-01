@@ -8,6 +8,10 @@ Follow [the map-first instructions](onboarding/HANDOFF.md) yourself. Do the look
 
 For changes to shared code or setup docs in the source repository, run `node --test tests/onboarding.test.mjs`. Rebuild `onboarding/garden-starter.zip` with `python3 scripts/starter-kit.py` and run it again with `--check`. Keep the kit free of data, garden media, plans and credentials.
 
+# Private shopping
+
+When the gardener explicitly says “let’s get” a plant, use their connected private garden shop to look up the plant and check their list. Confirm ambiguous varieties, quantities or timing. Save the chosen item as Will buy with a window reminder unless they specify otherwise. Report the source, timing and saved status. Keep casual interest separate from a decision. Never order, pay, publish a wish, or mark planted as part of saving. If no tool is available, direct the gardener to the private shop and state that it is unsaved. Never put a private list, addresses, service credentials or push keys in Git. For the example app see _shop/README.md.
+
 # Garden journal
 
 When the gardener mentions a new wish for the garden or a preference about plants or suppliers, offer a short first-person journal entry in chat. Include the date of the original statement in Seattle time and ask if they want it in the public app. An explicit request to add the note is already confirmation.

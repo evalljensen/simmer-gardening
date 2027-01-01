@@ -3816,6 +3816,10 @@ nav small { font-weight: 400; color: var(--text); }
 .shop-tabs, .shop-tabs button, .period-choice, .order-period, .order-period button,
 .order-switch, .order-switch button, .lists-head, .list-picker, .bought-label, .buy-check,
 .order-analysis, .order-actions, .active-scope { display: flex; align-items: center; }
+.private-shop { display: flex; align-items: center; gap: 12px; color: var(--green); padding: 12px 13px; text-decoration: none; border: 1px solid var(--rule); border-radius: 13px; margin: 4px 0 14px; }
+.private-shop span { flex: 1; }
+.private-shop small { display: block; margin-top: 2px; font-weight: 400; color: var(--text); line-height: 1.35; }
+.private-shop:hover { background: var(--wash); }
 .shop-tabs { padding: 4px; border-radius: 13px; background: var(--wash); gap: 3px; }
 .shop-tabs button {
   flex: 1; min-height: 41px; justify-content: center; font-weight: 600; font-size: 14px; color: var(--text);

@@ -227,7 +227,11 @@ export function buying(trials, fileUrl) {
   const rows = buyingRows(trials, { month: 0, status: 'all', source: 'all', zone: 'all' }).rows;
   const saved = rows.filter(r => onList(r.key)).length;
   const tabs = [['guides','PDF guides'], ['month','By month'], ['lists','My lists']];
-  return `<section class="buying">
+  const shop = !D.garden.starter && /^https:\/\/[a-z0-9.-]+\.chatgpt\.site\/$/.test(D.garden.private_shop || '')
+    ? `<a class="private-shop" href="${esc(D.garden.private_shop)}" rel="noopener noreferrer" target="_blank">
+       ${icon('ShoppingBasket', 21)}<span><b>Open private shop</b><small>Sign in for recommendations, synced lists and alerts. Lists below stay on this device.</small></span>${icon('ArrowUpRight', 17)}
+     </a>` : '';
+  return `<section class="buying">${shop}
     <div class="shop-tabs">${tabs.map(([id,label]) =>
       `<button data-buy-pane="${id}" aria-pressed="${S.buyPane === id}">${label}${id === 'lists' && saved ? ` <span>${saved}</span>` : ''}</button>`).join('')}
     </div>

@@ -1,0 +1,1 @@
+{"name":"simmer-market","private":true,"type":"module","scripts":{"dev":"node scripts/dev.mjs","build":"node scripts/build.mjs","test":"node --test --test-isolation=none tests/*.test.js"},"dependencies":{"@pushforge/builder":"2.0.5"},"devDependencies":{"esbuild":"0.28.2","linkedom":"0.18.15"}}
